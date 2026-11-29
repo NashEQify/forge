@@ -51,8 +51,8 @@ reconciliation, checkpoint before a topic switch, update-not-append, the FACTS l
 
 ### 1. Retrieve and establish a coherent baseline
 
-Before an answer, update or continuation that needs stored context, including a new topic in an ongoing chat,
-start at the relevant scope's navigation. Read and follow
+For each new context lookup, reopen the project or personal entry navigation before opening a topic map
+or searching files. This applies when the topic path is already known. Read and follow
 `skills/knowledge_processor/retrieve.md` (verified owner and baseline, bounded search and its stop, using what was
 retrieved).
 

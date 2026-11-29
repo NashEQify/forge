@@ -60,9 +60,11 @@ profile; files it includes in full are loaded and need no read.
    ask for that or the checkout is the framework of a coordinated programme;
    then follow `framework/process-map.md` §Authorization.
 
-Before topic work, follow the map and read the topic's `intent.md`, local
-`AGENTS.md` and named instructions along that path. On a topic switch reread
-the relevant navigation before following its route.
+For each new context lookup, including a topic switch, reopen the scope's entry
+navigation in a separate read before searching files or opening a topic map,
+even when you know the topic path. Follow the route through the topic's
+`intent.md`, local `AGENTS.md` and named instructions before topic work
+(owner: `skills/knowledge_processor/retrieve.md` §1).
 
 When coordination resumes from a handoff, at a meaningful task/topic change and
 at a consequential decision/adoption boundary, read and follow

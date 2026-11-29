@@ -63,3 +63,7 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
 
    Report the boot findings (STATUS-CHECK, held-back work, user-scope warnings,
    workflow resume) per `agents/buddy/boot-status.md` §Greeting findings.
+
+For each new context lookup after boot, reopen the scope's entry navigation
+in a separate read before searching files or opening a topic map, even when
+you know the path (owner: `skills/knowledge_processor/retrieve.md` §1).
