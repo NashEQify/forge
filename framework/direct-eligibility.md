@@ -72,7 +72,9 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    their expectations, the builder holds that deviation while Buddy checks eligibility again.
    On checked and reviewed, main-code-agent receives the record in its prompt,
    implements, runs the relevant tests and returns inline (`agents/main-code-agent.md` §Direct path).
-   On quick, Buddy makes the change himself and runs the relevant test (the exception in Invariant 4).
+   On quick, Buddy makes the change himself and runs the relevant test (the exception in Invariant 4): the selected
+   set (`skills/testing/run-strategy.md` §Test selection), never the whole suite, and after a failure only the failing
+   test until it passes.
 3. **Check:** compare the actual diff with the Record's deciding scope facts before using the planned
    DIRECT check. If a safety floor applies or a consequential fact remains unresolved, hold the affected
    work until the route is resolved. On reviewed, a change to behaviour gets one fresh-context
