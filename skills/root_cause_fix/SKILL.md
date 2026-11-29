@@ -111,7 +111,10 @@ Criterion #3 is the threshold; #1+#2 are preconditions.
 
 **Cause class and every instance.** Name the cause as a class: the mechanism
 that produced the reported instance (for example "no job removes expired
-sessions", not "the sessions table is too large"). The order's scope is the
+sessions", not "the sessions table is too large"). When a measurement misses
+its budget (time, memory, size), the class includes the stated reasons of the
+choices on the failing path (solver, algorithm, library): check each against
+the measured size before optimizing locally. The order's scope is the
 problem the user named, on every host, service or instance where its mechanism
 acts and the user's approvals cover; an affected host outside those approvals
 is named in the report and asked about once. Fix the class there within the
