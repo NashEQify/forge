@@ -106,6 +106,21 @@ meaningful content. Migration or storage date is not reconfirmation. No raw
 transcripts or secrets; obey source storage restrictions. A person's own `soul.md` rule
 on provenance overrides this default for their data.
 
+### Durable documents and external assets
+
+For an external asset associated with a topic, record the verified store and its
+root-relative file or collection path in the responsible topic file. Put shared
+collection routes in the affected navigation. Archive an original only when it
+supports later work, belongs to an opened or updated case, or may be needed to
+verify information recorded from it. Decide from the document's role in the
+work, then keep qualifying originals in the scope's approved durable store.
+Reuse an existing verified copy. If the original is only in mail, a portal or
+temporary storage, save and verify it at the approved destination when the
+source rules and access allow, then record the durable path. Record the exact
+retrieval route and the outstanding archive step when storage is blocked.
+A source citation records where evidence came from. The asset path records
+where someone can retrieve it later.
+
 ### 5. Bounded impact and protected publication
 
 Before every write find the subject's existing occurrences in scope: its route and

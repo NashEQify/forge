@@ -168,6 +168,10 @@ For each artifact, write / extend the target file. Format per
 the schema table. Write thoroughly — the purpose is token
 conservation, not brevity.
 
+Before handing off captured work, verify durable storage for any source
+document needed later and record its retrieval path at the topic owner
+(owner: `skills/knowledge_processor/write.md` §Durable documents and external assets).
+
 ### 5. Link references
 
 After writing: establish cross-references.
