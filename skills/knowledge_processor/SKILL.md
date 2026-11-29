@@ -59,9 +59,9 @@ retrieved).
 ### 2.–5. Admit, place, validate and publish
 
 Before admitting, writing, correcting, moving or removing a claim: reconcile its navigation with the owner in
-one publication. Create the map when the affected scope needs an entry and has none. Retain source documents
-that support later work, a case, or verification of recorded information. Verify the storage and record the
-retrieval path at the topic owner. Read and follow
+one publication. Create the map when the affected scope needs an entry and has none. Before archiving a source
+document needed later, check its existing durable location. Link an already archived document at that location.
+Archive a qualifying document once when it still lacks durable storage. Read and follow
 `skills/knowledge_processor/write.md` (§2 admit, scope and compare; §3 place and curate; §4 validity and provenance;
 §5 bounded impact and protected publication).
 

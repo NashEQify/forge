@@ -110,16 +110,20 @@ on provenance overrides this default for their data.
 
 For an external asset associated with a topic, record the verified store and its
 root-relative file or collection path in the responsible topic file. Put shared
-collection routes in the affected navigation. Archive an original only when it
-supports later work, belongs to an opened or updated case, or may be needed to
-verify information recorded from it. Decide from the document's role in the
-work, then keep qualifying originals in the scope's approved durable store.
-Reuse an existing verified copy. If the original is only in mail, a portal or
-temporary storage, save and verify it at the approved destination when the
-source rules and access allow, then record the durable path. Record the exact
-retrieval route and the outstanding archive step when storage is blocked.
-A source citation records where evidence came from. The asset path records
-where someone can retrieve it later.
+collection routes in the affected navigation. For documents that support later
+work, a case or verification of recorded information, check the known source
+links, collection roots and plausible locations in the approved store before
+any archive write. Identify the same document by its ID or content.
+
+- **Already stored:** verify the file at its current location and put its one
+  direct link in the case file in the repository. Collecting documents for a
+  case, year or review means adding links to that existing case file. A second
+  physical copy requires an explicit copy request.
+- **Still unarchived:** when the document is available only in mail, a portal
+  or temporary storage, save it once at the approved destination when source
+  rules and access allow. Verify it there and record that path in the case.
+- **Storage check or archive blocked:** record the available retrieval route
+  and the open step. Establish the existing storage state before writing a copy.
 
 ### 5. Bounded impact and protected publication
 
