@@ -120,12 +120,18 @@ owner is committed; otherwise keep the copy or commit both paths together.
 An ordinary write reconciles the claim it writes, with its copies and tags; converting
 other existing content of a person's scope is maintenance (`history-imports.md` §6), not a side effect.
 Inspect the topic owner and follow the affected route from the scope's entry
-navigation through topic-local maps. When an owner or source is added, moved,
-renamed or removed, or an existing route description becomes inaccurate, update
-the affected navigation entries in the same protected publication as the content.
-Check that the updated route leads to the current owner. A content edit with a
-still-accurate route needs no map edit. Then inspect known dependent summaries
-and links. If local and consistent, stop. Expand targeted search for
+navigation through topic-local maps. When a maintained project or topic needs
+an entry map and has none, create a small `navigation.md` where that scope's
+conventions place it. Use the existing scope layout and add a route from its
+parent map when it has one. Organize by the questions readers need to route.
+When an owner or source is added, moved, renamed or removed, or a route
+description becomes inaccurate, update the affected navigation entries and
+content in **one** `continuity.py publish` request with both in `affected_paths`
+and all changes in `replacements`. If required recovery storage is blocked,
+report the blocked publication before writing either file. Verify that the
+updated route leads to the current owner. A content edit with a still-accurate
+route needs no map edit. Then inspect known dependent summaries and links.
+If local and consistent, stop. Expand targeted search for
 unclear ownership, contradictory or duplicate current claims, or changed person-wide
 constraints/contracts. Read enough
 surrounding content to understand hits; full files only when necessary. Follow actual

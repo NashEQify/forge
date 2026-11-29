@@ -51,13 +51,15 @@ reconciliation, checkpoint before a topic switch, update-not-append, the FACTS l
 
 ### 1. Retrieve and establish a coherent baseline
 
-Before an answer, update or dependent continuation that needs stored context: read and follow
+Before an answer, update or continuation that needs stored context, including a new topic in an ongoing chat,
+start at the relevant scope's navigation. Read and follow
 `skills/knowledge_processor/retrieve.md` (verified owner and baseline, bounded search and its stop, using what was
 retrieved).
 
 ### 2.–5. Admit, place, validate and publish
 
-Before admitting, writing, correcting, moving or removing a claim: read and follow
+Before admitting, writing, correcting, moving or removing a claim: reconcile its navigation with the owner in
+one publication. Create the map when the affected scope needs an entry and has none. Read and follow
 `skills/knowledge_processor/write.md` (§2 admit, scope and compare; §3 place and curate; §4 validity and provenance;
 §5 bounded impact and protected publication).
 

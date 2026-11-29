@@ -5,18 +5,25 @@ continuation that needs stored context, in every mode. Writing continues with `w
 
 ### 1. Retrieve and establish a coherent baseline
 
-Before an answer/update needing stored context, identify the verified owner and
-read its entry/navigation, topic-local rules and relevant current sections. Follow
-qualifying evidence when needed. General questions need no personal retrieval.
+Before looking for stored context, establish which scope the request concerns. Read
+that scope's entry navigation first, including on a topic switch or when a new
+question in an ongoing chat needs different context. Use the project's declared map
+or its conventional project map (`agents/buddy/boot-routing.md` §Project navigation
+at boot). For personal context use `context/user/navigation.md` in the configured
+user repository. Follow the route through any topic map to the verified owner.
+Read topic-local rules and relevant current sections, then qualifying evidence as
+needed. General questions need no personal retrieval.
 Use the protected snapshot/publication interface in `framework/continuity.md` for
 same-scope dependent reads; check its pending record before PRESENT or dependent
 answers. Release protection before reasoning. Additional dependent reads require a
 revalidated snapshot, not independently read files from potentially mixed states.
 
-If routes are missing **or** current material is insufficient, inspect linked
+If the entry map or route is missing **or** current material is insufficient, inspect linked
 evidence, then bounded filename/text search in the owner area, expanding to the
 relevant repository as needed. Stop when supported, relevant search is exhausted,
-or access fails. Finding one file is not sufficient by itself. Say “no relevant
+or access fails. When a missing map makes a maintained area hard to find, create
+it under the existing maintenance authority and link it from the scope entry
+(`write.md` §5); use what the search verified. Finding one file is not sufficient by itself. Say “no relevant
 record found in the searched scope”, never “did not happen”. Missing access is a
 limit, not absence. Repair a missing route under existing maintenance authority.
 Resolve links from the containing file or its declared repository root, never the
