@@ -119,8 +119,13 @@ note or links to the activity area that holds it. Remove a copy only when its le
 owner is committed; otherwise keep the copy or commit both paths together.
 An ordinary write reconciles the claim it writes, with its copies and tags; converting
 other existing content of a person's scope is maintenance (`history-imports.md` §6), not a side effect.
-Inspect owner, navigation and known
-dependent summaries/links. If local and consistent, stop. Expand targeted search for
+Inspect the topic owner and follow the affected route from the scope's entry
+navigation through topic-local maps. When an owner or source is added, moved,
+renamed or removed, or an existing route description becomes inaccurate, update
+the affected navigation entries in the same protected publication as the content.
+Check that the updated route leads to the current owner. A content edit with a
+still-accurate route needs no map edit. Then inspect known dependent summaries
+and links. If local and consistent, stop. Expand targeted search for
 unclear ownership, contradictory or duplicate current claims, or changed person-wide
 constraints/contracts. Read enough
 surrounding content to understand hits; full files only when necessary. Follow actual

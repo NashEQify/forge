@@ -34,6 +34,16 @@ The resolved user scope (boot.md §User scope) always applies, independent of CW
 
 Decided once at boot (ROUTE step), holds for the entire session.
 
+### Project navigation at boot
+
+After resolving the active intent and project rules, read the project's declared
+boot navigation before the overview, handoff or topic files. If neither the
+rules nor the intent names a boot navigation, check `navigation.md`, then
+`context/navigation.md`, under the active project root and read the first
+existing file. With no map, continue from the project's declared start files.
+Read the map itself and use it to select relevant sources and topic-local
+rules. A path in the boot probe, intent or project rules is a pointer to read.
+
 ### Write paths (context)
 
 Writes to the session handoff and other context files publish through

@@ -31,14 +31,10 @@ profile; files it includes in full are loaded and need no read.
    `context/user/navigation.md`. No user scope configured → say so once in the
    greeting.
 4. **The project's rules:** its `CLAUDE.md`, else its `AGENTS.md` (Claude Code
-   does not load `AGENTS.md` by itself), and `intent.md`. Follow the start
-   files they name; skip files already read in step 3.
+   does not load `AGENTS.md` by itself), and `intent.md`. Read the project
+   navigation first (owner: `boot-routing.md` §Project navigation at boot).
+   Then read the remaining named start files.
 5. **Default resume** when the project names no start files:
-   - read the boot entry the intent names, else `navigation.md` /
-     `context/navigation.md`; follow it to the topic at hand and read
-     `intent.md`, local `AGENTS.md` and named instructions along that path
-     before working on it — also on a later topic switch. Do not read all
-     subfolders or archives;
    - read the session handoff the probe found (`handoff:`; keep an existing
      `session-handover.md` name; never create a second one) completely, with a
      pending session buffer; none → fresh start, reconstruct nothing. Approvals
@@ -63,6 +59,10 @@ profile; files it includes in full are loaded and need no read.
    It gates new work only where the project's rules
    ask for that or the checkout is the framework of a coordinated programme;
    then follow `framework/process-map.md` §Authorization.
+
+Before topic work, follow the map and read the topic's `intent.md`, local
+`AGENTS.md` and named instructions along that path. On a topic switch reread
+the relevant navigation before following its route.
 
 When coordination resumes from a handoff, at a meaningful task/topic change and
 at a consequential decision/adoption boundary, read and follow

@@ -117,12 +117,12 @@ to a step that needs those instructions. Keep the boot's logical rounds:
    the changed instructions.
 3. **Round 2, context after the gate:** read `intent.md` (RESOLVE), the
    project's rules file the host has not loaded, the user profile through the
-   personal snapshot (`boot-software.md` step 5, `boot-on-demand.md` step 3)
-   and the session handoff the probe found, and select the mode; the probe's lines already tell which continuing-work
-   files exist. With an explicit `mode-line`, read the mode's unit in this round.
+   personal snapshot (`boot-software.md` step 5, `boot-on-demand.md` step 3),
+   and select the mode. With an explicit `mode-line`, read the mode's unit in this round.
 4. **Round 3, the mode's unit:** read `boot-software.md` with `operational.md`
    (unless the entry includes it), or `boot-on-demand.md`; with a user scope,
-   the continuous-maintenance rules; the intent's Context "Boot" files.
+   the continuous-maintenance rules. Read project navigation first per
+   `boot-routing.md` §Project navigation at boot, then the mode's other project context and handoff.
    Every other unit loads at the step that uses it, through that step's own
    read trigger. Then GREET.
 

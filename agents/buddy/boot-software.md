@@ -41,15 +41,15 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
        choosing any skill or workflow: routing without it misses skills no
        workflow names.
    - **intent-load** (project-specific):
-     - Whatever the Context field lists under "Boot". That, and
-       nothing else.
+     - Read project navigation first (owner: `boot-routing.md` §Project navigation at boot).
+     - Read the remaining files listed under "Boot" in the Context field.
      - Local backlog: if ROUTE (step 4) found one → load it.
      - Context field missing in intent.md: derive from Vision +
        Non-Goals; ask if uncertain.
    - No intent.md found: only always-load, then create intent.md
      together.
-6. **RESUME:** a session handoff the probe found (`handoff:`) is read in
-   Round 2, completely, with a pending session buffer (`session-buffer: pending
+6. **RESUME:** read the session handoff the probe found (`handoff:`) after
+   project navigation, completely, with a pending session buffer (`session-buffer: pending
    N`). It carries the last session's context (open goals/state, leading files
    and next steps/blockers, with necessary decisions, approvals and failed
    attempts). Approvals recorded there keep their stated scope and duration:
