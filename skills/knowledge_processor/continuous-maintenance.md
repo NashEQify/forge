@@ -47,8 +47,9 @@ facts, decisions, corrections and changed state admitted by §Admission in the s
 response cycle, before final output. Apply that admission check before preparing a
 topic update or continuation checkpoint; it also governs handoff, history and FACTS.
 A task-specific instruction remains with that task/topic. Checkpoint
-substantive results before a topic switch; keep goal, next step, blockers and leading
-files in the existing handoff. Preserve the applicable agreement, authorized changes
+substantive results before a topic switch; keep each open topic in the existing handoff as one or two sentences on purpose and
+current state, its next step or blocker and a link to its owner; its detail goes to the
+owner, created when the topic has none (owner: `workflows/runbooks/save/WORKFLOW.md` §2). Preserve the applicable agreement, authorized changes
 and unresolved requirements there or at their existing topic/task owner. New leading
 drafts/results update their topic
 pointer and handoff in the same operation, including externally stored results: the

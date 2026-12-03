@@ -50,6 +50,12 @@ set -euo pipefail
 # tree is not read); in any other repository it does nothing and prints
 # nothing.
 #
+# Direct Git hooks also run the repository's staged .pre-commit-config.yaml
+# for the current hook stage in a disposable checkout. A failed consumer
+# check blocks the commit. A missing pre-commit executable warns. Consumer
+# checks are skipped in range mode and when called by another hook. Custom
+# wrappers can call consumer-checks.sh directly.
+#
 # Range mode (CI): pre-commit.sh --range [--portable]
 #   [--host-commits-format strict|exempt] [--default-ref REF] BASE HEAD
 # replays each commit of BASE..HEAD in one throwaway linked worktree: working
@@ -347,7 +353,9 @@ range_main() {
 
 FRAMEWORK_ROOT="$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd)"
 PLAN_ENGINE="${FRAMEWORK_ROOT}/scripts/plan_engine.py"
-if [ "$(basename "$0")" != commit-msg ] && [ "${1:-}" = --range ]; then
+HOOK_NAME="$(basename "$0")"
+HOOK_DIRECTORY="$(cd "$(dirname "$0")" && pwd -P)"
+if [ "${HOOK_NAME%.legacy}" != commit-msg ] && [ "${1:-}" = --range ]; then
   range_main "$@"
 fi
 PROJECT_ROOT="$(git --no-replace-objects rev-parse --show-toplevel)"
@@ -382,6 +390,7 @@ fi
 #                       git commit, which fires pre-commit instead)
 #   - commit-msg:       $1 = path to the commit message file; check 2,
 #                       then exit (merge-commit fallback: see Check 2)
+# pre-commit's migration mode appends .legacy to the original hook name.
 # Any other basename runs in pre-commit mode.
 #
 # Root cause: `git commit --amend -m "msg"` doesn't write the new message
@@ -394,7 +403,7 @@ fi
 #     authoritative for commit-message format checks.
 
 HOOK_MODE="pre-commit"
-case "$(basename "$0")" in
+case "${HOOK_NAME%.legacy}" in
   commit-msg) HOOK_MODE="commit-msg" ;;
 esac
 
@@ -410,6 +419,17 @@ if [ "${FORGE_HOOK_RANGE:-}" = 1 ]; then
     *) echo "pre-commit: FORGE_HOOK_CHECKS='${FORGE_HOOK_CHECKS}' unknown (expected: portable)" >&2; exit 2 ;;
   esac
 fi
+
+run_consumer_checks() {
+  local git_hooks
+  [ "$RANGE_RUN" -eq 0 ] && [ "$HOOK_NAME" = "$1" ] || return 0
+  git_hooks="$(git rev-parse --git-path hooks)"
+  git_hooks="$(cd "$git_hooks" 2>/dev/null && pwd -P)" || return 0
+  [ "$HOOK_DIRECTORY" = "$git_hooks" ] || return 0
+  if ! "${FRAMEWORK_ROOT}/orchestrators/claude-code/hooks/consumer-checks.sh" "$@"; then
+    BLOCK=1
+  fi
+}
 
 # ---------- Check 2: CG-CONV — Commit-Convention Format (BLOCK in commit-msg mode) ----------
 #
@@ -436,6 +456,8 @@ if [ "$HOOK_MODE" = "commit-msg" ]; then
     BLOCK=1
   else
     COMMIT_MSG_FILE="$1"
+    # Consumer commit-msg hooks can edit the message. Validate the result.
+    run_consumer_checks commit-msg "$COMMIT_MSG_FILE"
     FIRST_LINE=$(head -1 "$COMMIT_MSG_FILE" | tr -d '\r')
 
     # Skip empty lines and comment-only messages (git aborts these anyway);
@@ -725,6 +747,10 @@ fi
 # cited file changed). WARN-only.
 
 # ---------- Output ----------
+
+case "$HOOK_NAME" in
+  pre-commit|pre-merge-commit) run_consumer_checks "$HOOK_NAME" ;;
+esac
 
 if [ ${#WARNINGS[@]} -gt 0 ]; then
   echo ""

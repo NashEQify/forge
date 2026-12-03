@@ -49,9 +49,15 @@ otherwise. The handoff keeps:
 - the held-back list (`framework/process-map.md` §Authorization): one entry per
   held-back task or path set with reason, owner and releasing event, cleared once its
   work is committed or published;
-- open topics, each with goal, current state, leading file and next step or blocker,
-  plus the decisions, failed attempts, approvals with scope/limits and deferred work
-  the next step needs.
+- open topics, each as one or two sentences on its purpose and decisive current state,
+  then the next step or blocker and a link to the section of its owner (the case, task
+  or topic file that holds its detail), plus the decisions, failed attempts, approvals
+  with scope/limits and deferred work the next step needs. Detail beyond that goes to
+  the owner; a topic without one gets an owner in the project's matching area before
+  its detail is written. Purpose: a fresh session judges relevance from the sentences,
+  and a case whose detail sits in the handoff grows it with every session;
+- watch items, each with the event or date that resolves it; an item without one moves
+  to the plan, a task or the project's feedback file at this save.
 
 What changed or was closed in this session is written into the handoff once, in one
 line each, so the next session knows of it; its result goes to its owner in the same
@@ -66,8 +72,12 @@ Open topics, coordination, the held-back list, standing approvals and watch item
 stay. Keep a one-line pointer only while an open item still depends on it. No nine
 compulsory headings.
 
-Over 16,000 bytes (`wc -c`), more than a new session reads whole before acting, the
-save completes and §3 reports the size; nothing is removed for the size.
+Over 16,000 bytes (`wc -c`), more than a new session reads whole before acting, or when
+one topic holds more than a quarter of the handoff, the save brings every section to the
+form above in the same save: detail beyond it, closed sections and watch items without a
+resolving event move to their owner, created where none exists. Nothing open is dropped,
+and text leaves only once its owner holds it. Purpose: a size that is only reported
+stays, and the bound never deletes open work. §3 reports the size before and after.
 
 Prepare affected knowledge, navigation, latest-result pointers, handoff and any
 warranted history as a scoped operation. Knowledge changes update existing owners in
@@ -105,7 +115,8 @@ reset, automatic stash, rebase or branch switch. Without Git, local continuity s
 works; no repository is manufactured to save ordinary knowledge.
 
 Check written files, routes and pending status. Measure the handoff with `wc -c`:
-above 16,000 bytes (§2 Bound) the report gives its size and its largest sections, and
+above 16,000 bytes or with one topic over a quarter (§2), the report gives the size before
+and after §2's moves and the largest remaining sections, and
 the save completes. In Git run
 `git diff --check` and status; after an authorized push compare local commit with the tracked remote branch.
 Report actual knowledge/handoff/history outcome, commit/push or reason omitted, and

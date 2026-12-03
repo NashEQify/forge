@@ -66,8 +66,9 @@ session log the project's rules do not require): a changed or closed item is wri
 once, in one line, with its result at its owner (the history for a course taken, a
 decision or an obligation); a later session's save removes that note, whoever wrote
 it, and a longer closed section after its result went to its owner;
-open topics stay; over 16,000 bytes the save reports the size and removes nothing for
-it (owner: `workflows/runbooks/save/WORKFLOW.md` §2).
+open topics stay, each as one or two sentences with its next step and a link to its
+owner; over 16,000 bytes, or with one topic over a quarter, the save moves detail and
+closed sections to their owners and drops nothing open (owner: `workflows/runbooks/save/WORKFLOW.md` §2).
 
 After semantic reconciliation prepare one JSON request with:
 

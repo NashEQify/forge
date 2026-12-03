@@ -94,6 +94,16 @@ with advisory secret, source-evidence and stale-enforcement checks. They run at
 commit time, not on every write. Their actual behavior is in
 [pre-commit.sh](../orchestrators/claude-code/hooks/pre-commit.sh).
 
+When Forge is installed as the direct Git hook, it runs the repository's
+staged `.pre-commit-config.yaml` with `pre-commit` in a temporary checkout of
+the commit contents. Repository checks can block a commit. Unstaged and ignored
+files are outside that checkout. A custom Git hook wrapper can call
+[consumer-checks.sh](../orchestrators/claude-code/hooks/consumer-checks.sh)
+with the hook stage and, for `commit-msg`, Git's message-file argument. The
+wrapper owns checks that need the live working tree and runs the consumer
+script once per hook invocation. Forge still checks the commit message when called as
+`commit-msg.legacy` by a separate `pre-commit` installation.
+
 Resolve a blocking check at its source. If the check is defective, preserve its
 output and investigate it; deleting the hook or suppressing the diagnostic does
 not validate the change. Host boot integration remains a separate verification.

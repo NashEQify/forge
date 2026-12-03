@@ -13,13 +13,14 @@ test for an entry is whether a later session would need it
 after it leaves the handoff and could not get it from the diff, the commit message
 or the task: a decision with its reason, a rejected approach, a finding about the
 system. Explicit domain
-audit/closeout obligations remain effective. The handoff holds per open topic its
-goal, current state, leading file and next step or blocker, with the decisions,
+audit/closeout obligations remain effective. The handoff holds per open topic one
+or two sentences on purpose and current state, the next step or blocker and a link to
+its owner, with the decisions,
 approvals, failed attempts and job status that step needs; a changed or closed item
 is written once, in one line, with its result at its owner, and a later session's
 save removes that note, whoever wrote it; nothing is appended, no session log the
-project's rules do not require; over 16,000 bytes the save reports the size and
-removes nothing for it; purpose: the next session continues from it (owner:
+project's rules do not require; over 16,000 bytes, or with one topic over a quarter, the
+save moves detail and closed sections to their owners and drops nothing open; purpose: the next session continues from it (owner:
 `workflows/runbooks/save/WORKFLOW.md` §2).
 
 Imports use existing source/package indexes and original-storage policy. Distinguish
@@ -35,8 +36,9 @@ noticed during retrieval or writing: a claim found outside the route for its
 question; new information repeatedly landing in an owner that does not fit it; one
 owner answering unrelated questions; navigation that no longer describes its
 content; a repository whose shape no longer fits what it holds. Size (around 200
-lines) is a review signal only; coherent longer files can remain with sectional
-retrieval. The operation splits, merges or renames owners: record the old→new
+lines, or 16,000 bytes, since long paragraphs hide a large file behind few lines) is a
+review signal only; coherent longer files can remain with sectional retrieval. A split
+case opens with a short current-state section that links its detail files by question. The operation splits, merges or renames owners: record the old→new
 mapping in the change record, update navigation and every live link, and prove no
 loss by inventory (each claim of the old owners is at a new owner or was removed as a
 copy of a named leading owner, and each relation or qualifier it carried survives as

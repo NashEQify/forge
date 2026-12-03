@@ -266,7 +266,7 @@ Return summary with:
    internally developed knowledge.
 
 4. **Size review:** context files (`context/`) around 200
-   lines are a review signal for knowledge_processor §6 (`history-imports.md`) restructuring, never deletion. Use the protected
+   lines or 16,000 bytes are a review signal for knowledge_processor §6 (`history-imports.md`) restructuring, never deletion. Use the protected
    continuity interface for context publication. Research files (`docs/research/`) and solve state
    files (`docs/solve/`) have NO line limit — they may be as
    long as needed.

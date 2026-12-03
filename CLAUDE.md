@@ -90,7 +90,7 @@ Codex boots through the plugin's `forge:boot` skill, asked for by the same
 activation line in `AGENTS.md`. Additional-directory access or a Buddy role file
 alone does not establish that framework instructions were loaded.
 
-git pre-commit (6 checks, 4 BLOCK + 2 WARN; CG-CONV runs in commit-msg, the others once per
+git pre-commit (6 built-in checks, 4 BLOCK + 2 WARN; CG-CONV runs in commit-msg, the others once per
 commit in pre-commit or, for a merge commit that `git merge` creates, pre-merge-commit):
 - BLOCK: PLAN-VALIDATE (plan_engine schema integrity), CG-CONV
   (Conventional-Commits format), SKILL-FM-VALIDATE (Skill frontmatter
@@ -101,6 +101,10 @@ commit in pre-commit or, for a merge commit that `git merge` creates, pre-merge-
 - WARN: SECRET-SCAN (gitleaks), SOURCE-VERIFICATION (board/council
   review evidence-pointer schema; section cross-references that the
   commit touches).
+
+The directly installed hook also runs the repository's staged `.pre-commit-config.yaml` checks
+in a temporary checkout when `pre-commit` is available. A failed repository check blocks the
+commit. A missing executable produces a warning when the configuration is present.
 
 CI (GitHub Actions, on every push of this repository): runs
 `pre-commit.sh --range` over the pushed commits, so CI runs the hook's own checks
