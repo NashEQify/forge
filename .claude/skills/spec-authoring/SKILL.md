@@ -1,6 +1,6 @@
 ---
 name: spec-authoring
-description: Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain / intent alignment. Triggers when a NEW spec is needed (the code does not exist yet); NOT for syncing a spec to code (use retroactive_spec_update) or reviewing one (use spec_board).
+description: Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain + the path by which it pays into the intent. Triggers when a NEW spec is needed (the code does not exist yet); NOT for syncing a spec to code (use retroactive_spec_update) or reviewing one (use spec_board).
 ---
 
 # Skill: spec-authoring (Wrapper)

@@ -51,7 +51,8 @@ commissioning any further round — a fix pass, an added or
 repeated review, a new review owner or sub-fix for the same task, an extension
 or re-prepare, a test run beyond the selected sets and a due broad run —
 compare the task's actual cumulative effort across all owners, and the
-remaining risk, with that statement. Within it, proceed. Beyond it, record one
+remaining risk, with that statement. Within it, proceed; a round after the date the brief or spec gives for its first
+running output, while that output is missing, is beyond it, however small each round was. Beyond it, record one
 choice in that decision before commissioning: **close** with the remaining
 risk recorded as a known limit (the default when the risk is pre-existing,
 latent or has a known fallback), **narrow** (remove scope or machinery so the
@@ -80,7 +81,9 @@ only when something live consumes it, and otherwise deletes superseded structure
 and the tests whose only subject it is instead of shimming and re-deriving them. Tests run per section only where
 they protect something live at that point; the rest runs once at the package end.
 More than these defaults needs a reason stated for this change; a gate or step taken from an earlier brief, handover
-or record is re-derived, not carried forward.
+or record is re-derived, not carried forward. When a further round's only open question is
+whether an objective ranks the degenerate cases right or a rule set admits a solution, a run on real data answers it:
+record its output as the closing evidence and commission no round.
 
 Preserve required independent investigation and review floors. Apply
 `skills/_protocols/dispatch-template.md` before dispatch and

@@ -148,8 +148,8 @@ scenario against it.
 
 ## Review questions (role-specific)
 
-1. INTENT:           What is this spec supposed to enable?
-                     Does it match the `intent_chain`?
+1. INTENT:           question 1 of `spec-reviewer-protocol.md`,
+                     as written.
 2. PLAN:             Which sections first? Where are the
                      risks?
 3. SIMULATE:         Could an implementer build from this

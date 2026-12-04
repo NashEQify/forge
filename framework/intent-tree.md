@@ -91,11 +91,17 @@ this format:
 ```
 # Intent — [Name]
 
+> Changed only on the user's confirmation: propose the change, write it after the user agrees, and quote the
+> confirming words in the commit. A question is not a confirmation; the agent's own choices never stand under the
+> user's name or words. Purpose: every agent reasons from this file (owner: `framework/intent-tree.md` §Intent update).
+
 ## Vision
-[Why does this folder exist? What should exist at the end? 1-3 sentences.]
+[Why does this folder exist? What should exist at the end? 1-3 sentences.
+ One objective; where several quantities count, their order. A proxy objective
+ names the goal it stands for and a case where the two diverge.]
 
 ## Done
-[How do I know the goal is reached?]
+[How do I know the goal is reached? Reported metrics stand here.]
 
 ## Non-Goals
 [What is explicitly out.]
@@ -111,6 +117,9 @@ this format:
  Not relevant = what should not be loaded.]
 ```
 
+The quoted line under the title is the rule of §Intent update, standing in the file its actor edits; for an intent.md
+without it, the boot proposes adding it (`agents/buddy/boot-routing.md` §Routing).
+
 `## Core mechanisms` is optional, after `## Context`: one entry per mechanism the owner names as core, nothing else
 makes a mechanism core.
 
@@ -120,7 +129,7 @@ makes a mechanism core.
 ```
 
 When the owner says that a mechanism is core, or that its product gaps are always closed, write or update its entry
-in that turn with the owner's words and their place; those words are the confirmation §Intent update asks for. Code
+in that turn with the owner's words and their place; those words are the confirmation §Intent update asks for, and no proposal precedes it. Code
 review searches an entry's mechanism once per change and treats its product defects as the change's under that line (`skills/code_review_board/review-package.md` §Core
 mechanism search, `verdict.md` §Pre-existing defects).
 
@@ -138,10 +147,15 @@ Intent tree must reflect reality, not an outdated plan.
 When an intent update is needed at any level:
 
 1. Describe the drift — what intent says vs what we actually do
-2. Propose updated intent — concrete, in that level's format
-3. User confirms (or corrects)
-4. Update file — plan.yaml operational_intent, intent.md, etc.
+2. Propose updated intent — concrete, in that level's format. A proposal that adds or changes a goal lists every goal
+   statement the intent already holds and marks each: the objective, the goal a proxy objective stands for, replaced,
+   kept as constraint (worded as one, outside `## Vision`), or kept as reported metric (under `## Done`); a replaced
+   statement leaves the file, Git keeps it. Purpose: an intent with several live goals lets
+   each agent follow a different one.
+3. User confirms (or corrects); a question is not a confirmation
+4. Update file — plan.yaml operational_intent, intent.md, etc.; the commit quotes the user's confirming words, and
+   the agent's own choices stand apart from them
 5. Create missing tasks retroactively when needed
 
-Triggered by: save (session review), agent check step 0 (freshness),
-obligation 7d.
+Triggered by: agent check step 0 (§Intent freshness), a user statement that changes a goal, and a workflow step that
+updates the intent.

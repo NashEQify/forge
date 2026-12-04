@@ -2,7 +2,7 @@
 name: spec-authoring
 description: >
   Interview-based authoring of a NEW spec or spec section — solution-space
-  exploration + intent_chain / intent alignment. Triggers when a NEW spec is
+  exploration + intent_chain + the path by which it pays into the intent. Triggers when a NEW spec is
   needed (the code does not exist yet); NOT for syncing a spec to code (use
   retroactive_spec_update) or reviewing one (use spec_board).
 status: active
@@ -30,8 +30,7 @@ spec gets built. When something surfaces during implementation that
 the spec doesn't cover: **back to the spec**, don't improvise in
 code. Theory (5 primitives, conventions):
 `framework/spec-engineering.md`. Detail mechanics (grilling mode,
-mediator audit, lessons-table, extended anti-patterns):
-`REFERENCE.md`.
+mediator audit, lessons-table): `REFERENCE.md`.
 
 ## When to call
 
@@ -98,17 +97,30 @@ recommendation or a named external or internal surface in it: read and follow `s
 (artifact checklist, REQUIRED on every new spec, items 1–8; verify-before-recommend; integration-surface grounding,
 REQUIRED; mediator pass-through audit; the 5 primitives).
 
-## Phase 3 — intent_chain + alignment validation
+## Phase 3 — Contribution path, before lock
 
-`intent_chain` format / variants / inheritance rules:
-`framework/intent-tree.md` (SoT). Required on delegation (`framework/invariants.md`
-invariant 3); optional in direct conversation.
+`intent_chain` format: `framework/intent-tree.md` (SoT); required on delegation (`framework/invariants.md` Invariant 3).
 
-**Intent alignment validation** (MUST — receiving agents): every
-agent that receives an intent_chain validates before its first plan
-step. Distill received intent in one sentence; phrase own plan in
-one sentence; check consistent yes/no; document. Deviation → STOP,
-escalate. Direct user conversation without intent_chain: skip.
+Before a spec, objective or contract is locked, in a build or in direct conversation, its author writes a
+`## Contribution path` section into it:
+
+1. **Use:** who consumes the output, at what cadence, which part must be exact and which may stay coarse. The design
+   follows the use, not the method.
+2. **Path:** how that output moves the objective of the active `intent.md` as it stands now, and one case where a
+   proxy in the design and the real goal diverge.
+3. **Degenerate cases,** when the design defines an objective, score or ranking: evaluate it by hand on doing nothing,
+   one obvious improvement and a known good reference, with the three results. Doing nothing scoring at least as high
+   as the improvement, or the reference scoring below either, sends it back to the design.
+4. **Rule set,** when the design sets rules its output must satisfy together (constraints, rigor rules, a freeze): a run
+   shows the whole set admits a solution; until a run exists, item 5's output is that run, and no freeze stands before
+   it. A reference solution stays as yardstick even when it is no constraint; a freeze against re-debating names the
+   next running increment, not the design.
+5. **First running output:** the first user-visible output, end to end on real data, and when it is due; deepening the
+   spec while it is missing names why.
+
+Purpose: a design can agree with a sentence of the intent and move none of it; the running output, not another review
+round, is the evidence that it does. An agent receiving the spec checks its plan against this section before its first
+plan step; a plan that moves no part of the path stops and goes back to the commissioner.
 
 ## Brief authoring (separate skill)
 
@@ -129,23 +141,10 @@ shape, greenfield-direct rationale): `_protocols/spec-amendment-discipline.md`.
 
 ## Why orchestrator-direct (no fresh-context architect)
 
-Greenfield authoring is run by Buddy (interview + draft), not handed to
-a fresh-context architect — deliberately, not as a gap. A fresh-context
-architect (`brief-architect`) earns its keep where its value applies:
-reading existing code + the spec corpus end-to-end and grounding claims
-against them — its `brief`, `spec_amendment`, and `retro_spec_update`
-modes each ground against an **existing** artifact. Greenfield authoring
-has **no existing artifact to ground against** — the spec is being born —
-so that value is moot. And the front-half is an irreducibly interactive
-interview (multi-turn, user-in-the-loop); a one-shot context-isolated
-agent cannot run it. Author-anchoring — the one real risk of Buddy
-drafting what Buddy just interviewed — is caught by the independent
-`spec_board` review, not by a redundant drafting handoff. Substantial
-amendments to *locked* specs DO get the architect (`brief-architect
-mode=spec_amendment`): there the existing spec + code are exactly what
-must be ground against. So the "no architect at authoring" asymmetry is
-principled — architect = grounding against an existing artifact;
-greenfield has none.
+Greenfield authoring is run by Buddy (interview + draft), not handed to `brief-architect`: the architect grounds
+against an existing artifact, and a greenfield spec has none; the interview needs the user in the loop. Author
+anchoring is caught by the independent `spec_board`. Substantial amendments to locked specs do get the architect
+(`brief-architect mode=spec_amendment`).
 
 ## Contract
 
@@ -160,7 +159,7 @@ entry, failure-modes section, implementation-surface estimate.
 brief authoring (→ `agents/brief-architect.md`).
 
 **DONE:** spec file with header + content + failure modes +
-implementation surface; SPEC-MAP bidirectional; README entry; 5
+implementation surface + contribution path; SPEC-MAP bidirectional; README entry; 5
 primitives applied.
 
 **FAIL handling:** interview gaps → more rounds. User cannot answer
@@ -175,34 +174,26 @@ sharpening.
 
 ## Anti-patterns
 
-- **NOT** write spec without solution-space exploration. INSTEAD
-  `frame` sub-steps 1-8 as required interview part.
-- **NOT** treat failure modes as "I'll add later". INSTEAD required
-  Phase 2 output.
-- **NOT** treat `intent_chain` as checkbox. INSTEAD actively derive
-  vision → operational → action.
-- **NOT** author multiple new specs in parallel. INSTEAD sequential,
-  full interview per spec.
-- **NOT** ask "does the spec look complete?" as meta-question.
-  INSTEAD identify specific uncertainties; ask sharp questions with
-  agent's own recommendation attached.
-- **NOT** lock structural-refactor on visible-edge analysis only.
-  INSTEAD trace transitive import graph per
-  `_protocols/mca-brief-template-verification.md` §Structural-refactor pre-lock
-  checklist BEFORE brief locks the decision.
-- **NOT** generate two-option questions from handoff/spec disagreement
-  without code-grounding first.
-- **NOT** assume mediator pass-through; verify it (3-question audit).
-- **NOT** name an existing framework surface (enum / contract / gate /
-  skill) without grounding it against the live SoT and citing `file:line`;
-  a source task's claim about a third surface may be stale and propagates
-  verbatim into the new spec.
-- **NOT** write a state-bearing mechanism as one bullet per side (entry
-  recipe, exit recipe, undo paragraph) spread over several specs.
-  INSTEAD one `§Mechanism-Lifecycle` matrix in the owning spec, every
-  cell filled, other specs pointing at it
-  (`_protocols/mechanism-model.md`). Because: per-side prose is reviewed
-  per side; the defects live in the cells nobody wrote.
+- **NOT** write a spec without solution-space exploration. INSTEAD `frame` sub-steps 1-8 in the interview. Because:
+  without it the user falls back on the first solution.
+- **NOT** leave failure modes for later. INSTEAD a required Phase 2 output. Because: the author knows now what can go
+  wrong, and the board fails P3 without it.
+- **NOT** treat `intent_chain` as checkbox. INSTEAD derive vision → operational → action.
+- **NOT** author several new specs in parallel. INSTEAD one at a time, full interview each. Because: switching makes
+  the interviews shallow.
+- **NOT** ask "does the spec look complete?". INSTEAD name the uncertainties; ask sharp questions with your own
+  recommendation. Because: the author's job is finding the gaps the user did not see.
+- **NOT** lock a structural refactor on visible-edge analysis. INSTEAD trace the transitive import graph per
+  `_protocols/mca-brief-template-verification.md` §Structural-refactor pre-lock checklist before the brief locks it.
+  Because: a missed back-edge binds the implementer to a broken design.
+- **NOT** ask a two-option question from a handoff/spec disagreement before code-grounding. INSTEAD ground first; ask
+  only what survives. Because: both options may miss reality.
+- **NOT** assume mediator pass-through; run the 3-question audit (REFERENCE.md). Because: invisible state stays
+  invisible until production.
+- **NOT** name an existing framework surface (enum / contract / gate / skill) without grounding it against the live
+  SoT and citing `file:line`; a source task's claim about a third surface may be stale.
+- **NOT** write a state-bearing mechanism as one bullet per side spread over several specs. INSTEAD one
+  `§Mechanism-Lifecycle` matrix in the owning spec, every cell filled (`_protocols/mechanism-model.md`). Because:
+  the defects live in the cells nobody wrote.
 
-Extended anti-patterns + Lessons-table (full failure-shape +
-discipline-rule rows): REFERENCE.md.
+Lessons-table: REFERENCE.md.

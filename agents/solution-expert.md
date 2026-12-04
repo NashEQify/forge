@@ -123,10 +123,9 @@ of continuing.
 
 ## Intent alignment validation (MUST — before the council)
 
-Pattern: `framework/spec-engineering.md`, section "Intent
-Alignment Validation".
-On deviation: **STOP**, escalate to Buddy. On direct user
-conversation without an `intent_chain`: skip.
+Check the plan against the brief's `Pays into:` line or the spec's
+`## Contribution path`; for a direct request, against the request.
+On deviation: **STOP**, escalate to Buddy.
 
 ## Easy questions (no council)
 

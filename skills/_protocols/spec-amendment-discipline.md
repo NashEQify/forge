@@ -19,6 +19,9 @@ keeps SKILL.md scan-able and the detail one-click away.
 
 ---
 
+An amendment that changes an objective, score, ranking or rule set runs `skills/spec_authoring/SKILL.md` §Phase 3
+items 2–4 for the changed part before it is locked.
+
 ## Pre-edit code-source-grounding gate (applies to all amendment paths)
 
 Before authoring an amendment to an existing §-section that describes
@@ -172,8 +175,7 @@ for a local correction.
 - Phase 1 (interview methodology) for greenfield specs and new
   sections needing user-interview.
 - Phase 2 (collaborative writing) for greenfield + new sections.
-- Phase 3 (intent_chain validation) for any artifact this skill
-  produces.
+- Phase 3 (contribution path) for any artifact this skill produces.
 - 5-primitives discipline + artifact checklist + verify-before-
   recommend.
 - Mediator pass-through audit (general spec-write discipline, not

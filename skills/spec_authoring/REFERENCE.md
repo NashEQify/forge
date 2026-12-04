@@ -88,63 +88,6 @@ upstream rate-limit headers) sharing one upstream-pass-through
 assumption — both ship as production bugs until the mediator is
 bypassed at the relevant capture point.
 
-## Intent alignment validation (format)
-
-```
-Intent alignment:
-  Received: [distilled intent_chain in 1 sentence]
-  Plan: [your own plan in 1 sentence]
-  Consistent: yes — [rationale] / no — [deviation, STOP]
-```
-
-## Extended anti-patterns (with rationale)
-
-- **NOT** write a spec without solution-space exploration.
-  INSTEAD `frame` sub-steps 1-8 as required interview part.
-  **Because:** the first solution is almost never the best, and
-  without explicit exploration the user falls back on the first one.
-
-- **NOT** treat failure modes as "I'll add later". INSTEAD required
-  Phase 2 output. **Because:** P3 FAIL on board review, and the
-  author at authoring time is best placed to answer "what can go
-  wrong" — later the intuition is gone.
-
-- **NOT** treat `intent_chain` as checkbox. INSTEAD actively derive
-  vision → operational → action. **Because:** intent_chain without
-  derivation is prose that disambiguates nothing.
-
-- **NOT** author multiple new specs in parallel. INSTEAD sequential,
-  with full interview per spec. **Because:** context switching
-  between specs leads to shallow interviews and missed edge cases.
-
-- **NOT** ask the user "does the spec look complete?" as meta-question.
-  INSTEAD identify specific uncertainties; ask sharp questions with
-  agent's own recommendation attached. **Because:** whole-spec
-  validation outsources the spec author's job — uncovering gaps the
-  user did not see — back to the user.
-
-- **NOT** lock a structural-refactor decision on visible-edge analysis
-  only ("single-cycle focus"). INSTEAD trace transitive import graph
-  from every entry-point that touches the affected module (per
-  `_protocols/mca-brief-template-verification.md` §Structural-refactor pre-lock
-  checklist) BEFORE brief locks the decision. **Because:** a brief
-  that examines the obvious cycle and misses an adjacent back-edge
-  binds MCA to a broken design — implementation correct per spec,
-  spec is wrong.
-
-- **NOT** generate two-option questions from handoff / spec
-  disagreement without code-grounding first. INSTEAD code-ground
-  first, ask only questions that survive grounding. **Because:**
-  false dichotomies generated from incomplete grounding send the
-  user to choose between two paths neither of which represents reality.
-
-- **NOT** assume mediator pass-through; verify it. INSTEAD run the
-  3-question audit (forward-what / compute-vs-pass / timing) before
-  locking a capture contract on data downstream of a proxy /
-  aggregator / broker. **Because:** the mediator forwards what it
-  forwards, not what you assume — invisible state is invisible until
-  production.
-
 ## Lessons-table
 
 Failure patterns that shaped current discipline. Each entry: the

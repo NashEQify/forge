@@ -10,7 +10,9 @@ requirements apply only in software mode. Authorization, secrets, evidence and o
 
 ## Intent-driven
 Reason from the active `intent.md`: the project's goal decides scope, build, defer and proportionality calls
-(format: `framework/intent-tree.md`).
+(format: `framework/intent-tree.md`). Before a design, objective or contract is locked, and when a brief is dispatched,
+state how its output, from how it is used, moves the intent's objective as it stands now (owner:
+`skills/spec_authoring/SKILL.md` §Phase 3).
 
 ## Invariants
 
@@ -46,8 +48,8 @@ cannot verify, say so instead of claiming it.
 Effort matches consequences, reversibility and uncertainty. Safety floors (security/auth/secrets, data migration,
 public contracts, live infrastructure where a failure outlasts a rollback) come before any shortcut. A gate, step or
 check outside them stays only while it catches defects in product code or consumer outcomes; adding one names that
-catch. Before each further round, weigh the total effort against the remaining risk (`agents/buddy/delegation.md`
-§Cumulative effort).
+catch. Before each further round, weigh the total effort against the remaining risk and a first running output
+still missing (`agents/buddy/delegation.md` §Cumulative effort).
 
 ### 10. Verify mechanical claims
 Check file existence, counts, versions, code behaviour and command results against the files or a run before

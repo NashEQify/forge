@@ -9,8 +9,14 @@ no separate persona file.
 
 ## Review questions (before the findings)
 
-1. INTENT:           What is this spec supposed to enable? Does it
-                     fit the broader system?
+1. INTENT:           How does the spec's output move the intent's
+                     objective, from how it is used? An objective,
+                     score or ranking: score doing nothing, one
+                     obvious improvement and a known good reference
+                     by hand. Doing nothing scoring at least as high
+                     as the improvement, the reference scoring below
+                     either, or a rule set with no run shown to
+                     admit a solution, is critical.
 2. PLAN:             Which sections first? Where are the risks?
 3. SIMULATE:         Could an implementer build from this spec
                      ALONE without follow-up questions?
@@ -19,8 +25,8 @@ no separate persona file.
 4. FIRST PRINCIPLES: Which implicit assumption is shakiest?
 5. IMPACT:           Effects on existing subsystems?
 
-Each role formulates these steps in domain-specific terms inside
-its persona.
+Each role formulates steps 2–5 in domain-specific terms inside its
+persona; step 1 applies as written, beside the persona's own questions.
 
 **Output:** the answers go into the `## Checked scope` section
 (`reviewer-base.md §Checked scope`): step 1 → Purpose, steps 2 and 3 → Paths

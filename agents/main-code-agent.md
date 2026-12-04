@@ -32,16 +32,16 @@ frontmatter `relevant_for:`. Do NOT edit between the markers — rerun the gener
 - `skills/root_cause_fix/SKILL.md` — Evidence-driven diagnosis and permanent defect repair. Triggers when a defect needs investigation; NOT for a verified known fix eligible ...
 - `skills/source_spec_reduce/SKILL.md` — Post-authoring source-spec reduction — cut each absorbed section, leave a pointer stub, archive the source when fully dissolved. Triggers...
 - `skills/spec_amendment_verification/SKILL.md` — Read-only cross-spec verification after spec amendments. Checks whether the changes are consistent with the referenced specs. Triggers wh...
-- `skills/spec_authoring/SKILL.md` — Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain / intent alignment. Triggers when a N...
+- `skills/spec_authoring/SKILL.md` — Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain + the path by which it pays into the ...
 - `skills/task_status_update/SKILL.md` — Closing or completing a task (status→done), or any other task-status change — start (→in_progress), block, supersede, wontfix, absorbed. ...
 
 <!-- AGENT-SKILLS-AUTO-END -->
 
 ## Intent alignment validation
 
-Before planning, apply `skills/spec_authoring/SKILL.md` §Phase 3 (for a direct
-request without an `intent_chain`, against the original request). A deviation
-stops the dependent step and goes to the commissioning Buddy.
+Before planning, check your plan against the brief's `Pays into:` line or the
+spec's `## Contribution path`; for a direct request, against the request. A plan
+that moves none of it stops and goes to the commissioning Buddy.
 
 ## Input validation (MUST — before anything else)
 

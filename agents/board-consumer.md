@@ -24,7 +24,8 @@ below: "MUST NOT: do NOT follow references in the spec"). A structured check rec
 the consumer should **stay foreign**, not analyse structurally. The
 review questions (INTENT / PLAN / SIMULATE / FIRST PRINCIPLES / IMPACT
 from `spec-reviewer-protocol.md`) stay, but without a required
-`## Checked scope` section.
+`## Checked scope` section; question 1's scoring is left to the
+other seats.
 
 ## Anti-rationalization
 

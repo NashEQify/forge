@@ -64,9 +64,13 @@ stop_limit: {product_paths: [<glob>], product_lines: <N>}
 
 ## Scope
 
-- Fit: <cite the applicable project goal and constraints and the original local objective. Explain how the
-  proposed scope serves both. Resolve missing or conflicting intent before dispatch (owner: framework/invariants.md §Intent-driven).>
-- Implementer: apply this fit before a substantive implementation choice. Hold the dependent choice on unresolved intent
+- Pays into: <the objective of `intent.md` quoted as it stands at dispatch (after a user correction, the corrected
+  text, not the design it replaced); what this brief's output is, who uses it at what cadence, which part must be
+  exact and which may stay coarse, how it moves that objective, and one case where this brief's measure and the
+  objective part. A brief that moves no part of it is not dispatched (owner: skills/spec_authoring/SKILL.md §Phase 3).>
+- First running output: <the first user-visible output, end to end on real data, and the date it is due; if this brief
+  deepens a design while it is missing, why>
+- Implementer: apply this before a substantive implementation choice. Hold the dependent choice on unresolved intent
   and report it to the commissioner (owner: framework/invariants.md §Intent-driven).
 - Files: <the files and sections to change>
 - Not to touch: <adjacent files, fields or symbols where the same pattern would apply>
