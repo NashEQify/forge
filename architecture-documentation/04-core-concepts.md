@@ -43,8 +43,8 @@ Forge implements this with:
 - **Three carriers.** A change's working spec (acceptance, brief, plan) binds while
   the change runs and then stays with its records. Tests hold the behaviour case by
   case. The durable spec holds what tests cannot: contracts between separately built
-  units, invariants, limits and the rationale of non-obvious choices. Before close,
-  what the change decided durably moves into the durable spec.
+  units, invariants, limits and the rationale of non-obvious choices. A durable
+  decision enters it in place when made.
   [Spec carriers](../framework/spec-engineering-implementation-specs.md#convention-spec-carriers)
 - **A test matrix from the spec.** The behaviour spec gives one row per promised
   behaviour, including edge rows for stated limits, and that matrix is the test plan
@@ -72,6 +72,18 @@ Forge implements this with:
   A lower level inherits the higher spine read-only. Inside one part, the mechanism model
   stays the tool. A script checks the spine's form; the architect reviewers check its substance.
   [Architecture spine](../skills/_protocols/architecture-spine.md)
+- **One leading text per decision.** A current rule lives in the durable spec, its full
+  why in an ADR, the purpose in `intent.md`. Task files, build folders, drafts and annexes
+  are working records: a stable file may cite them as evidence, never as the source. A
+  decision reaches its leading text when it is made, not at task close: the clause is
+  rewritten in place, with no appended amendment section, and every other statement of
+  the old decision is updated or removed in the same change. Taking up a task reads the
+  topic's spec through the register `intent.md` names before the task's history. A
+  structure check reports an unregistered spec, a working record named as leading, an
+  amendment chain or an unresolved ADR citation; it starts from a baseline of the
+  existing violations that may only shrink, so a project can run it in its own gate.
+  [Spec carriers](../framework/spec-engineering-implementation-specs.md#convention-spec-carriers) ·
+  [Structure check](../skills/consistency_check/SKILL.md)
 - **Drift kept visible.** Amendments to a locked spec are checked against the code
   before they are written. A spec that fell behind the code is brought up to date
   from the code, never extended with wishes. When a fix decides an outcome no spec
@@ -170,7 +182,7 @@ enforced. [Instruction form](../skills/_protocols/instruction-form.md)
 The rules that hold in every project, whatever its workflow, sit in one short unit
 that every installation reads before the first answer: workflow selection, the
 goal as the input to every decision, review responsibility, authorization,
-delegation, cleanup of retired artifacts, deployment verification, proportional
+delegation, cleanup of stale artifacts and statements, deployment verification, proportional
 effort, checked claims, and a one-line record of each state-changing action. The rules of one repository
 stay in that repository's own instruction files. Before a rule, structure or
 decision is changed, the intent it serves and the failure it prevents are named,

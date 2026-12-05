@@ -132,8 +132,8 @@ other skills that points at the skill.
 column is needed) · `workflows/runbooks/navigation.md` lookup
 table (manual).
 
-**Spec added / removed:** `docs/specs/README.md` index ·
-`docs/specs/SPEC-MAP.md` deps + consumers (when present) · at
+**Spec added / removed:** `docs/specs/SPEC-MAP.md` deps +
+consumers (when present) · at
 least one task with `spec_ref` (required for implementation
 specs; exception: REFERENCE_SPECS list) · regenerate the
 status overlay.

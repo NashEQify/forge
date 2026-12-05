@@ -129,7 +129,7 @@ added in the same commit as a §module-decomposition-add strand.
 - **NOT** a hook-layer check. No pre-commit enforcement of section
   presence; spec_board's pre-gate FAIL is the only enforcement.
 - **NOT** a replacement for the implementation-surface bullet list in
-  `skills/spec_authoring/writing.md` §Artifact checklist item 5 — the
+  `skills/spec_authoring/writing.md` §Artifact checklist item 4 — the
   file list is informational and stays; §Module-Decomposition adds
   the responsibility / interface / relation layer ABOVE it.
 

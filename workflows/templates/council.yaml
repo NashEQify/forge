@@ -65,7 +65,7 @@ output_definition:
       flows_into: "User/Buddy entscheiden"
     adr:
       description: "Bei schwer umkehrbaren Entscheidungen"
-      flows_into: "decisions.md"
+      flows_into: "ADR (skills/documentation_and_adrs/adr-writing.md)"
 
 # ============================================================
 # Modus-Auswahl (nach Trigger-Check)

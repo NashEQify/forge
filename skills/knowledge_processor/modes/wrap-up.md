@@ -9,10 +9,10 @@ Checkpoint deltas are input, not proof that owners and pending work are reconcil
 
 Retain for each open topic one or two sentences on purpose and current state, the
 next step or blocker and a link to its owner,
-with decisions, failed attempts, approvals and job status needed for continuation.
+with links to decisions, and the failed attempts, approvals and job status needed for continuation.
 Preserve untouched open work. The handoff is rewritten to the current state, not
 appended to: a changed or closed item is written once, in one line, with its result
-at its owner (the history for a course, a decision or an obligation), and a later
+at its owner (save §2), and a later
 session's save removes that note, whoever wrote it, as do superseded facts; no session
 log the project's rules do not require; over 16,000 bytes, or with one topic over a
 quarter, the save moves detail and closed sections to their owners and drops nothing

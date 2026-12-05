@@ -103,6 +103,13 @@ resuming at the relevant step.
 You can also ask for a single step, such as a spec board on your spec or a code review
 of your branch.
 
+**One leading text per decision.** The spec holds the current rules, an ADR the why;
+task files and build notes are evidence, never the source an agent reads first. A
+decision is written into its spec when it is made, in place, and the old statement goes
+in the same change. A structure check keeps it that way: it starts from a baseline of
+the project's existing violations, which may only shrink.
+[How specs and decisions are kept](architecture-documentation/04-core-concepts.md#spec-driven-design)
+
 **Discipline in proportion.** The full workflow is for complex changes. A small change
 gets a short path: Buddy picks it from what a mistake would cost, how
 easily it is undone and how sure it is, and the reply says who built the change and

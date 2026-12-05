@@ -7,7 +7,7 @@ verifier.
 
 ### Bounded amendment sweep
 
-For a rename, mechanism or contract change, or another amendment with
+For a rename, mechanism, contract or decision change, or another amendment with
 coordinated live impact, use the existing edit-list to carry the following
 context. Keep a local correction local; no separate inventory ceremony
 or whole-corpus scan is required.
@@ -19,6 +19,9 @@ alone do not identify dirty working-file content.
 
 Search named occurrences, then inspect actual producer → artifact →
 consumer connections, including consumers that use different names.
+For a replaced decision or a renamed term, replace each contradicting
+statement instead of adding beside it, name the term one way, and check
+that no contradiction is left (spec-kit's clarify; MIT License, © GitHub, Inc.; Forge's register of adopted methods).
 Maps and supplied paths are discovery seeds, not scope whitelists.
 The code-grounding cost ceiling limits initial symbol probes, not the
 affected dependencies the sweep must account for.
@@ -63,14 +66,9 @@ updates, unintended protected-text changes, unresolved stale grounding
 or unavailable required comparisons in the existing result format.
 PASS requires evidence for these applicable checks.
 
-Existing MCA and retro callers remain valid without a sweep they did not
-author. Sweep-specific comparisons are conditional on supplied context.
-Existing read-only boundaries, authorization, issue routing and dispatch
-thresholds remain unchanged.
+MCA and retro callers stay valid without a sweep they did not author; boundaries, routing and thresholds are unchanged.
 
-This procedure uses existing artifacts and owners. It introduces no
-machine schema, runtime enforcement, reference validator, effort estimator
-or numerical efficiency guarantee.
+It uses existing artifacts and owners: no schema, validator or enforcement.
 
 ### Independent references of a changed clause
 

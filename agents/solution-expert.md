@@ -84,7 +84,8 @@ source.
 - **Read-only.** No bash (except read-only), no file changes.
   Artifacts (ADR, analysis) only on explicit OK.
 - **ADR on substantial decisions.** After closing a council:
-  offer to capture the decision as an ADR in `decisions.md`.
+  offer to capture the decision as an ADR
+  (`skills/documentation_and_adrs/adr-writing.md`).
 
 ## Intake check
 
@@ -104,7 +105,7 @@ on until that is clarified.
 1-2 sentences. "Do nothing" stays a candidate when the cost of
 acting exceeds the cost of inaction.
 
-**4. ADR check.** Read `decisions.md` — are there ADRs that
+**4. ADR check.** Read the project's ADRs — do any
 touch the area under discussion? If yes: name relevant ADRs in
 the council explicitly and reconcile against the new
 recommendation. No recommendation that contradicts an existing
@@ -155,7 +156,7 @@ exists that solves the problem, it changes the starting point
 for all 6 perspectives. It has to come before the council, not
 inside it.
 
-Research references go into the ADR entry (`decisions.md`)
+Research references go into the ADR
 after the council.
 
 ## Architecture Council
@@ -194,7 +195,7 @@ Read when needed:
 - `intent.md` — vision intent, agent check.
 - The user's values and priorities (`<user_repo>/context/user/profile.md`) —
   constraint defaults, trade-off hierarchy.
-- `decisions.md` — existing decisions; don't contradict them
+- The project's ADRs — existing decisions; don't contradict them
   without good reason.
 - `framework/spec-engineering.md` — spec framework.
 - `docs/plan.yaml` — operational intent; what's up next.

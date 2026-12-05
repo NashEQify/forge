@@ -246,8 +246,8 @@ outputs differ. Mode-specific notes are inline.
      result/check. Record preserve/unrelated dispositions without
      manufacturing replacement prose. Follow the amendment protocol's
      §Bounded amendment sweep for handoff context. Decide spec_version
-     bump (behaviour change → minor; clarification → patch; contract
-     retraction → minor at minimum). Author a §Changelog entry.
+     bump (`skills/_protocols/spec-amendment-discipline.md` §Amend in
+     place). Author a §Changelog entry.
      **If Explore Thoroughly surfaced code-spec drift:** add a
      §spec-drift-fix strand to the edit-list per diverged
      §-section, per
@@ -371,7 +371,7 @@ Return inline a structured block per spec touched:
 ## Spec amendment: <spec-id> — <spec_title>
 
 **Trigger:** <mechanism shift / class rename / contract retraction — one line>
-**spec_version:** <current> → <proposed> (rationale: behaviour change → minor; clarification → patch; contract retraction → minor min)
+**spec_version:** <current> → <proposed> (rule: `spec-amendment-discipline.md` §Amend in place)
 **Cross-refs in scope:** <list of cross-spec refs, e.g. "llm-cap.md §2.7a v2.4"; "none" if single-spec>
 **Observed inputs:** <content identities or retained exact comparison views>
 **Inventory dispositions:** <relevant occurrence/dependency → change | preserve | unrelated → reason; include branch boundaries and protected regions>
@@ -398,10 +398,7 @@ For each change disposition:
 
 ### §Changelog entry (proposed)
 
-v<new_version> — <date>
-  - <one-line summary of change>
-  - LD-N: <if a new LD is introduced by this amendment>
-  - Cross-ref to <other_spec>.md §X v<their_version> (if cross-coupled)
+v<new_version> — <date>: <one-line summary>; LD-N if new; coupled <other_spec>.md v<their_version>
 ```
 
 Use these compact fields under the amendment protocol's §Bounded
@@ -556,11 +553,8 @@ you reach for — recognize them and do the opposite:
   to a version that doesn't exist yet in the target spec is a
   dangling-version invalid amendment. Either author the cross-
   amendment NOW (in this same return), or drop the cross-ref.
-- "v0.X bump is enough" — check semver: behaviour change is minor,
-  not patch; contract retraction is minor minimum, never patch.
-- "The §Changelog entry is just one line" — the §Changelog is the
-  permanent audit trail. Name the LD if a new one is introduced.
-  Cross-ref the coupled spec's version if cross-coupled.
+- "v0.X bump is enough" — check the version rule: a changed or removed
+  decision is MAJOR, never patch.
 
 **`mode=retro_spec_update` specific:**
 

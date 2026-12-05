@@ -154,16 +154,17 @@ Required rules:
 3. Workflow steps are always checkboxes, never prose.
 4. Last `in_progress` step = entry point for the next session (NDI principle).
 5. `## Blockers` only when a blocker currently exists.
-6. In task prose, cite the user's words for each delivery date and label other timing as the writer's estimate. A hard domain limit goes into the plan as a sourced fact, never as a development deadline, so estimates and domain facts do not gain the authority of a user deadline. (owner: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy)
+6. Nothing meant to outlive the task goes into it (`framework/spec-engineering-implementation-specs.md`
+   §Convention: spec carriers).
+7. In task prose, cite the user's words for each delivery date and label other timing as the writer's estimate. A hard domain limit goes into the plan as a sourced fact, never as a development deadline, so estimates and domain facts do not gain the authority of a user deadline. (owner: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy)
 
 ## Workflow templates
 
 When `workflow_template` is set, Buddy instantiates the `## Workflow`
 section from `workflows/templates/<n>.yaml` when creating the task.
 
-Available templates: `decision`, `research`.
-(The former `standard-build` template is retired; build now goes via
-`workflows/runbooks/build/WORKFLOW.md`.)
+Available templates: `decision`, `research`; a build task runs through
+`workflows/runbooks/build/WORKFLOW.md`.
 If no template is set, Buddy writes the workflow manually.
 
 ## Lifecycle and archiving

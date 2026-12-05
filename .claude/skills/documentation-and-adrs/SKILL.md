@@ -1,6 +1,6 @@
 ---
 name: documentation-and-adrs
-description: 'Capture decisions + documentation for people with the why, alternatives, and trade-offs — ADRs, README / changelog, API docs. Triggers when an architecture/API decision needs capturing (after the decision, or before save); NOT for inline code comments, and NOT for text an agent follows (CLAUDE.md, AGENTS.md, a skill, a role): use instruction_authoring.'
+description: 'Capture decisions + documentation for people with the why, alternatives, and trade-offs — ADRs, README / changelog, API docs. Triggers when an architecture/API decision needs capturing (at the decision act); NOT for inline code comments, and NOT for text an agent follows (CLAUDE.md, AGENTS.md, a skill, a role): use instruction_authoring.'
 ---
 
 # Skill: documentation-and-adrs (Wrapper)

@@ -19,6 +19,9 @@ Usage:
   python3 $FRAMEWORK_DIR/scripts/consistency_check.py --check spine --spine <path>
       (run from the project root; checks an architecture spine's form, parent paths
       resolved from that root)
+  python3 $FRAMEWORK_DIR/scripts/consistency_check.py --check doc-structure [--json]
+      [--project-file PATH] [--write-baseline | --prune-baseline]
+      (run from the project root; the document-structure ratchet, contract in scripts/doc_structure.py)
 """
 
 from __future__ import annotations
@@ -1352,7 +1355,7 @@ def _main(argv: list[str] | None = None) -> int:
         "--check",
         choices=(
             "tier1-drift", "tier1-multi-workflow-drift", "enforcement-registry",
-            "instruction-units", "brief-acceptance", "spine", "dead-references",
+            "instruction-units", "brief-acceptance", "spine", "dead-references", "doc-structure",
         ),
         required=True,
         help="Welcher Check ausgefuehrt werden soll.",
@@ -1373,6 +1376,13 @@ def _main(argv: list[str] | None = None) -> int:
         "--spine", default=None,
         help="Architecture spine to check (required for and only used by --check spine).",
     )
+    parser.add_argument("--json", action="store_true", help="doc-structure only: print the JSON report.")
+    parser.add_argument("--project-file", default=None,
+                        help="doc-structure only: project file (default docs/doc-structure.json).")
+    parser.add_argument("--write-baseline", action="store_true",
+                        help="doc-structure only: write the initial baseline (refused once a baseline key exists, [] included).")
+    parser.add_argument("--prune-baseline", action="store_true",
+                        help="doc-structure only: drop fixed entries from the baseline; never adds one.")
 
     args = parser.parse_args(argv)
     if args.check == "brief-acceptance" and not args.brief:
@@ -1385,6 +1395,34 @@ def _main(argv: list[str] | None = None) -> int:
         parser.error("--check spine requires --spine PATH")
     if args.check != "spine" and args.spine:
         parser.error("--spine is only used by --check spine")
+    ds_flags = [f for f, on in (("--json", args.json), ("--project-file", args.project_file),
+                                ("--write-baseline", args.write_baseline),
+                                ("--prune-baseline", args.prune_baseline)) if on]
+    if ds_flags and args.check != "doc-structure":
+        parser.error(f"{ds_flags[0]} is only used by --check doc-structure")
+    if args.write_baseline and args.prune_baseline:
+        parser.error("--write-baseline and --prune-baseline exclude each other")
+    if args.json and (args.write_baseline or args.prune_baseline):
+        parser.error("--json does not combine with --write-baseline or --prune-baseline")
+
+    if args.check == "doc-structure":
+        # Imported here only: the hook and plan_engine import this module, and must not depend on this check.
+        try:
+            from . import doc_structure as ds
+        except ImportError:
+            import doc_structure as ds
+        root = Path.cwd()
+        try:
+            if args.write_baseline:
+                count, path = ds.write_baseline(root, args.project_file)
+                print(f"doc-structure: baseline written, {count} entries ({os.path.relpath(path, root)})")
+                return 0
+            report = (ds.prune_baseline if args.prune_baseline else ds.build_report)(root, args.project_file)
+        except ds.DocStructureError as exc:
+            print(f"ERROR doc-structure: {exc}", file=sys.stderr)
+            return 2
+        print(ds.render_json(report) if args.json else ds.render_text(report))
+        return ds.exit_code(report)
 
     workflows_root = Path(args.workflows_root) if args.workflows_root else None
 

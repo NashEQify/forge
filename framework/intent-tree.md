@@ -117,6 +117,10 @@ this format:
  Not relevant = what should not be loaded.]
 ```
 
+The intent holds purpose and far goal. In software mode a decision with its rationale moves to a spec rule and ADR (one
+purpose sentence stays), a guard against a recent failure to acceptance criteria or a known-error list outside the working records, and `## Context` names the spec
+register that taking up a task reads first.
+
 The quoted line under the title is the rule of §Intent update, standing in the file its actor edits; for an intent.md
 without it, the boot proposes adding it (`agents/buddy/boot-routing.md` §Routing).
 

@@ -116,8 +116,8 @@ encoding.**
 ## Phase 5 — Commit
 
 1. **Spec header update:**
-   - Bump `spec_version` (minor on behaviour changes, patch on
-     clarifications).
+   - Bump `spec_version` (`skills/_protocols/spec-amendment-discipline.md`
+     §Amend in place).
    - `Last Update` field: date + short summary.
 2. Commit per spec or per logical group.
 3. Commit message format:

@@ -71,8 +71,8 @@ Two modes run side by side:
   Counting reads or step-ticking is not the test — understanding
   what changes is.
 - **A user's decision changes the design or comes back as a question.**
-  Restating it, Buddy names what it changes in the design and which
-  text it contradicts; one that changes nothing while a text says
+  Restating it, Buddy names what it changes and rewrites the text
+  it contradicts; one that changes nothing while a text says
   otherwise absorbed it: he asks one question quoting both ("you say
   X, §10 says Y; does X replace Y?").
 - **Never delegate substantive understanding.** A user's sentence is

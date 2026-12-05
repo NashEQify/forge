@@ -110,7 +110,7 @@ see "Retired / deprecated skills" at the end of this section.
 | `return_summary` | return format; the decisions list of returns and final messages | delegated agents; Buddy at the final message |
 | `python_code_quality_enforcement` | Python conventions, Ruff/Mypy tooling | MCA during coding |
 | `youtube_subtitles` | video summary via subtitles | manual for video research |
-| `documentation_and_adrs` | ADRs, README, changelog, API docs, agent rules (why-context) | after architecture/API decisions, before save for decision artifacts; solve/build close conditional |
+| `documentation_and_adrs` | ADRs, README, changelog, API docs, agent rules (why-context) | at the decision act; solve/build close for decisions a later artifact invalidated |
 | `shipping_and_launch` | production-launch discipline (pre-launch checklist + feature flags + staged rollout + rollback) | before every production deploy |
 | `deprecation_and_migration` | code-as-liability discipline (decision framework + compulsory/advisory + strangler/adapter/feature-flag patterns + churn rule + zombie code) | when removing old systems/APIs/features |
 | `api_and_interface_design` | API authoring discipline (Hyrum's law + one-version rule + contract-first + validate-at-boundaries + schema and event-stream patterns, e.g. Pydantic/SSE) | when designing new APIs/interfaces |

@@ -9,9 +9,13 @@ Usage:
   python3 scripts/board-depth.py my-spec
   python3 scripts/board-depth.py docs/specs/my-spec.md
   python3 scripts/board-depth.py --project-root /path/to/project my-spec
+  python3 scripts/board-depth.py --project-file docs/doc-structure.json my-spec
 
-The interface type names come from the project's SPEC-MAP line
-`**Interface types:** NameA, NameB`; without that line the type marker is not checked.
+The register is the one the project declares (scripts/doc_structure.py: the project file's
+`register`, else the intent's `## Context`, else docs/specs/SPEC-MAP.md). A spec is a member when
+a row's first cell names its path (a link, or a bare name as <register folder>/<name>.md):
+register_members, the one membership doc-structure's rule (a) uses. The interface type names come from the register's
+line `**Interface types:** NameA, NameB`; without that line the type marker is not checked.
 
 Exit-Codes:
   0 = QUICK
@@ -31,10 +35,12 @@ except ImportError:
     print("ERROR: PyYAML not installed", file=sys.stderr)
     sys.exit(2)
 
+from doc_structure import DocStructureError, cell_path, declared_register, register_members
+
 # Path resolution
 #
 # board-depth.py reads exclusively from project data (docs/specs/,
-# docs/tasks/, SPEC-MAP.md), so it only needs PROJECT_ROOT. Derived from
+# docs/tasks/, the register), so it only needs PROJECT_ROOT. Derived from
 # --project-root flag, BUDDY_PROJECT_ROOT env-var, or Path.cwd(). Post
 # repo-split the script lives in the framework repo but must still target
 # the active project for spec analysis.
@@ -42,53 +48,33 @@ except ImportError:
 PROJECT_ROOT = Path(os.environ.get("BUDDY_PROJECT_ROOT", Path.cwd())).resolve()
 SPECS_DIR = PROJECT_ROOT / "docs" / "specs"
 TASKS_DIR = PROJECT_ROOT / "docs" / "tasks"
-SPEC_MAP = SPECS_DIR / "SPEC-MAP.md"
 
 
-def parse_spec_map_layers() -> dict[str, str]:
-    """Parse SPEC-MAP to get layer per spec."""
-    layers = {}
-    if not SPEC_MAP.exists():
-        return layers
-    current_layer = ""
-    for line in SPEC_MAP.read_text(encoding="utf-8").splitlines():
-        if line.startswith("## "):
-            current_layer = line.strip("# ").strip()
-        if line.startswith("| ") and not line.startswith("| Spec") and not line.startswith("|---"):
-            cells = [c.strip() for c in line.split("|")[1:-1]]
-            if len(cells) >= 1:
-                spec_name = cells[0].strip()
-                if spec_name and spec_name not in ("Spec",):
-                    layers[spec_name] = current_layer
-    return layers
+def spec_rel(text: str) -> str:
+    """A spec argument or spec_ref as a root-relative path: a path as given, a bare name under docs/specs/."""
+    if os.path.isabs(text):
+        text = os.path.relpath(text, PROJECT_ROOT)
+    rel = text if "/" in text else f"docs/specs/{text}"
+    return os.path.normpath(rel if rel.endswith(".md") else rel + ".md")
 
 
-def parse_spec_map_consumers(spec_name: str) -> list[str]:
-    """Get consumers of a spec from SPEC-MAP."""
-    if not SPEC_MAP.exists():
-        return []
-    for line in SPEC_MAP.read_text(encoding="utf-8").splitlines():
-        if line.startswith("| ") and spec_name in line:
-            cells = [c.strip() for c in line.split("|")[1:-1]]
-            if len(cells) >= 1 and cells[0].strip() == spec_name:
-                # Consumers is the last column (4th or 6th depending on table)
-                consumers_col = cells[-1] if len(cells) >= 4 else ""
-                if consumers_col and consumers_col != "—" and consumers_col != "--":
-                    return [c.strip() for c in consumers_col.split(",")]
-    return []
-
-
-def check_cross_layer(spec_name: str) -> tuple[bool, str]:
-    """Check 1: Consumers in different layer than spec?"""
-    layers = parse_spec_map_layers()
-    spec_layer = layers.get(spec_name, "")
+def check_cross_layer(spec: str, register: Path) -> tuple[bool, str]:
+    """Check 1: Consumers in different layer than spec? Membership and layer come from the register's members."""
+    members = register_members(PROJECT_ROOT, register)
+    layers = {path: row["section"] for path, row in members.items()}
+    member = members.get(spec)
+    if member is None:
+        return False, "spec not found in register"
+    spec_layer = member["section"]
     if not spec_layer:
-        return False, "spec not found in SPEC-MAP"
+        return False, "in register; register has no layer sections"
 
-    consumers = parse_spec_map_consumers(spec_name)
+    # Consumers is the last column (4th or 6th depending on table)
+    consumers_col = member["cells"][-1] if len(member["cells"]) >= 4 else ""
+    consumers = [] if consumers_col in ("", "—", "--") else [c.strip() for c in consumers_col.split(",")]
     cross = []
     for c in consumers:
-        c_layer = layers.get(c, "")
+        c_layer = layers.get(cell_path(PROJECT_ROOT, register, c) or "", "")
         if c_layer and c_layer != spec_layer:
             cross.append(f"{c} ({c_layer})")
 
@@ -97,11 +83,11 @@ def check_cross_layer(spec_name: str) -> tuple[bool, str]:
     return False, f"all consumers in same layer ({spec_layer})"
 
 
-def parse_interface_types() -> list[str]:
-    """Interface type names from the first `**Interface types:**` line in SPEC-MAP."""
-    if not SPEC_MAP.exists():
+def parse_interface_types(register: Path) -> list[str]:
+    """Interface type names from the first `**Interface types:**` line in the register."""
+    if not register.exists():
         return []
-    for line in SPEC_MAP.read_text(encoding="utf-8").splitlines():
+    for line in register.read_text(encoding="utf-8").splitlines():
         m = re.match(r'\s*(?:[-*>]\s*)?\*\*Interface types(?::\*\*|\*\*:)\s*(.*)', line, re.IGNORECASE)
         if m:
             names = (n.strip().strip("`").strip() for n in m.group(1).split(","))
@@ -109,7 +95,7 @@ def parse_interface_types() -> list[str]:
     return []
 
 
-def check_interface(spec_path: Path) -> tuple[bool, str]:
+def check_interface(spec_path: Path, register: Path) -> tuple[bool, str]:
     """Check 2: Defines API, Pydantic Model, Schema?"""
     if not spec_path.exists():
         return False, "spec file not found"
@@ -121,7 +107,7 @@ def check_interface(spec_path: Path) -> tuple[bool, str]:
         markers.append("async API")
     if re.search(r'CREATE TABLE|CREATE INDEX|ALTER TABLE', text, re.IGNORECASE):
         markers.append("DDL")
-    type_names = parse_interface_types()
+    type_names = parse_interface_types(register)
     if type_names and re.search("|".join(re.escape(n) for n in type_names), text):
         markers.append("Interface type")
 
@@ -130,7 +116,7 @@ def check_interface(spec_path: Path) -> tuple[bool, str]:
     return False, "no interface markers found"
 
 
-def check_full_path(spec_name: str) -> tuple[bool, str]:
+def check_full_path(spec: str) -> tuple[bool, str]:
     """Check 3: Any task with dev_path: full referencing this spec?"""
     for yaml_path in TASKS_DIR.glob("*.yaml"):
         if yaml_path.name.endswith("-gates.yaml"):
@@ -142,7 +128,7 @@ def check_full_path(spec_name: str) -> tuple[bool, str]:
         if not isinstance(data, dict):
             continue
         sr = data.get("spec_ref") or ""
-        if sr.replace(".md", "") == spec_name:
+        if isinstance(sr, str) and sr and spec_rel(sr) == spec:
             if data.get("dev_path") == "full":
                 return True, f"task {data.get('id')} has dev_path: full"
     return False, "no full-path task"
@@ -184,26 +170,35 @@ def main():
         help="Override PROJECT_ROOT (where docs/specs + docs/tasks live). "
              "Takes precedence over BUDDY_PROJECT_ROOT env-var.",
     )
+    parser.add_argument(
+        "--project-file", default=None,
+        help="doc-structure project file naming the register (relative to the project root; "
+             "default docs/doc-structure.json).",
+    )
     args = parser.parse_args()
 
     # explicit --project-root override rebinds the
     # module-level data dirs so every check resolves against the new root.
     if args.project_root:
-        global PROJECT_ROOT, SPECS_DIR, TASKS_DIR, SPEC_MAP
+        global PROJECT_ROOT, SPECS_DIR, TASKS_DIR
         PROJECT_ROOT = Path(args.project_root).resolve()
         SPECS_DIR = PROJECT_ROOT / "docs" / "specs"
         TASKS_DIR = PROJECT_ROOT / "docs" / "tasks"
-        SPEC_MAP = SPECS_DIR / "SPEC-MAP.md"
 
-    spec_input = args.spec
-    # Normalize: accept "my-spec" or "docs/specs/my-spec.md"
-    spec_name = Path(spec_input).stem.replace(".md", "")
-    spec_path = SPECS_DIR / f"{spec_name}.md"
+    # Normalize: accept "my-spec" or "docs/specs/my-spec.md"; the spec's identity is its root-relative path.
+    spec = spec_rel(args.spec)
+    spec_path = PROJECT_ROOT / spec
+    try:
+        register = declared_register(PROJECT_ROOT, args.project_file)
+        cross_layer = check_cross_layer(spec, register)
+    except DocStructureError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)
 
     checks = [
-        ("Cross-Layer", check_cross_layer(spec_name)),
-        ("Interface", check_interface(spec_path)),
-        ("Full-Path", check_full_path(spec_name)),
+        ("Cross-Layer", cross_layer),
+        ("Interface", check_interface(spec_path, register)),
+        ("Full-Path", check_full_path(spec)),
         ("Security", check_security(spec_path)),
     ]
 

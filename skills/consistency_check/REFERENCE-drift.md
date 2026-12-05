@@ -141,8 +141,8 @@ explicitly tracked file:
 DISK_DIRS=$(find docs -mindepth 1 -maxdepth 1 -type d | sed 's|docs/||' | sort)
 DISK_FILES=$(find docs -mindepth 1 -maxdepth 1 -type f | sed 's|docs/||' | sort)
 
-# Schema: declared in STRUCTURE.md (table "Tracked" + "Gitignored")
-DECLARED=$(grep -oE '`docs/[^`]+`' docs/STRUCTURE.md | sed 's|^.docs/||; s|/.*$||; s|.$||' | sort -u)
+# Schema: every backticked docs/ path in STRUCTURE.md
+DECLARED=$(grep -oE '`docs/[^`]+`' docs/STRUCTURE.md | tr -d '`' | sed 's|^docs/||; s|/.*$||' | sort -u)
 ```
 
 For every `docs/<dir>/` or `docs/<file>` that is NOT in

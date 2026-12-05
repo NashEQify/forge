@@ -15,10 +15,9 @@ User + agent write together. Agent proposes; user decides.
 2. **SPEC-MAP:** entry in `docs/specs/SPEC-MAP.md` (role / purpose
    — key components). Update consumer columns of all consumed specs
    (bidirectional).
-3. **README:** entry in `docs/specs/README.md`.
-4. **Failure modes:** section in the spec (per spec-engineering.md
+3. **Failure modes:** section in the spec (per spec-engineering.md
    primitive 3). Missing → P3 FAIL on board review.
-5. **Implementation surface:** bullet list of files this spec is
+4. **Implementation surface:** bullet list of files this spec is
    expected to touch (3-7 paths). Estimate at author-time; refined
    by brief-architect at delegation-time. Not binding; makes the
    spec↔code surface explicit.
@@ -27,19 +26,19 @@ User + agent write together. Agent proposes; user decides.
    (per `framework/spec-engineering-l1-sections.md`). Phase 1 interview elicits
    per-module: single responsibility, interface hide, sibling relations.
 
-6. **§Test-Strategy (NEW L1+ specs):** bug-class catalog per
+5. **§Test-Strategy (NEW L1+ specs):** bug-class catalog per
    `framework/spec-engineering-l1-sections.md` §Convention: §Test-Strategy.
    Levels in scope + real-vs-mocked policy + table of
    `bug_class | AC ref | levels | implementation`. One row per
    defect class; no duplicates. Phase 1 interview elicits the catalog.
 
-7. **Stored-data shape change:** when the spec changes a persisted
+6. **Stored-data shape change:** when the spec changes a persisted
    payload / event / record shape, record the migration-needed check
    (`skills/deprecation_and_migration/SKILL.md` §Migration-needed check):
    decode path named, and version bump, upcast or empty-store
    precondition with its ending trigger.
 
-8. **§Mechanism-Lifecycle (state carrier present):** when the spec
+7. **§Mechanism-Lifecycle (state carrier present):** when the spec
    introduces a thing with two or more states and two or more operations
    that change it — a derived state, a hold / settlement / undo flow, an
    "X changes only via Y" invariant — write the section per
@@ -52,9 +51,9 @@ User + agent write together. Agent proposes; user decides.
    state and ask "what can happen to it, who does that, what must hold
    afterwards?" — one table instead of one rule per scenario.
 
-**Without 1-3 spec is not findable. Without 4 not reviewable. Without
-5 brief author re-derives surface. Without 6 test contract is implicit
-— post-build coverage gaps then spawn bundle-tasks. Without 8 the
+**Without 1-2 spec is not findable. Without 3 not reviewable. Without
+4 brief author re-derives surface. Without 5 test contract is implicit
+— post-build coverage gaps then spawn bundle-tasks. Without 7 the
 mechanism is reviewed one route at a time, across many passes.**
 
 ### Verify-before-recommend

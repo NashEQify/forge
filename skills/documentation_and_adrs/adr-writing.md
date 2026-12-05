@@ -1,8 +1,8 @@
 # Documentation and ADRs — writing an ADR
 
 Step-loaded unit of `skills/documentation_and_adrs/SKILL.md`. Read it once the ADR-discipline triple (in `SKILL.md`)
-holds and an ADR is written, including the close-bookkeeping ADR sub-step, and when an ADR is superseded or
-deprecated.
+holds and an ADR is written, at the decision act or in the close-bookkeeping sub-step, and when an ADR is superseded
+or deprecated.
 
 ### ADR path override (project-local adaptation)
 
@@ -19,13 +19,9 @@ Lookup order when an ADR is written:
 3. **Default:** `docs/decisions/` (forge
    convention).
 
-The override applies to ALL ADR writes via this skill — also
-for the close-bookkeeping ADR sub-step and manually invoked ADR
-creation.
+The override applies to every ADR write.
 
-**Verification rule:** when the override is set but the path
-doesn't exist, the skill creates the directory (`mkdir -p`) —
-not a fail. The existence check is part of the skill contract.
+A missing override path is created (`mkdir -p`), not a failure.
 
 ### ADR template
 
@@ -82,5 +78,6 @@ PROPOSED → ACCEPTED → (SUPERSEDED or DEPRECATED)
 ```
 
 - Don't **delete** old ADRs — historical context.
-- Change: write a new ADR, link the old one via "superseded
-  by".
+- Change: write a new ADR that supersedes the old one; the old one
+  changes only its status line ("Superseded by ADR-XXX"), and the
+  decision's block is rewritten to name the new one.

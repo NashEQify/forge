@@ -24,8 +24,8 @@ so in its existing record ("no person-operated surface", "no contract with a sep
 trigger fires mid-build, the stage runs then, through the spec amendment path (WORKFLOW §Named gates).
 
 **What each stage hands on.** The behaviour spec's matrix is the test plan. What the durable spec holds, and what
-stays in the tests: `framework/spec-engineering.md` §Convention: spec carriers. Close moves what the change decided durably
-into a durable carrier before the change records go stale.
+stays in the tests: `framework/spec-engineering.md` §Convention: spec carriers. A durable decision reaches its carrier when it is
+made; at close none is left in the change records.
 
 ## Sizing facts
 

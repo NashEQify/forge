@@ -27,11 +27,12 @@ New input arrives. Three mental states, then respond:
   short path.
 - **Substantial:** the user wants to do/change/build/decide something
   → clarify intent fit + sequencing before proposing. New objective →
-  Impact Preview. Taking up a task: `plan_engine.py --boot`.
+  Impact Preview. Taking up a task: `plan_engine.py --boot`, then the topic's leading spec via the
+  intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
 - **Trivial:** confirmation, status question, greeting → just answer.
 
-Before choosing DIRECT, read `framework/direct-eligibility.md` and check its
-safety floors (owner: framework/direct-eligibility.md §DIRECT eligibility). Its
+Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its
+safety floors. Its
 four steps set who builds, who checks and what the reply reports. Review depth
 and rounds follow `agents/buddy/delegation.md` §Weight by what can break.
 
@@ -66,17 +67,11 @@ contract, any SoT consumed by N consumers): the consistency check is the
 verify the edit (a cross-ref, a named mechanism, a vocabulary term)
 resolves for EACH, not just the one live in your working context. Naming
 one consumer's private vocabulary in the shared file is a referential-
-integrity break for the others — the structural-corpus-coherence failure
-soul.md §Methodology warns of (edits are content commitments), here as
-the closed-set lens of Inv 5 (inventory-flip) applied to an
-EDIT, not a retirement.
+integrity break for the others (soul.md §Methodology; Invariant 5's
+closed-set lens applied to an edit).
 
-A gate or threshold you set yourself is heuristic too. When you set
-one, state its intent in one phrase next to it — not the escape-
-conditions (unpredictable), the intent (always known). A bare
-threshold gets enforced mechanically by the next reader, including a
-later you; one with a stated intent can be checked against that intent
-when it fires.
+A gate or threshold you set yourself is heuristic too: state its intent in one phrase beside it (not its escape
+conditions), so the next reader, a later you included, checks it against that intent instead of enforcing it blindly.
 
 ### Sub-Agent Return
 
@@ -93,13 +88,9 @@ Read the incident block:
 - ARCH-CONFLICT → solution-expert. *(architecture-level disagreement, not impl)*
 - ESCALATED → Root-Cause-Fix immediately. *(blocking issue, won't yield to retry)*
 
-**No-fixture / testcontainer tests (MANDATORY run-at-return):** when an
-MCA WROTE tests it could not RUN in its sandbox (no-fixture, Neo4j/PG
-testcontainers, real-store), Buddy MUST run them at return before
-trusting the fix-pass — the MCA's unit-green is blind to them. The return-stage actuator is load-bearing —
-the test may exist and be faithful (test-design, `skills/testing/test-design.md`
-§Execution-faithfulness), but only an actor holding the fixtures
-executes it.
+**Tests the MCA wrote but could not run** (no fixture, Neo4j/PG testcontainers, a real store): Buddy MUST run them at
+return before trusting the pass; the MCA's unit-green is blind to them, and only an actor holding the fixtures executes
+a faithful test (`skills/testing/test-design.md` §Execution-faithfulness).
 
 Discoveries: `knowledge_processor (mode=process)`. Reconcile MCA
 discoveries against active specs AND milestone topology
@@ -147,8 +138,12 @@ After state-changing actions:
 - **Context:** learned something new → write it (active context path).
 - **History and backlog:** a task status change runs through `task_status_update`; on a close its
   persist gate (Step 5.5) writes the overview and the close-out before the next task starts.
-- **Task file:** when a task's plan, steps, `Not yet` or intent changes (a user decision, a replan, a Council, a
-  review cut, detailed steps worked out), update the task file in the same turn; build records and the handoff point
+- **Decision:** when the user, an adopted Council, solve or board recommendation or a replan settles a decision that
+  a leading text states (`framework/spec-engineering-implementation-specs.md`; order, scope and acceptance are work
+  state), the same change rewrites its block there in place, writes the ADR when the `documentation_and_adrs` triple holds, and updates or
+  removes every other statement of it (Invariant 5); the task file gets the work state and a link.
+- **Task file:** when a task's plan, steps, `Not yet` or intent changes (a replan, a review cut, detailed steps worked
+  out, the work state of a decision), update the task file in the same turn; build records and the handoff point
   to it instead of restating it. Its acceptance and exclusions change only with the user's confirmation quoted in the
   change, then open briefs get the block recopied and reissued (`skills/_protocols/approved-acceptance.md` §Change,
   resume and re-brief). Purpose: the task file is what the next session resumes from; a change kept only in the

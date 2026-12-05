@@ -85,8 +85,9 @@ Follow the current topic's route instead of reading every directory. Generated
 `AUTO` blocks come from their declared sources; edit the source and regenerate
 rather than correcting the generated list by hand.
 
-The [structure contract](../docs/STRUCTURE.md) describes artifact placement and
-frozen zones. Frozen history is preserved; retiring a live artifact includes
+The [structure contract](../docs/STRUCTURE.md) describes artifact placement, frozen
+zones, and which folders hold durable documents and which hold working records that
+never lead. Frozen history is preserved; retiring a live artifact includes
 updating its live references and navigation in the same change.
 
 Next: [Core concepts](04-core-concepts.md) · [Source grounding](11-source-grounding.md).

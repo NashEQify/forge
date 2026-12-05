@@ -44,7 +44,7 @@ the DO state is lost.
 ## Context
 
 **Load:** analysis subject + `framework/spec-engineering.md` (for
-spec work) + relevant `decisions.md` entries. The user's `profile.md` (values) is
+spec work) + the relevant ADRs. The user's `profile.md` (values) is
 tier 1, always present. Intent narrowed to the relevant scope.
 
 **Paused (category: process gates):**

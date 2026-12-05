@@ -80,6 +80,6 @@ What stays identical:
 - **EXTRACT → IMPACT CHAIN → SIGNAL CHECK pipeline** — same process, different data basis
 - **Dispatcher integration** — knowledge_processor is still invoked for FACT, USER, CONNECTION
 - **Proportionality** — still applies
-- **MUST NOT: dispatcher never writes directly into context/** — always via knowledge_processor (exception: decisions.md)
+- **MUST NOT: dispatcher never writes directly into context/** — always via knowledge_processor
 - **Maturity promotion** — becomes an explicit field instead of implicit position, same logic
 - **Delta check** — before every write, whether MD or store entity

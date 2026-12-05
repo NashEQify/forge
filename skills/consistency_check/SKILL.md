@@ -97,9 +97,14 @@ implemented).
    generator target, or a generator target without a disk file
    → **ERROR**. AUTO-block drift → **ERROR**. Placeholder
    manual → **WARNING**.
-9. **Folder-taxonomy drift** — `docs/` subdirs/files vs
-   `docs/STRUCTURE.md`. Undeclared path → **WARNING**; drift
-   alias → **ERROR**. Detail: `REFERENCE-drift.md` §9.
+9. **Folder taxonomy and document structure** — `docs/` vs
+   `docs/STRUCTURE.md`: undeclared path → **WARNING**; drift alias →
+   **ERROR** (`REFERENCE-drift.md` §9). The spec-carrier forms
+   (`framework/spec-engineering-implementation-specs.md`: register
+   complete, nothing ineligible leads, no amendment chain, unique decision
+   IDs, ADR citations): `scripts/consistency_check.py --check
+   doc-structure`, a ratchet over `docs/doc-structure.json`; a new or a
+   fixed-but-listed violation → **ERROR**. Projects run it in their gate.
 10. **Wrapper + router drift** — two chained generators.
    (a) `skills/workflow_router/SKILL.md` (the workflow-router SoT)
    vs a fresh `scripts/generate_workflow_router.py` run; (b) CC
@@ -109,15 +114,9 @@ implemented).
    stale wrapper/router that doesn't match generator output →
    drift. Mechanically `generate_workflow_router.py --check` THEN
    `generate_skill_wrappers.py --check` (non-zero exit on drift).
-   **Chained-run ordering (discipline, not mechanically enforced):**
-   when REgenerating, run router-gen before wrapper-gen — wrapper-gen
-   reads the router SoT, so regenerating the wrapper from a stale
-   router SoT bakes in stale content. This *check* still catches it
-   (router `--check` fires non-zero on a stale router SoT), so the
-   check is order-independent; the ordering only matters on the
-   write/regen path. Mirrors the skill-map idempotence sub-check.
-   Drift → **WARNING** (WARN-first calibration; escalate to BLOCK
-   after burn-in). Detail: `REFERENCE-drift.md` §10.
+   Regenerate router before wrappers (wrapper-gen reads the router
+   SoT); the check itself is order-independent.
+   Drift → **WARNING**. Detail: `REFERENCE-drift.md` §10.
 11. **Enforcement-registry integrity** — every Live-table row in
    `framework/enforcement-registry.md` carries a valid class tag
    (`[STRUCTURAL]`/`[GATE]`/`[WORKFLOW]`/`[DISCIPLINE]`) and an

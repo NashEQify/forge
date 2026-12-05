@@ -11,16 +11,20 @@ existing specs (pointer). The build workflow's interview step
 §Required Output. `docs/specs/306-brief-architect.md §14.2`
 (threshold authority).
 
-**Why a protocol, not skill prose:** the discipline is reference
-material at edit-time. Long-form rules embedded in SKILL.md don't
-get re-read during fast amendment work and the skill bloats
-(inflation-guard, `framework/skill-anatomy.md`). Protocol form
-keeps SKILL.md scan-able and the detail one-click away.
-
 ---
 
 An amendment that changes an objective, score, ranking or rule set runs `skills/spec_authoring/SKILL.md` §Phase 3
 items 2–4 for the changed part before it is locked.
+
+## Amend in place
+
+Any change to a durable spec edits the clauses where they stand: no appended amendment section, overriding annex or
+parallel draft. A rewritten block keeps or explicitly removes each scenario or criterion of the block it replaces.
+`spec_version` moves MAJOR when a goal or decision is changed or removed, MINOR for a new decision or section or a
+decision widened without changing what it decided, PATCH for a clarification; an integer or two-part version bumps the
+part it has. The spec keeps one changelog line per version; the change list (ADDED, MODIFIED, REMOVED, RENAMED, every
+other place updated) goes into the commit message or the review return, never into the spec. Source: spec-kit (MIT
+License, © GitHub, Inc.); OpenSpec (MIT License, © 2025 Fission AI Inc.); Forge's register of adopted methods.
 
 ## Pre-edit code-source-grounding gate (applies to all amendment paths)
 
@@ -61,13 +65,8 @@ and the strand-scope stop rule).
 
 ### Applies to both paths
 
-- **Buddy-direct sub-threshold amendments:** Buddy runs the gate
-  before drafting.
-- **Architect-dispatched substantial amendments**
-  (`mode=spec_amendment`): the architect inherits the gate as part
-  of its dispatch contract — it grounds against code BEFORE
-  drafting amendment prose, and the returned prose includes any
-  spec-drift-fix strands surfaced by the grounding.
+Buddy runs the gate before drafting a sub-threshold amendment; a dispatched architect (`mode=spec_amendment`) grounds
+against code before drafting and returns any spec-drift-fix strands with its prose.
 
 ### Trigger conditions (mechanical apply-test)
 
@@ -92,29 +91,10 @@ gate applies to the symbols it names; zero-hit grep is expected.
 
 ### Why
 
-Without re-reading the code, the amendment author is biased toward
-the existing spec text even when it has drifted from reality.
-Handoff wording and current spec text can disagree; **code is the
-tiebreaker**. Neither handoff nor spec is automatically authoritative
-on as-is implementation state.
-
-**Concrete failure mode (pattern-level):** an amendment drafted
-from handoff text disagreeing with current spec text, both sources
-stale relative to the code. A two-option question generated from
-the disagreement becomes a false dichotomy when code-grounding
-would surface a third state. Pre-edit grounding also surfaces drift
-in adjacent sections (e.g. layout diagrams describing the moved
-component), pulling stale-cleanup into the same commit instead of
-a separate task.
-
-### Cross-ref
-
-`spec_amendment_verification` — post-amendment cross-spec coherence
-check (dispatched by Buddy after architect integration; see
-§Dispatch shape below). The §-prose ↔ code-symbol gate is currently
-human-only; mechanical mirror at the §-section level is not
-implemented (`consistency_check` covers path-reference drift, not
-§-prose drift). Sub-skill expansion possible as a future task.
+Without re-reading the code the author leans on the spec text even where it drifted; handoff and spec can both be stale,
+and **code is the tiebreaker**. Grounding first also finds drift in adjacent sections and pulls its cleanup into the
+same commit. `spec_amendment_verification` checks cross-spec coherence after integration (§Dispatch shape); the
+§-prose ↔ code-symbol gate itself is human-only (`consistency_check` covers path drift, not §-prose drift).
 
 ### Section cross-references (commit-time WARN)
 
@@ -143,7 +123,9 @@ Dispatch `brief-architect mode=spec_amendment` when **any** of:
 
 Sub-threshold amendments (1-line correction, typo, §Changelog-only
 append, single-sentence rewording without cross-ref impact) stay
-Buddy-direct — no architect dispatch.
+Buddy-direct — no architect dispatch. So does a block rewritten to a
+decision already taken, a mechanism or contract change included, when
+it decides nothing beyond that decision; the bounded sweep applies.
 
 ## Dispatch shape
 
@@ -172,37 +154,12 @@ for a local correction.
 
 ## What stays in `spec_authoring` skill
 
-- Phase 1 (interview methodology) for greenfield specs and new
-  sections needing user-interview.
-- Phase 2 (collaborative writing) for greenfield + new sections.
-- Phase 3 (contribution path) for any artifact this skill produces.
-- 5-primitives discipline + artifact checklist + verify-before-
-  recommend.
-- Mediator pass-through audit (general spec-write discipline, not
-  amendment-specific — applies during greenfield Phase 2 too).
-- Sub-threshold amendments (1-line correction, typo, §Changelog-only
-  append, single-sentence rewording without cross-ref impact) —
-  Buddy-direct, no architect dispatch. The pre-edit gate above
-  still applies.
+Phases 1–3 for greenfield specs and new sections (their source is the user, not the corpus: spec 306 §14.1); the 5-primitives discipline, artifact checklist, verify-before-
+recommend and the mediator pass-through audit; sub-threshold amendments (§Architect-dispatch threshold), Buddy-direct
+with the pre-edit gate.
 
 ## What dispatches out of `spec_authoring` skill
 
-- Mechanism-shift / class-rename / contract-retraction amendments
-  → `brief-architect mode=spec_amendment` per the threshold above.
-- Code-as-evidence catch-up of an existing spec →
-  `retroactive_spec_update/SKILL.md` (which itself dispatches
-  `brief-architect mode=retro_spec_update` for Phase 2 walkthrough
-  per spec 306 §14.5).
-- MCA delegation brief from a locked spec → `brief-architect`
-  default `mode=brief`.
-
-## Why greenfield stays Buddy-direct (per spec 306 §14.1)
-
-Phase 1 interview is collaborative-iterative with the user
-(grilling-mode, one-question-at-a-time, recommended-answer-first).
-The information source is the user, not the corpus. A pass-through-
-via-architect pattern would add round-trip cost (User → Buddy →
-Architect → Buddy → User per question) without a corresponding
-fresh-context win. Architect dispatch makes sense where the
-information source is the corpus (existing specs + source code) —
-i.e., amendments and retro updates, not new-spec interviews.
+Mechanism-shift, class-rename and contract-retraction amendments → `brief-architect mode=spec_amendment`; a
+code-as-evidence catch-up → `retroactive_spec_update/SKILL.md` (it dispatches `mode=retro_spec_update`, spec 306
+§14.5); an MCA brief from a locked spec → `brief-architect` default `mode=brief`.

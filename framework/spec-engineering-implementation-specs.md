@@ -1,32 +1,37 @@
 # Spec Engineering — implementation-spec conventions
 
 Step-loaded unit of `framework/spec-engineering.md`. Read it when authoring or reviewing a spec that prescribes code
-(public interfaces, a new container or component, added structure), when deciding what of a change belongs in a
-durable spec (at spec-write and at close), when writing an implementation or fix brief, when the route decision counts
-two or more deliverables or a change spec passes 12,000 bytes, and when review traces a diff back to its
-§Complexity-Tracking rows.
+(public interfaces, a new container or component, added structure), when deciding where knowledge of a change or of
+model and method work belongs or which file may lead (at spec-write and at close), when writing an implementation or
+fix brief, when the route decision counts two or more deliverables or a change spec passes 12,000 bytes, and when
+review traces a diff back to its §Complexity-Tracking rows.
 
 ### Convention: spec carriers
 
-A code change's specification lives in three carriers. Each holds what the others cannot:
+One leading home per claim (`skills/knowledge_processor/write.md` §3 names the owners outside these carriers). A
+change's specification, model and method work included, lives here:
 
 | Carrier | Holds | Lifetime |
 |---|---|---|
-| Change spec: the task's acceptance, brief, plan, design note | What this change does and how, including its matrix of promised behaviours | Binding during the change. Afterwards it stays with the task's records and is not maintained; git is the record |
+| Change spec: the task's acceptance, brief, plan, design note, and its build folder | What this change does and how, including its matrix of promised behaviours; the task file holds goal, acceptance, work state and links | Binds the work and its state, never a claim that outlives the task; kept unless the project's `docs/STRUCTURE.md` deletes build folders at close, after promoting their content and moving what stable files cite |
 | Tests | The behaviour itself, case by case, as the executable spec (`skills/testing/SKILL.md` §Test design from the change) | Permanent, maintained with the code |
-| Durable spec: the spec at `spec_ref`, its L1+ sections, and the UX contracts and architecture spine its header links (`skills/ux_authoring/contracts.md`, `skills/_protocols/architecture-spine.md`) | The authority for what it defines: behaviour at the level of its contract, contracts between independently built units, invariants and architecture decisions, mechanism models, UX contracts, limits a test only samples, the rationale of non-obvious choices, and what the system must not do beyond the tested cases | Permanent. Code follows it (`code-spec-fit`); the spec-drift check runs when spec-defined behaviour changes |
+| Durable spec: the spec at `spec_ref`, its L1+ sections, and the UX contracts and architecture spine its header links (`skills/ux_authoring/contracts.md`, `skills/_protocols/architecture-spine.md`) | The authority for what it defines: behaviour at the level of its contract, contracts between independently built units, invariants and decisions, mechanism models, UX contracts, limits a test only samples, the short why of non-obvious choices, what the system must not do beyond the tested cases, and for a domain fact how the system represents it, pointing to the fact's leading home | Permanent. Code follows it (`code-spec-fit`); the spec-drift check runs when spec-defined behaviour changes |
+| ADR | The full why of a choice that passes `skills/documentation_and_adrs/SKILL.md` §ADR-discipline triple; the rule is read in the block | Permanent; superseded, never rewritten |
 
-- **Not restated.** The durable spec names a behaviour and its contract; the cases that tests pin are not repeated
-  there as prose.
-- **Nothing durable left behind.** Before close, what the change decided that tests cannot hold moves from the change
-  spec into the durable spec. A rationale, a limit or a cross-unit contract that lives only in a brief goes stale
-  with it.
-- **Readers.** `code-spec-fit` and the spec-drift check read the durable spec as the authority. Rebuild-readiness
-  (the spec board) and the retroactive spec update take the durable spec together with the test matrix or the tests it
-  names: behaviour at contract level in the spec, its cases in the tests.
+- **What leads:** the durable spec, the ADR, the intent for purpose (`framework/intent-tree.md`) and the owners §3
+  names. A task file, build folder, draft or annex never leads: no register or navigation route names one as the
+  leading source; a stable file links it only as evidence.
+- **Not restated.** Cases that tests pin are not repeated in the durable spec as prose.
+- **At the decision, in place.** A decision tests cannot hold reaches its leading text first, when it is made
+  (`agents/buddy/operational.md` §Post-Action Obligations; at the latest before close): a block (Binds, Rule, one-line
+  Why, Settled; spine §Format, where Prevents is the Why) rewritten where it stands, never appended
+  (`skills/_protocols/spec-amendment-discipline.md` §Amend in place); a missing text starts with it.
+- **Readers.** `code-spec-fit`, the spec-drift check, rebuild-readiness and the retroactive spec update read the
+  durable spec, the last two with its tests.
 - **No retrofit.** New specs and amendments follow this; existing specs are not rewritten to it.
 
-Source: Superpowers (MIT License, © 2025 Jesse Vincent); Forge's register of adopted methods.
+Source: Superpowers (MIT License, © 2025 Jesse Vincent); spec-kit (MIT License, © GitHub, Inc.); BMAD-METHOD (MIT
+License, © 2025 BMad Code, LLC); Forge's register of adopted methods.
 
 ### Convention: one goal per change
 

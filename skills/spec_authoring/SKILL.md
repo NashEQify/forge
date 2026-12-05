@@ -63,7 +63,7 @@ Buddy interviews the user:
 - **For NEW L1+ specs — bug-class elicitation:** for each draft AC,
   ask "what defect class does this AC guard against? at which test
   level?". Capture noun-phrase answers as `bug_class` rows in the
-  §Test-Strategy catalog (Phase 2 checklist item 6). Dedup at
+  §Test-Strategy catalog (Phase 2 checklist item 5). Dedup at
   elicitation; small variations within a bug class do not warrant a
   new row (per `testing/SKILL.md` proportionality rules). When in
   doubt, drop.
@@ -94,7 +94,7 @@ approaches as input (no fresh start).
 
 When the interview moves to writing the spec, before drafting a new spec or section, and before locking a
 recommendation or a named external or internal surface in it: read and follow `skills/spec_authoring/writing.md`
-(artifact checklist, REQUIRED on every new spec, items 1–8; verify-before-recommend; integration-surface grounding,
+(artifact checklist, REQUIRED on every new spec, items 1–7; verify-before-recommend; integration-surface grounding,
 REQUIRED; mediator pass-through audit; the 5 primitives).
 
 ## Phase 3 — Contribution path, before lock
@@ -152,14 +152,14 @@ anchoring is caught by the independent `spec_board`. Substantial amendments to l
 access to `framework/spec-engineering.md` + `docs/specs/Spec header.md`.
 Optional: scoping output, frame report.
 
-**OUTPUT:** new spec under `docs/specs/`, SPEC-MAP entry, README
-entry, failure-modes section, implementation-surface estimate.
+**OUTPUT:** new spec under `docs/specs/`, SPEC-MAP entry,
+failure-modes section, implementation-surface estimate.
 
 **DOES NOT:** board review (→ `spec_board`), code, implementation,
 brief authoring (→ `agents/brief-architect.md`).
 
 **DONE:** spec file with header + content + failure modes +
-implementation surface + contribution path; SPEC-MAP bidirectional; README entry; 5
+implementation surface + contribution path; SPEC-MAP bidirectional; 5
 primitives applied.
 
 **FAIL handling:** interview gaps → more rounds. User cannot answer

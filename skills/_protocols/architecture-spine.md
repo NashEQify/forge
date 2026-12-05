@@ -73,7 +73,7 @@ Parent: <path to the parent spine> | none
 - `Mechanism:` only when the decision constrains a state carrier; the other four lines always.
 - IDs ascend and are never renumbered or reused. A retired decision keeps its heading and lines; its Rule becomes
   `retired, replaced by AD-<m>`.
-- Decisions, not rationale. Why a hard-to-reverse choice was made goes into an ADR when
+- Decisions, not rationale; Prevents is the why. Why a hard-to-reverse choice was made goes into an ADR when
   `skills/documentation_and_adrs/SKILL.md` §ADR-discipline triple holds, and `Settled:` names it; otherwise the
   interview record holds it.
 - **Where it lives:** its own file in the project's spec directory, linked from the header of every spec it governs

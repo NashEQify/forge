@@ -148,19 +148,12 @@ design is the art of knowing whether input worked.
 
 Detailed evaluation patterns for different domains evolve over time.
 
-### Convention: test section in implementation specs
-
-Superseded by the rigorous §Test-Strategy convention below (see
-§Convention: §Test-Strategy for L1+ specs). The legacy loose form
-("3 items: levels, mocks, AC scenarios") is replaced by the
-bug-class catalog — same intent (levels + AC coverage), enforceable
-shape (named bug classes, no duplicates).
-
 ### Convention: spec carriers
 
-When deciding what of a code change belongs in the durable spec, the change spec or the tests (at spec-write and at
-close): read and follow `framework/spec-engineering-implementation-specs.md` (§Convention: spec carriers: what each
-carrier holds, its lifetime, what moves to the durable spec before close).
+When deciding where knowledge of a change, model and method work included, belongs (durable spec, change spec, tests,
+ADR) or which file may lead (at a decision, at spec-write and at close): read and follow
+`framework/spec-engineering-implementation-specs.md` (§Convention: spec carriers: what each carrier holds and how long,
+which files never lead).
 
 ### Convention: one goal per change
 

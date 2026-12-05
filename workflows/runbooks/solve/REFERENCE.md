@@ -217,10 +217,10 @@ is satisfied:
 - **Surprising-without-context** — future reader asks "why like this?"
 - **Result-of-real-trade-off** — genuine alternatives with justification
 
-Solve is by definition for **open solution shape** — the skip rate is lower
-than for build. The frame report (Phase 1) has already documented trade-offs,
-Phase 2 Refine has sharpened them, Phase 5 Apply has activated them. If the chosen
-approach satisfies the triple: ADR with cross-reference to the frame report.
+Solve is for an **open solution shape**, so the skip rate is lower than for
+build: the frame report documents trade-offs, Refine sharpens them, Apply
+activates them. The chosen approach's ADR, citing the frame report, is written
+when it is adopted (`agents/buddy/operational.md` §Post-Action Obligations).
 
 One-line skip, no block. Anti-pattern: ADR inflation.
 

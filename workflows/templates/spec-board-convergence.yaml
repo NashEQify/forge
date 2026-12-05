@@ -444,7 +444,7 @@ propagation_checklist:
     - agents/buddy/multi-perspective.md  # Board + Council
     - skills/convergence_loop/SKILL.md  # Board-Agents-Referenz
     - skills/spec_board/SKILL.md  # Callable Skill
-    - decisions.md  # ADR-Eintrag
+    - docs/decisions/  # ADR-Eintrag
 
 # ============================================================
 # Migration Notes (v5.2 → v6.0)

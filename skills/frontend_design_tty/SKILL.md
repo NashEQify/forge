@@ -50,7 +50,7 @@ operator UIs. Other projects can adopt it equally.
 
 - Building a new web UI component / page / layout when the project
   explicitly declares TTY aesthetic (e.g., `intent.md` or
-  `decisions.md` lists TTY style)
+  an ADR names TTY style)
 - Checking existing UI for TTY conformance (drift check before merge)
 - Selecting design tokens (colours, spacing, type) — not from memory
 - Setting up a theme variant (e.g., Amber Console, alternative accent

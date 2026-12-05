@@ -3,8 +3,7 @@ name: documentation-and-adrs
 description: >
   Capture decisions + documentation for people with the why, alternatives, and
   trade-offs — ADRs, README / changelog, API docs. Triggers when an
-  architecture/API decision needs capturing (after the decision, or before
-  save); NOT for inline code comments, and NOT for text an agent follows
+  architecture/API decision needs capturing (at the decision act); NOT for inline code comments, and NOT for text an agent follows
   (CLAUDE.md, AGENTS.md, a skill, a role): use instruction_authoring.
 status: active
 invocation:
@@ -43,18 +42,18 @@ and agents need.
 ### ADR path override (project-local adaptation)
 
 Before writing an ADR: read and follow `skills/documentation_and_adrs/adr-writing.md` (ADR path lookup order:
-`.adr-config.yaml`, then `docs/STRUCTURE.md`, then the default `docs/decisions/`; it applies to every ADR write, and
-a missing override path is created).
+`.adr-config.yaml`, then `docs/STRUCTURE.md`, then the default `docs/decisions/`, for every ADR write).
 
 ## When to use
 
-**Triggered in the `close-bookkeeping` step** of the `build` and `solve`
-workflows (`workflows/runbooks/{build,solve}/workflow.yaml`, sub-step (a)
-ADR-discipline triple, fed by close-retro's §Stale-Decisions). Fix has no ADR
-sub-step. The substantive check is the **ADR-discipline triple** below — the
-workflow step triggers the skill; the skill verifies the triple.
+**Triggered at the decision act** (`agents/buddy/operational.md` §Post-Action
+Obligations): the ADR is written in the change that writes the decision's
+block, when the **ADR-discipline triple** below holds; at a development Council
+its §12 (`skills/council/development.md`) decides instead. The build and solve
+`close-bookkeeping` sub-step (a) runs the triple over decisions a later
+artifact invalidated and writes no ADR the act already wrote; fix has none.
 
-**Substantive triggers (independent of the workflow step):**
+**Substantive triggers:**
 
 - Significant architecture decision.
 - A choice between competing approaches.
@@ -94,7 +93,9 @@ on:
 - Reversible choices ("can change next week if it's wrong").
 
 Anti-pattern: ADR inflation. Every decision becoming an ADR is
-documentation theatre.
+documentation theatre. Below the triple the decision's block holds its
+one-line why; a dated decision file (`YYYY-MM-DD-<slug>.md` beside the ADRs)
+may keep the record, says why it is no ADR, and never leads.
 
 An architecture spine's decision (`skills/_protocols/architecture-spine.md`) is a
 rule, not a record of why. When its choice also passes the triple, the ADR holds
@@ -111,12 +112,10 @@ the why and the decision's `Settled:` line names the ADR.
 
 #### Close-phase: consume the close_retro retro (build / solve)
 
-At a build or solve close where `close_retro` fired, run the triple over the
-retro's **§Stale-Decisions** rows (each = a T0 decision + a T1 invalidator,
-`docs/<workflow>/<slug>-retro.md`) instead of re-extracting from raw
-artifacts: which of those met hard-to-reverse + surprising-without-context +
-result-of-real-trade-off → write the ADR. No retro present, or no qualifying
-row → one-line skip. (spec 374 §6.)
+At a build or solve close where `close_retro` fired, run the triple over its
+**§Stale-Decisions** rows (a T0 decision and its T1 invalidator) instead of raw
+artifacts; a qualifying row whose decision has no ADR yet gets one. No retro or
+no such row → one-line skip (spec 374 §6).
 
 ### ADR template and lifecycle
 

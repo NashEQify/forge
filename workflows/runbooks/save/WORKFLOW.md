@@ -51,7 +51,7 @@ otherwise. The handoff keeps:
   work is committed or published;
 - open topics, each as one or two sentences on its purpose and decisive current state,
   then the next step or blocker and a link to the section of its owner (the case, task
-  or topic file that holds its detail), plus the decisions, failed attempts, approvals
+  or topic file that holds its detail), plus links to the decisions, and the failed attempts, approvals
   with scope/limits and deferred work the next step needs. Detail beyond that goes to
   the owner; a topic without one gets an owner in the project's matching area before
   its detail is written. Purpose: a fresh session judges relevance from the sentences,
@@ -61,11 +61,11 @@ otherwise. The handoff keeps:
 
 What changed or was closed in this session is written into the handoff once, in one
 line each, so the next session knows of it; its result goes to its owner in the same
-save (commit, task, record, and the history for a course taken, a decision or an
-obligation). The removal applies to these notes only: a one-line change or closure
+save (commit, task, record, a decision's leading text, and the history for a course
+taken or an obligation). The removal applies to these notes only: a one-line change or closure
 note an earlier session wrote leaves the handoff at this save, whoever wrote it; so do
 superseded facts. A longer closed section leaves the same way, after
-its result went to its owner (the history for a course, a decision or an obligation).
+its result went to its owner (a decision's leading text, the history for a course or an obligation).
 That other chats share the handoff is no reason to keep a closed section: its open remainder stays, as a pointer to
 its owner while an open item depends on it.
 Open topics, coordination, the held-back list, standing approvals and watch items
