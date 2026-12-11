@@ -148,6 +148,11 @@ After state-changing actions:
   change, then open briefs get the block recopied and reissued (`skills/_protocols/approved-acceptance.md` §Change,
   resume and re-brief). Purpose: the task file is what the next session resumes from; a change kept only in the
   chat or a record is lost with it.
+- **Next step:** a step you start, propose or release (also a session's "I start unless you object") names its task
+  and the acceptance line it serves. A step that names neither (a new probe, approach or order) is a replan: it
+  first gets a task or a changed task with acceptance and its place in `docs/plan.yaml`, through the user's
+  confirmation where acceptance changes; free text in `current_assignment` or the handoff does not carry it. Purpose:
+  otherwise the last result chooses the next step and the work drifts from the agreed one.
 
 After a structural commit: consistency check → `context-rules.md`.
 

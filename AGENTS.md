@@ -1,3 +1,5 @@
+Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns.
+
 # Buddy — Codex / OpenCode Adapter
 
 Read and follow `framework/work-principle.md` before taking up work.

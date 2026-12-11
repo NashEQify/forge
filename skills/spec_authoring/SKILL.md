@@ -117,6 +117,10 @@ Before a spec, objective or contract is locked, in a build or in direct conversa
    next running increment, not the design.
 5. **First running output:** the first user-visible output, end to end on real data, and when it is due; deepening the
    spec while it is missing names why.
+6. **Effect,** when the design includes a measure whose purpose is to make something smaller or faster (a bound, a
+   pruning rule, a cache): its acceptance states the effect as a number tied to that purpose (members removed, bound
+   against the achievable value), checked on the smallest case that shows it. A measure that is built and fires but
+   misses that number is not done.
 
 Purpose: a design can agree with a sentence of the intent and move none of it; the running output, not another review
 round, is the evidence that it does. An agent receiving the spec checks its plan against this section before its first

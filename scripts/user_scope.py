@@ -193,6 +193,35 @@ def reread_line(framework_root: Path | str, codex_reread: bool = True) -> str:
     )
 
 
+COMPACT_HEAD = (
+    "FORGE AFTER COMPACTION. This session was just compacted: the summary above does not carry Forge's rules, "
+    "and the instruction files read before it are gone from context or only partly restored."
+)
+
+
+def compact_context(framework_root: Path | str) -> str:
+    """The Claude Code hook's context after compaction (payload source "compact"): the reread alone, absolute paths.
+
+    The whole start entry re-sent after compaction was read as a boot already done, and the reread was skipped;
+    the files come from ENTRY_UNITS and MAINTENANCE_UNIT, as in reread_line(codex_reread=False).
+    """
+    framework = Path(os.path.abspath(framework_root))
+    groups: dict[str | None, list[str]] = {None: [str(forge_soul(framework))]}
+    for unit in ENTRY_UNITS:
+        if unit.qualifier != "codex":
+            groups.setdefault(unit.qualifier, []).append(str(framework / unit.path))
+    parts = [", ".join(groups.pop(None))]
+    parts += [f"{_REREAD_QUALIFIERS[q]} {_and_join(files)}" for q, files in groups.items()]
+    parts.append(str(framework.joinpath(*MAINTENANCE_UNIT)))
+    return "\n".join((
+        COMPACT_HEAD,
+        "Before you resume the last task or answer the waiting message, your first tool calls reread, one call "
+        "per file: " + "; ".join(parts) + "; then " + _REREAD_PROJECT + _REREAD_STEP + ".",
+        "This is not a new session: no greeting, no freshness check, no orientation line. After the reread, "
+        "resume the last task or answer the waiting message directly.",
+    ))
+
+
 # Whole-file inclusion budgets per session-start carrier. Every other entry (the
 # Codex boot blocks, OpenCode, role blocks, the static fallback) includes
 # nothing. Baked blocks never include: framework Markdown changes on the
@@ -595,9 +624,22 @@ def main(argv: list[str] | None = None) -> int:
             # refused); on Claude Code its own handler does.
             out += "\n\n" + standing_block_text(args.framework_root)
         else:
-            if args.plugin and not activation_found(project_dir(_stdin_payload())):
+            payload = _stdin_payload() if args.plugin else None
+            if args.plugin and not activation_found(project_dir(payload)):
                 return 0  # no activation line: the hook stays silent
-            out = hook_json(args.framework_root)
+            if args.plugin and isinstance(payload, dict) and payload.get("source") == "compact":
+                # After compaction: the reread alone, not the start entry (compact_context).
+                out = json.dumps(
+                    {
+                        "hookSpecificOutput": {
+                            "hookEventName": "SessionStart",
+                            "additionalContext": compact_context(args.framework_root),
+                        }
+                    },
+                    ensure_ascii=False,
+                )
+            else:
+                out = hook_json(args.framework_root)
         sys.stdout.write(out + "\n")
         return 0
     except Exception as exc:  # internal error only

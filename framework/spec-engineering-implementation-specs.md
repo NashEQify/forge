@@ -51,6 +51,11 @@ corresponding code change so the contract and implementation can be checked toge
     scope changes).
   The answer and its reason go into the route decision's record; outside the build workflow, into the decision or
   state file of the record directory (`skills/_protocols/mca-dispatch.md` §The files).
+- **Leading statements agree.** A change spec or brief quotes the spec sections and decisions it implements, each with
+  its purpose in one phrase. Two that pull apart (a section's purpose against a constraint or a later decision) go to
+  the user as one question quoting both before the brief is written; the brief never carries both for its delegate to
+  reconcile. Purpose: a delegate resolves the conflict by its own reading, and a rule kept in force can quietly
+  replace the section's purpose.
 - **Size budget, a proposal and not a gate.** Its purpose: a long change spec hides a second goal and crowds the
   implementer's context. Of 40 recent session briefs, the single-goal ones measured 1,100 to 11,000 bytes; the one
   above 12,000 held two goals. When a change spec passes 12,000 bytes (`wc -c`), state its size to the caller and

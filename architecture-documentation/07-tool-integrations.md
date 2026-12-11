@@ -27,7 +27,8 @@ The plugin lists its skills and the six read-only roles the host can enforce; ev
 other role and skill is reached by path from the framework tree and runs as a general
 agent reading its role file. The plugin's SessionStart hook runs on start, resume and
 compaction and boots Buddy only where the project's `AGENTS.md` carries the activation
-line; it yields to a leftover machine or project entry so
+line; after a compaction it sends only the list of rule files to reread before the session
+resumes, not the start entry. It yields to a leftover machine or project entry so
 Buddy boots once. It is Claude-specific, not a hook for other hosts.
 
 File access and role discovery are separate concerns. A path being readable does not

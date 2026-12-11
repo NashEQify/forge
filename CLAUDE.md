@@ -72,7 +72,8 @@ does not prove that a host invokes it.
 SessionStart on Claude Code, from the plugin (`orchestrators/claude-code/plugin-hooks.json`):
 - `buddy-boot-inject --plugin` — triggers the Buddy boot sequence where the
   project's `AGENTS.md` carries the activation line; it yields to a leftover
-  machine or project entry so Buddy boots once. Load-bearing for boot.
+  machine or project entry so Buddy boots once. After a compaction it sends only
+  the reread list, not the start entry. Load-bearing for boot.
 - `buddy-boot-inject --plugin --standing-block` — a second handler on the same
   events that injects the Forge standing rules block.
 
