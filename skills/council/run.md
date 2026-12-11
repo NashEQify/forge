@@ -82,8 +82,8 @@ Fill the `intent_chain` block before relying on the question:
 
 ### architecture (default for ARCH-XXX decisions)
 
-Ranks from the user's constraint hierarchy (values and priorities in `<user_repo>/context/user/profile.md`,
-`framework/user-scope.md`); without one, this default order applies:
+Ranks from the user's constraint hierarchy (the user profile the session start supplies, if any:
+`framework/intent-tree.md` §Constraint inheritance); without one, this default order applies:
 
 | Rank | Perspective | Focus |
 |------|-------------|-------|

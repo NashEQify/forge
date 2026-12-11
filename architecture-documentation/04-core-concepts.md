@@ -9,10 +9,10 @@ them all.
 A **capability** is an independently usable responsibility: knowledge and
 continuity, general reasoning, or software development.
 
-Where Forge is active is a switch, not an installation: one line in a project's
-`AGENTS.md` starts Buddy in that project, and a user setting starts it in every
-session of the machine, with a personal context folder (the user scope). Both supply
-the same capabilities. Neither defines the purpose of the current conversation.
+Where Buddy runs is a switch, not an installation: one line in a project's
+`AGENTS.md` starts Buddy in that project, while the plugin makes Forge's skills
+available ([two switches](05-installation.md#two-switches)). The line does not define
+the purpose of the current conversation.
 
 A **workflow selection** comes from project intent or explicit development
 invocation. On-demand projects use their own working rules and explicitly requested
@@ -157,7 +157,7 @@ how sure the record is:
 
 In doubt between two paths Buddy asks in one sentence; when you told him to run the
 work through, he takes the heavier one and says so. Your word ("quick", "reviewed")
-or a standing preference in your profile sets the path; none of this lifts a safety
+or a standing preference in a profile the session supplies sets the path; none of this lifts a safety
 floor. Every short path has four steps: record the goal, path, scope and checks; build;
 check; report. Without a task record and when the check passes, they close within
 one turn. The final reply says what the change now does, which checks ran with their
@@ -210,17 +210,17 @@ that needs your judgment stays a question asked before acting.
 
 ## Owner, scope and navigation
 
-An **owner** is the responsible location for a fact or decision. Personal facts
-belong in the configured user scope; project facts belong in the project. A useful
+An **owner** is the responsible location for a fact or decision. Project facts
+belong in the project; Forge keeps no facts about the person. A useful
 fact should not become competing copies across unrelated handoffs.
 
-**Navigation** provides routes to detail. A short profile or project entry should
+**Navigation** provides routes to detail. A project entry should
 point to topic records rather than preload all history. Before dependent work,
 retrieve the relevant owner and its qualifications, not just a remembered summary.
 
 The [Knowledge Processor](../skills/knowledge_processor/SKILL.md) owns semantic
-reconciliation. The [user-scope contract](../framework/user-scope.md) determines
-location and privacy. Those are separate responsibilities.
+reconciliation; the [continuity helper](../framework/continuity.md) owns protected
+writes. Those are separate responsibilities.
 
 ## Capture, save and resume
 
@@ -230,7 +230,7 @@ constraints and context that will matter again. This is not transcript archiving
 **Save** reconciles owners and routes and leaves a usable handoff. Explicit `save`
 also authorizes the active project's upstream commit/push under the save contract,
 unless local rules restrict it. Ordinary knowledge maintenance does not authorize
-Git publication. A separate user repository follows its own commit/push rules.
+Git publication.
 
 **Resume** retrieves the goal, decisions, open points and next step, then rechecks
 changeable state. It does not silently start every open topic. See the

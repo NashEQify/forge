@@ -1,26 +1,18 @@
 # Protected continuity operations
 
 This is the common storage interface; semantic decisions belong solely to
-`skills/knowledge_processor/SKILL.md`, location/privacy to `framework/user-scope.md`.
+`skills/knowledge_processor/SKILL.md`.
 No development engine is required. All cooperating Forge writers (including
-migration and housekeeping) use this boundary. A project-only visitor checks only
-project recovery, without resolving or reading another person's pending facts.
+migration and housekeeping) use this boundary.
 
 ## Scope and authorization
 
 `python3 <framework>/scripts/continuity.py <snapshot|publish|recover>
---scope <project|personal> --project-root <verified-project>` accepts JSON on stdin
+--scope project --project-root <verified-project>` accepts JSON on stdin
 and emits versioned JSON. Keep private payloads out of arguments and foreign files.
-Personal scope uses the existing machine user configuration, never an invented root.
-The helper resolves that configuration itself (`FORGE_USER_CONFIG` when set): for a
-continuity call, do not open the setting to find the root; use the `scope` the helper
-returns.
-Project paths are relative to the project root; personal paths are relative to the
-resolved personal content root. Resolve the helper's returned scope before writing.
+Paths are relative to the project root. Resolve the helper's returned scope before writing.
 
-Project recovery is `context/maintenance-pending.md`; personal recovery is
-`context/user/maintenance-pending.md` in the user repo. Distinct scopes remain
-distinct when roots coincide. A project operation cannot access `context/user/`.
+Project recovery is `context/maintenance-pending.md`. A project operation does not touch `context/user/`.
 The helper rejects traversal, unsafe links and reserved control files. Never bypass
 that rejection with raw writes or disable containment to make an operation succeed.
 
@@ -38,7 +30,7 @@ a coherent snapshot; state the limit rather than assert coherence.
 ## Snapshot before dependent reasoning
 
 Send `{"schema_version":1,"paths":["context/topic.md","context/navigation.md"]}`
-to `snapshot` for project scope (personal paths use its returned content root).
+to `snapshot` for project scope.
 Response includes `scope`, `files` keyed by path with `text`/`sha256` (null for absent),
 `pending_operations`, `snapshot_token`, and `invalidated_paths`.
 The helper captures pending status and all requested files under one scope lock,

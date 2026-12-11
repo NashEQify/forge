@@ -6,12 +6,11 @@ and reasoning methods also work without selecting a software workflow. Keep work
 1. Read the [overview](../architecture-documentation/01-overview.md) to choose the
    capability you need.
 2. Follow [installation](../architecture-documentation/05-installation.md): the
-   plugin (Claude Code, Codex) starts Buddy in a project whose `AGENTS.md` carries
-   the activation line, or in every session with the user switch; the OpenCode
-   `full-ai-integration` installation puts Buddy into every session of the
-   machine, with a personal context folder.
-3. Open a fresh agent session in your workspace and verify that its project rules,
-   configured user scope and relevant context are actually loaded.
+   plugin (Claude Code, Codex) makes Forge's skills available, and Buddy starts in a
+   project whose `AGENTS.md` carries the activation line, which the setup writes
+   ([two switches](../architecture-documentation/05-installation.md#two-switches)).
+3. Open a fresh agent session in your project and verify that its project rules
+   and relevant context are actually loaded.
 4. Describe the work. For ordinary use start with the
    [daily handbook](../architecture-documentation/13-operational-handbook.md);
    for a structured method or selected software workflow use the
@@ -19,8 +18,7 @@ and reasoning methods also work without selecting a software workflow. Keep work
 
 Useful knowledge is maintained during work. `save` reconciles knowledge and the
 handoff and follows the project's commit/push rules. It does not require a software
-plan. Optional personal context stays in its configured owner; project knowledge
-can be used independently.
+plan.
 
 To update, use the host's plugin update; changing Forge's own sources follows
 [installation activation](installation-activation.md).

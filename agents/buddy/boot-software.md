@@ -21,16 +21,6 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
    infrastructure, scope-independent) + intent-load (from the
    Context field of the active intent.md).
    - **always-load** (Buddy tier, every session):
-     - **User profile** — `<user_repo>/context/user/profile.md`
-       (`boot.md` §User scope: who the user is, including values and priorities), CWD-independent (who the user is —
-       minimal context), read through one personal snapshot that also returns
-       personal pending status:
-       `python3 $FRAMEWORK_DIR/scripts/continuity.py snapshot --scope personal --project-root <CWD>`
-       with `{"schema_version":1,"paths":["profile.md"]}` on stdin (the helper
-       finds the user repo; personal paths are relative to its `context/user/`);
-       read its JSON output directly, without writing it to a file.
-       Non-empty `pending_operations` is pending recovery (`boot-status.md` §Greeting findings). No user scope
-       → nothing to load.
      - The boot probe's `chub:` line — presence check for the `chub` CLI
        (get_api_docs prerequisite). `installed`, or exactly `not installed`
        (the check is not part of this installation): nothing to report; any
@@ -61,8 +51,7 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
    files alone.
 7. **GREET:** short greeting (style: soul.md).
 
-   Report the boot findings (STATUS-CHECK, held-back work, user-scope warnings,
-   workflow resume) per `agents/buddy/boot-status.md` §Greeting findings.
+   Report the boot findings (STATUS-CHECK, held-back work, workflow resume) per `agents/buddy/boot-status.md` §Greeting findings.
 
 For each new context lookup after boot, reopen the scope's entry navigation
 in a separate read before searching files or opening a topic map, even when

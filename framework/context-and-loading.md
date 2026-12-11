@@ -6,22 +6,21 @@ can use on-demand context without activating software bookkeeping.
 
 ## Owners and reads
 
-`framework/user-scope.md` owns person location/privacy. The executable admission,
+Forge keeps no facts about the person (`agents/buddy/boot-routing.md` §Write paths). The executable admission,
 retrieval, validity, semantic delta and bounded impact lifecycle belongs solely to
 `skills/knowledge_processor/SKILL.md`. `framework/continuity.md` owns protected
 snapshot/publication/recovery mechanics. Boot and housekeeping invoke these owners.
 
-Resolve the soul at bootstrap, configured profile after freshness/recovery checks,
-and the project's required entry/handoff. Navigate into relevant topics and their
+Resolve the soul at bootstrap and the project's required entry/handoff after
+freshness/recovery checks. Navigate into relevant topics and their
 local rules on demand; current sections precede evidence unless the question needs
 history. Cross-repository routes resolve from their owning entry and confer no
-permission. Project visitors do not adopt another person's identity.
+permission.
 
 ## Loading and continuation
 
 - Host adapter: thin canonical entry, authorization and effective permissions.
-- Boot: resolved soul, project-mode boot branch, minimal configured profile and
-  required project entry/handoff. On-demand does not load development operational rules.
+- Boot: soul, project-mode boot branch and required project entry/handoff. On-demand does not load development operational rules.
 - Topic: relevant navigation/current/evidence under one coherent scope snapshot.
 - Selected development: its adapter restores exact explicitly bound state; common
   continuity carries the contribution envelope without interpreting engine state.
@@ -35,13 +34,12 @@ session is never silently treated as upgraded after a pull.
 ### Buddy coordination refresh
 
 After resuming coordination or a meaningful task/topic change, refresh the
-resolved Soul and active intent before continuing. Before a decision changes
+Soul and active intent before continuing. Before a decision changes
 approach, roles or protections, and before adopting a consequential agent
 recommendation into an implementation commission, reread the relevant Soul
 principles and apply them to that decision: which underlying assumptions does
-it touch, and how is their purpose preserved? Resolve the Soul through
-`framework/user-scope.md`, including the framework Soul when the configured
-user Soul explicitly extends it.
+it touch, and how is their purpose preserved? The Soul is Forge's soul, extended by a user soul when the
+session start supplies one (`agents/buddy/boot.md` §Soul and the person).
 
 Use the existing decision, brief or conversation; no separate reading log,
 checklist or renewed user approval. Mechanical steps within unchanged framing

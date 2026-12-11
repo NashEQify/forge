@@ -12,7 +12,7 @@ invocation:
   primary: cross-cutting
   secondary: [workflow-step:close, user-facing]
 disable-model-invocation: false
-modes: [process, wrap-up, user-signal]
+modes: [process, wrap-up]
 uses: []
 ---
 
@@ -32,18 +32,14 @@ worker, automatic import or development engine is implied.
 
 ## Inputs and scope
 
-Input: candidate information or retrieval need, active project, configured user
-scope if any, and mode `process`, `user-signal` or `wrap-up`. Resolve location and
-permissions through `framework/user-scope.md`. Project knowledge belongs to its
-verified project/topic owner; private person facts only to the resolved
-`<user_repo>/context/user/`. No user scope: project continuity still works; report
-unroutable person facts, never create a profile or private fallback in the project.
-A visiting agent retains its own user identity and follows the visited project's
-entry and authorization rules without adopting another person's profile.
+Input: candidate information or retrieval need, active project, and mode `process` or `wrap-up`. Project knowledge
+belongs to its verified project/topic owner. Facts about the person are not project knowledge: Forge keeps none and
+never creates a profile or private fallback in the project; route them as `agents/buddy/boot-routing.md` §Write paths
+says. A visiting agent follows the visited project's entry and authorization rules.
 
 ## Continuous maintenance
 
-When a user scope is configured or the project's rules require ongoing knowledge maintenance: read and follow
+When the project's rules require ongoing knowledge maintenance: read and follow
 `skills/knowledge_processor/continuous-maintenance.md` at boot and after compaction (authority, same-cycle
 reconciliation, checkpoint before a topic switch, update-not-append, the FACTS line, blocked writes).
 
@@ -51,7 +47,7 @@ reconciliation, checkpoint before a topic switch, update-not-append, the FACTS l
 
 ### 1. Retrieve and establish a coherent baseline
 
-For each new context lookup, reopen the project or personal entry navigation before opening a topic map
+For each new context lookup, reopen the project's entry navigation before opening a topic map
 or searching files. This applies when the topic path is already known. Read and follow
 `skills/knowledge_processor/retrieve.md` (verified owner and baseline, bounded search and its stop, using what was
 retrieved).
@@ -73,7 +69,6 @@ read and follow `skills/knowledge_processor/history-imports.md`.
 ## Modes and outcome
 
 - `process`: `modes/process.md` — project facts/impact; routes person facts separately.
-- `user-signal`: `modes/user-signal.md` — personal placement under the shared lifecycle.
 - `wrap-up`: `modes/wrap-up.md` — common continuity/history, selected domain contribution.
 
 DONE: admitted deltas reconciled at authorized owners, routes/current views coherent,

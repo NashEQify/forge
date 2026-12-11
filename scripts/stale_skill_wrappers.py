@@ -172,7 +172,7 @@ class ScanIncomplete(Exception):
 
 
 def stale_skill_wrappers(project: Path) -> list[dict[str, str]]:
-    """Dead-target wrappers (Task 532); raises ScanIncomplete instead of returning a partial list."""
+    """Dead-target wrappers; raises ScanIncomplete instead of returning a partial list."""
     found, problems = _scan(project, frozenset())
     if problems:
         raise ScanIncomplete(problems)

@@ -46,8 +46,7 @@ preparation (solution-candidate input).
 
 ## Standalone boundary
 
-Supplied problem, constraints and evidence are sufficient without a repository or
-user scope. Preserve all depth/caller options. Use caller-owned temporary transport
+Supplied problem, constraints and evidence are sufficient without a repository. Preserve all depth/caller options. Use caller-owned temporary transport
 for independent review; `skills/_protocols/dispatch-template.md` defines complete
 attributed returns before consolidation. No automatic tasks, ADR, engine or durable
 writeback. Missing evidence is a stated limit. Development paths below and in `flow.md` apply only

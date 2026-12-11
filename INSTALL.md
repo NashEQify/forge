@@ -4,10 +4,12 @@ You are an AI coding agent (Claude Code, Codex, OpenCode or another) and the use
 this repository. Carry it out yourself: the user answers at most two questions and never writes or edits a file. Every
 file the setup touches is written by `scripts/forge_setup.py`; you run commands and report.
 
-Forge is one plugin for Claude Code and Codex. Installed, it adds its skills; Buddy, its orchestrator, starts only
-where the user switches him on: in one project (a line in that project's `AGENTS.md`) or in every session (a setting
-in the user's home). OpenCode has no plugin, but the same switches work there: the setup gives it a `forge:boot`
-skill pointing at a Forge folder, and OpenCode reads the `AGENTS.md` lines itself.
+Forge is one plugin for Claude Code and Codex. The plugin, switched on for the user or per project in the host,
+decides whether Forge's skills are available; it does not start Buddy by itself. Buddy, its orchestrator, starts only
+in a project whose `AGENTS.md` carries Forge's activation line, which the setup writes
+([Two switches](architecture-documentation/05-installation.md#two-switches)). OpenCode has no plugin, but the same
+line works there: the setup gives it a `forge:boot` skill pointing at a Forge folder, and OpenCode reads the
+`AGENTS.md` lines itself.
 
 ## 1. Check the prerequisites
 
@@ -53,17 +55,15 @@ use `~/forge` as `<root>`.
 ## 4. Set Buddy up
 
 This session started before the plugin existed, so the plugin's skills are not listed here yet. Read
-`<root>/skills/setup/SKILL.md` and follow it: it asks the user project-only or every session (and, for every session,
-where personal context lives), writes the activation line or the switch on each host, Claude Code's `Read` allow rules
-and the deny rules that refuse reading secrets (`.env` files, SSH keys named `id_*`), and OpenCode's boot skill, and
+`<root>/skills/setup/SKILL.md` and follow it: it writes the activation line into the user's project, Claude Code's `Read` allow rule and the deny rules that refuse reading secrets (`.env` files, SSH keys named `id_*`), and OpenCode's boot skill, and
 checks that a fresh session opens with Buddy's orientation line.
 
 ## 5. Report
 
-Tell the user what was installed on which host, which scope is on, what the fresh-session check showed (or that they
+Tell the user what was installed on which host, which project carries the line, what the fresh-session check showed (or that they
 should open a new session and look for the orientation line), and that a project's `AGENTS.md` line takes effect for
 teammates once it is committed. In later sessions the same setup is reachable as the `forge:setup` skill ("switch
-Buddy on for every session", "remove Forge").
+Buddy on in this project", "Buddy off in this project", "remove Forge").
 
 ## Remove
 
@@ -82,4 +82,4 @@ codex plugin remove forge@forge
 codex plugin marketplace remove forge
 ```
 
-The user's personal-context folder stays; it is theirs. Hosts keep cache copies of a removed plugin for a while.
+Hosts keep cache copies of a removed plugin for a while.

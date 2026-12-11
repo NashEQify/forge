@@ -53,7 +53,7 @@ parser, not the two callers that read its output."). Where the user said to
 run the work through without stopping, take the heavier of the two instead and
 name it with the reason in the result. The user's word sets the path in either
 direction for the change it names ("quick", "reviewed"), and so does a standing
-preference in the user profile; neither lifts a safety floor or eligibility:
+preference in the user profile the session supplies; neither lifts a safety floor or eligibility:
 work outside them gets one sentence saying why, and the path it takes instead.
 Interactive and autonomous work choose the same way. A question, a lookup or a
 request that changes no code has no path to choose and gets no question about
@@ -93,7 +93,7 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    beyond the builder's own test.
 4. **Report:** Buddy reads the returns and checks the claim the result rests on. Before claiming completion,
    check the conditions for the same-turn exception below. The final reply, after any boot status the first answer opens with
-   (`agents/buddy/boot.md` §Restricted user scope), says what the change now
+   (`agents/buddy/boot.md` §Restricted scope), says what the change now
    does in the request's own terms (the behaviour it promised, not only the
    code edit) and the results of the checks. For a test, give the command run after
    the edit, its exit status and the pass, fail and skip counts. Say what it exercised. One line after it

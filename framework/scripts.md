@@ -61,4 +61,4 @@ a script call in a skill/workflow without the `$FRAMEWORK_DIR` prefix:
 |---|---|---|
 | `continuity.py` | Scoped coherent snapshots and protected semantic publication/recovery | [Continuity](continuity.md) |
 | `development_continuation.py` | Explicit development bindings exported into common handoffs | [Development continuation](development-continuation.md) |
-| `forge_setup.py` | The plugin setup's writes: the activation line, the user switch, Claude Code's `Read` allow rules, OpenCode's boot skill; `status`, `remove` | [Installation](../architecture-documentation/05-installation.md) |
+| `forge_setup.py` | The plugin setup's writes: the activation line, removal of an earlier version's every-session settings, Claude Code's `Read` allow rules, OpenCode's boot skill; `status`, `remove` | [Installation](../architecture-documentation/05-installation.md) |

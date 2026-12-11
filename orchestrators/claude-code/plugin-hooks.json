@@ -1,5 +1,5 @@
 {
-  "description": "Forge: start Buddy at session start where the project's AGENTS.md carries the activation line or the user switch is on; after a shell command whose output the host saved to a file, name that file.",
+  "description": "Forge: start Buddy at session start where the project's AGENTS.md carries the activation line; after a shell command whose output the host saved to a file, name that file.",
   "hooks": {
     "SessionStart": [
       {

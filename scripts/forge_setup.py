@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Forge's setup writer: every deterministic fact and write of the plugin setup (skills/setup/SKILL.md).
 
-The agent decides in conversation (which scope, which folder); this script gathers the facts and does the writes:
-the project's activation line, the machine setting (user.yaml), Codex's AGENTS.md line, Claude Code's two Read
-allow rules, OpenCode's boot skill and AGENTS.md line, and the user-scope scaffold. user_scope.py stays the reader;
-this script imports its constants and readers and re-implements none of them.
+The agent decides in conversation (which project); this script gathers the facts and does the writes: the
+project's activation line, Claude Code's plugin-root Read allow rule and secret-read deny rules, and OpenCode's boot
+skill. user_scope.py owns the activation line; this script imports it and re-implements none of it.
+Settings earlier Forge versions wrote to start Buddy in every session (the `buddy: every-session` key of the machine
+setting user.yaml, the line in Codex's and OpenCode's global AGENTS.md, the user-repo allow rule) are still reported
+by status and removed by `every-session --off` and `remove`; this script is their only reader.
 
 CLI: forge_setup.py [--dry-run] [--host claude-code|codex|opencode]... <command> [options]
   status [--project DIR]                         facts as JSON, writes nothing
   project --project DIR [--off]                  the activation line in DIR/AGENTS.md (+ Claude's rules)
-  every-session [--user-repo PATH] [--create-user-repo] | every-session --off
+  every-session --off                            remove the every-session settings an earlier version wrote
   remove-migration-wrappers --project DIR --wrapper PATH=TARGET_STATE:SHA256...  remove only the approved
                                                  wrapper migration conflicts (the command the setup skill uses)
   remove-stale-wrappers --project DIR --wrapper PATH=TARGET_STATE:SHA256...  the same, missing targets only
@@ -54,18 +56,10 @@ try:
         _LINE_SPACE,
         ACTIVATION_FILE,
         ACTIVATION_LINE,
-        BUDDY_EVERY_SESSION,
-        BUDDY_KEY,
-        USER_SCOPE_SCAFFOLD,
         _inside,
+        _kind,
         activation_found,
-        config_path,
-        from_config,
         has_activation_line,
-        load_config,
-        resolve,
-        switch_on,
-        unusable_setting,
     )
 except ImportError:
     from stale_skill_wrappers import (
@@ -79,18 +73,10 @@ except ImportError:
         _LINE_SPACE,
         ACTIVATION_FILE,
         ACTIVATION_LINE,
-        BUDDY_EVERY_SESSION,
-        BUDDY_KEY,
-        USER_SCOPE_SCAFFOLD,
         _inside,
+        _kind,
         activation_found,
-        config_path,
-        from_config,
         has_activation_line,
-        load_config,
-        resolve,
-        switch_on,
-        unusable_setting,
     )
 
 FRAMEWORK = Path(__file__).resolve().parents[1]
@@ -101,9 +87,11 @@ WRAPPER_REMOVAL_COMMANDS = ("remove-stale-wrappers", "remove-migration-wrappers"
 LINE = ACTIVATION_LINE.encode("utf-8")
 OFFER_LINE = (
     "Forge setup: Buddy is not switched on here. Offer the user the forge:setup skill "
-    "(project only or every session) once."
+    "(Buddy in this project) once."
 )
 SETTING_REMOVABLE = {"version", "user_repo"}  # remove deletes a setting that holds only these keys
+# The machine setting's switch an earlier version wrote: this key with this value started Buddy in every session.
+_BUDDY_KEY, _EVERY_SESSION = "buddy", "every-session"
 
 
 class Refusal(Exception):
@@ -226,16 +214,6 @@ def root_rule(root: Path) -> str:
 
 # Invariant 2's secret-read refusal, written as Claude Code deny rules into the user's settings.
 DENY_RULES = ("Read(//**/.env)", "Read(~/.ssh/id_*)")
-
-
-def usable_repo(path: Path) -> bool:
-    """A usable user repo, as the reader decides it (a folder holding context/user/)."""
-    return from_config(FRAMEWORK, {"version": 1, "user_repo": str(path)}).configured
-
-
-def configured_repo() -> Path | None:
-    scope = resolve(FRAMEWORK, env=os.environ)
-    return Path(scope.user_repo) if scope.configured and scope.user_repo else None
 
 
 # --- the plan: every target read and checked before the first write ----------------------------------------------
@@ -505,8 +483,8 @@ def render_opencode_skill(root: Path) -> bytes:
         "---\n"
         "name: forge:boot\n"
         "description: >\n"
-        "  Start Buddy, Forge's orchestrator, on OpenCode. Use when the project's or\n"
-        "  the user's AGENTS.md asks for the forge:boot skill before the first answer.\n"
+        "  Start Buddy, Forge's orchestrator, on OpenCode. Use when the project's\n"
+        "  AGENTS.md asks for the forge:boot skill before the first answer.\n"
         "---\n"
         "\n"
         "# Skill: forge:boot (OpenCode)\n"
@@ -582,9 +560,9 @@ def opencode_agents(record: dict) -> Path:
     return Path(record["opencode"]["path"]) if record["opencode"] else opencode_dir() / ACTIVATION_FILE
 
 
-def opencode_parts(plan: Plan, record: dict, every_session: bool) -> None:
-    """OpenCode's share: the boot skill and, for every session, the line in its global AGENTS.md."""
-    skill, agents = opencode_skill_path(), opencode_dir() / ACTIVATION_FILE
+def opencode_parts(plan: Plan, record: dict) -> None:
+    """OpenCode's share: the boot skill."""
+    skill = opencode_skill_path()
     if not plan.host("opencode"):
         plan.skip(skill, "opencode not selected (--host)")
         return
@@ -592,13 +570,50 @@ def opencode_parts(plan: Plan, record: dict, every_session: bool) -> None:
         plan.skip(skill, "OpenCode not found (no opencode on PATH)")
         return
     write_skill(plan, record)
-    if every_session:
-        added = add_line(plan, agents)
-        if added:
-            record["opencode"] = added
 
 
-# --- the machine setting ---------------------------------------------------------------------------------------
+# --- the machine setting an earlier version wrote --------------------------------------------------------------
+
+
+def legacy_setting_path() -> Path | None:
+    """Where earlier versions wrote the machine setting: $XDG_CONFIG_HOME/forge/user.yaml (an absolute
+    XDG_CONFIG_HOME only), else $HOME/.config/forge/user.yaml; None without HOME."""
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    if xdg and os.path.isabs(xdg):
+        return Path(xdg) / "forge" / "user.yaml"
+    home = os.environ.get("HOME")
+    return Path(home) / ".config" / "forge" / "user.yaml" if home else None
+
+
+def load_legacy_setting(path: Path) -> tuple[dict | None, str | None]:
+    """(the setting, None); (None, why an existing setting is unusable); (None, None) when there is none."""
+    kind = _kind(path)
+    if isinstance(kind, OSError):
+        return None, f"machine setting not accessible: {path} ({kind.__class__.__name__})"
+    if kind == "missing":
+        return None, None
+    if kind != "file":
+        return None, f"machine setting is not a file: {path}"
+    try:
+        import yaml  # lazy: status and offer-check run without PyYAML
+    except ImportError:
+        return None, "PyYAML missing: the machine setting cannot be read"
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as exc:
+        return None, f"machine setting unreadable: {path}: {exc.__class__.__name__}"
+    except yaml.YAMLError as exc:
+        return None, f"machine setting is not valid YAML: {path}: {exc.__class__.__name__}"
+    if not isinstance(data, dict):
+        return None, f"machine setting is not a mapping: {path}"
+    if data.get("version") != 1:
+        return None, f"machine setting version must be 1: {path}"
+    return data, None
+
+
+def legacy_switch_on(data: dict | None) -> bool:
+    """The every-session switch an earlier version wrote: `buddy: every-session`."""
+    return data is not None and data.get(_BUDDY_KEY) == _EVERY_SESSION
 
 
 def need_yaml():
@@ -609,16 +624,27 @@ def need_yaml():
     return yaml
 
 
-def load_setting(plan: Plan) -> tuple[Path, dict | None]:
-    path = config_path(os.environ)
+def cleanup_setting(plan: Plan) -> tuple[Path | None, dict | None]:
+    """The setting an earlier version wrote, for the cleanup commands: (its path, its data). The data is None where
+    there is none, and where it is unusable (a note says so and the file is left as is): cleanup never stops at the
+    file it cleans."""
+    path = legacy_setting_path()
     if path is None:
-        raise Refusal("HOME not set: no machine setting path")
-    warning = unusable_setting(os.environ)
+        plan.notes.append("HOME not set: no machine setting path; the setting step is skipped")
+        return None, None
+    data, warning = load_legacy_setting(path)
     if warning:
-        raise Refusal(f"{path}: {warning}")
-    if plan.read(path) is None:
+        plan.notes.append(f"{path}: setting unusable, left as is ({warning})")
         return path, None
-    return path, load_config(path)[0]
+    if data is None or plan.read(path) is None:
+        return path, None
+    return path, data
+
+
+def legacy_repo_rule(data: dict | None) -> str | None:
+    """The Read allow rule an earlier version's every-session wrote for the setting's user repository."""
+    repo = data.get("user_repo") if data else None
+    return read_rule(Path(repo)) if isinstance(repo, str) and os.path.isabs(repo) else None
 
 
 def put_setting(plan: Plan, path: Path, data: dict, what: str) -> None:
@@ -716,8 +742,8 @@ def project_dir_arg(value: str) -> Path:
     return path
 
 
-def claude_rules(plan: Plan, record: dict, repo: Path | None, repo_required: bool) -> None:
-    """Claude's share: the plugin-root rule and, with a usable user repo, its rule; the deny rules in every case."""
+def claude_rules(plan: Plan, record: dict) -> None:
+    """Claude's share: the plugin-root rule, and the deny rules in every case."""
     path = settings_path()
     if not plan.host("claude-code"):
         plan.skip(path, "claude-code not selected (--host)")
@@ -725,10 +751,8 @@ def claude_rules(plan: Plan, record: dict, repo: Path | None, repo_required: boo
     root = claude_root()
     if root is None:
         plan.skip(path, "Claude Code plugin not found")
-        if repo_required:
-            plan.skip(path, "user-repo rule skipped: Claude Code plugin not found")
     else:
-        add_rules(plan, record, [root_rule(root)] + ([read_rule(repo)] if repo else []))
+        add_rules(plan, record, [root_rule(root)])
     add_rules(plan, record, list(DENY_RULES), "deny")
 
 
@@ -754,73 +778,51 @@ def cmd_project(args, plan: Plan, record: dict) -> None:
     if not found:
         plan.notes.append("no selected host found (no Forge plugin on Claude Code or Codex, no opencode on PATH); "
                           "the line takes effect once one is installed")
-    claude_rules(plan, record, configured_repo(), repo_required=False)
-    opencode_parts(plan, record, every_session=False)
+    claude_rules(plan, record)
+    opencode_parts(plan, record)
 
 
 def cmd_every_session(args, plan: Plan, record: dict) -> None:
-    need_yaml()
-    setting, data = load_setting(plan)
-    codex_agents = codex_dir() / ACTIVATION_FILE
-    if args.off:
-        if data is not None and BUDDY_KEY in data:
-            put_setting(plan, setting, {k: v for k, v in data.items() if k != BUDDY_KEY}, "Buddy switch removed")
-        else:
-            plan.same(setting, "Buddy switch not set")
-        if plan.host("codex"):
-            drop_line(plan, codex_agents, record["codex"])
-            record["codex"] = None
-        if plan.host("opencode"):  # the boot skill stays: projects may still carry the line
-            drop_line(plan, opencode_agents(record), record["opencode"])
-            record["opencode"] = None
-        return
-    if args.user_repo:
-        repo = norm(args.user_repo)
-    else:
-        repo = configured_repo()
-        if repo is None:
-            raise Refusal(f"{setting}: names no usable user repo; pass --user-repo PATH")
-    if not usable_repo(repo):
-        if not args.create_user_repo:
-            raise Refusal(f"{repo}: holds no context/user/ folder; pass --create-user-repo to create it")
-        for path in (repo, repo / "context", repo / "context" / "user"):
-            if os.path.lexists(path) and not path.is_dir():
-                raise Refusal(f"{path}: exists and is not a folder")
-    if args.create_user_repo:
-        for name, text in USER_SCOPE_SCAFFOLD.items():
-            path = repo / "context" / "user" / name
-            if os.path.lexists(path):
-                plan.same(path, "user-scope file present, kept")
-            else:
-                plan.put(path, text.encode("utf-8"), "user-scope scaffold (headings only)")
-    wanted = dict(data or {})
-    wanted.update({"version": 1, "user_repo": str(repo), BUDDY_KEY: BUDDY_EVERY_SESSION})
-    if wanted != data:
-        put_setting(plan, setting, wanted, f"machine setting: user_repo {repo}, buddy: every-session")
-    else:
-        plan.same(setting, "machine setting already names this user repo with the switch on")
-    if not plan.host("codex"):
-        plan.skip(codex_agents, "codex not selected (--host)")
-    elif codex_root() is None:
-        plan.skip(codex_agents, "Codex plugin not found")
-    else:
-        added = add_line(plan, codex_agents)
-        if added:
-            record["codex"] = added
-    claude_rules(plan, record, repo, repo_required=True)
-    opencode_parts(plan, record, every_session=True)
+    """--off: remove what an earlier version wrote to start Buddy in every session (the switch, the Codex and
+    OpenCode home lines). The OpenCode boot skill stays: projects may still carry the line. The user-repo Read allow
+    rule stays too (another tool may rely on it); status names it and `remove` takes it out."""
+    setting, data = cleanup_setting(plan)
+    if data is not None and _BUDDY_KEY in data:
+        put_setting(plan, setting, {k: v for k, v in data.items() if k != _BUDDY_KEY}, "Buddy switch removed")
+    elif setting is not None and (data is not None or not os.path.lexists(setting)):  # an unusable one has a note
+        plan.same(setting, "Buddy switch not set")
+    if plan.host("codex"):
+        drop_codex_lines(plan, record)
+        record["codex"] = None
+    if plan.host("opencode"):
+        drop_line(plan, opencode_agents(record), record["opencode"])
+        record["opencode"] = None
+
+
+def recorded_line(entry: dict | None, default: Path) -> tuple[Path, dict | None]:
+    """The home AGENTS.md to clean (the recorded path, else default) and the record entry when it names that path."""
+    target = Path(entry["path"]) if entry else default
+    return target, entry if entry and Path(entry["path"]) == target else None
+
+
+def drop_codex_lines(plan: Plan, record: dict) -> None:
+    """The Codex home line at the recorded path, then at the current CODEX_HOME when that is another file: the one
+    Codex loads now. The second gets no record entry, so a file Forge did not create is never deleted."""
+    current = codex_dir() / ACTIVATION_FILE
+    target, entry = recorded_line(record["codex"], current)
+    drop_line(plan, target, entry)
+    if os.path.normpath(current) != os.path.normpath(target):
+        drop_line(plan, current, None)
 
 
 def cmd_remove(args, plan: Plan, record: dict) -> None:
-    need_yaml()
-    setting, data = load_setting(plan)
+    setting, data = cleanup_setting(plan)
     named = [project_dir_arg(value) / ACTIVATION_FILE for value in args.project or []]
     for agents in dict.fromkeys(named + [Path(e["path"]) for e in record["projects"]]):
         drop_line(plan, agents, _entry(record["projects"], agents))
         record["projects"] = _without(record["projects"], agents)
-    repo = data.get("user_repo") if data else None
     if data is not None:
-        rest = {k: v for k, v in data.items() if k != BUDDY_KEY}
+        rest = {k: v for k, v in data.items() if k != _BUDDY_KEY}
         if set(rest) <= SETTING_REMOVABLE:
             if os.path.islink(setting):
                 put_setting(plan, setting, rest, "machine setting reduced at the link's target, the link kept")
@@ -831,16 +833,15 @@ def cmd_remove(args, plan: Plan, record: dict) -> None:
         else:
             plan.same(setting, "machine setting keeps keys of its own")
     if plan.host("codex"):
-        codex_agents = Path(record["codex"]["path"]) if record["codex"] else codex_dir() / ACTIVATION_FILE
-        drop_line(plan, codex_agents, record["codex"])
+        drop_codex_lines(plan, record)
         record["codex"] = None
     if plan.host("claude-code"):
         rules = list(record["rules"])
         root = claude_root()
         if root is not None:
             rules.append(root_rule(root))
-        if isinstance(repo, str) and os.path.isabs(repo):
-            rules.append(read_rule(Path(repo)))
+        if legacy_repo_rule(data):
+            rules.append(legacy_repo_rule(data))
         drop_rules(plan, record, rules)
         drop_rules(plan, record, list(record["deny_rules"]), "deny")  # only what Forge recorded, never DENY_RULES
     if plan.host("opencode"):
@@ -854,12 +855,8 @@ def cmd_remove(args, plan: Plan, record: dict) -> None:
 def cmd_status(args) -> dict:
     root, croot = claude_root(), codex_root()
     skill, oc_root = opencode_skill_path(), opencode_root()[0]
-    setting = config_path(os.environ)
-    data = None
-    if setting is not None and os.path.lexists(setting):
-        data = load_config(setting)[0]
-    warning = unusable_setting(os.environ)
-    repo = configured_repo()
+    setting = legacy_setting_path()
+    data, warning = load_legacy_setting(setting) if setting is not None else (None, None)
     try:
         obj = load_settings(Plan("status", True, []))
     except Refusal:
@@ -867,7 +864,6 @@ def cmd_status(args) -> dict:
     allow = (obj or {}).get("permissions", {}).get("allow", [])
     deny = (obj or {}).get("permissions", {}).get("deny", [])
     rule = root_rule(root) if root else None
-    user_rule = read_rule(repo) if repo else None
     project = None
     if args.project:
         folder = norm(args.project[0])
@@ -878,33 +874,31 @@ def cmd_status(args) -> dict:
         project["wrapper_migration"] = wrapper_migration(folder)
         if wrappers := missing_wrapper_paths(project["wrapper_migration"]["conflicts"]):
             project["stale_skill_wrappers"] = wrappers
-    user_repo = data.get("user_repo") if data else None
+    codex_agents, opencode_agents_md = codex_dir() / ACTIVATION_FILE, opencode_dir() / ACTIVATION_FILE
+    switch, codex_line = legacy_switch_on(data), has_activation_line(codex_agents)
+    opencode_line = has_activation_line(opencode_agents_md)
+    repo_rule = legacy_repo_rule(data)
     return {
         "hosts": {
             "claude-code": {
                 "cli": shutil.which("claude"), "plugin_root": str(root) if root else None,
                 "settings": str(settings_path()),
                 "rules": {"plugin_root": rule, "plugin_root_present": rule is not None and rule in allow,
-                          "user_repo": user_rule, "user_repo_present": user_rule is not None and user_rule in allow,
                           "deny": {rule: rule in deny for rule in DENY_RULES}},
             },
-            "codex": {
-                "cli": shutil.which("codex"), "plugin_root": str(croot) if croot else None,
-                "agents_md": str(codex_dir() / ACTIVATION_FILE),
-                "line": has_activation_line(codex_dir() / ACTIVATION_FILE),
-            },
+            "codex": {"cli": shutil.which("codex"), "plugin_root": str(croot) if croot else None},
             "opencode": {
                 "cli": opencode_cli(), "framework_root": str(oc_root), "skill": str(skill),
                 "skill_present": _read_quiet(skill) == render_opencode_skill(oc_root),
-                "agents_md": str(opencode_dir() / ACTIVATION_FILE),
-                "line": has_activation_line(opencode_dir() / ACTIVATION_FILE),
             },
         },
-        "setting": {
-            "path": str(setting) if setting else None, "exists": bool(setting and os.path.lexists(setting)),
-            "usable": warning is None, "warning": warning,
-            "user_repo": user_repo if isinstance(user_repo, str) else None,
-            "user_repo_ready": repo is not None, "switch": switch_on(data),
+        "earlier_every_session": {
+            "present": switch or codex_line or opencode_line,
+            "setting": str(setting) if setting is not None and os.path.lexists(setting) else None,
+            "switch": switch, "warning": warning,
+            "codex_agents_md": str(codex_agents), "codex_line": codex_line,
+            "opencode_agents_md": str(opencode_agents_md), "opencode_line": opencode_line,
+            "user_repo_rule": repo_rule, "user_repo_rule_present": repo_rule is not None and repo_rule in allow,
         },
         "project": project,
         "offered": os.path.lexists(marker_path()),
@@ -943,17 +937,13 @@ def cmd_remove_wrappers(args, plan: Plan) -> int:
 
 
 def offer_check(args) -> None:
-    """Print the offer once per machine, only after its marker was written; any error prints nothing."""
+    """Print the offer once per machine, only after its marker was written; silent where the marker or the
+    project's activation line exists; any error prints nothing."""
     try:
         folder = Path(args.project[0]) if args.project else Path(os.getcwd())
         marker = marker_path()
         if os.path.lexists(marker) or activation_found(norm(folder)):
             return
-        setting = config_path(os.environ)
-        if setting is not None and os.path.lexists(setting):
-            data, _ = load_config(setting)
-            if data is None or switch_on(data):
-                return
         marker.parent.mkdir(parents=True, exist_ok=True)
         with open(marker, "x"):
             pass
@@ -986,11 +976,10 @@ def parser() -> argparse.ArgumentParser:
             cmd.add_argument("--project", action="append", default=[])
         if name in WRAPPER_REMOVAL_COMMANDS:
             cmd.add_argument("--wrapper", action="append", required=True)
-        if name in ("project", "every-session"):
+        if name == "project":
             cmd.add_argument("--off", action="store_true")
         if name == "every-session":
-            cmd.add_argument("--user-repo")
-            cmd.add_argument("--create-user-repo", action="store_true")
+            cmd.add_argument("--off", action="store_true", required=True)
     return top
 
 

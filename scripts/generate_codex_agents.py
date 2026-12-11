@@ -22,12 +22,12 @@ import yaml  # noqa: E402 - disable bytecode before third-party/project imports
 try:
     from .managed_install import InstallPlan, managed_files
     from .user_scope import (
-        INVARIANTS_UNIT, MACHINE_PROFILE, WHOLE_BOOT, UserScope, boot_text, reread_line, round_one_line,
+        INVARIANTS_UNIT, WHOLE_BOOT, boot_text, reread_line, round_one_line,
     )
 except ImportError:
     from managed_install import InstallPlan, managed_files
     from user_scope import (
-        INVARIANTS_UNIT, MACHINE_PROFILE, WHOLE_BOOT, UserScope, boot_text, reread_line, round_one_line,
+        INVARIANTS_UNIT, WHOLE_BOOT, boot_text, reread_line, round_one_line,
     )
 
 
@@ -50,13 +50,11 @@ _TAIL = (
 )
 
 
-def boot_instructions(
-    framework: str, scope: UserScope | None = None, *, profile: str = MACHINE_PROFILE,
-) -> str:
-    """Codex boot entry. scope=None stays person-neutral (the generated roles);
-    a scope (framework/user-scope.md) names the profile (the Codex eval arm)."""
+def boot_instructions(framework: str, *, entry: bool = False) -> str:
+    """Codex boot entry. entry=False: the neutral block of the generated roles;
+    entry=True: the boot entry with its scope rule and install profile (the Codex eval arm)."""
     head = "Forge framework root: " + framework + "\n\n"
-    if scope is None:
+    if not entry:
         return (
             head
             + "For the primary Buddy session, read these files before responding, even\n"
@@ -70,13 +68,12 @@ def boot_instructions(
             + "\n" + reread_line(framework)
             + "\n" + round_one_line(framework) + "\n\n" + _TAIL
         )
-    entry = boot_text(scope, Path(framework), profile, install_time=True)
     return (
         head
         + "For the primary Buddy session, follow this boot entry before responding,\n"
         "even when no Buddy role was explicitly selected:\n\n"
         + f"First read {framework}/agents/buddy/codex-execution.md.\n\n"
-        + entry + round_one_line(framework) + "\n\n" + _TAIL
+        + boot_text(Path(framework)) + round_one_line(framework) + "\n\n" + _TAIL
     )
 
 

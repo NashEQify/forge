@@ -1,9 +1,8 @@
 ---
 name: setup
 description: >
-  Set Forge up after its plugin is installed: switch Buddy on for one
-  project or for every session, change that scope, name or create the
-  personal-context folder, or remove Forge's settings. Use when the user
+  Set Forge up after its plugin is installed: switch Buddy on or off in a
+  project, check the setup, or remove Forge's settings. Use when the user
   asks to set up, switch on, switch off or remove Forge or Buddy, or
   accepts Forge's setup offer.
 status: active
@@ -36,21 +35,19 @@ else `<root>`, and the script then notes that the setup must be run again after 
 Run `S status --project <project folder>` as its own call (the project folder is the session's working folder unless
 the user named another). It prints JSON: the hosts found and their plugin roots (OpenCode: its CLI, the framework
 root its boot skill points at, and whether that skill is in place), whether the project carries the activation line,
-whether the user switch is on per host, the personal-context folder the machine setting names, the allow rules
-and Forge's deny rules present. Decide from it; do not read or parse the host files yourself.
+the allow rules and Forge's deny rules present, and any setting an earlier Forge version wrote for every session. Decide from it; do not read or parse the host files yourself.
 
 ## 2. The choice
 
-Unless the request already says it, ask one question: Buddy **in this project only** (one line in the project's
-`AGENTS.md`, which teammates get when it is committed) or **in every session** (a setting in the user's home; Buddy
-then also starts in folders without the line). Say what each means in one sentence. The question ends your turn:
-make no setup write in it; §3 runs on the user's answer. Do not pick the scope for the user, also not the one that
-changes less in their home: the choice is theirs.
-
-For every session, also settle where personal context lives (who the user is, how they work, open topics, carried
-across projects). If the status names a folder, offer to keep it. Otherwise propose `~/forge-context` and ask whether
-to use an existing folder instead. A folder that does not hold `context/user/` yet is created or completed only on
-the user's yes (`--create-user-repo`); the scaffold has headings only.
+Buddy runs in a project that carries Forge's activation line in its `AGENTS.md`; teammates get it when the line is
+committed. Without the line the plugin's listed skills stay usable and Buddy does not start. The plugin's own switch,
+for the user or per project in the host's settings, decides only whether Forge's skills are available; switching it
+on does not start Buddy. When the user asks to stop Buddy in a project, take the line out (`project --off`);
+switching the plugin off for that project is not the way: while the line stays, a Codex session can still reach
+Forge's boot (owner: `architecture-documentation/05-installation.md` §Two switches). If the status shows a
+setting an earlier Forge version wrote to start Buddy in every session, tell the user that Forge no longer has that
+mode and offer to remove it (`S every-session --off`). That command keeps a `Read` allow rule on the user's own
+repository which an earlier version wrote (another tool may rely on it); status names it, and `S remove` takes it out.
 
 ## 3. The writes
 
@@ -59,24 +56,20 @@ Run the one command that matches, as its own call; add `--dry-run` first when th
 | Request | Command |
 |---|---|
 | Buddy in this project | `S project --project <folder>` |
-| Buddy in every session | `S every-session --user-repo <folder> [--create-user-repo]` |
-| Back to this project only | `S every-session --off`, then `S project --project <folder>` if the project lacks the line |
+| Remove an every-session setting an earlier version wrote | `S every-session --off` |
 | Buddy off in this project | `S project --project <folder> --off` |
 | Remove Forge | `S remove --project <folder>` (each project the user names), then the host's uninstall commands in `<root>/INSTALL.md` §Remove (OpenCode has none: `S remove` takes its skill and line out) |
 
 The script writes for every host whose plugin it found, and for OpenCode when `opencode` is on `PATH`: its boot skill
-`forge:boot` (`${XDG_CONFIG_HOME:-~/.config}/opencode/skills/forge-boot/SKILL.md`) with `project` and
-`every-session`, and for every session the activation line in `${XDG_CONFIG_HOME:-~/.config}/opencode/AGENTS.md`.
-`every-session --off` takes that line out and keeps the skill (projects may still carry their line). On OpenCode
-that global line is what starts Buddy in every session; the switch in the machine setting alone does not. So check
-`S status` for a mismatch between `setting.switch` and `hosts.opencode.line` (for example after a run limited with
-`--host`) and tell the user; `S every-session` or `S every-session --off` brings them in line. It prints what
+`forge:boot` (`${XDG_CONFIG_HOME:-~/.config}/opencode/skills/forge-boot/SKILL.md`) with `project`;
+`every-session --off` also takes an older global line out of `${XDG_CONFIG_HOME:-~/.config}/opencode/AGENTS.md`. It prints what
 it wrote, what was already in place and what it skipped. It is idempotent: running the same command again changes
 nothing. A refusal (exit 2) names the file it would not overwrite (for example a settings file that is not valid
 JSON, or an edited `forge-boot` skill); report it and ask the user how to proceed, without editing that file
 yourself.
 
-After `project`, the activation line is a change in the project's `AGENTS.md`: tell the user, and offer to commit it.
+After `project` or `project --off`, the activation line is a change in the project's `AGENTS.md`: tell the user, and
+offer to commit it, so the whole team and every machine get the change.
 
 For a plugin migration, read `wrapper_migration` in the project setup result
 or `project.wrapper_migration` in status. Report the listed project-relative
@@ -98,7 +91,7 @@ user if you came across them, and delete or edit one only when the user asks for
 
 A setting takes effect in a fresh session; this session does not change. Check one:
 
-- Claude Code: `claude -p "hi"` run in the project folder (every session: in a folder without the line).
+- Claude Code: `claude -p "hi"` run in the project folder.
 - Codex: `codex exec "hi"` in the same folder (add `--skip-git-repo-check` outside a Git repository).
 - OpenCode: `opencode run "hi"` in the same folder.
 

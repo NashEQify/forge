@@ -13,11 +13,11 @@ The consumer workspace remains the active CWD and retains its own rules.
 | Host | Main entry mechanism | Integration boundary |
 |---|---|---|
 | Codex | The plugin's `forge:boot` skill, asked for by the `AGENTS.md` activation line | Boot and `save` checked from the public marketplace; fresh-session loading, discovery and effective permissions still need verification per machine |
-| Claude Code | The plugin: listed skills and roles, and a SessionStart hook that boots Buddy where the activation line or the user switch asks | Checked on Claude Code 2.1.302 (CLI); hooks depend on the entrypoint; host access rules still apply |
+| Claude Code | The plugin: listed skills and roles, and a SessionStart hook that boots Buddy where the activation line asks | Checked on Claude Code 2.1.302 (CLI); hooks depend on the entrypoint; host access rules still apply |
 | OpenCode | The `forge:boot` skill `forge_setup.py` writes, asked for by the `AGENTS.md` activation line | One hosted model called the skill in every case, another never did; the TUI and local models are not verified |
 | Cursor | Project rules referring to canonical sources | Rules-based adapter, outside the plugin and the setup |
 
-The plugin serves Claude Code and Codex; `forge_setup.py` gives OpenCode the same switches.
+The plugin serves Claude Code and Codex; `forge_setup.py` gives OpenCode the same activation line.
 [Installation](05-installation.md) contains the commands and the activation lines. This
 page explains the runtime differences.
 
@@ -27,20 +27,18 @@ The plugin lists its skills and the six read-only roles the host can enforce; ev
 other role and skill is reached by path from the framework tree and runs as a general
 agent reading its role file. The plugin's SessionStart hook runs on start, resume and
 compaction and boots Buddy only where the project's `AGENTS.md` carries the activation
-line or the user switch is on; it yields to a leftover machine or project entry so
+line; it yields to a leftover machine or project entry so
 Buddy boots once. It is Claude-specific, not a hook for other hosts.
 
 File access and role discovery are separate concerns. A path being readable does not
 prove that its instruction files or subagent wrappers were loaded, and a plugin user
-needs two `Read` allow rules (plugin root, user repository) to avoid a prompt on every
-boot read.
+needs a `Read` allow rule for the plugin root to avoid a prompt on every boot read.
 
 ## OpenCode
 
-OpenCode reads the project's `AGENTS.md` and its global rules file itself and lists
-skills from its skills folder. The setup writes the `forge:boot` skill there, which
-names a Forge folder and the boot-entry command, and for every session the activation
-line in the global `AGENTS.md`; no OpenCode JSON configuration is edited. Local project
+OpenCode reads the project's `AGENTS.md` itself and lists skills from its skills
+folder. The setup writes the `forge:boot` skill there, which names a Forge folder and
+the boot-entry command; no OpenCode JSON configuration is edited. Local project
 AGENTS instructions add the consumer's rules; framework availability does not replace
 them.
 
@@ -52,7 +50,7 @@ the skill was called; do not infer host parity from shared Markdown.
 
 The plugin carries the skills, including `forge:boot`, and no roles; roles run as
 general agents reading their role file. The activation line in the project's
-`AGENTS.md` (or in `~/.codex/AGENTS.md` for every session) asks Codex to run the boot
+`AGENTS.md` asks Codex to run the boot
 skill. Codex copies a local plugin into its cache, so an edit in a checkout needs a
 refresh there. The primary session follows the boot entry even without an explicitly
 selected Buddy role. Delegated roles follow their

@@ -7,51 +7,20 @@ Install Forge from github.com/NashEQify/forge
 ```
 
 Your agent follows [INSTALL.md](../INSTALL.md) in the repository: it checks the prerequisites, adds the plugin on
-each host it finds (Claude Code, Codex; OpenCode needs no plugin step), asks whether Buddy runs in this project only or in every session (and, for
-every session, which folder holds your personal context, creating it on your yes), and runs
-`scripts/forge_setup.py`, which writes the activation line, the user switch, the `Read` allow rules and OpenCode's
-boot skill. Then it
-checks that a fresh session opens with Buddy's orientation line. Nobody edits a file by hand. Once installed, the
-`forge:setup` skill changes the scope later or removes Forge, and the plugin's other skills offer it once when they
-run where Buddy is off.
-
-In a Linux CLI trial, Claude Code installed the plugin for both hosts from that one request, asked the scope
-question, set up each scope, switched back to project-only, made the setup offer once, and removed Forge. Fresh
-Claude Code sessions were checked after each step.
-
-In a separate Linux CLI trial with an isolated profile, Codex installed the plugin for both hosts and asked the
-scope question. Fresh Codex sessions started Buddy in the project and, after the scope change, in an unmarked
-folder. Two global sessions put the greeting before the orientation line. After the greeting order was made
-explicit, two fresh global sessions opened with the orientation. Codex created a missing personal-context
-folder as soon as it was named. During removal it preserved the personal context and deleted cache and
-configuration directories outside the documented commands. In the full repeat, the request explicitly allowed
-creating the folder. Fresh sessions in both scopes opened with the orientation, and Codex removed Forge through
-the documented commands. These trials covered the Linux CLI.
+each host it finds (Claude Code, Codex; OpenCode needs no plugin step) and runs
+`scripts/forge_setup.py`, which writes the activation line into the project's `AGENTS.md`, Claude Code's `Read`
+rules and OpenCode's boot skill. Then it checks that a fresh session opens with Buddy's orientation line. Nobody
+edits a file by hand. Once installed, the `forge:setup` skill switches Buddy on or off in a project or removes
+Forge, and the plugin's other skills offer it once when they run where Buddy is off.
 
 The rest of this page is the reference: what the agent runs, and how to do it by hand.
 
 ## The plugin
 
 Forge reaches Claude Code and Codex as one **plugin**. The plugin carries the skills,
-the boot hook and the framework tree; two small switches turn Buddy on: one line in a
-project's `AGENTS.md` (Buddy in that project), or one setting in your user file (Buddy
-in every session). OpenCode has no plugin, but the same two switches reach it through a
-boot skill the setup writes ([OpenCode](#opencode), below).
-
-What the live proof showed, and what it did not, is stated per item. Observed so far:
-
-- **Claude Code:** boot through the activation line and the user switch, role dispatch,
-  resume and compaction, knowledge maintenance and removal, on Claude Code 2.1.302 with
-  a local directory as the marketplace (CLI). On a second machine the plugin was
-  installed, listed and updated from the public marketplace (Claude Code 2.1.299), and a
-  desktop session in the user's workspace booted.
-- **Codex:** the plugin from the public marketplace (Codex 0.163): the `AGENTS.md` line
-  and the user switch ran `forge:boot` with the user scope, a fact was saved with its
-  `FACTS` line (on a copy of the user repository), and `save` and `housekeeping` reached
-  their workflows.
-- **Not shown:** that an update brings a newer version (the public repository did not
-  move during the checks), the Claude desktop app without a permission prompt, and
-  OpenCode.
+the boot hook and the framework tree; one line in a project's `AGENTS.md` turns Buddy
+on in that project ([Two switches](#two-switches)). OpenCode has no plugin, but the
+same line reaches it through a boot skill the setup writes ([OpenCode](#opencode), below).
 
 ## Prerequisites
 
@@ -100,15 +69,36 @@ installs by a few hundred tokens. Every other skill and
 role is reached by path from the framework tree and runs as a general agent reading its
 role file.
 
+## Two switches
+
+Two separate switches decide what Forge does in a project:
+
+- **The plugin** decides whether Forge's skills are available. It is installed for
+  the user, and the host can switch it on or off per project: on Claude Code the
+  project's plugin choice (`enabledPlugins` in `.claude/settings.json` or
+  `.claude/settings.local.json`), on Codex `[plugins."forge@forge"] enabled` in a
+  trusted project's `.codex/config.toml`. A project where the plugin is switched off
+  lists none of Forge's skills.
+- **The activation line** decides whether Buddy, Forge's orchestrator, starts. Buddy
+  starts only in a project whose `AGENTS.md` carries it. You do not write it by hand:
+  ask Buddy or the setup to switch Buddy on in the project, and `forge:setup` writes
+  the line and offers to commit it, so the whole team and every machine get it.
+
+Switching the plugin on in an app does not start Buddy by itself. To stop Buddy in a
+project, take the line out: ask `forge:setup` for "Buddy off in this project".
+Switching the plugin off for that project removes Forge's skills there, but it is not
+the way to stop Buddy while the line stays: on Codex the line can still lead the
+session to Forge's boot.
+
 ## Switch Buddy on
 
 `python3 <plugin root>/scripts/forge_setup.py` makes each of the writes below and is what the agent runs:
-`status` (what is set), `project --project DIR` (the line), `every-session --user-repo DIR [--create-user-repo]`
-(the switch on each host and the allow rules), `every-session --off`, `project --project DIR --off` and `remove`.
+`status` (what is set), `project --project DIR` (the line and Claude Code's `Read` rules),
+`project --project DIR --off`, `every-session --off` (see [Earlier versions](#earlier-versions)) and `remove`.
 Each prints what it wrote; running it again changes nothing, and `--dry-run` writes nothing.
 
-**In one project.** Add this line to the project's `AGENTS.md` and commit it, so a
-teammate who clones the project gets Buddy too:
+**In one project.** `project --project DIR` adds this line to the project's
+`AGENTS.md`; commit it, so a teammate who clones the project gets Buddy too:
 
 ```text
 Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns.
@@ -120,21 +110,10 @@ the line is absent, the hook does nothing, so the plugin costs a project without
 the skill listing. Buddy's first reply opens with a line naming the machine, the time and
 the folder; if the assistant answers without it, Forge did not load.
 
-**In every session (the personal extension).** The switch differs by host. On Claude
-Code, set `buddy: every-session` in `~/.config/forge/user.yaml`. On Codex, append the
-activation line (the one above) to `~/.codex/AGENTS.md`; it started the boot with the
-user scope in the checks. On OpenCode, the activation line goes into
-`~/.config/opencode/AGENTS.md` ([OpenCode](#opencode)). On every host, `user.yaml` also names
-your user repository, the folder of personal context (who you are, how you work, open
-topics) that carries across projects; the layout is
-[the user-scope convention](../framework/user-scope.md).
-In plugin mode the user scope resolves whenever `user.yaml` configures one, with the
-line or with the switch.
-
-**Reads outside the project.** A plugin user needs two allow rules so the boot's reads do
+**Reads outside the project.** A plugin user needs an allow rule so the boot's reads do
 not prompt on every start: `Read(//<plugin root>/**)` for the checkout or cache that
-holds the plugin, and, with a user scope, `Read(//<user repo>/**)` for the user
-repository. The proof showed prompts without them. `additionalDirectories` is not a
+holds the plugin; without it, the boot's reads prompt. The setup also writes two deny
+rules that keep secret files (`.env`, SSH keys) unread. `additionalDirectories` is not a
 substitute: it also loads that folder's `.claude/skills` and `.claude/agents`.
 
 **Known limits.** A Claude Code session in the cloud works from committed files only
@@ -142,6 +121,12 @@ and starts without the machine's plugin. If `env.FRAMEWORK_DIR` is set in
 `~/.claude/settings.json`, the boot's status probe reads that checkout instead of the
 plugin root; unset it. The activation line starts the boot for the session you open;
 a subagent a session spawns does not need its own.
+
+### Earlier versions
+
+Earlier versions could start Buddy in every session. This version starts Buddy only
+where the activation line is. `forge_setup.py every-session --off` removes the old
+setting; the `forge:setup` skill offers it when the setting is still there.
 
 ## CI in your repository (optional)
 
@@ -209,8 +194,8 @@ it a required check in your repository's branch protection.
 
 Claude Code and Codex update the plugin through their own commands (`claude plugin
 marketplace update forge` and `claude plugin update forge@forge`; on Codex `codex plugin
-remove forge@forge` then `codex plugin add forge@forge`, which brought commit `f772db35` into the cache on
-2026-11-20 where `codex plugin marketplace upgrade forge` had not been shown to). Both answered "already at the latest version" when nothing
+remove forge@forge` then `codex plugin add forge@forge`, which brought a newer commit into the cache
+where `codex plugin marketplace upgrade forge` had not been shown to). Both answered "already at the latest version" when nothing
 had changed; an update to a newer commit was not shown. A local marketplace on a Forge
 checkout follows the checkout (`git -C ~/forge pull`) on Claude Code, and OpenCode's
 boot skill reads the Forge folder it names in place. Sessions already running keep what
@@ -227,34 +212,28 @@ codex plugin marketplace remove forge
 ```
 
 The host keeps its cache copies of a removed plugin for a while, and the marketplace
-declaration it wrote to its settings goes with `marketplace remove`. The proof's
-removal passed on Claude Code and left the host's settings as before. Remove the
-activation lines and `buddy: every-session` yourself; they are your files. On Codex,
-run `codex plugin list` with input from `/dev/null`. Both hosts' removal passed in the
-checks; Codex also leaves entries in its `config.toml` (the marketplace, the plugin and
+declaration it wrote to its settings goes with `marketplace remove`. These commands leave the activation lines, which are
+your files: run the setup's removal first (`forge_setup.py remove --project DIR`), as
+[INSTALL.md](../INSTALL.md#remove) does. On Codex,
+run `codex plugin list` with input from `/dev/null`. Codex also leaves entries in its `config.toml` (the marketplace, the plugin and
 trust levels of the folders it ran in), which are the host's.
 
 ## OpenCode
 
 OpenCode has no plugin, but it reads a project's `AGENTS.md` itself (walking up from the
-folder) and a global rules file `${XDG_CONFIG_HOME:-~/.config}/opencode/AGENTS.md`, and it
-lists skills from `${XDG_CONFIG_HOME:-~/.config}/opencode/skills/`. `forge_setup.py` uses
-these, so the same switches as on Claude Code and Codex start Buddy: the project's
-activation line, or for every session the activation line in OpenCode's global
-`AGENTS.md`. With `opencode` on `PATH`, `project` and `every-session` write the boot skill
+folder), and it lists skills from `${XDG_CONFIG_HOME:-~/.config}/opencode/skills/`. `forge_setup.py` uses
+these, so the same activation line as on Claude Code and Codex starts Buddy in a
+project. With `opencode` on `PATH`, `project` writes the boot skill
 `forge:boot` (`opencode/skills/forge-boot/SKILL.md`), a short file that names a Forge
 folder and the boot-entry command. That folder is the one the setup ran from; when that
 is Claude Code's versioned plugin cache, it is Codex's stable plugin folder if Codex has
 the plugin, else the versioned folder, and then the setup is run again after a plugin
-update (`status` reports the folder chosen); `every-session` also writes the
-global line, `every-session --off` takes the line out and keeps the skill, and `remove`
-takes out both. No OpenCode JSON config is edited. The skill points at a Forge folder:
+update (`status` reports the folder chosen). `remove` takes the skill and any Forge line
+in OpenCode's global `${XDG_CONFIG_HOME:-~/.config}/opencode/AGENTS.md` out. No OpenCode JSON config is edited. The skill points at a Forge folder:
 one found for Claude Code or Codex serves; on a machine with only OpenCode, clone Forge
 (`git clone https://github.com/NashEQify/forge ~/forge`) and run
 `python3 ~/forge/scripts/forge_setup.py`. `--host opencode` limits the host files a run
-writes to OpenCode's; `every-session`, its `--off` and `remove` still write the shared
-machine setting `~/.config/forge/user.yaml`, whose switch Claude Code reads too. An
-edited or foreign `forge-boot` skill stops the setup with its path, and `remove` keeps an
+writes to OpenCode's. An edited or foreign `forge-boot` skill stops the setup with its path, and `remove` keeps an
 edited one and names it. The check: `opencode run "hi"` in the project folder; the reply
 opens with Buddy's orientation line. `opencode debug skill` lists `forge:boot` without
 starting a model.

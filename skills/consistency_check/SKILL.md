@@ -146,18 +146,8 @@ implemented).
    "banner / currency claim / right SoT?" calls are read semantically — the
    LLM-strength judgment a pattern-match gets wrong. No reading-map
    declared → (c) skips. Contract + vocabulary: `REFERENCE-drift.md` §12.
-13. **User-scope drift** — when a user scope is configured
-   (`framework/user-scope.md`), read `<user_repo>/context/user/`:
-   (a) legacy facet tags, badges or counters, found by the exact
-   search in `REFERENCE-drift.md` §13 → **WARNING** per file with its count;
-   (b) one claim stated in two places, or a user-scope statement older
-   than evidence an activity area of the user repo holds
-   (`REFERENCE-drift.md` §13) → **WARNING** naming both places and the
-   current statement; (c) a topic file not
-   routed from `navigation.md` (recovery files excepted) → **WARNING**.
-   Judgment for (b), exact search for (a). Report only; reconciliation
-   stays with the knowledge processor under the user scope's
-   maintenance authority. No user scope → skip.
+13. *(Retired; the number stays free so later checks keep
+   theirs.)*
 14. **Instruction-unit size** — every instruction unit a step reads
    whole (skill and protocol files, framework docs, `agents/buddy/` and
    `agents/_protocols/` units, runbook narratives, adapter rules,
@@ -174,7 +164,7 @@ implemented).
    trimmed of rules.
 
 Running checks 3b, 5, 6 and 7 requires `REFERENCE.md`, checks 8, 10
-and 13 `REFERENCE-drift.md`, to be co-loaded (sub-checks, scan targets, checklist items,
+and 12 `REFERENCE-drift.md`, to be co-loaded (sub-checks, scan targets, checklist items,
 bash).
 
 ## Frozen-zone integrity
@@ -214,9 +204,7 @@ On ERROR: fix before task done. On WARNING: agent decision.
 - **No content review** — that's `spec_board` or
   `code_review_board`.
 - **No knowledge check** — that's `knowledge_processor` (IMPACT
-  CHAIN). Check 13 only reports user-scope drift (copies, legacy
-  metadata, unrouted files); reconciling it is the knowledge
-  processor's.
+  CHAIN).
 - **No linting** — that's `python_code_quality_enforcement`.
 - **No auto-fix** — the check reports; it does not fix itself.
 - **No self-growth** — on convention changes the skill must

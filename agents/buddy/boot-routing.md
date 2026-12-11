@@ -2,7 +2,7 @@
 
 Step-loaded unit of `agents/buddy/boot.md`. Read it at RESOLVE (which intent is
 active) and ROUTE (read and write paths), and whenever you choose where to write
-context, the session handoff or a user-scope fact.
+context or the session handoff.
 
 ## Routing
 
@@ -32,7 +32,6 @@ reads it before the first answer in every project. The framework root's own
 load list; they apply when the active project is that repository. Additional-directory access
 alone does not prove instruction loading. Keep the consumer's own project
 rules in force; shared framework rules do not replace consumer approvals.
-The resolved user scope (boot.md §User scope) always applies, independent of CWD.
 
 ## Context routing
 
@@ -57,9 +56,9 @@ Writes to the session handoff and other context files publish through
 - **CWD without `context/`:** at the first write there (not at boot), create
   `context/` with `history/` and `overview.md`, then write project-local. The
   intent exists, so the intention is clear — no clarifying round trip.
-- **Always global:** user-scope facts go to the resolved user repo
-  (`<user_repo>/context/user/`, boot.md §User scope), regardless of the active
-  path. No user scope → report the fact as unroutable; never guess a path.
+- **Facts about the person** (not the project) are not project context: Forge keeps none. Where the session start
+  supplied a personal layer that names a place for them, follow it; otherwise report the fact as unroutable and never
+  write it into the project.
 - **Session handoff:** `<CWD>/context/session-handoff.md` (repo-
   local). Several sessions in one repository share it: the commissioning
   Buddy owns it (`agents/buddy/coordinating-sessions.md`).

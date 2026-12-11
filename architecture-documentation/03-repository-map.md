@@ -31,7 +31,6 @@ state. Do not infer dependencies from physical proximity.
 |---|---|
 | Where should a new fact go? | [Knowledge Processor](../skills/knowledge_processor/SKILL.md) |
 | How are concurrent updates protected? | [Continuity](../framework/continuity.md) |
-| Which files describe the person? | [User scope](../framework/user-scope.md) |
 | How do I save or resume ordinary work? | [Save runbook](../workflows/runbooks/save/WORKFLOW.md) and [minimal boot](../agents/buddy/boot-on-demand.md) |
 | How do I examine a problem? | [Frame](../skills/frame/SKILL.md) or [Bedrock](../skills/bedrock_drill/SKILL.md) |
 | How do I compare independent perspectives? | [Council](../skills/council/SKILL.md) |
@@ -58,16 +57,7 @@ Keep an existing handoff name such as `session-handover.md`; do not create a
 competing file merely to match this illustration. Follow the workspace's explicit
 navigation and storage instructions before defaults.
 
-The configured user repository adds `context/user/profile.md`, optional `soul.md`,
-`navigation.md` and topic files. Its profile is a short boot interface; detail is
-retrieved on demand. Personal and project scope remain distinct even when both
-use the same repository root.
-
 ## Local state versus shared content
-
-The machine setting lives at `${XDG_CONFIG_HOME:-~/.config}/forge/user.yaml`, unless
-`FORGE_USER_CONFIG` overrides it. It identifies the user repository and installation
-selection. It is not a place to copy personal knowledge.
 
 Installation manifests and journals track managed files and activation. Continuity
 locks coordinate local writers. Pending continuity records preserve unfinished

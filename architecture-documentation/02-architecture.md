@@ -47,7 +47,7 @@ workflow selection, and the [framework invariants](../framework/invariants.md), 
 rules that hold in every project. The selected mode continues in
 its own unit: the [on-demand start](../agents/buddy/boot-on-demand.md) loads relevant continuity, checks pending recovery
 and resumes the named handoff; the [software start](../agents/buddy/boot-software.md)
-adds the selected development context. When a user scope or host limit blocks a
+adds the selected development context. When a restricted scope or host limit blocks a
 step, the orientation line notes it in a word, such as `remote unchecked`; only an
 instruction file that could not be read opens the first answer with a notice. No start silently updates shared framework sources while sessions use them.
 
@@ -62,16 +62,15 @@ It captures a coherent same-scope snapshot, compares the baseline before publish
 and records recovery information for interrupted multi-file publication. The model
 reasons outside the lock. A stale baseline requires fresh reconciliation.
 
-Personal facts live under the configured user repository's `context/user/`;
-project knowledge stays with its project. The [user-scope contract](../framework/user-scope.md)
-owns that boundary. Same-scope protection is not a global transaction across
+Project knowledge stays with its project; Forge keeps no facts about the person.
+Same-scope protection is not a global transaction across
 repositories, and cooperating locks cannot exclude an external editor.
 
 ## General reasoning
 
 Frame clarifies the problem; Bedrock examines its foundations; Council compares
 perspectives. Their contracts accept supplied context without a Git repository,
-software task or persistent personal profile.
+software task or stored profile.
 
 Independent Council modes separate member analysis from consolidation. Complete
 reports reach the Chief before consolidation; Buddy retains decision ownership

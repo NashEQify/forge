@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # git-status-check.sh — Parallel fetch + status-check for FRAMEWORK_DIR + CWD,
 # and (--boot) the boot probe: every boot fact a script can gather in one call.
-# A pull that changes this file is applied by the next session start (Task467 AC-13).
+# A pull that changes this file is applied by the next session start.
 #
 # Used by the boot STATUS-CHECK step (agents/buddy/boot-status.md). Fetches
 # origin (quiet) and reports repos that are behind, ahead or divergent, or
@@ -27,10 +27,9 @@
 #
 # --boot (the boot probe): the framework root is the directory above this
 # script unless FRAMEWORK_DIR is set (an explicit FRAMEWORK_DIR wins). Targets:
-# the framework always, CWD's Git root, and the configured user repo (resolved
-# by `user_scope.py --json`) when its canonical Git root differs from both.
-# Only the active project (CWD's Git root) gets the full status line; every
-# other target (the framework from a consumer, the user repo) is reported
+# the framework always and CWD's Git root.
+# Only the active project (CWD's Git root) gets the full status line; the
+# other target (the framework from a consumer) is reported
 # only as `<path> [behind N]` when it is behind: its own unpublished work
 # (ahead, uncommitted) belongs to that repository's sessions.
 # Prints, in this order:
@@ -49,8 +48,6 @@
 #              N = lines starting with PENDING, `status: PENDING` lines, and
 #              the list items, indented or not, under a `PENDING` heading)
 #   pending-project: <present | absent>         (<CWD>/context/maintenance-pending.md)
-#   pending-personal: <present | absent | no-user-scope>
-#              (<user repo>/context/user/maintenance-pending.md, presence only)
 #   plan: <present | absent>                    (<CWD>/docs/plan.yaml)
 #   tasks-in-progress: <N>  (<CWD>/docs/tasks/*.yaml, archive/ excluded, whose
 #              top-level status is in_progress)
@@ -59,7 +56,7 @@
 #              recognizes it, malformed ones included)
 #   chub: <installed | the advisory line of chub-status-check.sh | not installed>
 #              (not installed: the helper is not part of this installation)
-# then six lines derived only from the facts above and the per-target fetch
+# then five lines derived only from the facts above and the per-target fetch
 # and status outcome (targets in target order):
 #   mode: <software | on-demand | unknown | from-intent | none>
 #              (the mode-line; from-intent: an intent without one; none: no intent)
@@ -70,13 +67,9 @@
 #   pull-question: <none | <path> behind N[; <path> behind M…]>
 #              (behind after a successful fetch only; cached counts never)
 #   read-list: <none | absolute paths joined by `, `>  (the intent; the mode's
-#              boot units; the handoff; the pending session buffer; the backlog;
-#              continuous-maintenance.md with a configured user scope)
-#   profile-read: <the personal snapshot command with its stdin request,
-#              runnable as printed | no-user-scope | unknown>
+#              boot units; the handoff; the pending session buffer; the backlog)
 #   greet: <none | findings joined by `; `>  (remote unchecked; uncommitted
-#              <own path> (N entries); pending recovery: project | personal;
-#              user profile missing; user soul missing)
+#              <own path> (N entries); pending recovery: project)
 # A fact that cannot be determined prints `unknown` and a stderr diagnostic.
 # The facts are file facts, not content; a pull invalidates them (re-probe).
 #
@@ -156,74 +149,14 @@ add_framework_target() {
   return 0
 }
 
-# Boot probe: the configured user repo, resolved the way user_scope.py --json
-# reports it. USER_SCOPE_STATE: configured | none | unknown.
-USER_SCOPE_STATE="none"
-USER_REPO=""
-resolve_user_scope() {
-  local resolver="$FRAMEWORK_DIR/scripts/user_scope.py" json parsed
-  if [ ! -f "$resolver" ]; then
-    echo "git-status-check: user scope resolver missing ($resolver); personal facts unknown" >&2
-    USER_SCOPE_STATE="unknown"
-    return 0
-  fi
-  if ! json=$(timeout 5 python3 -B "$resolver" --framework-root "$FRAMEWORK_DIR" --json 2>/dev/null); then
-    echo "git-status-check: user scope resolver failed; personal facts unknown" >&2
-    USER_SCOPE_STATE="unknown"
-    return 0
-  fi
-  if ! parsed=$(python3 -I -c '
-import json, sys
-try:
-    data = json.load(sys.stdin)
-except ValueError:
-    data = None
-if not isinstance(data, dict):
-    print("unknown"); print("unparsable resolver output"); sys.exit(0)
-repo = data.get("user_repo")
-if data.get("configured") is True and isinstance(repo, str) and repo and "\n" not in repo:
-    print("configured"); print(repo); sys.exit(0)
-warnings = data.get("warnings") if isinstance(data.get("warnings"), list) else []
-warnings = [w for w in warnings if isinstance(w, str)]
-unresolved = [w for w in warnings if "not resolved" in w]
-if data.get("config_path"):  # a machine setting exists but yields no scope: unusable, not absent
-    unresolved += [w for w in warnings if w.startswith(("user_repo ", "user context directory", "machine setting"))
-                   and not w.startswith("user_repo missing in machine setting")]
-if unresolved:
-    print("unknown"); print(unresolved[0].splitlines()[0][:200]); sys.exit(0)
-print("none"); print("")
-' 2>/dev/null <<< "$json"); then
-    echo "git-status-check: user scope resolver output unparsable; personal facts unknown" >&2
-    USER_SCOPE_STATE="unknown"
-    return 0
-  fi
-  { IFS= read -r USER_SCOPE_STATE; IFS= read -r USER_REPO; } <<< "$parsed" || true
-  case "$USER_SCOPE_STATE" in
-    configured) ;;
-    unknown)
-      echo "git-status-check: user scope not resolved (${USER_REPO:-no reason given}); personal facts unknown" >&2
-      USER_REPO="" ;;
-    *) USER_SCOPE_STATE="none"; USER_REPO="" ;;
-  esac
-}
-
 if [ "$BOOT" = "1" ]; then
-  resolve_user_scope
-  # The framework is always a target; the user repo when its root is distinct.
+  # The framework is always a target.
   if [ "$CWD" = "$FRAMEWORK_DIR" ] || [[ "$CWD" == "$FRAMEWORK_DIR"/* ]]; then
     add_framework_target
     add_target "$CWD"
   else
     add_target "$CWD"
     add_framework_target
-  fi
-  if [ -n "$USER_REPO" ]; then
-    if git_root "$USER_REPO" >/dev/null; then
-      add_target "$USER_REPO"
-    else
-      echo "git-status-check: user repo is not a Git repository ($USER_REPO); its freshness and personal facts unknown" >&2
-      USER_SCOPE_STATE="unknown"
-    fi
   fi
 elif [ "$CWD" = "$FRAMEWORK_DIR" ] || [[ "$CWD" == "$FRAMEWORK_DIR"/* ]]; then
   add_framework_target
@@ -238,12 +171,10 @@ fi
 FRAMEWORK_ROOT=$(framework_git_root) || FRAMEWORK_ROOT=""
 
 # Repository-local config that runs commands is neutralized on every target
-# other than the framework checkout and the configured user repo (in practice
+# other than the framework checkout (in practice
 # the CWD project, whose .git/config the session did not choose): fsmonitor
 # for status and fetch; for fetch also the ssh command and upload-pack program come from the
 # global/system value or the default, and the ext:: transport is refused.
-USER_ROOT=""
-[ -n "$USER_REPO" ] && USER_ROOT=$(git_root "$USER_REPO" 2>/dev/null || true)
 global_config() {  # <key> <default>: the global value, else the system value, else the default
   local value
   value=$(git config --global --includes --get "$1" 2>/dev/null) \
@@ -259,14 +190,12 @@ FETCH_UPLOAD_PACK="--upload-pack=$(global_config remote.origin.uploadpack git-up
 if [ -z "${GIT_SSH_COMMAND:-}" ]; then  # GIT_SSH_COMMAND outranks any config
   FETCH_HARDENING+=(-c "core.sshCommand=$(global_config core.sshCommand "${GIT_SSH:-ssh}")")
 fi
-untrusted_target() {
-  [ "$1" != "$FRAMEWORK_ROOT" ] && { [ -z "$USER_ROOT" ] || [ "$1" != "$USER_ROOT" ]; }
-}
+untrusted_target() { [ "$1" != "$FRAMEWORK_ROOT" ]; }
 
 # The boot probe reports a repository's own work (ahead, uncommitted, entry
-# paths) only for the active project, CWD's Git root. Every other target (the
-# framework from a consumer, the user repo) is checked only for incoming
-# updates (behind), which decide whether the instructions or the profile it
+# paths) only for the active project, CWD's Git root. The other target (the
+# framework from a consumer) is checked only for incoming
+# updates (behind), which decide whether the instructions it
 # loads are stale; another repository's unpublished work is not this session's.
 OWN_ROOT=$(git_root "$CWD" 2>/dev/null || true)
 own_target() {
@@ -452,11 +381,6 @@ boot_facts() {
   fi
 
   fact_file "pending-project" "$CWD/context/maintenance-pending.md"
-  case "$USER_SCOPE_STATE" in
-    configured) fact_file "pending-personal" "$USER_REPO/context/user/maintenance-pending.md" ;;
-    unknown) fact "pending-personal" "unknown" ;;  # the resolver diagnostic is already on stderr
-    *) fact "pending-personal" "no-user-scope" ;;
-  esac
 
   fact_file "plan" "$CWD/docs/plan.yaml"
   count=0
@@ -492,25 +416,10 @@ boot_facts() {
   fi
 }
 
-# Quotes one argument as Python's shlex.quote does: bare when it consists only
-# of [A-Za-z0-9_@%+=:,./-], else in single quotes with each ' written as '"'"'.
-# The letters are spelled out: a bracket range follows the locale's collation.
-shell_quote() {  # <argument>
-  local sq="'" escaped="'\"'\"'"
-  case "$1" in
-    '') printf "''" ;;
-    *[!abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_@%+=:,./-]*)
-      printf "'%s'" "${1//$sq/$escaped}" ;;
-    *) printf '%s' "$1" ;;
-  esac
-}
-
 # The derived lines (--boot), after the fact lines: computed only from the
-# FACT_* values, the per-target record and the user scope state; the only
-# reads of their own are the existence of the configured user repo's
-# context/user/profile.md and soul.md.
+# FACT_* values and the per-target record; no reads of their own.
 boot_derived() {
-  local mode remote="" pull="" reads="" greet="" index path arg command=""
+  local mode remote="" pull="" reads="" greet="" index path
   local -a units=()
 
   if [ "$FACT_intent" = "none" ]; then
@@ -564,19 +473,7 @@ boot_derived() {
     "pending "*) reads="${reads:+$reads, }$CWD/docs/session-buffer.md" ;;
   esac
   [ "$FACT_backlog" = "present" ] && reads="${reads:+$reads, }$CWD/docs/backlog.md"
-  [ "$USER_SCOPE_STATE" = "configured" ] \
-    && reads="${reads:+$reads, }$FRAMEWORK_DIR/skills/knowledge_processor/continuous-maintenance.md"
   echo "read-list: ${reads:-none}"
-
-  case "$USER_SCOPE_STATE" in
-    configured)
-      for arg in python3 "$FRAMEWORK_DIR/scripts/continuity.py" snapshot --scope personal --project-root "$CWD"; do
-        command="${command:+$command }$(shell_quote "$arg")"
-      done
-      echo "profile-read: printf '%s' '{\"schema_version\":1,\"paths\":[\"profile.md\"]}' | $command" ;;
-    none) echo "profile-read: no-user-scope" ;;
-    *) echo "profile-read: unknown" ;;
-  esac
 
   case "$remote" in
     "unchecked "*|"not checked (no network)") greet="remote unchecked" ;;
@@ -585,11 +482,6 @@ boot_derived() {
     greet="${greet:+$greet; }uncommitted $OWN_ROOT ($OWN_UNCOMMITTED)"
   fi
   [ "$FACT_pending_project" = "present" ] && greet="${greet:+$greet; }pending recovery: project"
-  [ "$FACT_pending_personal" = "present" ] && greet="${greet:+$greet; }pending recovery: personal"
-  if [ "$USER_SCOPE_STATE" = "configured" ]; then
-    [ -f "$USER_REPO/context/user/profile.md" ] || greet="${greet:+$greet; }user profile missing"
-    [ -f "$USER_REPO/context/user/soul.md" ] || greet="${greet:+$greet; }user soul missing"
-  fi
   echo "greet: ${greet:-none}"
 }
 

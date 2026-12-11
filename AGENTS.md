@@ -5,8 +5,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 Reread it after compaction.
 
 ## Boot
-Load and follow: the resolved soul (`framework/user-scope.md`; default
-`agents/buddy/soul.md`), `framework/invariants.md`, `agents/buddy/operational.md`,
+Load and follow: the soul (`agents/buddy/soul.md`; a user soul the session start supplies extends it), `framework/invariants.md`, `agents/buddy/operational.md`,
 `agents/buddy/boot.md`.
 After compaction, reread before continuing every file in the boot entry's
 post-compaction reread list.

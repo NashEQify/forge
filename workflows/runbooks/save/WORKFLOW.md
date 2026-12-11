@@ -12,16 +12,15 @@ it can leave the handoff. A save is not a log of what happened.
 
 One entry for mid-session and end-of-session persistence, independent of development.
 Apply `skills/knowledge_processor/SKILL.md` and `framework/continuity.md`. Use the
-verified active workspace and its existing handoff naming; no fixed personal CWD,
+verified active workspace and its existing handoff naming; no fixed CWD,
 software task graph or engine is a prerequisite. Availability and file presence do
 not select development. No new daily user command is required.
 
 ## 1. Orient and reconcile
 
 Read project permissions, navigation and current handoff under the protected
-snapshot boundary. Check scoped pending recovery before dependent work. Personal
-scope is separately authorized/resolved; private deltas never enter project recovery
-or a project handoff. Follow actual workspace ownership when CWD is an external
+snapshot boundary. Check scoped pending recovery before dependent work. Facts about the
+person never enter project recovery or a project handoff. Follow actual workspace ownership when CWD is an external
 artifact directory. Inspect Git status only where Git exists.
 
 Reconcile useful session/checkpoint deltas at their existing owners through KP.
@@ -106,8 +105,7 @@ Review diff/staged content for secrets, temporary output and unintended changes;
 an available secret scanner. Stage concrete authorized paths/hunks, never a blanket
 `git add .` or foreign staged changes. Follow the repository's commit policy. The
 commit message of the repository that holds a knowledge change carries its provenance
-and any restructuring mapping (KP §4, §6); provenance of a user-scope change never
-enters another repository's commit (`framework/user-scope.md` §4).
+and any restructuring mapping (KP §4, §6).
 An explicit user `save` is a commit-and-push request for the active project's tracked
 upstream unless its rules restrict it. This runbook never widens permissions. User
 repo changes are persisted separately under that repo's own rules. No force-push,
@@ -146,6 +144,6 @@ actions and observe their actual current outcome. The manual action checkpoints
 require nonblank evidence supplied with the current `--complete --evidence`
 invocation, including force. Missing/failed/timed-out/unknown outcomes stay open
 with the concrete blocker; no-new-commit save still requires current persistence
-observations for applicable project/user roots and required remotes. Completion
+observations for the project root and required remotes. Completion
 is agent-confirmed, never engine proof of free-text truth or remote correctness.
 See `framework/workflow-engine-cookbook.md` for the retained completion contract.

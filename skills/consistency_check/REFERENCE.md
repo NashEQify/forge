@@ -307,9 +307,9 @@ Decision: **B + check 6 instead of E**. Rationale:
 This decision is captured so follow-up discussions don't
 re-raise "why don't we have a generator?" without context.
 
-### 8.–13. Navigation, taxonomy, wrapper, doc-currency and user-scope checks
+### 8.–12. Navigation, taxonomy, wrapper and doc-currency checks
 
-When running check 8, 9, 10, 12 or 13 or resolving its finding: read that check in
+When running check 8, 9, 10 or 12 or resolving its finding: read that check in
 `skills/consistency_check/REFERENCE-drift.md`.
 
 ## Frozen-zone integrity check

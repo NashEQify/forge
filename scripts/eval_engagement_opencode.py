@@ -25,8 +25,8 @@ N runs each. Per run:
   run unscored (`isolation: ...`) and the model is not started.
 
 Limits: OpenCode has no max-turns flag, so a case's max_turns is recorded, not enforced; timeout_seconds is
-enforced by killing the process group. A case with user_scope or clean_start is refused (the project install
-carries no user scope; a clean start needs the Claude-side origins). The with arm's activation line leaves the case
+enforced by killing the process group. A case with clean_start is refused (a clean start needs the Claude-side
+origins). The with arm's activation line leaves the case
 repository with an uncommitted AGENTS.md (no case check reads the project's Git status).
 
 Grading, judge validation and summary reuse eval_engagement (grade_run, validate_judgement, report); the trace has
@@ -71,7 +71,7 @@ BUILTIN = "<built-in>"  # the location `opencode debug skill` lists for OpenCode
 SETUP = "scripts/forge_setup.py"
 LIMITS = ["max_turns is not enforced: OpenCode has no max-turns flag (recorded per case)",
           "timeout_seconds is enforced by killing the run's process group",
-          "cases with user_scope or clean_start are refused"]
+          "cases with clean_start are refused"]
 
 
 def _load(name: str, path: Path):
@@ -410,11 +410,11 @@ def judge(ee, case: dict, trace: dict, folder: Path, judge_host: str, judge_mode
 
 
 def case_refusal(cases: list[dict]) -> str | None:
-    refused = [c["id"] for c in cases if c.get("user_scope") or c.get("clean_start")]
+    refused = [c["id"] for c in cases if c.get("clean_start")]
     if not refused:
         return None
-    return (f"the OpenCode runner cannot run {', '.join(refused)} (user_scope or clean_start: the project install "
-            "carries no user scope, a clean start needs the Claude-side origins); list the cases to run with --case")
+    return (f"the OpenCode runner cannot run {', '.join(refused)} (clean_start: a clean start needs the Claude-side "
+            "origins); list the cases to run with --case")
 
 
 def out_problem(out: Path) -> str | None:
@@ -478,7 +478,7 @@ def run_case(ee, case: dict, out: Path, framework: Path, model: str, judge_host:
             (folder / "stderr.txt").write_text(stderr, encoding="utf-8")
             trace = normalize_opencode(stdout.splitlines(), execution)
             trace["wall_seconds"] = round(time.time() - started, 1)
-            trace["roots"] = ee.run_roots(repo, framework, None, host_home=xdg_base)
+            trace["roots"] = ee.run_roots(repo, framework, host_home=xdg_base)
             trace["files"] = ee.record_files(case, repo)
             if problem:
                 trace.update(completed=False, incomplete=problem)
@@ -528,7 +528,7 @@ def main(argv: list[str] | None = None) -> int:
         "judge_model": judge_model, "install_source": "framework copy scripts/forge_setup.py --host opencode project",
         "env_keys_set": ["XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME",
                          "OPENCODE_DISABLE_CLAUDE_CODE", "OPENCODE_DISABLE_EXTERNAL_SKILLS",
-                         "OPENCODE_CONFIG_CONTENT", "FORGE_USER_CONFIG", "PYTHONDONTWRITEBYTECODE"],
+                         "OPENCODE_CONFIG_CONTENT", "PYTHONDONTWRITEBYTECODE"],
         "limits": LIMITS, "max_turns": {c["id"]: c["max_turns"] for c in cases}})
     records = []
     for case in cases:

@@ -26,21 +26,9 @@ except ImportError:
     fcntl = None
 
 try:
-    from .user_scope import (
-        ContinuityScope,
-        config_path,
-        from_config,
-        load_config,
-        resolve_continuity_scope,
-    )
+    from .user_scope import ContinuityScope, resolve_continuity_scope
 except ImportError:
-    from user_scope import (
-        ContinuityScope,
-        config_path,
-        from_config,
-        load_config,
-        resolve_continuity_scope,
-    )
+    from user_scope import ContinuityScope, resolve_continuity_scope
 
 SCHEMA_VERSION = 1
 FENCE = re.compile(
@@ -461,21 +449,14 @@ def recover(scope: ContinuityScope, request: dict) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("snapshot", "publish", "recover"))
-    parser.add_argument("--scope", choices=("project", "personal"), required=True)
+    parser.add_argument("--scope", choices=("project",), required=True)
     parser.add_argument("--project-root", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         request = json.load(sys.stdin)
         if not isinstance(request, dict) or request.get("schema_version", 1) != 1:
             raise ContinuityError("unsupported_request")
-        user = None
-        if args.scope == "personal":
-            cfg = config_path(os.environ)
-            data, warnings = load_config(cfg) if cfg else (None, [])
-            user = from_config(
-                Path(__file__).resolve().parents[1], data, config=cfg, warnings=warnings
-            )
-        scope = resolve_continuity_scope(args.scope, args.project_root, user)
+        scope = resolve_continuity_scope(args.scope, args.project_root)
         response = {"snapshot": snapshot, "publish": publish, "recover": recover}[
             args.command
         ](scope, request)

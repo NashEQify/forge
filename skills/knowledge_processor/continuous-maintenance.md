@@ -1,7 +1,7 @@
 # Knowledge Processor — Continuous maintenance
 
 Step-loaded unit of `skills/knowledge_processor/SKILL.md`. Read it at boot (LOAD, or step 3 of
-`agents/buddy/boot-on-demand.md`) when a user scope is configured or the project's rules require ongoing knowledge
+`agents/buddy/boot-on-demand.md`) when the project's rules require ongoing knowledge
 maintenance, and again after compaction; its rules apply from the first turn. Before the first write this
 maintenance causes, and again after compaction, read `retrieve.md` for the baseline and follow `write.md`.
 
@@ -41,8 +41,7 @@ state.
 
 ## Continuous maintenance
 
-Configuring user scope authorizes its maintenance; project rules authorize project
-maintenance. Honor explicit limits including “do not save”. Reconcile useful new
+The project's rules authorize its maintenance. Honor explicit limits including “do not save”. Reconcile useful new
 facts, decisions, corrections and changed state admitted by §Admission in the same
 response cycle, before final output. Apply that admission check before preparing a
 topic update or continuation checkpoint; it also governs handoff, history and FACTS.
@@ -75,14 +74,12 @@ interpretations, retained erroneous claims, events) are not copies; leave them.
 
 FACTS line while continuous maintenance applies, the reply's last line:
 `FACTS: keine | {Fakt} → {Ziel} [geschrieben|blockiert:{Grund}]`.
-Its reader is the user, who checks in it what this maintenance put into the knowledge kept for the user or the
-project. `{Ziel}` is a file under the user scope's `context/user/`, or, when the project's rules require ongoing
-knowledge maintenance, a file under the project's `context/`; `maintenance-pending.md`, the session handoff,
+Its reader is the user, who checks in it what this maintenance put into the knowledge kept for the project.
+`{Ziel}` is a file under the project's `context/`; `maintenance-pending.md`, the session handoff,
 `overview.md` and `history/` are never one. An entry names a write admitted by §Admission to such a file, or one
 whose write was blocked. A task file, spec, ADR or build record, return, brief and message to a session are work
 records, never a `{Ziel}` either: a turn whose writes went only to work records or the excluded files, or that hands
 an item to the owner of a task or a session, ends with `FACTS: keine`; when such a write records a decision or
 approval of the user, the reply's text names it and where it stands. A
 blocked write is **not persisted**; state target and reason in the conversation, retry only with available source
-and authorized writable owner. A blocked private payload never enters another repo's handoff; a blocked project
-entry may stay in that project's handoff. Conversation-only retention cannot promise recovery after context loss.
+and authorized writable owner. A blocked project entry may stay in that project's handoff. Conversation-only retention cannot promise recovery after context loss.

@@ -8,7 +8,7 @@ authoritative; this page is a reading route, not a replacement protocol.
 
 1. Establish the active consumer CWD and framework root. Resolve project paths
    against the consumer and framework paths against the framework checkout.
-2. Follow the host's primary-session entry and the resolved soul, then the
+2. Follow the host's primary-session entry and Buddy's soul, then the
    [start sequence](../agents/buddy/boot.md) and the
    [framework invariants](../framework/invariants.md), the rules that hold in every
    project, before the first answer and whatever the request's size; a quick
@@ -19,12 +19,12 @@ authoritative; this page is a reading route, not a replacement protocol.
    Then read the project's intent and rules and resolve
    [workflow selection](../framework/workflow-selection.md).
 4. Use the selected mode's scoped recovery and retrieval procedure before relying
-   on profile, handoff or topic facts. Follow navigation to the current topic.
+   on handoff or topic facts. Follow navigation to the current topic.
 
 The start takes the [on-demand start](../agents/buddy/boot-on-demand.md) when
 intent does not select software development; otherwise the
 [software start](../agents/buddy/boot-software.md) follows. Do not inspect plans or start engines merely because their files are
-present. When a user scope or host limit blocks a start step, skip only that step;
+present. When a restricted scope or host limit blocks a start step, skip only that step;
 the orientation line notes it in a word, such as `remote unchecked`. Only an
 instruction file that could not be read opens the first answer with a notice.
 
@@ -46,10 +46,10 @@ rules; Forge Councils, boards and workflows require explicit selection there.
 
 ## Knowledge handling
 
-Use semantic reconciliation to find the responsible owner before writing. Personal
-facts go only to the configured user scope; project facts stay with the project.
-If a personal write is blocked, report it as deferred rather than copying it into
-a shared project handoff.
+Use semantic reconciliation to find the responsible owner before writing. Project
+facts stay with the project. A fact about the person is not project context: follow
+a personal layer the session start supplied, or report it as unroutable rather than
+writing it into the project.
 
 [Continuity](../framework/continuity.md) provides snapshot, publish and recover.
 Capture required baselines coherently, reason outside locks, and publish conditionally.
@@ -71,7 +71,7 @@ their own consumer-specific boundaries.
 
 Explicit `save` carries the save contract's active-project upstream commit/push
 authorization unless local rules restrict it. Continuous knowledge maintenance
-alone does not. A separate user repository follows its own Git rules.
+alone does not.
 
 When delegating, state the scope, goal, role and success criteria in the required
 artifact. Use the selected method's isolation and transport rules. Independent

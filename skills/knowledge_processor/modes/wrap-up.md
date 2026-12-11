@@ -2,7 +2,7 @@
 
 Apply `../SKILL.md` and the common save entry in
 `workflows/runbooks/save/WORKFLOW.md`. Reconcile the session's actual deltas using
-process/user-signal (`../write.md` §4–§5), then merge the existing handoff under
+process (`../write.md` §4–§5), then merge the existing handoff under
 protected publication. A restructuring that the session's writes showed to be due
 (`../history-imports.md` §6) may run here.
 Checkpoint deltas are input, not proof that owners and pending work are reconciled.

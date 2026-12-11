@@ -147,16 +147,13 @@ class Continuity:
 def continuity(tmp_path):
     project = tmp_path / 'project with spaces'
     (project / 'context/user').mkdir(parents=True)
-    (project / 'context/user/profile.md').write_text('Synthetic user profile.\n')
     foreign = tmp_path / 'external artifacts'
     foreign.mkdir()
     home = tmp_path / 'isolated home'
     home.mkdir()
-    config = home / 'user.json'
-    config.write_text(json.dumps({'version': 1, 'user_repo': str(project), 'profile': 'daily'}))
     env = {k: v for k, v in os.environ.items() if k not in
-           {'HOME', 'XDG_CONFIG_HOME', 'CODEX_HOME', 'AGENTS_HOME', 'FORGE_USER_CONFIG'}}
-    env.update(HOME=str(home), FORGE_USER_CONFIG=str(config), PYTHONDONTWRITEBYTECODE='1')
+           {'HOME', 'XDG_CONFIG_HOME', 'CODEX_HOME', 'AGENTS_HOME'}}
+    env.update(HOME=str(home), PYTHONDONTWRITEBYTECODE='1')
     cli = Continuity(project, env, foreign)
     yield cli
     for child in cli.children:

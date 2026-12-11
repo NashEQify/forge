@@ -5,23 +5,33 @@ import os
 import subprocess
 import sys
 
+import pytest
+
 from conftest import ROOT
 
 
-def test_personal_content_relative_scope_is_distinct(continuity):
+def _tree(root):
+    return {
+        path.relative_to(root).as_posix(): (path.is_file() and path.read_bytes())
+        for path in sorted(root.rglob("*"))
+    }
+
+
+@pytest.mark.parametrize("command", ["snapshot", "publish"])
+def test_personal_scope_is_refused(continuity, command):
     cli = continuity
-    snapshot = cli.snapshot(["preferences.md"], scope="personal")
-    assert snapshot["scope"]["content_root"] == str(cli.project / "context/user")
-    cli.publish(snapshot, {"preferences.md": "Personal preference."}, scope="personal")
-    assert (
-        cli.project / "context/user/preferences.md"
-    ).read_text() == "Personal preference."
-    assert not (cli.project / "preferences.md").exists()
-    rejected = cli.call(
-        "snapshot", {"paths": ["../session-handover.md"]}, scope="personal", expected=2
+    (cli.project / "context/topic.md").write_text("project fact")
+    before = _tree(cli.project)
+    request = (
+        {"paths": ["preferences.md"]}
+        if command == "snapshot"
+        else {"snapshot_token": "x", "operation_id": "o", "affected_paths": ["preferences.md"],
+              "replacements": {"preferences.md": "Personal preference."}}
     )
-    assert rejected["status"] == "not_persisted"
-    assert (cli.project / "context/.continuity-project.lock").exists() is False
+    code, _, err = cli.start(command, request, scope="personal").result()
+    assert code == 2, err
+    assert "invalid choice: 'personal'" in err
+    assert _tree(cli.project) == before
 
 
 def test_noop_preserves_content_metadata_and_absence(continuity):

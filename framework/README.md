@@ -10,7 +10,6 @@ file index, use [navigation.md](navigation.md).
 | Question | Canonical contract |
 |---|---|
 | What belongs to each capability? | [Capabilities](capabilities.md) |
-| Where does personal or project context belong? | [User scope](user-scope.md) |
 | How are coherent reads, publication and recovery protected? | [Continuity](continuity.md) |
 | Who decides whether software workflows apply? | [Process map](process-map.md) |
 | How is selected development state resumed? | [Development continuation](development-continuation.md) |

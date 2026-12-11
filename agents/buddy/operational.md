@@ -181,8 +181,7 @@ Mode = working directory. CWD lookup, no heuristic.
 
 `knowledge_processor` on the active context path.
 Trigger: task status change, save (wrap-up).
-User context: `<user_repo>/context/user/` (`framework/user-scope.md`),
-maintained during the work per `skills/knowledge_processor/continuous-maintenance.md`; no user scope configured → nothing is written there.
+Facts about the person are not project context: Forge keeps none (`agents/buddy/boot-routing.md` §Write paths).
 
 ---
 

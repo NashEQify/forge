@@ -16,7 +16,7 @@ change the environment of every desktop host. Follow [installation prerequisites
 
 `forge_setup.py` reads and checks every target before its first write. It stops with
 exit 2 and names the file and the reason when a target is edited, foreign or unreadable
-(for example an edited `forge-boot` skill, or a `user.yaml` it cannot parse); nothing is
+(for example an edited `forge-boot` skill, or a settings file that is not valid JSON); nothing is
 written then. Preserve that file, decide whether its content is yours, and run the setup
 again once it is reconciled. `status` lists what the setup finds without writing.
 
@@ -24,11 +24,10 @@ again once it is reconciled. `status` lists what the setup finds without writing
 
 Check `claude plugin list` (or `codex plugin list`, with input from `/dev/null`) for
 `forge@forge`. Buddy starts only where the project's `AGENTS.md` carries the activation
-line, or the user switch is on (Claude Code: `buddy: every-session` in
-`~/.config/forge/user.yaml`; Codex: the line in `~/.codex/AGENTS.md`); without either
-the plugin only lists its skills. If `env.FRAMEWORK_DIR` is set in
+line; without it the plugin only lists its skills. A project where the plugin is switched
+off lists none of them ([two switches](05-installation.md#two-switches)). If `env.FRAMEWORK_DIR` is set in
 `~/.claude/settings.json`, the boot's status probe reads that checkout instead of the
-plugin root. A prompt on every boot read means the two `Read` allow rules are missing
+plugin root. A prompt on every boot read means the `Read` allow rule is missing
 ([installation](05-installation.md#switch-buddy-on)).
 
 ### OpenCode did not start Buddy
@@ -42,7 +41,7 @@ plugin folder needs the setup run again after a plugin update
 
 ### Buddy did not load the intended instructions
 
-Check the actual host entry: the plugin's activation line or user switch,
+Check the actual host entry: the project's activation line,
 OpenCode's boot skill, or Cursor project rules. Verify the framework root and
 consumer CWD in a fresh session. Access to a directory does
 not prove that its instructions loaded. Buddy runs the whole start before its first
@@ -81,11 +80,12 @@ skills from the installation.
 
 ## Knowledge and save problems
 
-### A personal fact would be written into the project
+### A fact about the person would be written into the project
 
-Stop that write. Personal facts belong only to the configured user scope. If access
-is unavailable, report the fact as deferred; do not park it in a shared project
-handoff. Check [user-scope resolution](../framework/user-scope.md#3-resolution).
+Stop that write. A fact about the person is not project context, and Forge keeps
+none. Where the session start supplied a personal layer that names a place for it,
+it goes there; otherwise report it as unroutable and do not park it in a shared
+project handoff.
 
 ### A pending continuity operation remains
 

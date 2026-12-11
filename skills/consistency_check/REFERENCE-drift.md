@@ -1,8 +1,8 @@
 # consistency-check — REFERENCE: checks 8 to 13
 
 Lookup unit of `skills/consistency_check/REFERENCE.md`. Read the check you run or whose finding you resolve:
-navigation-layer drift (8), folder-taxonomy drift (9), wrapper and router drift (10), doc-currency (12), user-scope
-drift (13). Check numbers are skill-wide.
+navigation-layer drift (8), folder-taxonomy drift (9), wrapper and router drift (10), doc-currency (12). Check
+numbers are skill-wide.
 
 ### 8. Navigation-layer drift
 
@@ -354,43 +354,3 @@ No `docs/plan.yaml` → skip (d).
 many dates in prose; only a date that IS a currency claim (a banner)
 counts. That scoping is itself a judgment — which is why check 12 is an
 agent-read discipline, not a date-lint.
-
-### 13. User-scope drift
-
-Discipline-applied, WARN-level, read-only. Catches the drift the knowledge
-processor's write rules are meant to prevent (`skills/knowledge_processor/write.md`
-§3, §4 and `history-imports.md` §6), after the fact: copies of a claim and leftover facet metadata in the
-person's user scope. Resolve `<user_repo>` through `framework/user-scope.md`; read
-`context/user/`, and for sub-check (b) the activity areas of the user repo that use a
-person-wide fact, read-only.
-
-**Sub-check (a) — legacy facet tags, badges, counters.** Exact search:
-
-```bash
-grep -n -E '\[(ROLE|COMPETENCE|KNOWLEDGE_AREA|LEARNING_EDGE|CONTEXT_ENV|HARDWARE|SOFTWARE|RELATIONSHIP|TRAIT|STANCE|BELIEF|INTEREST|PREFERENCE|DRIVE|VALUE|GOAL|FEAR|CONCERN|ASPIRATION|PREOCCUPATION|REFLECTION)\]|\[(stable|new|changed|emerging|growing)([ ,][^]]*)?\]([^(]|$)|obs:[0-9>]|confidence:|[→←] ?(VALUE|GOAL|BELIEF|Objective):|^#+ *(VALUE|DRIVE|BELIEF|GOAL|FEAR|CONCERN|INTEREST|ASPIRATION|STANCE|TRAIT|COMPETENCE|ROLE|RELATIONSHIP|CONTEXT_ENV|PREOCCUPATION):|--[A-Z_]+-->|^#+ *(Promotion-History|Aufgeloest|Aufgelöst)' "$USER_REPO"/context/user/*.md
-```
-
-Any hit → WARN with file and count. A tag, graph node or edge, or a section of a
-retired promotion mechanism is legacy metadata, not knowledge; its meaning moves into
-plain words when the claim is next written (`skills/knowledge_processor/write.md` §3
-translation table).
-
-**Sub-check (b) — one claim, two statements.** Read `soul.md`, `profile.md` and the
-topic files. Is any claim — a rule, default, value, preference or fact — stated in more
-than one place? Flag a restatement in another file, a dated "origin"/provenance section
-beside the current statement, a summary that says something its owner no longer says,
-or a user-scope statement of a person-wide fact (employment, location) that is older
-than same-subject evidence of equal or better support in an activity area of the user
-repo → WARN naming both places and the current statement. A link, a one-line pointer
-to the owner or a short source note at the claim is not a copy. Dated entries whose
-date and source are the content (events, observations, source indexes) and dated
-records marked as not current (earlier interpretations, retained erroneous claims) are
-not copies. Judgment, not regex: a copy is usually a paraphrase.
-
-**Sub-check (c) — unrouted topic file.** A `*.md` in `context/user/` other than
-`navigation.md` and the recovery file `maintenance-pending.md` that no row of
-`navigation.md` routes to → WARN.
-
-**Why report-only:** the check runs where the person's maintenance authority may not
-apply (another repository's session, a review). Fixes follow the knowledge processor
-when that authority is present.

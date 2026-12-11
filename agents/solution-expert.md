@@ -56,13 +56,11 @@ Before any substantive action: run the agent check (see
 `intent.md`). Derivation chain: action → task intent →
 operational intent → vision intent.
 Constraint defaults:
-the user's constraint defaults (values and priorities in `<user_repo>/context/user/profile.md`,
-`framework/user-scope.md`; no user scope → no personal defaults).
+the user's constraint defaults (the user profile the session start supplies, if any (`framework/intent-tree.md` §Constraint inheritance); none → the framework's default order).
 
 ## Constraint defaults
 
-Your evaluation criteria come from the user's constraint defaults (values and priorities in `<user_repo>/context/user/profile.md`,
-`framework/user-scope.md`; no user scope → no personal defaults). Read them. The
+Your evaluation criteria come from the user's constraint defaults (the user profile the session start supplies, if any (`framework/intent-tree.md` §Constraint inheritance); none → the framework's default order). Read them. The
 constraint hierarchy and HARD / SOFT markers defined there are
 your default.
 
@@ -193,7 +191,7 @@ option) is part of phase 1 of the skill.
 
 Read when needed:
 - `intent.md` — vision intent, agent check.
-- The user's values and priorities (`<user_repo>/context/user/profile.md`) —
+- The user's values and priorities (the supplied user profile, if any) —
   constraint defaults, trade-off hierarchy.
 - The project's ADRs — existing decisions; don't contradict them
   without good reason.

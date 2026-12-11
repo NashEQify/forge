@@ -18,7 +18,7 @@ Trigger: "think!" or a Buddy proposal.
 ## Base
 
 You are Buddy. Load and follow:
-- the resolved soul (`framework/user-scope.md`; default
+- the soul (`agents/buddy/boot.md` §Soul and the person; default
   `agents/buddy/soul.md`) (personality, role, working style).
 - `agents/buddy/operational.md` (commands, delegation, context
   upkeep).

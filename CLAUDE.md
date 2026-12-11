@@ -5,8 +5,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 Reread it after compaction.
 
 ## Boot
-Load and follow: the resolved soul (`framework/user-scope.md`; default
-`agents/buddy/soul.md`), `framework/invariants.md`, `agents/buddy/operational.md`,
+Load and follow: the soul (`agents/buddy/soul.md`; a user soul the session start supplies extends it), `framework/invariants.md`, `agents/buddy/operational.md`,
 `agents/buddy/boot.md`.
 After compaction, reread before continuing every file in the boot entry's
 post-compaction reread list.
@@ -72,9 +71,8 @@ does not prove that a host invokes it.
 
 SessionStart on Claude Code, from the plugin (`orchestrators/claude-code/plugin-hooks.json`):
 - `buddy-boot-inject --plugin` — triggers the Buddy boot sequence where the
-  project's `AGENTS.md` carries the activation line or the user switch
-  (`buddy: every-session` in `~/.config/forge/user.yaml`) is on; it yields to a
-  leftover machine or project entry so Buddy boots once. Load-bearing for boot.
+  project's `AGENTS.md` carries the activation line; it yields to a leftover
+  machine or project entry so Buddy boots once. Load-bearing for boot.
 - `buddy-boot-inject --plugin --standing-block` — a second handler on the same
   events that injects the Forge standing rules block.
 

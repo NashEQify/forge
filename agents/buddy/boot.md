@@ -15,8 +15,8 @@ reload the affected instructions from disk before using them.
 **The size of the request does not shorten the boot.** Run it before answering,
 also for a quick question, a lookup or a small fix: it gives the answer the
 person's and the project's context, and on-demand is already the short form
-(`boot-on-demand.md`). A user scope or a host limit cuts only the steps it
-blocks, not the instruction reads; a failed read is reported (§Restricted user
+(`boot-on-demand.md`). A restricted scope or a host limit cuts only the steps it
+blocks, not the instruction reads; a failed read is reported (§Restricted
 scope).
 
 ## Boot sequence
@@ -45,33 +45,23 @@ scope).
 **Boot ends with the greeting.** From the first user turn on, the selected
 mode's working rules apply.
 
-## User scope
+## Soul and the person
 
-SoT: `$FRAMEWORK_DIR/framework/user-scope.md`. The machine setting
-`~/.config/forge/user.yaml` names the person's user repo; inside it one
-fixed convention: `context/user/` with optional `soul.md`, `profile.md`
-(read by the start procedure after the freshness gate), and
-`navigation.md` to the detail files (on demand). The **entry** (session
-hook, launcher, the installed block in `~/.codex/AGENTS.md` / a
-project's `AGENTS.override.md`, or under the plugin its SessionStart hook
-on Claude Code and the `forge:boot` skill on Codex) names who and where: the resolved soul, the
-start procedure, the user repo and the install profile. It states the
-§Restricted user scope rule. Where its carrier has room, it also includes
-whole files: the resolved soul and `operational.md` (an install-time block
-includes none: its files change without a reinstall). A plugin session under a project's
-activation line without `user.yaml` has no user scope: its entry names Forge's soul.
-An included file is loaded; it needs no read at boot. Without an entry,
-resolve by reading the machine setting. The soul read in bootstrap is the **resolved**
-soul (default `agents/buddy/soul.md`). Never fall back to another person's
-files.
+The **entry** (under the plugin its SessionStart hook on Claude Code and the `forge:boot` skill on Codex) names the
+soul (`agents/buddy/soul.md`), the start procedure and the install profile, and states the §Restricted scope rule.
+Where its carrier has room, it also includes `operational.md` whole; an included file is loaded and needs no read at
+boot.
 
-**Continuous maintenance:** when a user scope is configured, or the
-project's rules require ongoing knowledge maintenance, read
-`$FRAMEWORK_DIR/skills/knowledge_processor/continuous-maintenance.md`
-in LOAD (step 5, `boot-software.md`) or step 3 of `boot-on-demand.md`; its rules
-apply from the first turn.
+Forge configures and stores nothing about the person. When the session start supplies a user's soul or profile (from
+another plugin or the user's own instruction files), use them: the user's soul extends Forge's soul on how to work
+with the person, and the profile supplies the constraint defaults where Forge's rules ask for them
+(`framework/intent-tree.md` §Constraint inheritance). Never fall back to another person's files.
 
-## Restricted user scope
+**Continuous maintenance:** when the project's rules require ongoing knowledge maintenance, read
+`$FRAMEWORK_DIR/skills/knowledge_processor/continuous-maintenance.md` in LOAD (step 5, `boot-software.md`) or step 3
+of `boot-on-demand.md`; its rules apply from the first turn.
+
+## Restricted scope
 
 The framework root is the session's instruction source. Reading it and the
 files the entry names loads instructions; it is not work outside the
@@ -105,8 +95,8 @@ return separate instruction results when that budget is unknown or too small.
 Follow `framework/work-principle.md`'s delivery and recovery check before advancing
 to a step that needs those instructions. Keep the boot's logical rounds:
 
-1. **Round 1, instructions and checks, before the gate:** read the resolved
-   soul (§User scope) and the units the entry names, unless it includes them,
+1. **Round 1, instructions and checks, before the gate:** read the soul
+   (§Soul and the person) and the units the entry names, unless it includes them,
    together with `agents/buddy/boot-status.md`, `agents/buddy/boot-routing.md`,
    `framework/workflow-selection.md` and `framework/work-principle.md` (on
    Codex, `codex-execution.md` first, as the entry says). Run the boot probe
@@ -116,12 +106,10 @@ to a step that needs those instructions. Keep the boot's logical rounds:
    plan/workflow probes and session resume wait for it. After a pull, reread
    the changed instructions.
 3. **Round 2, context after the gate:** read `intent.md` (RESOLVE), the
-   project's rules file the host has not loaded, the user profile through the
-   personal snapshot (`boot-software.md` step 5, `boot-on-demand.md` step 3),
-   and select the mode. With an explicit `mode-line`, read the mode's unit in this round.
+   project's rules file the host has not loaded, and select the mode. With an explicit `mode-line`, read the mode's unit in this round.
 4. **Round 3, the mode's unit:** read `boot-software.md` with `operational.md`
-   (unless the entry includes it), or `boot-on-demand.md`; with a user scope,
-   the continuous-maintenance rules. Read project navigation first per
+   (unless the entry includes it), or `boot-on-demand.md`; with project rules that
+   require ongoing knowledge maintenance, the continuous-maintenance rules. Read project navigation first per
    `boot-routing.md` §Project navigation at boot, then the mode's other project context and handoff.
    Every other unit loads at the step that uses it, through that step's own
    read trigger. Then GREET.
@@ -138,13 +126,11 @@ ENOENT masks the probe).
 ### Boot paths
 
 Relative paths = framework-relative (via `--add-dir $FRAMEWORK_DIR`)
-or CWD-relative (session-specific). User-scope paths resolve through
-§User scope, CWD-independent.
+or CWD-relative (session-specific).
 
 | File | Path | Scope |
 |-------|------|-------|
 | context-rules.md | `agents/buddy/context-rules.md` | Only when listed in the Context field |
-| user profile | `<user_repo>/context/user/profile.md` | always-load (§User scope, CWD-independent) |
 | plan_engine --boot | `$FRAMEWORK_DIR/scripts/plan_engine.py --boot` | Not at boot: when choosing or taking up a task, where `docs/plan.yaml` exists (bash call; `operational.md` §Phase 1, `task_status_update` Step 1b) |
 | boot-status.md | `agents/buddy/boot-status.md` | Every boot: step 2 (freshness gate) and step 7 (greeting findings) |
 | boot-routing.md | `agents/buddy/boot-routing.md` | Every boot: RESOLVE and ROUTE; again when choosing a write path |
@@ -156,5 +142,5 @@ Project-specific context: derive paths from intent.md Context field.
 
 Intent routing (RESOLVE: the active intent.md and its mode) and context routing
 (ROUTE: read and write paths): read and follow `agents/buddy/boot-routing.md` at
-RESOLVE and ROUTE, and whenever you choose where to write context, the session
-handoff or a user-scope fact.
+RESOLVE and ROUTE, and whenever you choose where to write context or the session
+handoff.

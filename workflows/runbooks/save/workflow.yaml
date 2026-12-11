@@ -116,9 +116,7 @@ steps:
     \ `save` from the user is a commit-and-push request for the active project's tracked upstream\
     \ unless the project's rules forbid or restrict it; otherwise push only when the project's\
     \ rules or the user authorize push to that remote (process-map \xA7Authorization); a save\
-    \ never widens permissions. User repo: when user-scope files changed and the user repo is\
-    \ not the active project, persist it the same way under its own rules; changes under its\
-    \ context/user/ from other sessions count as its own content there. No force-push, reset,\
+    \ never widens permissions. No force-push, reset,\
     \ automatic stash, rebase or branch switch. Conflict, missing access or SSH passphrase prompt\
     \ \u2192 keep the local save, name the concrete blocker, no unchecked retry loop.\n\n\nObserve current content persistence for every applicable project and configured user repository, including required remote persistence. A no-new-commit save still requires current persistence observations. Missing, failed, timed-out or unknown outcomes remain incomplete: report the concrete blocker. After observing success with existing authorized tools, complete explicitly with --complete commit-push --id <workflow-id> --evidence \"<current observations and retained evidence>\". Evidence must be supplied in this invocation, including force. The engine checks presence only; outcome truth, freshness and completeness remain agent obligations. Completion is agent-confirmed; force remains forced."
   evidence_required: true

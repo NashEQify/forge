@@ -106,7 +106,7 @@ addendum (see STRUCTURE.md), never via mutation.
 Apply `skills/knowledge_processor/SKILL.md` for admission, placement, relevance,
 validity, retrieval, bounded impact and history. Apply `framework/continuity.md`
 for coherent snapshots, protected publication and interrupted reconciliation.
-User location/privacy is owned by `framework/user-scope.md`. A new topic follows
+A new topic follows
 existing vocabulary; no mandatory domain scaffold or repeated permission question.
 Preserve concrete project conditions and all meaningful details during migration.
 
@@ -134,13 +134,10 @@ Consumer-specific work-mode matrices (e.g. a "coding ↔ life"
 split between code work and personal-management workspaces) belong
 in the consumer's own override files, not in the framework.
 
-### User facts — standing consent, visible proof
+### Facts about the person
 
-Portable person facts go to
-`<user_repo>/context/user/` via `knowledge_processor (mode=user-signal)`,
-maintained in the same response cycle with the FACTS line as visible
-proof (`skills/knowledge_processor/continuous-maintenance.md`). Configuring the user
-repo on a machine is the person's standing consent for this.
+Forge keeps no facts about the person; they are not project context. Where the session start supplied a personal
+layer that names a place for them, follow it (`agents/buddy/boot-routing.md` §Write paths).
 
 Never a background mechanism or hook: writes happen in the visible
 conversation, with a per-answer proof the user can check.

@@ -25,26 +25,22 @@ carry the method; the scripts do not enforce it.
 ## How you work with it
 
 You talk to **Buddy**, the one role Forge puts in front of its skills, roles and
-workflows. Tell Buddy what you want to accomplish. It picks up the relevant context
-from earlier sessions, works within your project's rules and records what you need to
-continue later. Three things stand behind it:
+workflows. Tell Buddy what you want to build or change. It picks up the project's
+context from earlier sessions, works within your project's rules and records what you
+need to continue later. Three things stand behind it:
 
-- **Knowledge and continuity** carry goals, decisions and open work across sessions
-  through a fact store, a session handoff and a `save` command. Your data stays in
-  files you own.
-- **Reasoning methods** such as Council, Bedrock and Frame help with decisions and
-  can be called directly for a single question.
 - **Software development** brings the engineering skills, workflows and roles
   together for specification, implementation, testing and review.
-
-The first two do not need a software project: they work the same way in any folder
-you give Buddy.
+- **Project continuity** carries goals, decisions and open work across sessions
+  through the project's context files, a session handoff and a `save` command. Your
+  data stays in files you own.
+- **Reasoning methods** such as Council, Bedrock and Frame help with decisions inside
+  the work and can also be called directly for a single question.
 
 ## Knowledge and continuity
 
 When you pick up a project in a fresh session, Buddy reads its goal in `intent.md`,
-retrieves relevant knowledge from `context/` and checks the session handoff. This
-works for everyday projects as well as software work.
+retrieves relevant knowledge from `context/` and checks the session handoff.
 
 Say `save` to checkpoint or finish a session. Buddy updates the **handoff** with open
 work, blockers and next steps. It saves useful facts and decisions, including their
@@ -56,13 +52,12 @@ finished. Local continuity works without Git. In a project with a tracked upstre
 ### Keep your own data
 
 The **fact store** is a set of Markdown files in workspaces you control. Buddy can
-update them as you work. Project knowledge lives with the project. An optional
-personal repository carries your preferences and ongoing topics across projects.
-You can also point Buddy to relevant knowledge in another repository it can access.
+update them as you work. Project knowledge lives with the project. You can also point
+Buddy to relevant knowledge in another repository it can access.
 
 You can read, edit, back up and move these files yourself. You can reuse them in a
 different supported agent host by giving that host access to the files.
-[Where project and personal information live](architecture-documentation/13-operational-handbook.md#keep-personal-and-project-information-in-scope)
+[Where project information lives](architecture-documentation/13-operational-handbook.md#keep-project-information-in-scope)
 
 ## Reasoning methods
 
@@ -171,29 +166,30 @@ claude plugin install forge@forge --scope user
 On Codex the commands are `codex plugin marketplace add NashEQify/forge` and `codex
 plugin add forge@forge`.
 
-**Buddy in one project.** Commit this line in the project's `AGENTS.md`:
+**Buddy in one project.** The plugin makes Forge's skills available; Buddy starts
+only in a project whose `AGENTS.md` carries this activation line:
 
 ```text
 Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns.
 ```
+
+You do not write it by hand. Ask your agent to switch Buddy on in the project: the
+`forge:setup` skill writes the line and offers to commit it, so the whole team and
+every machine get it. [Two switches](architecture-documentation/05-installation.md#two-switches)
 
 Start your assistant in that folder. Look for a line naming the machine, time and
 folder at the start of Buddy's first reply. On the first start, Buddy helps you write
 the project's goal into `intent.md` so later sessions can work from it. A teammate who
 clones the project can use the same activation line once they set up Forge for their host.
 
-**Buddy in every session (optional).** On Claude Code, set `buddy: every-session` in
-`~/.config/forge/user.yaml`, which also names a folder of personal context (who you are,
-how you work, open topics) that carries across projects. On Codex, add the same
-activation line as above to `~/.codex/AGENTS.md`; the personal-context folder is still
-named in `user.yaml`. On OpenCode, setup adds the line to OpenCode's global `AGENTS.md`.
-
 **CI (optional).** A reusable GitHub Actions workflow runs Forge's commit-format check
 and a gitleaks scan on every push, next to your own checks.
 [CI in your repository](architecture-documentation/05-installation.md#ci-in-your-repository-optional)
 
-**Change scope or remove.** Ask your agent to switch Buddy's scope or remove Forge.
-On Claude Code and Codex, the `forge:setup` skill handles this. [Removal steps](INSTALL.md#remove)
+**Switch off or remove.** Ask your agent to switch Buddy off in a project or remove Forge.
+On Claude Code and Codex, the `forge:setup` skill handles this; switching Buddy off takes
+the line out. Switching the plugin off for the project removes Forge's skills there, but
+is not the way to stop Buddy while the line stays. [Removal steps](INSTALL.md#remove)
 
 ## Limits
 

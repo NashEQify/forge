@@ -6,14 +6,12 @@ continuation that needs stored context, in every mode. Writing continues with `w
 ### 1. Retrieve and establish a coherent baseline
 
 For each new context lookup, including a topic switch in an ongoing chat, resolve
-the project or personal scope. Read its entry navigation in a separate read
+the project scope. Read its entry navigation in a separate read
 before opening a topic map or running a filename or content search, even when
 you know the topic path. Use the project's declared map or its conventional
-project map (`agents/buddy/boot-routing.md` §Project navigation at boot). For
-personal context use `context/user/navigation.md` in the configured user
-repository. Follow the route through any topic map to the verified owner.
+project map (`agents/buddy/boot-routing.md` §Project navigation at boot). Follow the route through any topic map to the verified owner.
 Read topic-local rules and relevant current sections, then qualifying evidence as
-needed. General questions need no personal retrieval.
+needed.
 Use the protected snapshot/publication interface in `framework/continuity.md` for
 same-scope dependent reads; check its pending record before PRESENT or dependent
 answers. Release protection before reasoning. Additional dependent reads require a

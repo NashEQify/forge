@@ -53,14 +53,12 @@ Rules:
 
 ## Constraint inheritance
 
-Trade-off and constraint hierarchies in the user's values
-(values and priorities in `<user_repo>/context/user/profile.md`,
-`framework/user-scope.md`) are the
-defaults.
-They inherit downward:
+The defaults for trade-offs and constraint order come from the user's values when the session start supplies a user
+profile (another plugin or the user's own instruction files may; Forge stores none), else from the framework's default
+order (`skills/council/run.md` §9). They inherit downward:
 
 ```
-<user_repo>/context/user/profile.md (values)          <- overarching intent + personal defaults
+user profile, when supplied (values)                <- overarching intent + personal defaults
   +- CLAUDE.md                                        <- global technical constraints (always active)
       ?
         project/workspace intent.md                   <- project-level constraints (can add)

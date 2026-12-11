@@ -1137,7 +1137,7 @@ def check_spine(spine: Path, project_root: Path | None = None) -> tuple[int, lis
 
 
 # ---------------------------------------------------------------------------
-# Owner markers (Task 524 AC-3): every `(owner: …)` statement against its owner
+# Owner markers: every `(owner: …)` statement against its owner
 # ---------------------------------------------------------------------------
 
 # Reported by --check dead-references: the result never changes its exit code. Not covered: step text the

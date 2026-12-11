@@ -172,11 +172,7 @@ def local(tmp_path, monkeypatch):
     monkeypatch.setattr(we, "STATE_DIR", root / ".workflow-state")
     monkeypatch.setattr(we, "ARCHIVE_DIR", root / ".workflow-state/archive")
     monkeypatch.setattr(yaml_loader, "WORKFLOW_SEARCH_PATHS", [definitions])
-    config = tmp_path / "user.json"
-    config.write_text(
-        json.dumps({"version": 1, "user_repo": str(root), "profile": "daily"})
-    )
-    env = dict(os.environ, FORGE_USER_CONFIG=str(config), PYTHONDONTWRITEBYTECODE="1")
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     env.pop("BUDDY_PROJECT_ROOT", None)
     return LocalRun(root, definitions, env)
 

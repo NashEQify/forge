@@ -35,15 +35,12 @@ This admission filter never authorizes discarding existing data during migration
 
 | Content | Leading owner |
 |---|---|
-| Person-wide values, identity, constraint defaults | Concise user `profile.md` |
-| Collaboration with the person | User `soul.md` |
-| Personal topic knowledge/scoped preferences | Responsible user topic file |
-| Inner motives/reflection | `inner-life.md` when present/relevant |
 | Current activity, task or technical setup | Responsible project/topic file |
 | Events, observations, source indexes (date and source are the content) | Dated entries at the topic owner |
 | Findability | Navigation routes, not duplicate facts |
 
-Split mixed person/activity input at the boundary and cross-link; one leading home
+Facts about the person are not project knowledge (`agents/buddy/boot-routing.md` §Write paths); split them off.
+One leading home
 per claim: every claim, fact or rule, has exactly one current statement (§4 says
 what stays in it). Minimal implications in summaries link to that owner. Topic names
 follow the repository vocabulary; no empty life-domain tree or file per fact. A small
@@ -60,11 +57,8 @@ stays as plain words in the repository's language:
 | `user-stated` | according to the person |
 | `obs:N`, facet types (`[TRAIT]`, `[ROLE]`, …), `→ VALUE:…` links | nothing; keep a relation only as a sentence |
 
-Read `connections.md` only for relevant actual relationships.
-
 Every new owner must be reachable through question/topic descriptions and useful
-aliases. User profile links to user navigation, which links to the person's activity
-navigation for recall from another CWD. Project visitors enter the project directly.
+aliases. Project visitors enter the project directly.
 Bulk evidence may use topic-local indexes instead of one root row per source.
 
 ### 4. Validity and provenance
@@ -103,8 +97,7 @@ repository committed later under its own rules), the source note at the claim is
 durable trace, so write it whenever the source matters. Shared section metadata applies
 only to claims sharing it; mark exceptions. A source link cannot replace unique
 meaningful content. Migration or storage date is not reconfirmation. No raw
-transcripts or secrets; obey source storage restrictions. A person's own `soul.md` rule
-on provenance overrides this default for their data.
+transcripts or secrets; obey source storage restrictions.
 
 ### Durable documents and external assets
 
@@ -129,15 +122,12 @@ any archive write. Identify the same document by its ID or content.
 
 Before every write find the subject's existing occurrences in scope: its route and
 candidate owners, a bounded text search for its key terms, and a reading of the hits
-(a word search alone misses paraphrases). For a person-wide fact the scope includes
-the activity areas of the user repository that use it (an employment status in a
-job-search area), read-only. For the same subject and scope the newest evidence of equal
+(a word search alone misses paraphrases). For the same subject and scope the newest evidence of equal
 or better support decides (the person's statement over a draft, proposal or import;
-observation date, not storage date); the user-scope statement takes it with its source
-note or links to the activity area that holds it. Remove a copy only when its leading
+observation date, not storage date). Remove a copy only when its leading
 owner is committed; otherwise keep the copy or commit both paths together.
 An ordinary write reconciles the claim it writes, with its copies and tags; converting
-other existing content of a person's scope is maintenance (`history-imports.md` §6), not a side effect.
+other existing content of a scope is maintenance (`history-imports.md` §6), not a side effect.
 Inspect the topic owner and follow the affected route from the scope's entry
 navigation through topic-local maps. When a maintained project or topic needs
 an entry map and has none, create a small `navigation.md` where that scope's
@@ -168,10 +158,8 @@ atomic replace, with durable scoped recovery **before** multifile mutation. A fi
 reread alone is insufficient. A changed baseline requires semantic reconciliation,
 never blind retry. Cooperating locks cannot cover external editors: establish an
 exclusive window or equivalent storage protection, otherwise defer affected writes.
-Project recovery: `<project_root>/context/maintenance-pending.md`; personal recovery:
-`<user_repo>/context/user/maintenance-pending.md`, distinct even in the same repo.
-Never put private payloads in project recovery. Project-only visitors check only the
-project scope. Recovery rereads actual files, preserves later corrections and clears
+Project recovery: `<project_root>/context/maintenance-pending.md`.
+Never put private payloads in project recovery. Recovery rereads actual files, preserves later corrections and clears
 only reconciled operations. Report **owner updated; reconciliation pending** for
 partial publication; do not claim complete save. Cross-repo operations are separate
 scoped publications, never a promised global transaction.

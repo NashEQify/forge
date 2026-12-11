@@ -35,8 +35,6 @@ Documents how this skill would change once a knowledge store (a graph and vector
 
 **LOCATE uses store.search():** hybrid search (semantic + graph + fulltext) replaces navigation-guided file reading + grep. Graph traversal finds indirect impacts (2+ hops).
 
-**mode=user-signal with a store:** the pipeline is taken over by a user-model worker in the consumer repo. The dispatcher routes `user.signal` events to a broker, the worker processes asynchronously.
-
 ## Hybrid sync/async IMPACT CHAIN (with a store)
 
 Design decision: option C — critical path sync, RECURSE async.

@@ -1,9 +1,9 @@
 # 13 — Daily handbook
 
 Use your ordinary working folder and describe what you want to accomplish. Buddy
-uses the project's rules, relevant knowledge and your authorized user scope to
-continue the work. Software workflow machinery is needed only for selected software
-work; you can use knowledge and reasoning directly.
+uses the project's rules and relevant knowledge to continue the work. Software
+workflow machinery is needed only for selected software work; you can use knowledge
+and reasoning directly.
 
 For setup or an upgrade, use [installation](05-installation.md). This page starts
 with a verified installation and covers the work between sessions.
@@ -18,9 +18,8 @@ The agent should load the applicable boot context, check relevant pending recove
 and read the current handoff before relying on saved state. It does this before its
 first answer even for a quick question. A blocked check is one word in the
 orientation line, such as `remote unchecked`; only an instruction file that could
-not be read opens that answer with a notice. With configured user
-scope, the short profile provides person-wide context; detailed topics are read
-when relevant. Missing user scope does not prevent project-only work.
+not be read opens that answer with a notice. Detailed topics are read when
+relevant.
 
 Give a concrete first request:
 
@@ -44,21 +43,18 @@ Repeating the same fact need not create another entry. Corrections should update
 the current owner and affected routes or summaries, preserving source meaning and
 uncertainty. [Knowledge Processor](../skills/knowledge_processor/SKILL.md) owns these rules.
 
-## Keep personal and project information in scope
+## Keep project information in scope
 
 | Information | Responsible location |
 |---|---|
-| How you want to collaborate with Buddy | Configured user `soul.md` |
-| Concise person-wide values and defaults | Configured user `profile.md` |
-| Personal topic facts and preferences | Responsible user topic file |
 | An activity, draft, technical setup or project decision | Its project/topic owner |
 | Where to continue open work | Existing session handoff, with leading-file pointers |
 
-The [user-scope contract](../framework/user-scope.md) defines resolution. Configuring
-that scope authorizes its maintenance, subject to explicit limits such as “do not
-save.” A blocked personal write is reported as deferred; private content is not
-parked in another project's context. Maintenance alone does not authorize commits,
-pushes or operational changes.
+Project knowledge lives in the project's `context/`, maintained under the project's
+rules and subject to explicit limits such as “do not save.” Forge keeps no facts
+about the person: such a fact is reported as unroutable, not parked in the
+project's context. Maintenance alone does not authorize commits, pushes or
+operational changes.
 
 ## Use a method during ordinary work
 

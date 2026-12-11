@@ -43,7 +43,7 @@ flowchart TD
     K -->|Yes| L[Verify outcome and report limits]
 ```
 
-Personal and project scopes remain separate. Pending recovery must be resolved or
+Project knowledge stays with its project. Pending recovery must be resolved or
 the dependent result qualified. Read the [Knowledge Processor](../skills/knowledge_processor/SKILL.md)
 and [protected publication contract](../framework/continuity.md) for exact semantics.
 

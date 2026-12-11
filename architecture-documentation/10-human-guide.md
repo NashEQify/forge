@@ -45,9 +45,8 @@ Correct stale facts explicitly. A changed plan and a correction of an earlier er
 have different meanings. The useful current view should preserve that distinction
 and retain enough source context to interpret it.
 
-Personal facts belong in your configured user scope. Activity and technical facts
-belong with their project/topic owner. If a personal write is blocked, the agent
-should report it as deferred, not copy private details into a shared project.
+Activity and technical facts belong with their project/topic owner. Forge keeps no
+facts about you; the agent does not copy private details into a shared project.
 
 ## Choose depth deliberately
 

@@ -273,5 +273,5 @@ post-launch verification).
   deprecation workflow (complementary).
 - `skills/_protocols/skill-guardrails.md` — skill
   anti-patterns.
-- The user's profile (`<user_repo>/context/user/profile.md`) may add
+- The user profile the session start supplies, if any, may add
   further deploy invariants.

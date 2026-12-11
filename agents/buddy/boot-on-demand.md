@@ -6,9 +6,8 @@ Resolve this reference against the framework root; retain the consumer CWD.
 
 The complete start procedure for `on-demand` work: projects whose intent selects
 on-demand (`framework/workflow-selection.md`). `boot.md` hands its on-demand
-branch to this file. The entry (installed per machine or per project) has
-already named the soul, the user repo when one is configured, and the install
-profile; files it includes in full are loaded and need no read.
+branch to this file. The entry has
+already named the soul and the install profile; files it includes in full are loaded and need no read.
 
 1. **Orient:** the boot probe's `orient:` line (date, time zone, host and CWD;
    fold into the greeting).
@@ -17,19 +16,9 @@ profile; files it includes in full are loaded and need no read.
    `agents/buddy/codex-execution.md`); on-demand ignores its `chub:` line. Its held-back entries and unavailable
    checks go into step 6. `[uncommitted: …]` groups never block the freshness step. (The soul itself is
    read before this step, from the entry: it shapes even the pull question.)
-3. **The person:** read the configured user profile (who the person is,
-   including values and priorities) through one personal snapshot, which also
-   returns personal pending status:
-   `python3 <framework>/scripts/continuity.py snapshot --scope personal --project-root <project>`
-   with `{"schema_version":1,"paths":["profile.md"]}` on stdin (the helper finds
-   the user repo; personal paths are relative to its `context/user/`); read its
-   JSON output directly, without writing it to a file. Non-empty
-   `pending_operations` is pending recovery (`agents/buddy/boot-status.md` §Greeting findings). With a user scope, or when
-   the project's rules require ongoing knowledge maintenance (`boot.md` §User
-   scope), then read `<framework>/skills/knowledge_processor/continuous-maintenance.md`
-   — its rules apply from the first answer. Detail about the person is reached later through
-   `context/user/navigation.md`. No user scope configured → say so once in the
-   greeting.
+3. **Knowledge maintenance:** when the project's rules require ongoing knowledge maintenance (`boot.md` §Soul and
+   the person), read `<framework>/skills/knowledge_processor/continuous-maintenance.md`; its rules apply from the
+   first answer.
 4. **The project's rules:** its `CLAUDE.md`, else its `AGENTS.md` (Claude Code
    does not load `AGENTS.md` by itself), and `intent.md`. Read the project
    navigation first (owner: `boot-routing.md` §Project navigation at boot).
@@ -52,7 +41,7 @@ profile; files it includes in full are loaded and need no read.
       `agents/buddy/boot-status.md` §Greeting findings.
    2. Give the orientation on its own line. An unchecked remote is at most one word on that line.
    3. Give a short status and next step (style: soul). Add any pull outcome,
-      ahead status, held-back work or user-scope warning.
+      ahead status or held-back work.
 
    Describe uncommitted state using `agents/buddy/boot-status.md` §Greeting findings. Include the
    paths and count and say you found them before this session.

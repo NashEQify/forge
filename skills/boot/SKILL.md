@@ -2,7 +2,7 @@
 name: boot
 description: >
   Start Buddy, Forge's orchestrator, in a session that loads Forge as a
-  plugin. Use when the project's or the user's AGENTS.md asks for the
+  plugin. Use when the project's AGENTS.md asks for the
   forge:boot skill before the first answer.
 status: active
 invocation:
@@ -20,7 +20,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 
 # Skill: boot
 
-The project's or the user's `AGENTS.md` asks for this skill with the line
+The project's `AGENTS.md` asks for this skill with the line
 "Forge: start Buddy. Before the first answer, run the forge:boot skill and
 follow the boot entry it returns."
 
@@ -31,6 +31,8 @@ follow the boot entry it returns."
    absolute folder from the skill listing the host shows.
 3. Run, as its own call:
    `python3 <root>/scripts/user_scope.py --framework-root <root> --boot-entry`
-4. Follow the printed entry before the first answer: it names the soul, the
-   user scope, the files to read and the boot sequence. If the command fails,
-   say so first in your first answer and follow `<root>/agents/buddy/boot.md`.
+4. Follow what it prints before the first answer. In a project with the activation line that is the boot entry: it
+   names the soul, the files to read and the boot sequence. Without the line it is a short notice: do not boot, pass
+   its offer to the user and answer without Buddy. If the command fails, say so first in your first answer; then boot by
+   `<root>/agents/buddy/boot.md` only when the project's `AGENTS.md` (in the working folder or a parent up to the Git
+   root) carries the activation line, otherwise answer without Buddy.

@@ -44,8 +44,8 @@ loss by inventory (each claim of the old owners is at a new owner or was removed
 copy of a named leading owner, and each relation or qualifier it carried survives as
 words). It runs during use or at save/checkpoint under the scope's maintenance
 authority, never as a scheduled job and never as a side effect of an unrelated write.
-Restructuring a person's top-level files (`soul.md`, `profile.md`, `navigation.md`) or
-changing what is boot-loaded is a proposal to that person, not applied; content writes
-to them follow `write.md` §3. The first restructuring of a scope that still holds legacy structure
+Restructuring a project's entry files (`navigation.md`, the handoff) or changing what is
+boot-loaded is a proposal to the person, not applied; content writes to them follow
+`write.md` §3. The first restructuring of a scope that still holds legacy structure
 is a proposal to the person too. Never evict by size, age or low
 mentions. Use the same lifecycle, not a separate decay algorithm.

@@ -19,7 +19,7 @@ interpretation. Users retain one conversational entry and their current folders.
 
 | Surface | Owner / classification |
 |---|---|
-| `framework/user-scope.md`, `scripts/user_scope.py` | Shared location/configuration/privacy; fixed profile boot interface |
+| `scripts/user_scope.py` | The project activation line and the boot entry |
 | `skills/knowledge_processor/SKILL.md` | Continuity semantic lifecycle authority, required |
 | KP modes | Continuity routing specializations; no independent policies |
 | KP concepts reference | Explanatory only; `skills/knowledge_processor/reference/knowledge-store-forward.md` is historical, not required execution |
@@ -49,8 +49,7 @@ or independent release. Every path reference in the instruction owners resolves
 
 Common save/housekeeping and generic methods are directly discoverable; the engine
 router remains for explicitly selected development. A nonsoftware method never
-creates a task/build simply to reason. Supplied context is sufficient without Git
-or a user repo. Independent Council uses private temporary complete transport before
+creates a task/build simply to reason. Supplied context is sufficient without Git. Independent Council uses private temporary complete transport before
 Chief consumption; final output remains useful inline. Persistence is caller-owned,
 requires authorization, and never turns a proposal into an accepted decision.
 

@@ -23,7 +23,6 @@ owner without relying on copied line counts or an old inventory snapshot.
 | Claim or question | Authority |
 |---|---|
 | Semantic capture, owner placement, retrieval and validity | [Knowledge Processor](../skills/knowledge_processor/SKILL.md) |
-| Personal location, profile interface and configuration | [User scope](../framework/user-scope.md), [resolver](../scripts/user_scope.py) |
 | Same-scope coherent reads and conditional publication | [Continuity contract](../framework/continuity.md), [helper](../scripts/continuity.py) |
 | Interrupted publication and stale-baseline recovery | [Continuity: recovery](../framework/continuity.md#recovery-without-stale-replay) |
 | Common save and publication authorization | [Save runbook](../workflows/runbooks/save/WORKFLOW.md) |

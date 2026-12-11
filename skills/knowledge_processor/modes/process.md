@@ -10,7 +10,7 @@ Identify useful discrete claims, including failures, limitations and open work.
 Separate source statement, observation, proposal and marked inference. Apply the
 admission check in `../continuous-maintenance.md` §Admission, including for continuation checkpoints. Person references
 alone do not establish relationships or justify new entities. Route private person
-facts through user-signal, keeping project activity at its own owner.
+facts about the person out of the project (`agents/buddy/boot-routing.md` §Write paths), keeping project activity at its own owner.
 
 ## IMPACT CHAIN: LOCATE → ASSESS → ACT
 

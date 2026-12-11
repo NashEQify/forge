@@ -19,7 +19,7 @@ access. They need Linux or macOS, Python 3, pytest, pytest-xdist and PyYAML:
 - They come from end-to-end runs in which agent sessions resumed interrupted work and handled failed checks:
   - the workflow-control runs used Codex CLI 0.163.0-alpha.11.1, launched with `gpt-6.1-sol` at medium reasoning
     effort requested; the host did not report the model or effort that actually ran;
-  - the resume runs used Claude Code 2.1.302 with `claude-opus-5-5`, in throwaway project and user scopes.
+  - the resume runs used Claude Code 2.1.302 with `claude-opus-5-5`, in throwaway workspaces.
 - Each run was a single sample. It shows that the behaviour occurred, not how reliably. These tests pin the helper
   behaviour those sessions depended on; they do not reproduce the sessions.
 - To check a session outcome yourself, use your own agent host and report it as described in

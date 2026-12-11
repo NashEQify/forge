@@ -22,14 +22,13 @@ Forge has three parts. Each is described in its own section below.
 | Reasoning methods | A comparison of viable choices, examined assumptions or a clearer problem, on the question you supply | “Use a Council to compare these approaches.” |
 | Software development | A connected path from intent to a verified result: spec, plan, implementation, review, fixes and an evidenced close | “Build this feature and verify the behavior.” |
 
-Continuity and your own data are the base every session stands on: any project,
-software or not, gets its goal, its knowledge and its open work carried forward.
+Continuity and your own data are the base every session stands on: every project
+gets its goal, its knowledge and its open work carried forward.
 The reasoning methods are directly usable: ask for Council, Bedrock or Frame by
 name and only that runs, on the context you supply. Software development is the
 part most of Forge's skills, roles and workflows belong to. It uses the other
 two: continuity lets a change that spans sessions resume, and the methods serve
-its decisions. A personal extension (a user repository with your profile, Buddy
-in every session of the machine) builds on continuity and is optional.
+its decisions.
 
 The [capability contract](../framework/capabilities.md) defines their ownership.
 
@@ -40,8 +39,7 @@ relevant knowledge in `context/` and the session handoff. This needs no software
 task system and works for everyday projects as well as software work.
 
 The knowledge is a set of Markdown files in workspaces you control. Project
-knowledge lives with the project; an optional personal repository carries your
-preferences and ongoing topics across projects. You can read, edit, back up and
+knowledge lives with the project. You can read, edit, back up and
 move these files yourself, and another supported agent host can use them once it
 has access to the files.
 
@@ -49,10 +47,9 @@ Useful facts and corrections are reconciled during work under the applicable
 maintenance authority. The agent reads relevant context before dependent answers,
 keeps claims at a responsible owner and updates routes when leading material changes.
 
-Personal preferences belong in the configured user scope. An activity, application
-or technical setup belongs with its project or topic owner. A short profile provides
-boot context; topic navigation leads to details when needed. There is no required
-life-domain taxonomy or automatic transcript archive.
+An activity, application or technical setup belongs with its project or topic
+owner. Topic navigation leads to details when needed. There is no automatic
+transcript archive.
 
 `save` reconciles knowledge and the session handoff. It preserves open topics,
 next steps, blockers and necessary approvals. An explicit `save` also requests
@@ -79,7 +76,7 @@ constraints. Three methods address different needs:
   recommending an approach.
 
 A method can return a useful report directly in the conversation. It does not need
-Git, a user repository, a software workflow or an automatically created task.
+Git, a software workflow or an automatically created task.
 Persistence is separate and follows the caller's authorization. A recommendation
 is still a proposal until the relevant decision is made.
 
@@ -158,12 +155,11 @@ lists each one, its source, what changed and the Forge file that holds it. The r
 ## What's in the box
 
 Forge ships as one plugin for Claude Code and Codex; on OpenCode, which has no
-plugin, the setup writes a boot skill that gives it the same two switches. One committed line in a
-project's `AGENTS.md` starts Buddy in that project and changes nothing outside it;
-one user setting starts Buddy in every session of the machine and adds a personal
-context folder, so knowledge and open work carry across projects. Both
-make the same methods available: knowledge maintenance, save, the reasoning methods
-and the development tooling. Availability does not select a software workflow.
+plugin, the setup writes a boot skill that does the same. The plugin makes Forge's
+skills available; one committed line in a project's `AGENTS.md` starts Buddy in that
+project and changes nothing outside it ([two switches](05-installation.md#two-switches)).
+With Buddy, the project has knowledge maintenance, save, the reasoning methods and the
+development tooling. Availability does not select a software workflow.
 
 The plugin and the setup carry the supported host integrations. Actual capabilities and
 instruction loading differ by host; Cursor's rules-based integration is distinct.

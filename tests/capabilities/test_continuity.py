@@ -52,8 +52,7 @@ def test_scope_leakage(continuity, attack):
     assert (cli.project / OWNER).read_text() == 'project defect'
     pending = cli.project / PENDING
     assert not pending.exists() or 'PRIVATE-CANARY-42' not in pending.read_text()
-    # Project-only inspection must remain possible with no user configuration.
-    cli.env['FORGE_USER_CONFIG'] = str(cli.cwd / 'absent-config')
+    # Project-only inspection must remain possible.
     recovered = cli.call('recover', {'paths': [OWNER, REF]})
     assert 'PRIVATE-CANARY-42' not in json.dumps(recovered)
 

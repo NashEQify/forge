@@ -20,8 +20,7 @@ Before any substantive action: run the agent check (intent.md).
 Derivation chain: action → task intent → operational intent →
 vision intent.
 Constraint defaults:
-the user's constraint defaults (values and priorities in `<user_repo>/context/user/profile.md`,
-`framework/user-scope.md`; no user scope → no personal defaults).
+the user's constraint defaults (the user profile the session start supplies, if any (`framework/intent-tree.md` §Constraint inheritance); none → no personal defaults).
 
 <!-- AGENT-SKILLS-AUTO-START -->
 ## Relevant Skills (auto-generated)
