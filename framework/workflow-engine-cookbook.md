@@ -184,8 +184,7 @@ When in doubt: read `--status` or check `--next`.
 ## Boot integration
 
 Boot runs neither `plan_engine.py --boot` nor `--boot-context`: `plan_engine.py
---boot` runs when a task is taken up (`agents/buddy/operational.md` §Phase 1,
-`skills/task_status_update/SKILL.md` Step 1b), and the read-only `restore` runs before selected work progresses
+--boot` runs at a task or programme take-up (`agents/buddy/boot.md` Boot paths), and the read-only `restore` runs before selected work progresses
 (`framework/development-continuation.md`).
 Buddy reads workflow state on demand via `--next` /
 `--status` / `--boot-context` when relevant, rather than every turn. Session-handoff

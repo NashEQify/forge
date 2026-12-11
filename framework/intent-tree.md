@@ -146,6 +146,9 @@ Intent tree must reflect reality, not an outdated plan.
 
 ## Intent update
 
+`operational_intent.current_assignment` records programme order and its confirmations, not intent; it is written
+without this procedure (`agents/buddy/operational.md` §Post-Action Obligations).
+
 When an intent update is needed at any level:
 
 1. Describe the drift — what intent says vs what we actually do

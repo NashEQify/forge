@@ -71,9 +71,9 @@ Without inter-chat messages, read questions from the return and start a session 
 After integration or discard, with no further brief planned, offer to archive and do so on the user's
 yes. Without archiving, name the session to close.
 
-**Programme order.** The programme agreement's order is the reference for which
-task comes next; a plan file's critical path counts only where it matches the
-agreement (stale or empty → ask). Before starting, inserting or reordering a
+**Programme order.** The programme agreement in `docs/plan.yaml` (task order in
+`critical_path`, step order in `operational_intent.current_assignment`) is the
+reference for which task comes next; the two disagree, stale or empty → ask. Before starting, inserting or reordering a
 task while a programme is active, compare it with that order, whether or not the
 task is listed in it; the agreement comparison in `framework/work-principle.md`
 covers order as well as scope. Only the agreed next task starts: after the one

@@ -49,10 +49,10 @@ re-run`.
   orphans N blocked-by entries — review each`.
 
 **`docs/plan.yaml` inline refs:** run
-`grep -nE 'Task {task_id}\b' docs/plan.yaml` (`\b` portable across
+`grep -nE '\b0*{task_id}\b' docs/plan.yaml` (`\b` portable across
 ugrep / GNU / BSD — the project shell's `grep` is a ugrep wrapper).
-Inspect each hit in `operational_intent.goal`,
-`operational_intent.done`, each milestone's `desc`. Rewrite stale
+Inspect each hit in `operational_intent.goal`, `.done`,
+`.current_assignment` (the agreed order), each milestone's `desc`. Rewrite stale
 descs substantively. No hit → skip.
 
 After the sweep: `plan_engine --validate` (whole tree, no `<id>`

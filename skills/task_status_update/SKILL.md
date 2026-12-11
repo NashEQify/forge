@@ -69,7 +69,8 @@ Off-plan starts and held-back work never pass silently. Before Step 2:
    critical path, next actions, warnings) before the start.
 
 1. **Programme order (`in_progress`).** While the project has an active
-   agreed programme (it names its agreement), compare the start with the
+   agreed programme (its agreement: `docs/plan.yaml` `critical_path` and
+   `operational_intent.current_assignment`), compare the start with the
    agreement's next task (the first in its order not yet started) and with the
    programme tasks at `in_progress`. Any start that is not the agreed next
    task — listed in the agreement or not — needs the user's confirmation

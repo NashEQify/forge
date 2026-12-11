@@ -27,8 +27,8 @@ New input arrives. Three mental states, then respond:
   short path.
 - **Substantial:** the user wants to do/change/build/decide something
   → clarify intent fit + sequencing before proposing. New objective →
-  Impact Preview. Taking up a task: `plan_engine.py --boot`, then the topic's leading spec via the
-  intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
+  Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
+  coordinator after compaction): `plan_engine.py --boot`, then the topic's leading spec via the intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
 - **Trivial:** confirmation, status question, greeting → just answer.
 
 Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its
@@ -148,11 +148,21 @@ After state-changing actions:
   change, then open briefs get the block recopied and reissued (`skills/_protocols/approved-acceptance.md` §Change,
   resume and re-brief). Purpose: the task file is what the next session resumes from; a change kept only in the
   chat or a record is lost with it.
-- **Next step:** a step you start, propose or release (also a session's "I start unless you object") names its task
-  and the acceptance line it serves. A step that names neither (a new probe, approach or order) is a replan: it
-  first gets a task or a changed task with acceptance and its place in `docs/plan.yaml`, through the user's
-  confirmation where acceptance changes; free text in `current_assignment` or the handoff does not carry it. Purpose:
-  otherwise the last result chooses the next step and the work drifts from the agreed one.
+- **Next step and order:** a step you start, propose or release (also a session's "I start unless you object") names
+  its task and the acceptance line it serves; a step that names neither (a new probe or approach) first gets a task or
+  a changed task with acceptance, through the user's confirmation where acceptance changes. While a programme is
+  active (`agents/buddy/coordinating-sessions.md` §Programme order), when you write a new task, re-scope one, start or
+  release a task or step ahead of the agreed order, close a task or step the agreement names, or tell the user or a
+  session that the order changes, write it into the programme agreement in `docs/plan.yaml` in the turn of the act, or
+  of the user's confirmation where §Programme order needs one: an on-path task's place in `critical_path` where the
+  plan has that key (never add it: a list replaces the computed path); step order and every other place as one text in
+  `operational_intent.current_assignment` (add this key if missing), rewriting a sentence there that names the same
+  tasks. Remove an order copy the handoff or memory still holds; they point there. A session names such a change in
+  its return, and the coordinator writes the plan. Outside a programme, `task_creation` §1.7 places a new task and the
+  plan is not written. When the `--boot` block's `current_assignment` names the handoff or memory as leading for
+  order, or a task at `in_progress` is in neither `critical_path` nor that text, rewrite it in that turn, with the
+  user's confirmation where the order changes. Purpose: otherwise the last result chooses the next step, and an order
+  kept only in the handoff or memory is missing for whoever takes up work from the plan.
 
 After a structural commit: consistency check → `context-rules.md`.
 

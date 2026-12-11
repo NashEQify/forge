@@ -131,7 +131,7 @@ or CWD-relative (session-specific).
 | File | Path | Scope |
 |-------|------|-------|
 | context-rules.md | `agents/buddy/context-rules.md` | Only when listed in the Context field |
-| plan_engine --boot | `$FRAMEWORK_DIR/scripts/plan_engine.py --boot` | Not at boot: when choosing or taking up a task, where `docs/plan.yaml` exists (bash call; `operational.md` §Phase 1, `task_status_update` Step 1b) |
+| plan_engine --boot | `$FRAMEWORK_DIR/scripts/plan_engine.py --boot` | Not at boot: when choosing or taking up a task, or taking up a programme from the session handoff (a new chat taking the role, or the coordinator after compaction), where `docs/plan.yaml` exists (bash call; `operational.md` §Phase 1, `task_status_update` Step 1b) |
 | boot-status.md | `agents/buddy/boot-status.md` | Every boot: step 2 (freshness gate) and step 7 (greeting findings) |
 | boot-routing.md | `agents/buddy/boot-routing.md` | Every boot: RESOLVE and ROUTE; again when choosing a write path |
 | boot-software.md | `agents/buddy/boot-software.md` | Software mode: steps 4–7, read at step 3 |

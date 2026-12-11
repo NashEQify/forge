@@ -61,7 +61,7 @@ every check of
 §Concurrent writers holds between each two of the items and the work already
 running, the coordinator starts the items on its own decision, with no further
 confirmation by the user. Before the start it records in the programme
-agreement (or, with none, in the handoff) which items run at the same time
+agreement (`docs/plan.yaml` `operational_intent.current_assignment`; with no programme, in the handoff) which items run at the same time
 (tasks already in progress among them),
 what in the order needs it, quoting the user's words that carry the need (and
 that lift a working rule), and

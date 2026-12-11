@@ -23,6 +23,7 @@ operational_intent:
     The current operational focus — what "in progress" means right now.
   done: >
     The observable criterion that ends the current operational push.
+  # current_assignment: >   (while a programme is active: the agreed step order and its confirmations, one text)
 
 phases:
   build:

@@ -48,6 +48,14 @@ def _fmt_sizing(t) -> str:
 def fmt_boot(tasks, milestones, target, north_star, op_intent, critical_path,
              blocking_scores, next_actions, issues, aggregate=False):
     lines = []
+    # Operational intent and programme agreement (current_assignment) from plan.yaml: scalar keys only, full text.
+    agreement = [(key, " ".join(str(value).split())) for key, value in (op_intent or {}).items()
+                 if not isinstance(value, (dict, list)) and value is not None] if isinstance(op_intent, dict) else []
+    agreement = [(key, text) for key, text in agreement if text]
+    if agreement:
+        lines.append("OPERATIONAL INTENT (docs/plan.yaml operational_intent):")
+        lines.extend(f"  {key}: {text}" for key, text in agreement)
+        lines.append("")
     lines.append(f"TARGET: {target} ({milestones[target].title})" if target in milestones else f"TARGET: {target}")
     lines.append("")
 
