@@ -23,7 +23,7 @@ Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 
 
 ## Source
 
-agent-skills at `eb07f19` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
+agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
 
 ## Purpose
 
@@ -211,8 +211,8 @@ anti-patterns).
 - Three-tier boundary checked (always-do all met,
   ask-first explicitly user-confirmed, never-do violations
   none).
-- OWASP Top 10 sweep performed (at least A1 injection +
-  A2 auth + A4 access control + A6 sensitive data — the
+- OWASP Top 10 sweep performed (at least `owasp.md` §1 injection +
+  §2 auth + §4 access control + §6 sensitive data — the
   others context-dependent).
 - Input validation at every boundary via a schema (Zod /
   Pydantic / etc).

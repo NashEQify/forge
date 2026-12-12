@@ -65,8 +65,10 @@ const hashed2 = await bcryptHash(plaintext, COST);
 const isValid2 = await compare(plaintext, hashed2);
 
 // Sessions
+const SESSION_SECRET = process.env.SESSION_SECRET;  // from environment, not code
+if (!SESSION_SECRET) throw new Error('SESSION_SECRET not configured');
 app.use(session({
-  secret: process.env.SESSION_SECRET,
+  secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -170,25 +172,28 @@ app.use(cors({
 
 ### 7-10. Other OWASP Top 10 (short form)
 
-- **A04 Insecure design** — threat model BEFORE
+- **A04:2021 Insecure design** — threat model BEFORE
   implementation. "Who is the attacker, what are we
   protecting, what are the trust boundaries?" Pre-build,
   not post-hoc.
-- **A08 Software and data integrity failures** —
+- **A08:2021 Software and data integrity failures** —
   dependencies pinned (lockfile committed),
   Subresource-Integrity (SRI) on external scripts, signed
   releases on critical software (sigstore / cosign), CI
   pipeline integrity (no untrusted actions).
-- **A09 Security logging failures** — security-relevant
+- **A09:2021 Security logging failures** — security-relevant
   events (login success / failure, privilege escalation,
   auth-token rotation, admin actions) MUST be logged.
   Plus: logs centralized + tamper-resistant (append-only
   sink). Plus: alert triggers for abnormal patterns.
-- **A10 Server-side request forgery (SSRF)** — don't fetch
+- **A10:2021 Server-side request forgery (SSRF)** — don't fetch
   user-controlled URLs directly. Allowlist permitted hosts;
   block internal IP ranges (10.x, 192.168.x, 127.x,
-  169.254.x metadata); follow + re-validate redirects
-  manually.
+  169.254.x metadata) and enforce the block at connection
+  time (connect only to the validated address, or use a
+  filtering transport): a fetch that resolves DNS again
+  can be rebound to an internal IP; follow + re-validate
+  redirects manually.
 
 These four are less code-pattern-heavy (more architectural /
 operational discipline) — execution context-dependent; the

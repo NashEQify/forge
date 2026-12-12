@@ -147,4 +147,4 @@ CONTEXT.md there**.
 
 ## Source
 
-Matt Pocock's skills at `b843cb5` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
+Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.

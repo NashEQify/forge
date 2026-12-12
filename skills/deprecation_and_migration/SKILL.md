@@ -44,7 +44,7 @@ methodology question, not just a cleanup sweep.
 
 ## Source
 
-agent-skills at `eb07f19` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
+agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
 
 ## Standalone
 

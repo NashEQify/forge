@@ -14,8 +14,9 @@ interview mode "grilling":
   not just asks).
 - **Walk down the decision tree systematically** — don't jump between
   topics.
-- **Codebase exploration before the question** when the question is
-  answerable from code (agent greps / reads instead of asking).
+- **Look up facts, ask decisions:** when a *fact* is answerable from
+  code, the agent greps / reads instead of asking; every *decision*
+  goes to the user, and the agent waits for the answer.
 - **Conflict surfacing:** when user uses a term / concept that
   conflicts with existing CONTEXT.md / spec / ADR → flag immediately
   ("the glossary defines X as Y, but you mean Z — which?").
@@ -104,4 +105,4 @@ rule.
 
 ## Source
 
-Source of the grilling mode: Matt Pocock's skills at `b843cb5` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
+Source of the grilling mode: Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.

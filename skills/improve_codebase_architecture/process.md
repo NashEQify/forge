@@ -11,8 +11,9 @@ candidate). Use the strict glossary in `glossary.md` throughout.
 Read the project's domain glossary (CONTEXT.md if it exists)
 and any ADRs in the area you're touching first.
 
-Then use the Agent tool with `subagent_type=Explore` (CC
-native) to walk through the codebase. Don't follow rigid
+Then dispatch a read-only sub-agent with a fresh context
+window (the host's own sub-agent mechanism) to walk through
+the codebase. Don't follow rigid
 heuristics — explore **organically** and note where you
 experience friction:
 

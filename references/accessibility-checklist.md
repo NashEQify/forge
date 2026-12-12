@@ -33,7 +33,7 @@ building skill (`frontend_ui_engineering`) OR for code review of UI code via
 - [ ] Tables have `<th>` headers with scope
 
 ### Visual
-- [ ] Text contrast ≥ 4.5:1 (normal text) or ≥ 3:1 (large text, 18px+)
+- [ ] Text contrast ≥ 4.5:1 (normal text) or ≥ 3:1 (large text: at least 18pt / 24 CSS px, or 14pt / about 18.67 CSS px when bold)
 - [ ] UI components contrast ≥ 3:1 against background
 - [ ] Color is not the only way to convey information
 - [ ] Text resizable to 200% without breaking layout
@@ -127,7 +127,7 @@ building skill (`frontend_ui_engineering`) OR for code review of UI code via
 ```bash
 # Automated audit
 npx --package=@axe-core/cli axe http://localhost:3000   # Programmatic accessibility testing
-npx pa11y             # CLI accessibility checker
+npx pa11y http://localhost:3000                          # CLI accessibility checker
 
 # In browser
 # Chrome DevTools → Lighthouse → Accessibility
@@ -170,4 +170,4 @@ npx pa11y             # CLI accessibility checker
 
 ## Source
 
-agent-skills at `eb07f19` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
+agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.

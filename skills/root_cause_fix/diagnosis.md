@@ -37,6 +37,12 @@ the cause. When you don't: no amount of code-staring saves it.
 10. **HITL bash** — last resort; when a human has to click,
     drive them through a short scripted prompt loop.
 
+**Redact first.** Commands, outputs and captured artifacts you
+show carry no secret: write `<REDACTED>` in its place, build
+the loop against environment variables, and quote only the
+lines of a captured request that carry the signal. If the
+redacted output cannot show the bug, say so and ask the user.
+
 **Iterate on the loop:** treat the loop as a product. Once you
 have *one* loop, ask:
 - Faster? (Cache setup, skip unrelated init, narrow test
@@ -247,4 +253,4 @@ Ask the user for unavailable domain facts, not routine permission to perform aut
 
 ## Source
 
-Superpowers (MIT License, © 2025 Jesse Vincent), agent-skills at `eb07f19` (MIT License, © 2025 Addy Osmani) and Matt Pocock's skills at `b843cb5` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
+Superpowers (MIT License, © 2025 Jesse Vincent), agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani) and Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.

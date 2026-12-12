@@ -72,7 +72,9 @@ Three pattern classes the invariant should defend against (mirror
 
 **Spine decisions.** When the spec links an architecture spine
 (`_protocols/architecture-spine.md`), `structural_invariants.value` also
-cites, by ID, each decision whose Binds names a unit the brief touches.
+cites, by ID, each decision whose Binds names a unit the brief touches;
+an inherited decision as its `## Inherited` row names it, `AD-<n> (<parent spine path>)`,
+so it cannot be read as the scope's own decision with the same number.
 
 **Mechanism cells (MUST when the brief touches a state carrier).** When
 the owning spec has a `§Mechanism-Lifecycle` section

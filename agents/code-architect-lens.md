@@ -74,7 +74,7 @@ Use these terms consistently — drift forbidden. Same glossary as
 `skills/improve_codebase_architecture/glossary.md` §Glossary; the
 content is intentionally LIFTED rather than referenced so your
 fresh context carries the vocabulary verbatim.
-Source of the glossary: Matt Pocock's skills at `b843cb5` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
+Source of the glossary: Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
 
 **Module** — anything with an interface and an implementation.
 Scale-agnostic. Avoid: unit, component, service.

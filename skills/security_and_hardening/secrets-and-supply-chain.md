@@ -55,8 +55,10 @@ resort; the pattern carries a false-positive storm risk
 entropy detection, no token-format awareness).
 
 ```bash
-# Last-resort inline pattern (only as a fallback):
-git diff --cached | grep -iE "password\s*=|secret\s*=|api_key\s*=|token\s*="
+# Last-resort inline pattern (only as a fallback). It prints only the names of
+# files whose staged diff matches, never the matched value; any output means
+# review those files before committing.
+git diff --cached -i -G'password\s*=|secret\s*=|api_key\s*=|token\s*=' --name-only
 ```
 
 **Preferred: dedicated tooling.**
