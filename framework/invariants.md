@@ -35,8 +35,8 @@ Product code goes to main-code-agent, except a quick-path DIRECT change Buddy ma
 `framework/agent-autonomy.md`.
 
 ### 5. Stale cleanup
-Retiring or replacing an artifact, fact or decision updates or removes what states or cites it in the same change
-(records stay); a name search alone does not prove completeness.
+Retiring or replacing an artifact, fact or decision, or moving where it is kept, updates or removes what states or
+cites it in the same change (records stay); a name search alone does not prove completeness.
 
 ### 6. Deployment verification
 After a deployment, verify the actual user or service outcome; HTTP 200 or a live process is not enough. If you

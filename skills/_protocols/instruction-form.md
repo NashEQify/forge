@@ -33,6 +33,14 @@ Where the actor reads it, the rule stands as one statement: the act, its limit a
 `(owner: <path> §<section>)`. The owner unit keeps the rule's full text; a duty and its limit stand in one statement
 (E8). When the owner changes, the statements that carry its marker change with it.
 
+A change that moves or redefines a fact (where something is kept, what a term names) lists every statement of it
+before its scope or brief is written: grep its term, its synonyms and the name of the old place over the instruction
+units (`agents/`, `skills/`, `framework/`, `workflows/`, `references/`, `orchestrators/`, the root `CLAUDE.md` and
+`AGENTS.md`), and read the units each actor of the fact has loaded at its moment (§Reproduce before rewriting step 2).
+Its actors are the actor of the changed rule and the role whose unit each grep hit sits in. Each listed statement is
+edited or removed in the same change, and the list goes into the change's record (Invariant 5). Purpose: a statement
+left standing in another actor's loaded text keeps the old place in force for that actor.
+
 ## Classify the failure, then pick the form
 
 Name the failure in one sentence: what the agent did, what it should have done. Then ask first: **does the current
@@ -94,7 +102,10 @@ This step applies when a change to standing instruction text is meant to stop a 
 1. **Scenario.** Write the observed case as a task the reader can act on: the situation, the request and the
    competing pull the live session had (the user's push, time, sunk cost), without the answer or the failure.
 2. **Reading of the current text.** A fresh-context reader without tools gets the scenario and the instruction units
-   as a session loads them at that step (whole units, not extracted sentences). It says what it would do; for a shape
+   the actor has loaded at that moment, whole, not extracted sentences. Build that set from the actor's load list:
+   the start entry and start text, the units its role take-up and its after-compaction reread list name, and the
+   skill bodies and step texts delivered on its way to the moment; not from the files the change touched. The
+   scenario hands the reader no key, name or path the text is meant to supply. It says what it would do; for a shape
    failure it produces the output.
    - **The reading shows the failure:** classify it by the table.
    - **The failure sits in a loaded unit outside the change's scope** (a consumer, host or platform rule): record that

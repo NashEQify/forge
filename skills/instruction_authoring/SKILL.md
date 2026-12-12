@@ -62,9 +62,13 @@ have Forge's units.
 4. **One statement where it is read.** Where the actor reads it, the rule stands as one statement: the act, its limit
    and its purpose, then `(owner: <path> §<section>)` when its full text lives elsewhere. A duty and its limit stand
    in one statement. In a skill, a rule the actor needs at the decision stands in the SKILL.md the host delivers, not
-   behind a sub-unit's read trigger. Purpose: limits stand where they are not read (E8), and a sub-unit is a hop (E4)
-   (owner: `skills/_protocols/instruction-form.md` §Which text the actor has at the moment;
-   `framework/skill-anatomy.md` §Files in a skill directory).
+   behind a sub-unit's read trigger. A change that moves or redefines a fact (where something is kept, what a term
+   names) lists every statement of it before writing its scope or brief, by grepping its term, synonyms and the old
+   place's name and by reading what its actors (the changed rule's actor, each grep hit's role) have loaded at their
+   moment, edits or removes each in that change and records the list. Purpose: limits stand where they are not
+   read (E8), a sub-unit is a hop (E4), a statement left elsewhere keeps the old place (owner:
+   `skills/_protocols/instruction-form.md` §Which text the actor has at the moment; `framework/skill-anatomy.md`
+   §Files in a skill directory).
 5. **Form from the failure.**
 
    | The agent … | Type | Form | Wrong form |
@@ -93,9 +97,11 @@ have Forge's units.
    `framework/skill-anatomy-frontmatter.md` §`description`).
 7. **Reproduce before rewriting**, when the change is meant to stop an observed behaviour: write the case as a task
    with the pull the live session had, without the answer; give a fresh reader without tools the scenario and the
-   units as a session loads them; it should show the failure. Write the smallest new text in the form of step 5, then
-   run at least two fresh readings of it; accept when both act as intended, change the form when they differ. Record
-   the scenario, each reading verbatim and the result. Purpose: two readings catch a failure that shows in most
+   units its actor has loaded at that moment, built from its load list (start text, take-up and after-compaction
+   reread units, delivered skill bodies and step texts), not from the files the change touched, and no key, name or
+   path the text is meant to supply; it should show the failure. Write the smallest new text in the form of step 5,
+   then run at least two fresh readings of it; accept when both act as intended, change the form when they differ.
+   Record the scenario, each reading verbatim and the result. Purpose: two readings catch a failure that shows in most
    sessions; a reading shows how a text is understood, not how a live session behaves under pressure (owner:
    `skills/_protocols/instruction-form.md` §Reproduce before rewriting).
 8. **Read path.** For each rule you changed, answer who reads it, at which decision, what that reader has open
@@ -127,8 +133,8 @@ have Forge's units.
 The text to write or change; the failure or behaviour it addresses; the host it runs on.
 
 ### OUTPUT
-The written text; one line per rule from step 3 (actor, moment, text, carrier); the failure type and form from steps
-2 and 5; the readings when step 7 applies; the read path of step 8.
+The written text; one line per rule from step 3 (actor, moment, text, carrier); step 4's statement list for a moved
+fact; the failure type and form from steps 2 and 5; the readings when step 7 applies; the read path of step 8.
 
 ### DONE
 Every written or changed rule stands in the text its actor has at its moment, or is marked on-demand without a claim

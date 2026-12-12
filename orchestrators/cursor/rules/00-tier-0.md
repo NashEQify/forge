@@ -30,8 +30,9 @@ at the root add the forge repository's own rules and the host's load list.
    path of DIRECT work (`framework/invariants.md` §4). Orchestrator
    work (agents/, framework/, scripts/, context/, docs/) → write directly.
 
-5. **Stale-Cleanup** — retiring or replacing an artifact, fact or decision
-   updates or removes what states or cites it in the same commit (records stay);
+5. **Stale-Cleanup** — retiring or replacing an artifact, fact or decision, or
+   moving where it is kept, updates or removes what states or cites it in the same
+   commit (records stay);
    a name grep alone does not prove completeness.
 
 6. **Deployment-Verification** — after deploy, verify visually, not just

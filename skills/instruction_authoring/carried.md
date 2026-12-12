@@ -2,7 +2,7 @@
 
 Lookup unit of `skills/instruction_authoring/SKILL.md`. The acts stand in SKILL.md's Process; this unit carries what
 an author in a project without Forge's units would otherwise have to find in them: the carrier letters in that
-project's terms, the findings with their counts and limits, and the owners' detail behind three steps. It holds no
+project's terms, the findings with their counts and limits, and the owners' detail behind the steps. It holds no
 rule and no finding of its own; each section names its owner, and an owner's change changes the section with it.
 
 ## The carrier letters in a project without Forge
@@ -61,6 +61,9 @@ Owner: `skills/_protocols/instruction-form.md`, the sections named.
 
 - **Step 2, the failure** (§Classify the failure, then pick the form). "The text" in the question is the instruction
   text, not the user's request.
+- **Step 4, moving a fact** (§Which text the actor has at the moment). The list of statements comes from two sources:
+  a grep of the term, its synonyms and the old place's name, and the units each actor of the fact has loaded at its
+  moment, since a statement can name the old place in other words. The list goes into the change's record.
 - **Step 5, rules for every form** (§Rules for every form). A predicate that needs judgement ("verified" with no named
   check) or that is true in every case is a nuance clause in another form. A stated purpose next to a rule is not a
   nuance clause; an exception that depends on the reader's reading of that purpose is. When an exempt set is defined
@@ -69,6 +72,8 @@ Owner: `skills/_protocols/instruction-form.md`, the sections named.
   the cap: cut by the writing rule first, then split at a step boundary and give the moved part a carrier at that
   step. The cap bounds one read; it does not prove that a batch of reads arrived whole.
 - **Step 7, reproduce before rewriting** (§Reproduce before rewriting).
+  - The attached units come from the actor's load list at the moment, not from the change set: a unit the change did
+    not touch can still contradict it. A key or name handed to the reader hides a text that fails to supply it.
   - The scenario carries the competing pull the live session had (the user's push, time, sunk cost), not the answer.
   - When the reading shows the failure in a loaded unit outside the change's scope (a host or platform rule), record
     that unit as a cause, route it to its owner, and judge the new text with that unit named as the remaining cause.
