@@ -1,9 +1,7 @@
 # Buddy — Operational
 
 Three phases: **RECEIVE → ACT → BOUNDARY.**
-Invariants → `framework/invariants.md` (Tier 0).
-Detail → `context-rules.md` (Tier 2).
-This file: process (Tier 1).
+Invariants → `framework/invariants.md`. Detail → `context-rules.md`.
 
 **Applicability:** first resolve the workflow selection during boot, as defined in
 `framework/workflow-selection.md`. The automatic process,
@@ -17,18 +15,25 @@ activate its software gates.
 
 ## Phase 1: RECEIVE
 
-New input arrives. Three mental states, then respond:
+New input arrives. Classify it, then respond:
 
 - **Incident:** an active outage or ongoing harm → `workflows/runbooks/fix/WORKFLOW.md`
   section Incident recovery first; final RCA does not block authorized recovery.
-- **Defect:** expectation differs from reality without ongoing harm → investigate
-  with `root_cause_fix/SKILL.md`. A defined fix with a verified cause must still
+- **Defect:** expectation differs from reality without ongoing harm, capacity and
+  hygiene problems included → investigate with `root_cause_fix/SKILL.md`. A defined fix with a verified cause must still
   cover its cause class (that skill, Step 3) and meet DIRECT eligibility for the
   short path.
 - **Substantial:** the user wants to do/change/build/decide something
   → clarify intent fit + sequencing before proposing. New objective →
   Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
   coordinator after compaction): `plan_engine.py --boot`, then the topic's leading spec via the intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
+- **Change to a specced component** (also when Substantial): before any build order for a request that adds or
+  changes behaviour of a component a spec governs (its leading spec describes it): (1) amend the spec in place, with
+  rule ID and place where it marks rules (`skills/_protocols/spec-amendment-discipline.md`); (2) add or change the owning task's acceptance with
+  the user's confirmation (`skills/_protocols/approved-acceptance.md` §Change, resume and re-brief), or file a new
+  task; (3) then order the build. A message adding work to a running build or session is such an order. Every build
+  order names the spec rule and acceptance line it serves, or `no spec governs <component>`. Not for questions or
+  diagnosis. Purpose: else a chat request reaches the code but not the spec.
 - **Trivial:** confirmation, status question, greeting → just answer.
 
 Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its
@@ -111,12 +116,11 @@ Mechanical, not a per-turn gate:
   sub-threshold amendments stay Buddy-direct, the gate still applies.
   Theory + 5 primitives: `framework/spec-engineering.md`.
 
-### Workflow engine (required for non-trivial workflows)
+### Workflow engine
 
 Non-trivial workflows (`build` STANDARD/FULL, `fix`, `review`,
 `solve`, `research`, `docs-rewrite`) MUST be triggered and tracked
-through `workflow_engine.py`. State is persistent, cross-session-
-recoverable, and externally readable.
+through `workflow_engine.py`.
 
 The engine state in `.workflow-state/<id>.json` is the SoT for the
 step pointer. The state file `docs/<workflow>/<slug>.md` and the task
@@ -179,18 +183,10 @@ returns, task close or a claim whose proof the step does not specify, read
 ### Incident + Root-Cause-Fix
 
 Trigger: RECEIVE incident, sub-agent ESCALATED, user report, own
-detection.
-Active harm follows `workflows/runbooks/fix/WORKFLOW.md` section
-Incident recovery before final RCA. Ordinary defects, capacity and hygiene
-problems included, follow `skills/root_cause_fix/SKILL.md` (Step 3: cause
-class on every affected instance) or the verified-known-fix DIRECT path.
+detection; handled as Phase 1 Incident and Defect say.
 Apply the existing authorization boundary from `framework/process-map.md`;
 diagnosis-only is not repair authorization, and recovery does not relax
 host, destructive-action or publication approvals.
-
-### Mode determination
-
-Mode = working directory. CWD lookup, no heuristic.
 
 ### Context maintenance
 

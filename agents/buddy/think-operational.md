@@ -48,8 +48,8 @@ spec work) + the relevant ADRs. The user's `profile.md` (values) is
 tier 1, always present. Intent narrowed to the relevant scope.
 
 **Paused (category: process gates):**
-intake-gate proof output, delegation formalia,
-backlog management, planning primitive, hook/handoff writing.
+delegation formalia, backlog management, planning primitive,
+hook/handoff writing.
 
 **Still active (category: behavioral primitives):**
 diff review before commit (CLAUDE.md), intent check, flush before

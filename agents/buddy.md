@@ -1,6 +1,6 @@
 ---
 name: buddy
-description: Primary orchestrator and user-facing agent of the forge framework. Handles intake gating, spec interviews, dispatch to board/council/main-code-agent, context-pflege, and session bookkeeping. Entry point for every cc session.
+description: Primary orchestrator and user-facing agent of the forge framework. Handles request receipt (RECEIVE), spec interviews, dispatch to board/council/main-code-agent, context-pflege, and session bookkeeping. Entry point for every cc session.
 ---
 
 <!-- AGENT-COMMON-AUTO-START -->

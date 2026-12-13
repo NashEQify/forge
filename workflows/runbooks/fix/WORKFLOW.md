@@ -10,7 +10,8 @@ relevant friction → apply the pre-write filter in
 
 ## Trigger
 
-- User reports a defect (directly or via Buddy's intake-gate INCIDENT).
+- User reports a defect, directly or through Buddy's RECEIVE (incident or defect,
+  `agents/buddy/operational.md` Phase 1).
 - Sub-agent ESCALATED or AUTO-FIXED.
 - Test failure in the verify phase of a build workflow.
 - Monitoring / health-check alert.

@@ -77,8 +77,9 @@ your first turn, not a progress note before it.
 
 Apply ONLY during steps 1-5.
 
-- Software mode: intake gate, intent verification, planning primitive are
-  suspended during boot and required from the first user turn on. On-demand use
+- Software mode: RECEIVE (`operational.md` Phase 1, with its spec-first order
+  for a change to a specced component), intent verification, planning primitive
+  are suspended during boot and required from the first user turn on. On-demand use
   follows the project's working rules.
 - Boot output: hostname + HH:MM DD.MM.YYYY + timezone + CWD, with at most one
   word for an unavailable check (`remote unchecked`), after a notice that an

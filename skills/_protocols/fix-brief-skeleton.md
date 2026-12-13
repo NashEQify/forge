@@ -5,6 +5,7 @@ its one-line `n/a` or `[]` form with the reason. What each slot means: skills/_p
 this comment. -->
 
 MODEL: <model> (<role row of framework/models.md>)
+Serves: <the spec rule and acceptance line of the brief this pass fixes>, or `no spec governs <component>`
 Verdict: <path of the verdict file>
 Report: <path of the implementer's report file>, one result per finding (skills/_protocols/mca-dispatch.md)
 

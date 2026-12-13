@@ -9,7 +9,9 @@ architecture decisions without spec authority.
 on Full / Standard.
 
 **Skeleton:** copy `skills/_protocols/mca-brief-skeleton.md` and fill its slots; keep its first line, which the
-brief-acceptance check reads. Purpose: carry what a freehand brief drops. It adds three: **Size**, the goal in one
+brief-acceptance check reads. Purpose: carry what a freehand brief drops. It adds four: **Serves**, the spec rule and
+acceptance line the order serves, or `no spec governs <component>` (owner: `agents/buddy/operational.md` §Phase 1:
+RECEIVE). **Size**, the goal in one
 sentence and the brief's bytes with the files it names; past a third of the implementer's window, split by goal, narrow the files to
 read or cut the goal into committed steps (owner: `framework/spec-engineering-implementation-specs.md` §Convention: one goal per change). **Effort budget**,
 the rounds, calls and test runs expected for the task's value and what would justify more (owner:
@@ -22,10 +24,8 @@ an unchanged behaviour names its guard or `unguarded` (owner: `skills/_protocols
 and the report file: `skills/_protocols/mca-dispatch.md`.
 
 **Pre-dispatch check (discipline):**
-Buddy verifies presence + completeness of all 5 classes before
-dispatching the brief: Buddy reads this protocol before drafting
-and self-checks all 5 classes against the dispatch, plus the
-§Complexity-Tracking section every brief carries.
+Before dispatching, Buddy checks that all 5 classes and the
+§Complexity-Tracking section every brief carries are present and complete.
 
 For build signoff, Buddy persists and stamps the final artifact, then explicitly
 binds its project-relative path with `--complete brief-author --set brief_path

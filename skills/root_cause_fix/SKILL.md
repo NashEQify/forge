@@ -181,7 +181,7 @@ Fix deployed + retest PASS:
 ### INPUT
 - **Required:** defect description (what is broken, how
   reproducible).
-- **Required:** trigger: intake INCIDENT, sub-agent ESCALATED,
+- **Required:** trigger: RECEIVE incident or defect, sub-agent ESCALATED,
   user report, or own detection.
 - **Optional:** context — affected files, error message, stack
   trace.

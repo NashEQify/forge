@@ -6,6 +6,8 @@ closing `---`. Fill every slot; a slot that does not apply keeps its one-line `n
 What each slot means: skills/_protocols/mca-brief-template.md. Delete this comment. -->
 
 MODEL: <model> (<role row of framework/models.md>)
+Serves: <the spec rule (section or ID)> and <the acceptance line (AC-n)> this order serves, or `no spec governs <component>`
+(owner: agents/buddy/operational.md §Phase 1: RECEIVE)
 Size: goal: <the one user-facing goal, one sentence>; brief <bytes> bytes (`wc -c`), with the files it tells the
 implementer to read <bytes>, against a third of the implementer's window (<window> tokens, about 3 bytes each);
 past it: split by goal, narrow the files to read, or cut the goal into steps that each end in a commit

@@ -10,12 +10,11 @@ as or with a persistent session. Applicability: the core's (`software`). Under
 
 **Coordinator.** One chat holds the whole and sends out work whose volume would fill it.
 Buddy starts a session for each task of its own (`agents/buddy/delegation.md` §Vehicle choice);
-`framework/direct-eligibility.md` decides who builds and checks a change. A bounded check for the next decision
-stays inline or with an agent. Inline, isolated-agent and quick work keep their own rules. A chat that
-commissions no session has no coordination duty unless the user hands it the role.
+`framework/direct-eligibility.md` decides who builds and checks a change. Inline, isolated-agent and quick work keep
+their own rules. A chat that commissions no session has no coordination duty unless the user hands it the role.
 
-One coordinator holds the request or programme and commissions its tasks. Record the role in the handoff before
-the first start or a takeover authorized by the user or recorded handover. Record a handover on the user's word.
+Record the coordinator role in the handoff before the first start or a takeover authorized by the user or recorded
+handover. Record a handover on the user's word.
 The next commissioner may take the free role if the handoff lists no running session or remaining programme item.
 Leave an occupied programme, its entries and sessions to its owner. Do your own request inline or with isolated
 agents. After compaction reread the named
@@ -54,7 +53,9 @@ coordinator sends the session any option conditions, conditional on user agreeme
 Answer permission prompts in the session that receives them. The host may cap messages across all
 the coordinator's sessions until the user writes here. Brief everything needed up to the return.
 Message sessions only for a further brief, blocking-question conditions or release, or as
-`agents/buddy/background-wait.md` §Receiving a wait report directs. At the cap, questions come in the
+`agents/buddy/background-wait.md` §Receiving a wait report directs. An add-on by message to a running session or agent
+is an acceptance change: `agents/buddy/operational.md` §Phase 1: RECEIVE, then a reissued brief
+(`skills/_protocols/approved-acceptance.md` §Change, resume and re-brief). At the cap, questions come in the
 return. If a further brief waits at the cap, say in one line that the user's next message here lifts it.
 
 **Session end.** A confirmed stop of the current assignment preempts wait and cap notices, even with
@@ -95,7 +96,7 @@ session only for a task of its own, work that would fill this chat, or work the 
 wants to see or steer; a bounded check your next decision needs runs as an agent or
 inline.
 
-Brief contents for a first or further session brief. Before writing, read and follow
+Contents of a first or further session brief. Before writing, read and follow
 `framework/spec-engineering-implementation-specs.md` §Convention: one goal per change
 (one goal per brief, including its size budget).
 
@@ -120,11 +121,12 @@ Brief contents for a first or further session brief. Before writing, read and fo
   turn. Mark it ended before resuming work
   (owner: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy).”
 - **Parsed-artifact contracts.** Carry the applicable contracts.
-- **Approved acceptance.** For task work, carry `## Approved acceptance (read-only)` (`skills/_protocols/approved-acceptance.md`).
+- **Approved acceptance.** For task work, carry `## Approved acceptance (read-only)` and the `Serves:` line
+  (`skills/_protocols/approved-acceptance.md`).
 
-A session takes a further task only through a further brief, after its previous return is integrated, with
-its checkout named again; it orders or commissions no programme work. A
-compacted session rereads and can take a further brief. It is replaced
+A session takes a further task only through a further brief, after its previous return is integrated, naming
+its checkout again; it orders or commissions no programme work. A
+compacted session can take a further brief. It is replaced
 by a new session briefed from its returns and records when its return shows that
 context it needs is missing, or when the user asks. The session owns its work
 item: its task or incident files, its build/research artifacts, the paths in its
@@ -134,8 +136,7 @@ Buddy owns integration, the handoff, plan or programme agreements and other
 items, including the shared save. After compaction or resume the session rereads
 its brief and its own build record (the decision file holds its budget, design
 and dispositions) before continuing, and works from the brief's
-approved-acceptance block as written. Keep workflow review floors and return at the named versioned
-path, never only in host-local storage. Send the host notification where available. Include the decisions list and adoption line
+approved-acceptance block as written. Keep workflow review floors. Send the host notification where available. Include the decisions list and adoption line
 (`skills/return_summary/SKILL.md`), which the coordinator checks and carries to the user. The coordinator verifies
 load-bearing claims at source before integrating and leaves the live transcript alone. Send at most one blocking
 question at a time.

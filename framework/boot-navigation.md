@@ -102,7 +102,7 @@ see "Retired / deprecated skills" at the end of this section.
 
 | Skill | Purpose | Called where |
 |---|---|---|
-| `task_creation` | create a new task with duplicate check + 5-step flow | Buddy directly at intake ACTIONABLE |
+| `task_creation` | create a new task with duplicate check + 5-step flow | Buddy directly at RECEIVE (actionable work) |
 | `task_status_update` | atomic task status changes (only allowed path) | cross-cutting, every workflow phase + Buddy direct |
 | `knowledge_capture` (draft) | persist SOTA maps, comparisons, research artifacts | research close, manual |
 | `consistency_check` | structural repo integrity (dead refs, orphan files, adapter drift) | Buddy pre-commit gate, after structural changes |
