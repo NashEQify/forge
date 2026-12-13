@@ -34,6 +34,7 @@ import functools
 import hashlib
 import json
 import os
+import re
 import shlex
 import shutil
 import stat
@@ -56,6 +57,9 @@ try:
         _LINE_SPACE,
         ACTIVATION_FILE,
         ACTIVATION_LINE,
+        ACTIVATION_MAX_BYTES,
+        SIGN_RULES_FILES,
+        SIGN_RULES_PATTERN,
         _inside,
         _kind,
         activation_found,
@@ -73,6 +77,9 @@ except ImportError:
         _LINE_SPACE,
         ACTIVATION_FILE,
         ACTIVATION_LINE,
+        ACTIVATION_MAX_BYTES,
+        SIGN_RULES_FILES,
+        SIGN_RULES_PATTERN,
         _inside,
         _kind,
         activation_found,
@@ -88,6 +95,11 @@ LINE = ACTIVATION_LINE.encode("utf-8")
 OFFER_LINE = (
     "Forge setup: Buddy is not switched on here. Offer the user the forge:setup skill "
     "(Buddy in this project) once."
+)
+# The project command's note when a hand-written old boot entry stays (skills/setup/SKILL.md §3 says what to do).
+OLD_BOOT_NOTE = (
+    "Hand-written old Forge boot entries are listed under old_boot and were not edited: show each to the user with "
+    "the edit you propose, and edit the file only on the user's yes (forge:setup skill, §3 Old boot entries)."
 )
 SETTING_REMOVABLE = {"version", "user_repo"}  # remove deletes a setting that holds only these keys
 # The machine setting's switch an earlier version wrote: this key with this value started Buddy in every session.
@@ -274,6 +286,7 @@ class Plan:
         self.notes: list[str] = []
         self.stale_skill_wrappers: list[dict[str, str]] = []
         self.wrapper_migration: dict | None = None
+        self.old_boot: list[dict] = []
         self.prune: list[str] = []  # folders removed after the writes when they are left empty
 
     def read(self, path: Path) -> bytes | None:
@@ -329,6 +342,7 @@ class Plan:
             "unchanged": self.unchanged, "skipped": self.skipped, "notes": self.notes,
             **({"stale_skill_wrappers": self.stale_skill_wrappers} if self.stale_skill_wrappers else {}),
             **({"wrapper_migration": self.wrapper_migration} if self.wrapper_migration is not None else {}),
+            **({"old_boot": self.old_boot} if self.old_boot else {}),
         }
 
 
@@ -346,7 +360,8 @@ def _is_line(line: bytes) -> bool:
 
 def add_line(plan: Plan, path: Path) -> dict | None:
     """Append the activation line unless the file holds it; the record entry of an added line, else None."""
-    if has_activation_line(path):
+    data = plan.read(path) if _kind(path) == "file" or not os.path.lexists(path) else None
+    if data is not None and any(_is_line(line) for line in _lines(data[:ACTIVATION_MAX_BYTES])):
         plan.same(path, "activation line already present")
         return None
     data = plan.read(path)
@@ -376,6 +391,150 @@ def drop_line(plan: Plan, path: Path, entry: dict | None) -> None:
         plan.remove(path, out, "file removed (it held only the activation line)")
     else:
         plan.put(path, out, "activation line removed")
+
+
+# --- old path boots ----------------------------------------------------------------------------------------------
+# A boot older than the plugin, in the project's AGENTS.md or CLAUDE.md: (a) a block between Forge's own markers of
+# earlier setups (the Codex generator wrote FORGE-CODEX-BOOT, the machine installer FORGE-CLAUDE-BOOT), which setup
+# replaces; (b) a hand-written entry, which setup reports and never edits. A file counts as carrying an old boot when
+# a line matches user_scope's SIGN_RULES_PATTERN, the pattern of the start notice, so that notice and setup
+# find the same files. The entry's other lines are those naming a framework root read from such a line or from a
+# framework-root line of that file.
+MARKER_BLOCK, HAND_WRITTEN = "marker block", "hand-written"
+_MARKER = re.compile(rb"^\s*<!--\s*(FORGE-(?:CODEX|CLAUDE)-BOOT):(START|END)\s*-->\s*$")
+_SIGN = re.compile(SIGN_RULES_PATTERN.encode())
+_PATH_TOKEN = re.compile(rb"(?<![^\s`'\"<>()\[\]=:])(?:~|/)[^\s`'\"<>()\[\]]*")  # starts a word: no relative path
+_ROOT_LABEL = re.compile(rb"[Ff]ramework[-_ ]?[Rr]oot")
+_ROOT_TAIL = re.compile(rb"/(?:agents/buddy/|scripts/user_scope\.py)")
+
+
+def _text(line: bytes) -> str:
+    return line.rstrip(b"\r\n").decode("utf-8", "replace")
+
+
+def _blank(line: bytes) -> bool:
+    return not line.strip(_LINE_SPACE)
+
+
+def _marker_blocks(lines: list[bytes]) -> list[tuple[int, int]]:
+    """(start, end) indexes of each closed block between the last START and the END of the same marker; an outer
+    block of nested markers is found on the next run, once the inner one is out."""
+    blocks, opened = [], None
+    for i, line in enumerate(lines):
+        found = _MARKER.match(line.rstrip(b"\r\n"))
+        if not found:
+            continue
+        if found.group(2) == b"START":
+            opened = (i, found.group(1))  # the last START: a stray START above never swallows user lines
+        elif opened and opened[1] == found.group(1):
+            blocks.append((opened[0], i))
+            opened = None
+    return blocks
+
+
+def _roots(line: bytes) -> set[bytes]:
+    """Framework roots a line names: the folder above agents/buddy/ or scripts/user_scope.py in an absolute or ~
+    path, and on a framework-root line every such path itself."""
+    roots = set()
+    for token in _PATH_TOKEN.findall(line):
+        token = token.rstrip(b".,;:")
+        tail = _ROOT_TAIL.search(token)
+        root = token[: tail.start()] if tail else token if _ROOT_LABEL.search(line) else b""
+        root = root.rstrip(b"/")
+        if len(root) > 1 and root != b"~":
+            roots.add(root)
+    return roots
+
+
+def _hand_written(lines: list[bytes], skip: set[int]) -> list[tuple[int, int]]:
+    """(start, end) spans of hand-written entry lines outside the marker blocks; a span joins entry lines that stand
+    in one paragraph (no blank line between them)."""
+    anchors = [i for i, line in enumerate(lines) if _SIGN.search(line) and i not in skip]
+    if not anchors and not skip:
+        return []
+    roots: set[bytes] = set()
+    for i, line in enumerate(lines):
+        if _SIGN.search(line) or _ROOT_LABEL.search(line):
+            roots |= _roots(line)
+    named = re.compile(b"|".join(re.escape(root) + rb"(?![\w.-])" for root in sorted(roots))) if roots else None
+    hits = sorted(i for i, line in enumerate(lines) if i not in skip and (
+        i in anchors or (named is not None and named.search(line))))
+    spans: list[tuple[int, int]] = []
+    for i in hits:
+        if spans and not any(_blank(line) for line in lines[spans[-1][1] + 1:i]):
+            spans[-1] = (spans[-1][0], i)
+        else:
+            spans.append((i, i))
+    return spans
+
+
+def old_boot_entries(folder: Path) -> list[dict]:
+    """Every old Forge boot entry in folder's AGENTS.md and CLAUDE.md (first 1 MiB, a link read at its target; a
+    CLAUDE.md that is the same file as AGENTS.md is read once): file, kind, 1-based first and last line, the lines."""
+    entries: list[dict] = []
+    seen: set[str] = set()
+    for name in SIGN_RULES_FILES:
+        path = folder / name
+        real = os.path.realpath(path)
+        if _kind(path) != "file" or real in seen:
+            continue
+        seen.add(real)
+        try:
+            with open(path, "rb") as handle:
+                lines = _lines(handle.read(ACTIVATION_MAX_BYTES))
+        except OSError:
+            continue
+        blocks = _marker_blocks(lines)
+        inside = {i for start, end in blocks for i in range(start, end + 1)}
+        found = [(start, end, MARKER_BLOCK) for start, end in blocks]
+        if _kind(folder / "agents" / "buddy" / "boot.md") != "file":  # in Forge's own checkout the paths are its own
+            found += [(start, end, HAND_WRITTEN) for start, end in _hand_written(lines, inside)]
+        for start, end, kind in sorted(found):
+            entries.append({"path": str(path), "kind": kind, "start": start + 1, "end": end + 1,
+                            "lines": [_text(line) for line in lines[start:end + 1]]})
+    return entries
+
+
+def replace_old_boot(plan: Plan, folder: Path, agents: Path) -> bool:
+    """Take every block between Forge's markers out of the project's AGENTS.md and CLAUDE.md; in an AGENTS.md
+    without the activation line the line takes the first block's place. A hand-written entry, and a block in a file
+    whose real path lies outside the project, is reported and not edited; its start and end count the lines of the
+    file as written. True when the line was written here."""
+    entries = old_boot_entries(folder)
+    placed = False
+    for path in dict.fromkeys(Path(e["path"]) for e in entries):
+        mine = [e for e in entries if Path(e["path"]) == path]
+        blocks = [e for e in mine if e["kind"] == MARKER_BLOCK]
+        outside = not _inside(path, folder)
+        for entry in mine:
+            if entry["kind"] == HAND_WRITTEN:
+                entry.update(action="reported, not edited", replacement=ACTIVATION_LINE, replacement_in=str(agents))
+            elif outside:
+                entry["action"] = "reported, not removed: the file lies outside the project"
+        if not blocks or outside:
+            continue
+        lines = _lines(plan.read(path) or b"")
+        cut = {i for e in blocks for i in range(e["start"] - 1, e["end"])}
+        into = path == agents and not any(_is_line(line) for i, line in enumerate(lines) if i not in cut)
+        for entry in reversed(blocks):
+            start, end = entry["start"] - 1, entry["end"] - 1
+            eol = lines[end][len(lines[end].rstrip(b"\r\n")):]
+            put = [LINE + eol] if into and entry is blocks[0] else []
+            lines[start:end + 1] = put
+            entry["action"] = "replaced by the activation line" if put else "removed"
+            for hand in mine:  # a hand-written entry's lines as they stand in the file written
+                shift = end - start + 1 - len(put)
+                if hand["kind"] == HAND_WRITTEN and hand["start"] > entry["end"]:
+                    hand.update(start=hand["start"] - shift, end=hand["end"] - shift)
+                elif hand["kind"] == HAND_WRITTEN and hand["end"] > entry["end"]:  # it encloses the block
+                    hand["end"] -= shift
+        placed = placed or into
+        plan.put(path, b"".join(lines), "Forge's old boot block " + (
+            "replaced by the activation line" if into else "removed"))
+    plan.old_boot = entries
+    if any(e["kind"] == HAND_WRITTEN for e in entries):
+        plan.notes.append(OLD_BOOT_NOTE)
+    return placed
 
 
 # --- Claude settings -------------------------------------------------------------------------------------------
@@ -770,7 +929,10 @@ def cmd_project(args, plan: Plan, record: dict) -> None:
         plan.notes.append("Offer to remove the listed wrapper migration conflicts. "
                           "Use remove-migration-wrappers only after explicit approval of the exact rows "
                           "(--wrapper PATH=TARGET_STATE:SHA256).")
-    added = add_line(plan, agents)
+    if replace_old_boot(plan, agents.parent, agents):
+        added = {"path": str(agents), "created": False, "separator": False}
+    else:
+        added = add_line(plan, agents)
     if added:
         record["projects"] = _without(record["projects"], agents) + [added]
     found = ((plan.host("claude-code") and claude_root()) or (plan.host("codex") and codex_root())
@@ -872,6 +1034,7 @@ def cmd_status(args) -> dict:
         project = {"dir": str(folder), "agents_md": str(agents), "line": line,
                    "line_inherited": not line and activation_found(folder)}
         project["wrapper_migration"] = wrapper_migration(folder)
+        project["old_boot"] = old_boot_entries(folder) if _kind(folder) == "dir" else []
         if wrappers := missing_wrapper_paths(project["wrapper_migration"]["conflicts"]):
             project["stale_skill_wrappers"] = wrappers
     codex_agents, opencode_agents_md = codex_dir() / ACTIVATION_FILE, opencode_dir() / ACTIVATION_FILE

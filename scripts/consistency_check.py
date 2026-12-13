@@ -15,7 +15,7 @@ Usage:
       --workflows-root <dir>
   python3 $FRAMEWORK_DIR/scripts/consistency_check.py --check brief-acceptance --brief <path>
       (run from the project root; compares the brief's approved-acceptance block
-      with docs/tasks/<id>.yaml)
+      with docs/tasks/<id>.yaml and checks its Serves line against the task and its spec)
   python3 $FRAMEWORK_DIR/scripts/consistency_check.py --check spine --spine <path>
       (run from the project root; checks an architecture spine's form, parent paths
       resolved from that root)
@@ -58,7 +58,7 @@ _SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from _plan_engine.core import ValidationIssue  # noqa: E402
+from _plan_engine.core import ValidationIssue, spec_path_key, spec_ref_text  # noqa: E402
 from user_scope import ENTRY_UNITS, STANDING_BLOCK_FILE, standing_block  # noqa: E402
 
 
@@ -837,6 +837,7 @@ def _read_block(brief: Path) -> dict:
     if not isinstance(approved_by, str) or not approved_by.strip():
         raise _BriefAcceptanceError("block: approved_by must be a nonblank string")
     return {
+        "text": text,
         "task": _task_id(payload["task"], "block: task"),
         "acceptance_criteria": _string_list(payload["acceptance_criteria"], "block: acceptance_criteria"),
         "out_of_scope": _string_list(payload["out_of_scope"], "block: out_of_scope"),
@@ -872,9 +873,171 @@ def _list_differences(name: str, task_items: list[str], brief_items: list[str], 
     return out
 
 
+# The Serves line: the line a brief names what it serves with (skills/_protocols/approved-acceptance.md
+# §The block). Read forms of an acceptance reference: `AC-<n>`, several of them, and a range `AC-<a> to AC-<b>`
+# (also `through`, an en or em dash, `-` or `..` between the two). Any other token that starts like one (`AC-1ff`,
+# `AC1`, `AC-1 to 4`) is refused as unreadable, never passed silently.
+_SERVES_RE = re.compile(r"^ {0,3}Serves:(.*)$")
+_AC_RANGE_RE = re.compile(r"(?<![\w-])AC-(\d+)\s*(?:to|through|–|—|-|\.\.)\s*AC-(\d+)(?![\w-])")
+_AC_DANGLING_RE = re.compile(r"(?<![\w-])AC-(\d+)\s*(?:to|through|–|—|\.\.)\s*(\d+)(?![\w-])")
+_AC_ONE_RE = re.compile(r"(?<![\w-])AC-(\d+)(?![\w-])")
+_AC_LOOSE_RE = re.compile(r"(?<![\w-])AC-?\d\S*|(?<![\w-])AC-\S*")
+_AC_LEAD_RE = re.compile(r"\s*AC-(\d+)(?![\w-])")
+_NO_SPEC_RE = re.compile(r"\bno spec governs\b", re.IGNORECASE)
+_SERVES_PLACEHOLDER_RE = re.compile(r"<[^<>]*>")
+_SERVES_TOKEN_RE = re.compile(r"[^\s,;()\[\]`'\"]+")
+
+
+def _serves_lines(text: str) -> list[tuple[int, str]]:
+    """(1-based line number, value) of every `Serves:` line outside code fences."""
+    out = []
+    fence: tuple[str, int] | None = None
+    for number, line in enumerate(text.splitlines(), start=1):
+        if fence:
+            if _fence_closes(line, fence):
+                fence = None
+            continue
+        marker = _FENCE_OPEN_RE.match(line)
+        if marker:
+            fence = (marker[1][0], len(marker[1]))
+            continue
+        match = _SERVES_RE.match(line)
+        if match:
+            out.append((number, match[1].strip()))
+    return out
+
+
+def _serves_criteria(value: str) -> tuple[list[int], list[str]]:
+    """(criterion numbers the value names, tokens it names in a form this check cannot read)."""
+    numbers: list[int] = []
+    unreadable: list[str] = []
+    taken: list[tuple[int, int]] = []
+
+    def free(match) -> bool:
+        return not any(start < match.end() and match.start() < end for start, end in taken)
+
+    for match in _AC_RANGE_RE.finditer(value):
+        low, high = int(match[1]), int(match[2])
+        taken.append(match.span())
+        if low <= high:
+            numbers.extend(range(low, high + 1))
+        else:
+            unreadable.append(f"{match[0]!r} (a range runs from the lower to the higher number)")
+    for match in _AC_DANGLING_RE.finditer(value):
+        if free(match):
+            taken.append(match.span())
+            unreadable.append(f"{match[0]!r} (write a range as 'AC-{match[1]} to AC-{match[2]}')")
+    for match in _AC_ONE_RE.finditer(value):
+        if free(match):
+            taken.append(match.span())
+            numbers.append(int(match[1]))
+    for match in _AC_LOOSE_RE.finditer(value):
+        if free(match):
+            unreadable.append(f"{match[0]!r} (write a criterion as 'AC-<n>', several as a list or 'AC-<a> to AC-<b>')")
+    return numbers, unreadable
+
+
+def _task_criterion_numbers(criteria: list[str]) -> tuple[list[int], str]:
+    """The criterion numbers a task has: the leading `AC-<n>` of its items, or their positions when none carries one."""
+    lead = [int(m[1]) for m in (_AC_LEAD_RE.match(item) for item in criteria) if m]
+    if lead:
+        return lead, "the leading AC-<n> of its acceptance_criteria"
+    return list(range(1, len(criteria) + 1)), "the positions of its acceptance_criteria (no item starts with AC-<n>)"
+
+
+def _spec_rules(spec_key: str, project_root: Path) -> tuple[str, dict | None, re.Pattern | None]:
+    """(spec path, its rules by ID or None when it marks none, the rule-ID pattern). Reads the markers through
+    scripts/spec_coverage.py, the one reader of them; imported here because it imports plan_engine."""
+    try:
+        import spec_coverage as sc  # noqa: PLC0415
+    except (ImportError, SystemExit) as exc:
+        raise _BriefAcceptanceError(f"cannot load scripts/spec_coverage.py to read the spec's rules: {exc}") from None
+    snap = sc.WorktreeSnapshot(project_root)
+    path = sc.SPECS_DIR + spec_key
+    try:
+        cfg = sc.load_config(snap)
+    except (sc.UsageError, OSError) as exc:
+        raise _BriefAcceptanceError(f"cannot read {sc.CONFIG_PATH}: {exc}") from None
+    name = sc.spec_name(path, cfg)
+    if name is None:
+        return path, None, None
+    try:
+        raw = snap.read(path)
+        if raw is None:
+            raise _BriefAcceptanceError(f"the task's spec_ref names {path}, which is not a file")
+        parsed = sc.parse_spec(name, raw.decode("utf-8"), cfg["id_re"])
+    except (OSError, UnicodeDecodeError) as exc:
+        raise _BriefAcceptanceError(f"cannot read spec {path}: {exc}") from None
+    return path, (parsed.rules if parsed.marked else None), cfg["id_re"]
+
+
+def _check_serves(block: dict, brief: Path, task_data: dict, task_label: str, task_criteria: list[str],
+                  project_root: Path) -> tuple[list[str], list[str]]:
+    """(refusals, notes) for the brief's Serves line against the task file and the task's spec."""
+    lines = _serves_lines(block["text"])
+    if not lines:
+        return [f"{brief}: no 'Serves:' line outside code blocks; the brief names what it serves in one line "
+                "'Serves: <spec rule> and <acceptance line>' or 'Serves: no spec governs <component>'"], []
+    if len(lines) > 1:
+        where = ", ".join(str(number) for number, _value in lines)
+        return [f"{brief}: 'Serves:' given {len(lines)} times (lines {where}); exactly one allowed"], []
+    number, value = lines[0]
+    at = f"{brief}:{number}"
+    errors: list[str] = []
+    notes: list[str] = []
+    placeholder = _SERVES_PLACEHOLDER_RE.search(value)
+    if not value or placeholder:
+        what = "is empty" if not value else f"holds the template placeholder {placeholder[0]!r}"
+        return [f"{at}: the Serves line {what}; name the spec rule and acceptance line, or 'no spec governs "
+                "<component>'"], []
+
+    named, unreadable = _serves_criteria(value)
+    errors += [f"{at}: the Serves line names {token}, a form this check cannot read" for token in unreadable]
+    have, source = _task_criterion_numbers(task_criteria)
+    missing = sorted(set(named) - set(have))
+    if missing:
+        errors.append(f"{at}: the Serves line names {', '.join(f'AC-{n}' for n in missing)}; {task_label} has "
+                      f"{', '.join(f'AC-{n}' for n in have) or 'no criteria'} ({source})")
+    elif not named and not unreadable:
+        notes.append(f"{at}: the Serves line names no acceptance line (AC-<n>); none compared")
+
+    spec_ref = spec_ref_text(task_data.get("spec_ref"))
+    no_spec = _NO_SPEC_RE.search(value) is not None
+    if spec_ref is None:
+        if not no_spec:
+            notes.append(f"{at}: {task_label} has no spec_ref; the spec rule the line names was not verified")
+        return errors, notes
+    if no_spec:
+        errors.append(f"{at}: the Serves line says 'no spec governs'; {task_label} has spec_ref {spec_ref!r}")
+        return errors, notes
+    spec_key = spec_path_key(spec_ref)
+    if spec_key is None:
+        notes.append(f"{at}: {task_label} spec_ref {spec_ref!r} names no spec file; the spec rule was not verified")
+        return errors, notes
+    spec_path, rules, id_re = _spec_rules(spec_key, project_root)
+    if rules is None:
+        notes.append(f"{at}: {spec_path} does not mark its rules (or is not a spec scripts/spec_coverage.py reads); "
+                     "the spec or section the line names was not verified")
+        return errors, notes
+    # Tokens of the line that the project's id_pattern matches whole (spec_coverage applies it with fullmatch);
+    # a criterion reference is never a rule ID.
+    tokens = (t.rstrip(".:!?") for t in _SERVES_TOKEN_RE.findall(value))
+    ids = [t for t in tokens if t and id_re.fullmatch(t) and not _AC_ONE_RE.fullmatch(t)]
+    if not ids:
+        errors.append(f"{at}: {spec_path} marks its rules ({', '.join(rules)}); the Serves line names none of "
+                      "them by ID")
+    unknown = [rid for rid in dict.fromkeys(ids) if rid not in rules]
+    if unknown:
+        errors.append(f"{at}: the Serves line names {', '.join(unknown)}; {spec_path} has the rules "
+                      f"{', '.join(rules) or 'none'} (read through scripts/spec_coverage.py)")
+    return errors, notes
+
+
 def check_brief_acceptance(brief: Path, project_root: Path | None = None) -> tuple[int, list[str]]:
     """The brief's `## Approved acceptance (read-only)` block equals the task file's acceptance_criteria and
-    out_of_scope item by item. The task file is read, never written. Fails closed on any input it cannot read."""
+    out_of_scope item by item, and its one `Serves:` line names criteria the task has and, for a task whose spec marks
+    its rules, rule IDs that spec has (_check_serves). The task file is read, never written. Fails closed on any input
+    it cannot read."""
     project_root = Path.cwd() if project_root is None else project_root
     brief = Path(brief)
     prefix = "ERROR brief-acceptance:"
@@ -896,17 +1059,23 @@ def check_brief_acceptance(brief: Path, project_root: Path | None = None) -> tup
         task_criteria = _string_list(task_data.get("acceptance_criteria"), f"{task_label}: acceptance_criteria")
         exclusions = task_data.get("out_of_scope")
         task_exclusions = [] if exclusions is None else _string_list(exclusions, f"{task_label}: out_of_scope")
+        serves_errors, serves_notes = _check_serves(block, brief, task_data, task_label, task_criteria,
+                                                    project_root)
     except _BriefAcceptanceError as exc:
         return 1, [f"{prefix} {brief}: {exc}"]
 
     errors = _list_differences("acceptance_criteria", task_criteria, block["acceptance_criteria"], task_label)
     errors += _list_differences("out_of_scope", task_exclusions, block["out_of_scope"], task_label)
+    out: list[str] = []
     if errors:
-        return 1, [f"{prefix} {brief}: the block differs from {task_label}"] + [f"{prefix} {e}" for e in errors]
+        out = [f"{prefix} {brief}: the block differs from {task_label}"] + [f"{prefix} {e}" for e in errors]
+    out += [f"{prefix} {e}" for e in serves_errors]
+    if out:
+        return 1, out
     return 0, [
         f"OK: brief-acceptance — {brief} matches {task_label} "
         f"({len(task_criteria)} criteria, {len(task_exclusions)} exclusions)"
-    ]
+    ] + [f"NOTE brief-acceptance: {n}" for n in serves_notes]
 
 
 # ---------------------------------------------------------------------------

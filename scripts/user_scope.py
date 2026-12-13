@@ -2,18 +2,21 @@
 """The project activation line, Buddy's boot entry and the project continuity scope.
 
 Consumers: the Claude Code plugin hook (`--hook-json`, `--plugin`), the boot skill (`--boot-entry`),
-forge_setup.py, continuity.py, the generators and eval runners. Buddy starts only where the project's
-AGENTS.md carries the activation line (activation_found); no user setting is read.
+forge_setup.py, continuity.py, the generators and eval runners. Buddy starts only where the project carries
+the activation line (activation_found): in the folder's AGENTS.md or one above it up to the Git root, or, one
+switch per project, in that AGENTS.md on another local branch of the same repository (then the start says so
+in BRANCH_LINE); no user setting is read.
 
 CLI: user_scope.py [--framework-root P] (--hook-json | --boot-entry | --standing-block) [--plugin]
 --hook-json prints the SessionStart JSON with the boot entry; with --plugin it reads the SessionStart
-payload from stdin and prints nothing unless the project carries the activation line.
+payload from stdin and prints nothing unless the project carries the activation line, or, without it, the
+OFF_NOTICE where the project shows a sign that Buddy is meant to run (forge_sign).
 --boot-entry prints the plugin entry as plain text (the boot skill), followed by the standing block,
-when the working folder (the project on every host) carries the activation line; without it, the fixed
-notice NO_ACTIVATION_NOTICE instead.
+when the working folder (the project on every host) carries the activation line; without it, the
+notice no_activation_notice() instead, naming a sign when one is found.
 --standing-block prints the standing block (framework/standing-block.md, the
 lines between its markers); with --plugin, as the plugin's second start
-handler's JSON and only under the activation line. A block that is missing, empty,
+handler's JSON and only under the activation line, after BRANCH_LINE where another branch carries it. A block that is missing, empty,
 malformed or over the hook budget is not printed (a reason on stderr, exit 0);
 with --plugin and in --boot-entry the pointer line (standing_block_pointer)
 takes its place.
@@ -25,9 +28,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shlex
 import stat
+import subprocess
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Mapping, NamedTuple
@@ -73,12 +79,45 @@ ACTIVATION_LINE = (
 ACTIVATION_FILE = "AGENTS.md"
 # What --boot-entry prints instead of the entry where the project carries no activation line: a leftover global
 # AGENTS.md line of an earlier version (Codex, OpenCode) asks for the boot skill in every folder.
-NO_ACTIVATION_NOTICE = (
+_NO_ACTIVATION_HEAD = (
     "Forge: no activation line in this project, so Buddy does not start here. If a global AGENTS.md asked for the "
     "forge:boot skill, that line comes from an earlier Forge version: offer the user forge setup to remove it "
-    "(every-session --off). To start Buddy in this project, offer forge setup for this project."
+    "(every-session --off)."
 )
+_NO_ACTIVATION_OFFER = "To start Buddy in this project, offer forge setup for this project."
+NO_ACTIVATION_NOTICE = _NO_ACTIVATION_HEAD + " " + _NO_ACTIVATION_OFFER
 ACTIVATION_MAX_BYTES = 1 << 20  # at most 1 MiB of AGENTS.md is read
+# One switch per project: where the folder's AGENTS.md lacks the line, another local branch of the
+# same repository that carries it starts Buddy here too. The start says so in this line (branch names short).
+BRANCH_LINE = (
+    "Forge: this checkout ({current}) lacks the activation line in AGENTS.md; branch {branch} of the same repository "
+    "carries it, so Buddy starts here as in every checkout of this project. Say this in one line when you greet the "
+    "user."
+)
+# Signs that a project without the line is meant to run Buddy: (a) a rules file that names Forge's
+# boot or framework root by path, (b) an intent.md with a "Forge workflows:" line (anywhere in a line, so a sentence
+# form counts). The bash fallback restates both patterns and the notice; tests/test_plugin.py keeps them equal.
+SIGN_RULES_FILES = ("AGENTS.md", "CLAUDE.md")
+SIGN_RULES_PATTERN = r"agents/buddy/boot\.md|scripts/user_scope\.py|FORGE-CODEX-BOOT|[Ff]orge framework root"
+SIGN_INTENT_FILE = "intent.md"
+SIGN_INTENT_PATTERN = r"Forge workflows:"
+SIGN_RULES_TEXT = '{path} names Forge\'s boot or framework root by path ("{match}")'
+SIGN_INTENT_TEXT = '{path} has a "Forge workflows:" line'
+# What the Claude Code start hook prints where Buddy does not start but a sign shows he is meant to.
+OFF_NOTICE = (
+    "Forge: Buddy is off in this folder. No AGENTS.md here or above it up to the Git root, and no local branch of "
+    "this repository, carries Forge's activation line, so Forge loaded no boot entry and no standing rules. This "
+    "project shows that Buddy is meant to run: {sign}. Before you work on anything else, tell the user in one line "
+    "that Buddy is off here and why, and offer forge setup for this project (the forge:setup skill adds the "
+    "activation line); then go on as the user decides."
+)
+# The Codex boot skill's notice names the same sign, before its offer.
+SIGN_SENTENCE = "This project shows that Buddy is meant to run: {sign}."
+# The line as a POSIX ERE for git grep, one line with surrounding whitespace (the bash fallback builds the same).
+BRANCH_PATTERN = "^[[:space:]]*" + re.sub(r"([][\\.*^$+?(){}|])", r"\\\1", ACTIVATION_LINE) + "[[:space:]]*$"
+# The branch check's limit, shared by its git calls: the start hook gives the whole resolver 1.5 s
+# (buddy-boot-inject.sh); past it the branch check counts as "no branch".
+GIT_DEADLINE = 0.9
 # Byte-wise strip set, the C locale's [[:space:]] (the bash fallback matches with LC_ALL=C grep).
 _LINE_SPACE = b" \t\r\n\v\f"
 SNAPSHOT_LINE = (
@@ -374,16 +413,135 @@ def has_activation_line(path: Path) -> bool:
             data = handle.read(ACTIVATION_MAX_BYTES)
     except OSError:
         return False
+    return _holds_line(data)
+
+
+def activation_here(start: Path) -> bool:
+    """The activation line in the working tree: in AGENTS.md of start or an ancestor up to the nearest Git root.
+    A start that is not an existing directory has none (the bash fallback cannot enter it either)."""
+    if _kind(Path(start)) != "dir":
+        return False
+    return any(has_activation_line(d / ACTIVATION_FILE) for d in _activation_dirs(start))
+
+
+def _git(root: Path, args: list[str], until: float) -> bytes | None:
+    """git -C root args, stdout or None. No fetch: GIT_NO_LAZY_FETCH (git 2.44+), and the caller skips a partial
+    clone, where an older git would fetch a missing blob; no prompt, no optional locks, no colour; None once the
+    monotonic deadline `until` has passed."""
+    left = until - time.monotonic()
+    if left <= 0:
+        return None
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_LITERAL_PATHSPECS="1",
+               LC_ALL="C")
+    try:
+        done = subprocess.run(["git", "-c", "color.ui=false", "-C", str(root), *args], capture_output=True,
+                              timeout=left, env=env, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def activation_branch(start: Path) -> tuple[str, str] | None:
+    """(the checkout's branch or "detached HEAD", the first other local branch whose AGENTS.md carries the line), or
+    None. Read from the repository (no checkout, no fetch): the AGENTS.md paths of activation_here's walk, relative
+    to the Git root, on every local branch but the checked-out one and those at HEAD's commit (the working file
+    decides, so an uncommitted removal holds), most recently committed first. None without a Git root or a commit,
+    for a partial clone, or on any git error or past GIT_DEADLINE."""
+    if _kind(Path(start)) != "dir":
+        return None
+    dirs = _activation_dirs(start)
+    root = dirs[-1]
+    if not os.path.exists(root / ".git"):
+        return None
+    until = time.monotonic() + GIT_DEADLINE
+    probe = _git(root, ["rev-parse", "--git-common-dir", "HEAD"], until)
+    if probe is None or len(probe.splitlines()) != 2:
+        return None
+    common, head = (part.decode("utf-8", "replace").strip() for part in probe.splitlines())
+    if b"partialclone" in _head(Path(root, common, "config")).lower():
+        return None
+    refs = _git(root, ["for-each-ref", "--sort=-committerdate", "--format=%(HEAD)%(objectname) %(refname)",
+                       "refs/heads"], until)
+    if refs is None:
+        return None
+    current, others = "detached HEAD", []
+    for line in refs.decode("utf-8", "replace").splitlines():
+        tip, _, ref = line[1:].partition(" ")
+        if line.startswith("*"):
+            current = ref.removeprefix("refs/heads/")
+        elif ref and tip != head:  # a branch at HEAD's commit holds the checkout's own commit (also detached)
+            others.append(ref)
+    rels = [os.path.relpath(d / ACTIVATION_FILE, root) for d in dirs]
+    if not others:
+        return None
+    # One git grep over every branch's AGENTS.md paths, literal pathspecs; the whole blob is read (no 1 MiB cut).
+    hits = _git(root, ["grep", "--no-color", "--text", "-l", "-E", "-e", BRANCH_PATTERN, *others, "--", *rels],
+                until)
+    if hits is None:
+        return None
+    matched = {line.split(":", 1)[0] for line in hits.decode("utf-8", "replace").splitlines()}
+    for ref in others:
+        if ref in matched:
+            return current, ref.removeprefix("refs/heads/")
+    return None
+
+
+def _holds_line(data: bytes) -> bool:
     wanted = ACTIVATION_LINE.encode("utf-8")
     return any(line.strip(_LINE_SPACE) == wanted for line in data.split(b"\n"))
 
 
 def activation_found(start: Path) -> bool:
-    """The project's activation line: in AGENTS.md of start or an ancestor up to the nearest Git root.
-    A start that is not an existing directory has none (the bash fallback cannot enter it either)."""
+    """Buddy starts here: the activation line in the working tree (activation_here) or, failing that, on another
+    local branch of the same repository (activation_branch; one switch per project)."""
+    return activation_here(start) or activation_branch(start) is not None
+
+
+def branch_line(found: tuple[str, str]) -> str:
+    return BRANCH_LINE.format(current=found[0], branch=found[1])
+
+
+def forge_sign(start: Path) -> str | None:
+    """The first sign that Buddy is meant to run where he does not start, as the notice names it, or None: in the
+    activation walk's folders, nearest first, (a) AGENTS.md or CLAUDE.md matching SIGN_RULES_PATTERN, then (b) an
+    intent.md with a line holding SIGN_INTENT_PATTERN. First 1 MiB of each regular file, byte-wise as the bash
+    fallback."""
     if _kind(Path(start)) != "dir":
-        return False
-    return any(has_activation_line(d / ACTIVATION_FILE) for d in _activation_dirs(start))
+        return None
+    dirs = _activation_dirs(start)
+    rules = re.compile(SIGN_RULES_PATTERN.encode())
+    for d in dirs:
+        for name in SIGN_RULES_FILES:
+            for line in _head(d / name).split(b"\n"):
+                found = rules.search(line)
+                if found:
+                    return SIGN_RULES_TEXT.format(path=d / name, match=found.group().decode())
+    for d in dirs:
+        if SIGN_INTENT_PATTERN.encode() in _head(d / SIGN_INTENT_FILE):
+            return SIGN_INTENT_TEXT.format(path=d / SIGN_INTENT_FILE)
+    return None
+
+
+def _head(path: Path) -> bytes:
+    if _kind(path) != "file":
+        return b""
+    try:
+        with open(path, "rb") as handle:
+            return handle.read(ACTIVATION_MAX_BYTES)
+    except OSError:
+        return b""
+
+
+def off_notice(sign: str) -> str:
+    return OFF_NOTICE.format(sign=sign)
+
+
+def no_activation_notice(sign: str | None) -> str:
+    """The boot skill's notice where Buddy does not start; it names the sign when one is found."""
+    if sign is None:
+        return NO_ACTIVATION_NOTICE
+    return " ".join((_NO_ACTIVATION_HEAD, SIGN_SENTENCE.format(sign=sign), _NO_ACTIVATION_OFFER))
 
 
 def is_snapshot(framework_root: Path) -> bool:
@@ -556,26 +714,31 @@ def _standing_block_mode(framework_root: Path, plugin: bool) -> int:
             ensure_ascii=False,
         ) + "\n")
 
+    head = ""
     try:
         if plugin:
-            if not activation_found(project_dir(_stdin_payload())):
-                return 0  # no activation line: the handler stays silent
+            project = project_dir(_stdin_payload())
+            if not activation_here(project):
+                branch = activation_branch(project)
+                if branch is None:
+                    return 0  # no activation line: the handler stays silent (the boot handler prints any notice)
+                head = branch_line(branch) + "\n\n"  # one switch per project: say which branch carries it
             active = True
         block, reason = standing_block(framework_root)
         if block is None:
             _not_delivered(reason or "unknown")
             if plugin:
-                emit(standing_block_pointer(framework_root, reason or "unknown"))
+                emit(head + standing_block_pointer(framework_root, reason or "unknown"))
             return 0
         if plugin:
-            emit(block)
+            emit(head + block)
         else:
             sys.stdout.write(block + "\n")
     except Exception as exc:  # the hook path never exits non-zero
         _not_delivered(f"internal error: {exc}")
         if active:
             try:
-                emit(standing_block_pointer(framework_root, "internal error"))
+                emit(head + standing_block_pointer(framework_root, "internal error"))
             except Exception:
                 pass
     return 0
@@ -616,17 +779,29 @@ def main(argv: list[str] | None = None) -> int:
         return _standing_block_mode(args.framework_root, args.plugin)
     try:
         if args.boot_entry:
-            if not activation_found(_working_folder()):
-                sys.stdout.write(NO_ACTIVATION_NOTICE + "\n")
+            folder = _working_folder()
+            branch = None if activation_here(folder) else activation_branch(folder)
+            if branch is None and not activation_here(folder):
+                sys.stdout.write(no_activation_notice(forge_sign(folder)) + "\n")
                 return 0  # no activation line: the notice, not the entry
             out = plugin_boot_entry(args.framework_root).rstrip("\n")
+            if branch is not None:
+                out += "\n\n" + branch_line(branch)
             # On Codex the boot entry carries the standing block (or the pointer line naming why it is
             # refused); on Claude Code its own handler does.
             out += "\n\n" + standing_block_text(args.framework_root)
         else:
             payload = _stdin_payload() if args.plugin else None
             if args.plugin and not activation_found(project_dir(payload)):
-                return 0  # no activation line: the hook stays silent
+                # Buddy does not start: silent, unless the project shows a sign that he is meant to.
+                sign = forge_sign(project_dir(payload))
+                if sign is not None:
+                    sys.stdout.write(json.dumps(
+                        {"hookSpecificOutput": {"hookEventName": "SessionStart",
+                                                "additionalContext": off_notice(sign)}},
+                        ensure_ascii=False,
+                    ) + "\n")
+                return 0
             if args.plugin and isinstance(payload, dict) and payload.get("source") == "compact":
                 # After compaction: the reread alone, not the start entry (compact_context).
                 out = json.dumps(

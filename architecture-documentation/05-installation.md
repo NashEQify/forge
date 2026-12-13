@@ -10,7 +10,8 @@ Your agent follows [INSTALL.md](../INSTALL.md) in the repository: it checks the 
 each host it finds (Claude Code, Codex; OpenCode needs no plugin step) and runs
 `scripts/forge_setup.py`, which writes the activation line into the project's `AGENTS.md`, Claude Code's `Read`
 rules and OpenCode's boot skill. Then it checks that a fresh session opens with Buddy's orientation line. Nobody
-edits a file by hand. Once installed, the `forge:setup` skill switches Buddy on or off in a project or removes
+edits a file by hand; the one exception is an older Forge boot entry someone wrote by hand, which the agent edits
+on your yes ([Earlier versions](#earlier-versions)). Once installed, the `forge:setup` skill switches Buddy on or off in a project or removes
 Forge, and the plugin's other skills offer it once when they run where Buddy is off.
 
 The rest of this page is the reference: what the agent runs, and how to do it by hand.
@@ -80,7 +81,10 @@ Two separate switches decide what Forge does in a project:
   trusted project's `.codex/config.toml`. A project where the plugin is switched off
   lists none of Forge's skills.
 - **The activation line** decides whether Buddy, Forge's orchestrator, starts. Buddy
-  starts only in a project whose `AGENTS.md` carries it. You do not write it by hand:
+  starts only in a project whose `AGENTS.md` carries it; the line on any local branch
+  starts him in every checkout of that repository. Where it is missing but the project
+  shows an older Forge entry, Claude Code says at session start that Buddy is off and
+  offers the setup. You do not write it by hand:
   ask Buddy or the setup to switch Buddy on in the project, and `forge:setup` writes
   the line and offers to commit it, so the whole team and every machine get it.
 
@@ -127,6 +131,14 @@ a subagent a session spawns does not need its own.
 Earlier versions could start Buddy in every session. This version starts Buddy only
 where the activation line is. `forge_setup.py every-session --off` removes the old
 setting; the `forge:setup` skill offers it when the setting is still there.
+
+Earlier versions also started Buddy by path: a block between Forge's markers in a
+project's `AGENTS.md` or `CLAUDE.md`, or a section written by hand that names a Forge
+folder. A session started that way gets none of what the plugin delivers.
+`forge_setup.py status --project DIR` lists such entries (`old_boot`);
+`project --project DIR` takes out a block Forge wrote and puts the activation line in
+its place, and lists a hand-written entry without editing it: the agent shows it to you
+and edits it on your yes.
 
 ## CI in your repository (optional)
 
@@ -225,7 +237,11 @@ folder), and it lists skills from `${XDG_CONFIG_HOME:-~/.config}/opencode/skills
 these, so the same activation line as on Claude Code and Codex starts Buddy in a
 project. With `opencode` on `PATH`, `project` writes the boot skill
 `forge:boot` (`opencode/skills/forge-boot/SKILL.md`), a short file that names a Forge
-folder and the boot-entry command. That folder is the one the setup ran from; when that
+folder and the boot-entry command. OpenCode is the one host where the setup writes a Forge
+folder's absolute path for the boot to find Forge (the path in Claude Code's `Read` allow
+rule only permits reads), because OpenCode tells a skill only the folder its `SKILL.md`
+sits in, and none of the folders it searches for skills holds Forge as a Claude Code or
+Codex plugin or a clone installs it. The Forge folder the skill names is the one the setup ran from; when that
 is Claude Code's versioned plugin cache, it is Codex's stable plugin folder if Codex has
 the plugin, else the versioned folder, and then the setup is run again after a plugin
 update (`status` reports the folder chosen). `remove` takes the skill and any Forge line

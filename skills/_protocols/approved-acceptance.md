@@ -60,7 +60,11 @@ It reads the task id from the block, finds the task file under `docs/tasks/` (ar
 lists with it item by item. It exits non-zero when it cannot establish an exact copy: the section missing or given
 twice, not exactly one yaml block in it, keys other than the four above, a missing or blank `approved_by`, no task
 file or a different `id` in it, or any item that differs. On a failure, recopy the block from the task file; do not
-change the task file to match the brief. The check runs when you run it: a brief dispatched without it is unchecked,
+change the task file to match the brief. It also reads the brief's one `Serves:` line and exits non-zero when the
+line is missing or given twice, names an `AC-<n>` the task file lacks or in a form it cannot read (write `AC-<n>`, a
+list, or `AC-<a> to AC-<b>`), says `no spec governs` while the task has a `spec_ref`, or, when the task's spec marks
+its rules, names none of their IDs or one the spec lacks; on such a failure, correct the line from the task file and
+the spec, not them to match the line. The check runs when you run it: a brief dispatched without it is unchecked,
 and nothing else catches that.
 
 ## Change, resume and re-brief

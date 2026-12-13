@@ -71,7 +71,10 @@ does not prove that a host invokes it.
 
 SessionStart on Claude Code, from the plugin (`orchestrators/claude-code/plugin-hooks.json`):
 - `buddy-boot-inject --plugin` — triggers the Buddy boot sequence where the
-  project's `AGENTS.md` carries the activation line; it yields to a leftover
+  project's `AGENTS.md` carries the activation line (in the working tree or on
+  another local branch, then naming that branch); where the line is missing but
+  the project shows an old path boot or a `Forge workflows:` line, it prints one
+  notice that Buddy is off and offers setup instead. It yields to a leftover
   machine or project entry so Buddy boots once. After a compaction it sends only
   the reread list, not the start entry. Load-bearing for boot.
 - `buddy-boot-inject --plugin --standing-block` — a second handler on the same

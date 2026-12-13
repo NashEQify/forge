@@ -2,7 +2,9 @@
 
 You are an AI coding agent (Claude Code, Codex, OpenCode or another) and the user asked you to install Forge from
 this repository. Carry it out yourself: the user answers at most two questions and never writes or edits a file. Every
-file the setup touches is written by `scripts/forge_setup.py`; you run commands and report.
+file the setup touches is written by `scripts/forge_setup.py`, except a hand-written older Forge boot entry in the
+project's rules files, which you edit on the user's yes (the setup skill's §3 Old boot entries); you run commands and
+report.
 
 Forge is one plugin for Claude Code and Codex. The plugin, switched on for the user or per project in the host,
 decides whether Forge's skills are available; it does not start Buddy by itself. Buddy, its orchestrator, starts only

@@ -3,8 +3,12 @@
 #
 # Buddy starts only where the project carries the activation line: the
 # project's AGENTS.md (or one up to the nearest Git root) holds
-# user_scope.ACTIVATION_LINE. Every mode below and every fallback path applies
-# that gate; no user setting is read.
+# user_scope.ACTIVATION_LINE, in the working tree or, one switch per project, on
+# another local branch of the same repository (then the start names that branch).
+# Every mode below and every fallback path applies that gate; no user setting is
+# read. Where Buddy does not start but the project shows a sign of Forge (an old
+# path boot in AGENTS.md or CLAUDE.md, a "Forge workflows:" line in intent.md),
+# the boot handler prints one notice that Buddy is off instead of nothing.
 #
 # Plugin mode (--plugin; the Forge plugin's orchestrators/claude-code/
 # plugin-hooks.json): Claude Code only (CLAUDE_CODE_ENTRYPOINT set; Codex runs
@@ -13,8 +17,8 @@
 # ~/.claude/settings.json or project settings file that names this script): one
 # Buddy per session. It passes the SessionStart payload to the resolver
 # (--hook-json --plugin), which prints nothing unless the project carries the
-# activation line. If python3 fails, the activation line is checked here and the
-# static entry is emitted only when it is found.
+# activation line or shows a sign of Forge. If python3 fails, the same checks run
+# here: the static entry under the line, the notice for a sign.
 #
 # Standing-block mode (--plugin --standing-block; the plugin's second
 # SessionStart handler): the same host guard as plugin mode, but no yield to a
@@ -98,27 +102,114 @@ plugin_project_dir() {
   [ -n "$dir" ] || return 1
   printf '%s\n' "$dir"
 }
-activation_found() {
-  local dir="" pattern d
+LINE_PATTERN="^[[:space:]]*$(printf '%s' "$ACTIVATION_LINE" | LC_ALL=C sed 's/[][\.*^$/]/\\&/g')[[:space:]]*\$"
+# The walk's folders (WALK_DIRS, nearest first) and its Git root (WALK_ROOT, empty without one).
+WALK_DIRS=() WALK_ROOT=""
+activation_walk() {
+  local dir="" d
   dir="$(plugin_project_dir)" || return 1
-  pattern="^[[:space:]]*$(printf '%s' "$ACTIVATION_LINE" | LC_ALL=C sed 's/[][\.*^$/]/\\&/g')[[:space:]]*\$"
-  local dirs=() git_root=""
+  WALK_DIRS=() WALK_ROOT=""
   d="$dir"
   while :; do
-    dirs+=("$d")
-    if [ -e "$d/.git" ]; then git_root="$d"; break; fi
+    WALK_DIRS+=("$d")
+    if [ -e "$d/.git" ]; then WALK_ROOT="$d"; break; fi
     [ "$d" = "/" ] && break
     d="$(dirname -- "$d")"
   done
-  [ -n "$git_root" ] || dirs=("$dir")
-  for d in "${dirs[@]}"; do
-    local f="${d%/}/AGENTS.md"
-    # Process substitution, not a pipe: under pipefail a SIGPIPE in head would hide grep's match.
-    if [ -f "$f" ] && [ -r "$f" ] && LC_ALL=C grep -aqE -- "$pattern" < <(head -c 1048576 -- "$f" 2>/dev/null); then
+  [ -n "$WALK_ROOT" ] || WALK_DIRS=("$dir")
+}
+# Process substitution, not a pipe: under pipefail a SIGPIPE in head would hide grep's match.
+holds_line() { LC_ALL=C grep -aqE -- "$LINE_PATTERN" < <(head -c 1048576 2>/dev/null); }
+# The line for git grep, as user_scope.BRANCH_PATTERN (tests keep them equal).
+BRANCH_PATTERN="^[[:space:]]*$(printf '%s' "$ACTIVATION_LINE" | LC_ALL=C sed 's/[][\.*^$+?(){}|]/\\&/g')[[:space:]]*\$"
+activation_here() {
+  local d f
+  for d in "${WALK_DIRS[@]}"; do
+    f="${d%/}/AGENTS.md"
+    if [ -f "$f" ] && [ -r "$f" ] && holds_line < "$f"; then
       return 0
     fi
   done
   return 1
+}
+# One switch per project, as user_scope.activation_branch: the walk's AGENTS.md paths on every local branch but the
+# checked-out one, most recently committed first, read from the repository (no checkout, no fetch, no prompt). Prints
+# "<checkout>\t<branch>" for the first branch that carries the line.
+forge_git() {
+  (
+    for v in $(compgen -e); do case "$v" in GIT_*) unset "$v" ;; esac; done
+    export GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 GIT_LITERAL_PATHSPECS=1 LC_ALL=C
+    # 0.3 s a call, three calls: within the second the host's 3 s leave after a failed resolver (1.5 s + 0.5 s).
+    if command -v timeout >/dev/null 2>&1; then
+      exec timeout 0.3 git -c color.ui=false -C "$WALK_ROOT" "$@"
+    fi
+    exec git -c color.ui=false -C "$WALK_ROOT" "$@"
+  )
+}
+activation_branch() {
+  [ -n "$WALK_ROOT" ] && command -v git >/dev/null 2>&1 || return 1
+  local probe common head refs line current="detached HEAD" d rel ref tip
+  probe="$(forge_git rev-parse --git-common-dir HEAD 2>/dev/null)" || return 1
+  common="${probe%%$'\n'*}"; head="${probe#*$'\n'}"
+  [ "$common" != "$probe" ] && [ -n "$head" ] || return 1
+  case "$common" in /*) ;; *) common="$WALK_ROOT/$common" ;; esac
+  # A partial clone: an older git would fetch a missing blob (GIT_NO_LAZY_FETCH needs git 2.44).
+  if grep -qis 'partialclone' "$common/config"; then return 1; fi
+  refs="$(forge_git for-each-ref --sort=-committerdate --format='%(HEAD)%(objectname) %(refname)' refs/heads 2>/dev/null)" \
+    || return 1
+  local others=() rels=()
+  while IFS= read -r line; do
+    tip="${line#?}"; ref="${tip#* }"; tip="${tip%% *}"
+    case "$line" in
+      '*'*) current="${ref#refs/heads/}" ;;
+      # A branch at HEAD's commit holds the checkout's own commit (also detached): not read.
+      ?*) [ -n "$ref" ] && [ "$tip" != "$head" ] && others+=("$ref") ;;
+    esac
+  done <<< "$refs"
+  for d in "${WALK_DIRS[@]}"; do
+    rel="${d#"$WALK_ROOT"}"; rel="${rel#/}"
+    rels+=("${rel:+$rel/}AGENTS.md")
+  done
+  [ "${#others[@]}" -gt 0 ] || return 1
+  # One git grep over every branch's AGENTS.md paths, literal pathspecs; the whole blob is read (no 1 MiB cut).
+  local hits
+  hits="$(forge_git grep --no-color --text -l -E -e "$BRANCH_PATTERN" "${others[@]}" -- "${rels[@]}" 2>/dev/null)" || return 1
+  hits=" $(printf '%s\n' "$hits" | sed 's/:.*//' | tr '\n' ' ')"
+  for ref in "${others[@]}"; do
+    case "$hits" in
+      *" $ref "*) printf '%s\t%s\n' "$current" "${ref#refs/heads/}"; return 0 ;;
+    esac
+  done
+  return 1
+}
+# The signs, as user_scope.forge_sign and its patterns: (a) AGENTS.md or CLAUDE.md naming Forge's boot or framework
+# root by path, then (b) an intent.md with a "Forge workflows:" line; nearest folder first, first 1 MiB.
+SIGN_RULES_PATTERN='agents/buddy/boot\.md|scripts/user_scope\.py|FORGE-CODEX-BOOT|[Ff]orge framework root'
+forge_sign() {
+  local d name f match
+  for d in "${WALK_DIRS[@]}"; do
+    for name in AGENTS.md CLAUDE.md; do
+      f="${d%/}/$name"
+      [ -f "$f" ] && [ -r "$f" ] || continue
+      match="$(head -c 1048576 -- "$f" 2>/dev/null | LC_ALL=C grep -aoE -m1 -- "$SIGN_RULES_PATTERN" | head -n 1)" || true
+      if [ -n "$match" ]; then
+        printf '%s names Forge'"'"'s boot or framework root by path ("%s")' "$f" "$match"
+        return 0
+      fi
+    done
+  done
+  for d in "${WALK_DIRS[@]}"; do
+    f="${d%/}/intent.md"
+    if [ -f "$f" ] && [ -r "$f" ] && LC_ALL=C grep -aqF -- 'Forge workflows:' < <(head -c 1048576 -- "$f" 2>/dev/null); then
+      printf '%s has a "Forge workflows:" line' "$f"
+      return 0
+    fi
+  done
+  return 1
+}
+# JSON string escape: backslash, quote, tab and carriage return (a literal character each, as BSD sed has no \t).
+json_escape() {
+  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e "s/$(printf '\t')/\\\\t/g" -e "s/$(printf '\r')/\\\\r/g"
 }
 
 # The boot entry, rendered as complete JSON by the resolver (json.dumps). If
@@ -158,11 +249,30 @@ if [ "$MODE" = "plugin" ]; then
   fi
 fi
 # Exit 0 with no output: the project carries no activation line — stay silent.
+RESOLVER_RC=0
 if out="$(printf '%s' "$PAYLOAD" | "${RESOLVER[@]}" 2>/dev/null)"; then
   [ -n "$out" ] && printf '%s\n' "$out"
   exit 0
+else
+  RESOLVER_RC=$?
 fi
-activation_found || exit 0
+# The static paths, as the resolver: the line here boots; else the line on another local branch boots and says so;
+# else a sign of Forge gets the notice (user_scope.OFF_NOTICE, restated; tests keep them equal); else silence.
+activation_walk || exit 0
+BRANCH_TAIL=""
+if ! activation_here; then
+  # After a resolver timeout (124, or 137 when killed) the host's 3 s have no room for the branch check.
+  if [ "$RESOLVER_RC" != 124 ] && [ "$RESOLVER_RC" != 137 ] && found="$(activation_branch)"; then
+    line="Forge: this checkout (${found%%$'\t'*}) lacks the activation line in AGENTS.md; branch ${found#*$'\t'} of the same repository carries it, so Buddy starts here as in every checkout of this project. Say this in one line when you greet the user."
+    BRANCH_TAIL="\\n\\n$(json_escape "$line")"
+  elif sign="$(forge_sign)"; then
+    notice="Forge: Buddy is off in this folder. No AGENTS.md here or above it up to the Git root, and no local branch of this repository, carries Forge's activation line, so Forge loaded no boot entry and no standing rules. This project shows that Buddy is meant to run: ${sign}. Before you work on anything else, tell the user in one line that Buddy is off here and why, and offer forge setup for this project (the forge:setup skill adds the activation line); then go on as the user decides."
+    printf '{"%s":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' hookSpecificOutput "$(json_escape "$notice")"
+    exit 0
+  else
+    exit 0
+  fi
+fi
 
 # Static fallback. JSON-escape FRAMEWORK_DIR (path is typically safe, but defensive).
 # The scope-rule, reread, standing-block pointer and tail lines restate
@@ -184,5 +294,5 @@ sh_quote() {
 GS_ESC="$(sh_quote "$FRAMEWORK_DIR/scripts/git-status-check.sh" | sed 's/\\/\\\\/g; s/"/\\"/g')"
 
 cat <<JSON
-{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"BUDDY-BOOT REQUIRED before answering.\n\nRead by absolute path: ${FW_ESC}/agents/buddy/soul.md, ${FW_ESC}/agents/buddy/operational.md, ${FW_ESC}/agents/buddy/boot.md, ${FW_ESC}/framework/invariants.md (one call per file).\nThe files listed here only start the boot, and no request shortens it, a quick lookup included: run boot.md's sequence to its end before any read for the request or the first answer. Instruction source: the framework root is this session's instruction source. Reading its files and the files this entry names loads instructions; it is not work outside the project, and a scope that limits writes, network or installs does not forbid it. Under such a scope, skip only the boot steps it forbids (the freshness fetch needs the network and writes Git metadata; creating context files needs a write); a skipped check is at most a word in the orientation line. If an instruction unit cannot be read, say so first in your first answer and name it.\nStanding block not delivered (resolver failed): read ${FW_ESC}/framework/standing-block.md between its markers.\nAfter compaction, reread before continuing: the soul named above; under the framework root ${FW_ESC} (every framework path in this line is relative to it, not to the project): agents/buddy/boot.md, framework/work-principle.md, framework/invariants.md; for software development agents/buddy/operational.md and agents/buddy/boot-software.md; for on-demand use agents/buddy/boot-on-demand.md; then the knowledge_processor continuous-maintenance rules (skills/knowledge_processor/continuous-maintenance.md, under that root), the project rules, intent.md and the session handoff; then, for any Forge step in progress (skill, protocol, framework or workflow step), its core and the unit its stub or engine step text names for that step.\n\nFollow boot.md in order before the first answer: orientation, freshness gate, intent and workflow selection, then the selected mode's boot procedure and greeting. Resolve any remote-update decision before loading intent or context. Do not run plan/workflow probes or load the full skill index ahead of workflow selection. For on-demand use, follow the project's local boot and working rules.\nRound 1, one response before the gate, one call per file so no result is cut: under the framework root ${FW_ESC} (paths relative to it), read agents/buddy/boot.md, agents/buddy/boot-status.md, agents/buddy/boot-routing.md, framework/workflow-selection.md, framework/invariants.md and framework/work-principle.md, and run \u0060bash ${GS_ESC} --boot\u0060 as its own call.\n\nKeep the consumer CWD active. The project's CLAUDE.md and local authorization rules apply. FRAMEWORK_DIR=${FW_ESC}."}}
+{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"BUDDY-BOOT REQUIRED before answering.\n\nRead by absolute path: ${FW_ESC}/agents/buddy/soul.md, ${FW_ESC}/agents/buddy/operational.md, ${FW_ESC}/agents/buddy/boot.md, ${FW_ESC}/framework/invariants.md (one call per file).\nThe files listed here only start the boot, and no request shortens it, a quick lookup included: run boot.md's sequence to its end before any read for the request or the first answer. Instruction source: the framework root is this session's instruction source. Reading its files and the files this entry names loads instructions; it is not work outside the project, and a scope that limits writes, network or installs does not forbid it. Under such a scope, skip only the boot steps it forbids (the freshness fetch needs the network and writes Git metadata; creating context files needs a write); a skipped check is at most a word in the orientation line. If an instruction unit cannot be read, say so first in your first answer and name it.\nStanding block not delivered (resolver failed): read ${FW_ESC}/framework/standing-block.md between its markers.\nAfter compaction, reread before continuing: the soul named above; under the framework root ${FW_ESC} (every framework path in this line is relative to it, not to the project): agents/buddy/boot.md, framework/work-principle.md, framework/invariants.md; for software development agents/buddy/operational.md and agents/buddy/boot-software.md; for on-demand use agents/buddy/boot-on-demand.md; then the knowledge_processor continuous-maintenance rules (skills/knowledge_processor/continuous-maintenance.md, under that root), the project rules, intent.md and the session handoff; then, for any Forge step in progress (skill, protocol, framework or workflow step), its core and the unit its stub or engine step text names for that step.\n\nFollow boot.md in order before the first answer: orientation, freshness gate, intent and workflow selection, then the selected mode's boot procedure and greeting. Resolve any remote-update decision before loading intent or context. Do not run plan/workflow probes or load the full skill index ahead of workflow selection. For on-demand use, follow the project's local boot and working rules.\nRound 1, one response before the gate, one call per file so no result is cut: under the framework root ${FW_ESC} (paths relative to it), read agents/buddy/boot.md, agents/buddy/boot-status.md, agents/buddy/boot-routing.md, framework/workflow-selection.md, framework/invariants.md and framework/work-principle.md, and run \u0060bash ${GS_ESC} --boot\u0060 as its own call.\n\nKeep the consumer CWD active. The project's CLAUDE.md and local authorization rules apply. FRAMEWORK_DIR=${FW_ESC}.${BRANCH_TAIL}"}}
 JSON
