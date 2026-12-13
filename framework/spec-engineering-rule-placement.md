@@ -80,6 +80,13 @@ An open stale task is adjusted (an acceptance change goes to the user, `skills/_
 reopened (`task_status_update`) or followed by a new task covering the rule (`task_creation`). The report of stale
 tasks names each task's `feature:`, so the user sees which capabilities the change reaches.
 
+When Buddy adjusts an open stale task, or adds a new rule to an open task's `covers`, he re-applies the size rule
+(`skills/task_creation/SKILL.md` §1.8) to the grown task in the same change and sets its `effort` to the result: an L
+or XL task is split into tasks that share its `feature:` (an acceptance change goes to the user), or its MD body
+states in a `## Size` section why it stays whole. `plan_engine --validate` warns `DECOMPOSE` for an open L task
+without that section and for every open XL task. Purpose: else successive spec changes grow an open task, unnoticed,
+into the work log the size rule prevents.
+
 ### No-retrofit boundary
 
 A spec without markers stays as it is until its project adopts the convention for the whole spec in one change; an

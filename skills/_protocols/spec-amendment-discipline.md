@@ -33,7 +33,8 @@ marker, dropping included) lists the stale tasks, archive included, with their `
 a changed rule (a `class`-only marker edit excluded), each class-`<c>` task that does not list a new or changed
 `applies-to: <c>` rule, and each task listing a rule newly marked `class: <c>` without every `applies-to: <c>` rule
 (`gap`/`deferred` rules never required); it adjusts an open one (acceptance changes go
-to the user) and reopens a done one or files a new task, never rewriting it (owner:
+to the user) and reopens a done one or files a new task, never rewriting it; an open task it adjusts or whose
+`covers` takes a new rule gets the size rule again in that change (owner:
 `framework/spec-engineering-rule-placement.md` §Placement at a spec change).
 
 ## Pre-edit code-source-grounding gate (applies to all amendment paths)

@@ -116,9 +116,10 @@ When a task reaches a terminal status: read and follow `framework/task-format-li
 | Block | Written by | Purpose |
 |---|---|---|
 | `## Dependency: blocked_by N` | `task_creation` Step 1b | Free-text justification for the `blocked_by` entry — why this dependency, which direction, what order. |
+| `## Size` | `task_creation` §1.8; `framework/spec-engineering-rule-placement.md` §Placement at a spec change | Why an L or XL task stays whole. `plan_engine --validate` reads it: an open L task without it warns `DECOMPOSE`. |
 
-The MD block is rationale, the YAML field is the graph SoT. `plan_engine`
-reads only the YAML.
+The Dependency block is rationale, the YAML field is the graph SoT; for
+the graph `plan_engine` reads only the YAML.
 
 Readiness levels (dashboard):
 - raw: idea, no spec

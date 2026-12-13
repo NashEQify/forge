@@ -145,7 +145,9 @@ list. Buddy does NOT fix autonomously — the user decides whether
 a fix is needed or acceptable.
 
 On `Stale tasks`: in the change that integrates the amendment,
-Buddy adjusts each open task to the changed rule; an
+Buddy adjusts each open task to the changed rule and re-applies
+the size rule to it (owner: `framework/spec-engineering-rule-placement.md`
+§Placement at a spec change); an
 acceptance-criteria change goes to the user (owner:
 `skills/_protocols/approved-acceptance.md` §Change, resume and
 re-brief). A done task is never rewritten: Buddy reopens it
@@ -218,8 +220,6 @@ re-brief). A done task is never rewritten: Buddy reopens it
   changed specs. INSTEAD: `git diff --stat` + an explicit scan
   for amendment markers. Because: missed amendments =
   unverified changes.
-- **NOT** fix yourself when issues are found: escalate the issue
-  list; the verifier is read-only.
 - **NOT** push cross-spec consistency off as "the board's job".
   INSTEAD check it here, that's the main purpose. Because: the
   board checks single-spec quality, not cross-spec effects of

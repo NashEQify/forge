@@ -36,6 +36,27 @@ from _plan_engine.loading import (
 TASK_SCHEMA_PATH = FRAMEWORK_ROOT / "framework" / "task-schema.yaml"
 
 
+def _has_size_section(tasks_dir: Path, task_id) -> bool:
+    """True when the task's MD body has a `## Size` heading with text under it (task_creation §1.8)."""
+    if not isinstance(task_id, int):
+        return False
+    for name in (f"{task_id:03d}.md", f"{task_id}.md"):
+        try:
+            lines = (tasks_dir / name).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+        in_section = False
+        for line in lines:
+            if line.startswith("#"):
+                if in_section:
+                    break
+                in_section = line.rstrip() == "## Size"
+            elif in_section and line.strip():
+                return True
+        return False
+    return False
+
+
 def validate(
     tasks: dict,
     milestones: dict[str, Milestone],
@@ -157,10 +178,19 @@ def validate(
         if t.has_external_deps:
             issues.append(ValidationIssue("EXTERNAL_DEP", "WARN", task_id=tid_for_issue,
                                           detail="has blocked_by_external"))
-        # DECOMPOSE — XL tasks should be broken into sub-tasks
-        if t.effort == "XL" and t.status in ("pending", "in_progress"):
-            issues.append(ValidationIssue("DECOMPOSE", "WARN", task_id=tid_for_issue,
-                                          detail="effort=XL — consider decomposing into sub-tasks"))
+        # DECOMPOSE — the size rule (skills/task_creation/SKILL.md §1.8) splits an L or XL task. An L task
+        # whose body has a `## Size` section stating why it stays whole is quiet; an XL task warns regardless.
+        if t.status in ("pending", "in_progress"):
+            if t.effort == "XL":
+                issues.append(ValidationIssue("DECOMPOSE", "WARN", task_id=tid_for_issue,
+                                              detail="effort=XL — split it into sub-tasks (task_creation §1.8); a "
+                                                     "`## Size` section does not exempt XL"))
+            elif t.effort == "L" and not _has_size_section(
+                    loading._task_root(tasks, t._repo) / "docs" / "tasks", t.id):
+                issues.append(ValidationIssue(
+                    "DECOMPOSE", "WARN", task_id=tid_for_issue,
+                    detail="effort=L — split it, or state in a `## Size` section of the task body why it "
+                           "stays whole (task_creation §1.8)"))
 
         # SPEC_STATES validation
         if t.spec_states:

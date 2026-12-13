@@ -151,7 +151,7 @@ sizes it by files touched: XS 1, S 1–2, M 3–5, L 5–8, XL 8+; an L
 or XL task is split. Split it at creation when it would touch more than about 5 files,
 need more than one focused session (about 2 h of agent work), or its title joins two
 independent behaviours with "and"; otherwise the MD body states why
-not. Split parts share one `feature:` (§4), so the split keeps the
+not in a `## Size` section. Split parts share one `feature:` (§4), so the split keeps the
 overview. Purpose: a large task grows into a work log and loses its
 acceptance. Source: agent-skills (MIT, © 2025 Addy Osmani), BMAD-METHOD
 (MIT, © 2025 BMad Code, LLC); `framework/adopted-methods.md`.
