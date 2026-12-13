@@ -24,8 +24,13 @@ again once it is reconciled. `status` lists what the setup finds without writing
 
 Check `claude plugin list` (or `codex plugin list`, with input from `/dev/null`) for
 `forge@forge`. Buddy starts only where the project's `AGENTS.md` carries the activation
-line; without it the plugin only lists its skills. A project where the plugin is switched
-off lists none of them ([two switches](05-installation.md#two-switches)). If `env.FRAMEWORK_DIR` is set in
+line, in the checkout or on another local branch of the repository; without it the plugin
+only lists its skills. Where the line is missing but a rules file still boots Forge by path
+or `intent.md` has a `Forge workflows:` line, Claude Code says at session start that Buddy
+is off and offers the setup; `forge_setup.py status --project DIR` lists such older entries
+(`old_boot`). Buddy starting in a branch whose `AGENTS.md` lacks the line means another
+local branch carries it; the start names that branch. A project where the plugin is switched
+off lists none of the skills ([two switches](05-installation.md#two-switches)). If `env.FRAMEWORK_DIR` is set in
 `~/.claude/settings.json`, the boot's status probe reads that checkout instead of the
 plugin root. A prompt on every boot read means the `Read` allow rule is missing
 ([installation](05-installation.md#switch-buddy-on)).

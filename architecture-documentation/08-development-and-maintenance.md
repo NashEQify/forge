@@ -66,7 +66,8 @@ need focused tests that exercise their actual failure boundaries.
 
 Useful maintained checks include [skill frontmatter validation](../scripts/skill_fm_validate.py),
 [runbook consistency](../scripts/validate_runbook_consistency.py),
-[evidence-pointer validation](../scripts/validate_evidence_pointers.py) and
+[evidence-pointer validation](../scripts/validate_evidence_pointers.py),
+[spec-rule placement](../scripts/spec_coverage.py) and
 [structural consistency](../skills/consistency_check/SKILL.md).
 
 For common capabilities, check use without development-only sources where the

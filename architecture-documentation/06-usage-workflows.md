@@ -155,6 +155,10 @@ contract, review, fixes and an evidenced close. What you see along the way:
   ([completion claims](../skills/_protocols/evidence-author-claims.md),
   [decisions](../skills/return_summary/SKILL.md#decisions-i-took-for-you)).
 
+A request that changes how a component works is written into the component's spec
+before any build order goes out, and each build order names the spec rule it serves
+([spec, task and test](04-core-concepts.md#spec-task-and-test)).
+
 Which stages a route runs and which reviewers it calls depend on the change's risk;
 a short path skips the separate spec and signoff cycle, keeps the check its path
 names (quick, checked, reviewed), and the reply says what did not run.

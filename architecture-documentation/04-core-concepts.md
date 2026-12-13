@@ -297,4 +297,44 @@ bound work without advancing or unpausing it. Local gitignored engine state does
 travel with a Git push. Missing state is a continuation blocker, not an invitation
 to reconstruct progress from prose.
 
+## Spec, task and test
+
+A task is tied to its spec and to its tests, so a rule of the spec cannot go unbuilt
+unnoticed.
+
+- **Features.** `docs/plan.yaml` lists the project's features under `features`: each
+  a capability with a key, a title, its spec and the spec's sections. A task names the
+  feature it builds in `feature:`, and validation refuses an unknown key.
+  `plan_engine.py --features` shows the open and done tasks per feature and per spec.
+  [Task creation](../skills/task_creation/SKILL.md) ·
+  [Task schema](../framework/task-schema.yaml)
+- **Task size.** A task is one capability a person can verify end to end. Its `effort`
+  runs from XS to XL by files touched, and an L or XL task is split. The parts share
+  one feature, or the task body states in a `## Size` section why it stays whole.
+  `plan_engine.py --validate` warns about an open L task without that section and about
+  every open XL task.
+  [Size rule](../skills/task_creation/SKILL.md#18-size-must)
+- **Rules placed in tasks.** An implementation spec marks each normative rule with a
+  marker and a stable ID. Every rule has a place: a task lists it under `covers`, or
+  the spec records it as a gap or a deferral with the reason. The place lives on the
+  task, so the spec carries no planning.
+  [Rule placement](../framework/spec-engineering-rule-placement.md)
+- **A check for the placement.** `scripts/spec_coverage.py` reports an unplaced rule
+  and a bad `covers` entry as errors, and coverage that went stale or that no test
+  names as warnings. It runs at commit as a warning, at task close with `--task`, and
+  at a spec change with `--rev`, which also lists the tasks the change makes stale.
+- **Creating a task.** `python3 scripts/plan_engine.py --new-task "<title>"` takes
+  the next free ID and writes the task files with `<FILL: …>` slots; it accepts
+  `--spec <path>` and `--feature <key>` and prints what each slot needs. `--validate`
+  refuses a slot left unfilled.
+  [Task creation](../skills/task_creation/SKILL.md#4-write-the-task-file-must)
+- **Spec first, then the build.** A request that changes the behaviour of a component a
+  spec governs goes into the spec first. Then it goes into the owning task's acceptance,
+  which you confirm, or into a new task, and only then does the build order go out. Every
+  build order carries a `Serves:` line naming the spec rule and the acceptance line it
+  serves. `consistency_check.py --check brief-acceptance --brief <path>` verifies that
+  line and that the brief copies the approved acceptance exactly.
+  [Phase 1: Receive](../agents/buddy/operational.md) ·
+  [Approved acceptance](../skills/_protocols/approved-acceptance.md)
+
 Next: [Installation](05-installation.md) · [Usage and methods](06-usage-workflows.md).

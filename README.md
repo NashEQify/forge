@@ -105,6 +105,10 @@ in the same change. A structure check keeps it that way: it starts from a baseli
 the project's existing violations, which may only shrink.
 [How specs and decisions are kept](architecture-documentation/04-core-concepts.md#spec-driven-design)
 
+**Every spec rule has a task.** A spec marks its rules, each task lists the rules it
+builds, and a check reports a rule no task covers or no test names.
+[Spec, task and test](architecture-documentation/04-core-concepts.md#spec-task-and-test)
+
 **Discipline in proportion.** The full workflow is for complex changes. A small change
 gets a short path: Buddy picks it from what a mistake would cost, how
 easily it is undone and how sure it is, and the reply says who built the change and
@@ -175,7 +179,8 @@ Forge: start Buddy. Before the first answer, run the forge:boot skill and follow
 
 You do not write it by hand. Ask your agent to switch Buddy on in the project: the
 `forge:setup` skill writes the line and offers to commit it, so the whole team and
-every machine get it. [Two switches](architecture-documentation/05-installation.md#two-switches)
+every machine get it. Committed on any local branch, the line switches Buddy on in every
+checkout of that repository. [Two switches](architecture-documentation/05-installation.md#two-switches)
 
 Start your assistant in that folder. Look for a line naming the machine, time and
 folder at the start of Buddy's first reply. On the first start, Buddy helps you write
