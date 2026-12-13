@@ -26,7 +26,8 @@ some repos use `020` — both valid). Gate/auxiliary files are
 tasks — every reader (`show_open_tasks`, `plan_engine`, workflow-engine
 state files) keys on the pure-numeric rule, so gate-file naming never
 collides with task discovery.
-Next free ID: look up the highest existing ID in `docs/tasks/`.
+New task: `plan_engine.py --new-task "<title>"` takes the next ID over `docs/tasks/` and `archive/` and writes
+`<FILL: …>` slots; an open task with an unfilled one is ERROR `TASK_SLOT_UNFILLED`.
 
 ## YAML format
 
@@ -51,8 +52,7 @@ Optional fields:
                                # L, XL: split at creation; plan_engine warns on XL.
   priority: [enum]             # high | medium | low � REQUIRED on open
                                # (non-terminal) tasks. Write-strict (only the
-                               # 3 values). Tolerant READ-aliases (mid|med|
-                               # normal->medium, hi->high, lo->low) live in
+                               # 3 values). Tolerant READ-aliases live in
                                # exactly one place (task-schema.yaml), never
                                # duplicated in a reader. Terminal/archived
                                # tasks: not required (no history rewrite).
@@ -193,7 +193,7 @@ zone, auto-move, cross-refs, reverse move, ephemeral tasks).
 ## Subtask creation by main-code-agent
 
 main-code-agent can create subtasks:
-1. Create new `NNN.yaml` + `NNN.md` (next free ID)
+1. Create `NNN.yaml` + `NNN.md` with `plan_engine.py --new-task "<title>"`
 2. Set `parent_task` to the parent task ID
 3. Extend `sub_tasks` in the parent YAML
 4. Set `ephemeral: true` if no permanent artifact is created

@@ -18,6 +18,7 @@ Usage:
     python3 scripts/plan_engine.py --validate
     python3 scripts/plan_engine.py --spec-pipeline
     python3 scripts/plan_engine.py --features
+    python3 scripts/plan_engine.py --new-task "<title>" [--spec <path>] [--feature <key>]
 
 Structure: this file is the thin CLI entry + public re-export shim. The engine
 bodies live in the sibling ``_plan_engine`` package (core / loading / compute /
@@ -296,6 +297,13 @@ def main():
                        help="Spec review pipeline status")
     group.add_argument("--features", action="store_true",
                        help="Open and done tasks per feature and per spec")
+    group.add_argument("--new-task", metavar="TITLE",
+                       help="Create the next task (docs/tasks/<NNN>.yaml + .md) with required slots unfilled "
+                            "and print what each slot needs (task_creation §4)")
+    parser.add_argument("--spec", metavar="PATH", default=None,
+                        help="With --new-task: the spec the task implements (sets spec_ref, prefills covers)")
+    parser.add_argument("--feature", metavar="KEY", default=None,
+                        help="With --new-task: the docs/plan.yaml features key")
     parser.add_argument("--limit", type=int, default=10, help="Limit for --next")
     parser.add_argument(
         "--project-root",
@@ -331,6 +339,21 @@ def main():
         loading.PLAN_PATH = loading.PROJECT_ROOT / "docs" / "plan.yaml"
         loading.REPO_ROOT = loading.PROJECT_ROOT  # keep back-compat alias in sync
 
+    if (args.spec is not None or args.feature is not None) and args.new_task is None:
+        print("ERROR: --spec and --feature go with --new-task", file=sys.stderr)
+        sys.exit(2)
+    if args.new_task is not None:
+        if args.aggregate:
+            print("ERROR: --new-task writes into one project; drop --aggregate", file=sys.stderr)
+            sys.exit(2)
+        from _plan_engine.creation import CreationError, create_task
+        try:
+            print(create_task(loading.PROJECT_ROOT, args.new_task, spec=args.spec, feature=args.feature))
+        except CreationError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            sys.exit(1)
+        sys.exit(0)
+
     # single-id schema-only mode. `--validate <id>` short-
     # circuits BEFORE the full load — no milestone / cycle / cross-repo.
     # Exit 0/1 strictly on schema ERROR (calibration applies: vocab /
@@ -351,6 +374,7 @@ def main():
                   f"got {single_id}", file=sys.stderr)
             sys.exit(2)
         s_issues = validate_task_schema_conformance(single_id=single_id)
+        s_issues += validation.single_task_slot_issues(loading.TASKS_DIR, single_id)
         output, clean = fmt_validate(s_issues)
         print(output)
         sys.exit(0 if clean else 1)

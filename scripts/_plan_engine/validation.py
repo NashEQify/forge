@@ -10,12 +10,14 @@ Split out of the former monolithic scripts/plan_engine.py.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict, deque
 from pathlib import Path
 
 import yaml
 
 from _plan_engine import loading
+from _plan_engine.creation import SLOT_RE
 from _plan_engine.core import (
     FRAMEWORK_ROOT,
     KNOWN_TASK_STATUSES,
@@ -55,6 +57,89 @@ def _has_size_section(tasks_dir: Path, task_id) -> bool:
                 return True
         return False
     return False
+
+
+_QUOTED_RE = re.compile(r"(`+)[^\n]*?\1|<!--.*?-->")
+
+
+def _has_slot(text: str) -> bool:
+    """A `<FILL: …>` marker outside code spans and HTML comments (a quoted marker is not a slot)."""
+    return bool(SLOT_RE.search(_QUOTED_RE.sub("", text)))
+
+
+def _yaml_slots(node: object) -> bool:
+    if isinstance(node, str):
+        return _has_slot(node)
+    if isinstance(node, dict):
+        return any(_yaml_slots(k) or _yaml_slots(v) for k, v in node.items())
+    if isinstance(node, list):
+        return any(_yaml_slots(v) for v in node)
+    return False
+
+
+def unfilled_slots(tasks_dir: Path, task_id) -> list[str]:
+    """The slots `plan_engine --new-task` left unfilled in the task's files: YAML keys, then MD headings, in file
+    order. Fenced code in the MD body is not read."""
+    if not isinstance(task_id, int):
+        return []
+    slots: list[str] = []
+    for name in (f"{task_id:03d}.yaml", f"{task_id}.yaml"):
+        try:
+            data = yaml.safe_load((tasks_dir / name).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError):
+            continue
+        if isinstance(data, dict):
+            slots += [str(k) for k, v in data.items() if _yaml_slots(v)]
+        break
+    for name in (f"{task_id:03d}.md", f"{task_id}.md"):
+        try:
+            lines = (tasks_dir / name).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue
+        heading, fence = "body", None
+        for line in lines:
+            stripped = line.lstrip()
+            run = re.match(r"(`{3,}|~{3,})", stripped)
+            if run:  # a fence closes on a run of its own character at least as long (CommonMark)
+                mark = run.group(1)
+                if fence is None:
+                    fence = mark
+                    continue
+                if mark[0] == fence[0] and len(mark) >= len(fence) and not stripped[len(mark):].strip():
+                    fence = None
+                continue
+            if fence:
+                continue
+            if line.startswith("#"):
+                heading = line.rstrip()
+            elif _has_slot(line) and heading not in slots:
+                slots.append(heading)
+        break
+    return slots
+
+
+def slot_issues(tasks_dir: Path, task_id, issue_key) -> list[ValidationIssue]:
+    """ERROR TASK_SLOT_UNFILLED for an open task whose files still hold a `<FILL: …>` slot."""
+    slots = unfilled_slots(tasks_dir, task_id)
+    if not slots:
+        return []
+    return [ValidationIssue(
+        "TASK_SLOT_UNFILLED", "ERROR", task_id=issue_key,
+        detail=f"unfilled slot(s): {', '.join(slots)} — replace each <FILL: …> as the rules `plan_engine.py "
+               f"--new-task` printed say (task_creation §4)")]
+
+
+def single_task_slot_issues(tasks_dir: Path, task_id: int) -> list[ValidationIssue]:
+    """slot_issues for `--validate <id>`: the task's status read from its YAML; a terminal task is history."""
+    for name in (f"{task_id:03d}.yaml", f"{task_id}.yaml"):
+        try:
+            data = yaml.safe_load((tasks_dir / name).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError):
+            continue
+        if isinstance(data, dict) and data.get("status") in TERMINAL_STATUSES:
+            return []
+        return slot_issues(tasks_dir, task_id, task_id)
+    return []
 
 
 def validate(
@@ -163,6 +248,9 @@ def validate(
                                           detail=f"status {t.status!r} not in sanctioned enum "
                                                  f"{sorted(KNOWN_TASK_STATUSES)} — excluded from "
                                                  f"critical-path/next-actions (treated as non-pending)"))
+        # TASK_SLOT_UNFILLED: a slot `plan_engine --new-task` wrote is still unfilled (open tasks only).
+        if not t.is_terminal:
+            issues.extend(slot_issues(loading._task_root(tasks, t._repo) / "docs" / "tasks", t.id, tid_for_issue))
         # NO_EFFORT
         if t.status in ("pending", "in_progress") and not t.effort:
             issues.append(ValidationIssue("NO_EFFORT", "ERROR", task_id=tid_for_issue,
