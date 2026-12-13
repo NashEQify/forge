@@ -20,21 +20,17 @@ Resolve this reference against the framework root; retain the consumer CWD.
 
 # Skill: task-creation
 
-Structured, high-quality task creation. Self-contained tasks with
-clear ACs, a derived `intent_chain`, and no duplicates. Task quality
-sets the upper bound on downstream work quality.
-
-Triggers: intake gate ACTIONABLE, root-cause-fix step 4, user
-"create a task for X", spec decomposition.
+Self-contained tasks with clear ACs, a derived `intent_chain`, a
+bounded size and no duplicates.
 
 ## Input
 
 - **problem:** what is broken / missing / wanted? (raw)
 - **context** (optional): defect info, incident, conversation.
-- **source** (optional): `intake` | `root-cause-fix` | `user` |
-  `decomposition`.
+- **source** (optional): intake, root-cause-fix, user,
+  decomposition.
 
-## The 5 steps
+## The steps
 
 ### 1. Duplicate, bundling + dependency check (MUST)
 
@@ -55,7 +51,8 @@ match), subset of existing, or makes existing obsolete?
   install window.
   - One deliverable, and they differ in owner (who builds, or who
     decides if the rest happens at all), timing, authorization
-    or safety floor → keep them apart and record that reason in the
+    or safety floor, or the folded task would break the size rule
+    (§1.8) → keep them apart and record that reason in the
     MD body; (b) and (c) apply between them.
   - One deliverable otherwise → fold them into one task: a part whose
     result decides the rest becomes a step whose failure stops the
@@ -108,8 +105,7 @@ What operational impact does NOT doing this have?
 - **Real impact** — defect, blocker, contract gap, user-visible
   bug, measurable downstream cost → continue to step 2.
 
-Applies regardless of trigger. Symmetric with `code_review_board`
-LOW-hard-floor.
+Applies regardless of trigger.
 
 **User-override:** if trigger=user AND the floor says `accept`,
 surface the outcome before proceeding —
@@ -122,44 +118,43 @@ If the task body uses any of: `supersedes`, `reuses existing`,
 `already implemented`, `wraps existing`, `delivered in Task`,
 `existing-code verifications confirm` — each claim MUST be paired
 with a `C-VERIFY` block (claim text + verbatim `grep -rn` command
-+ verbatim output + `CONFIRMED|FALSIFIED` disposition). The canonical
-trigger set — incl. the spec-citation and cross-producer
-dedup/collision/reconcile classes — lives in
-`agents/code-architect-lens.md` §Claim-Verifications; a task that
-locks a reconcile/dedup premise triggers the cross-producer class
-(verify producer key-assignment co-location, not mere existence).
-`[DISCIPLINE]` — this is an authoring rule applied by the agent, NOT
-a hook (why: `REFERENCE.md` §Claim verification).
++ verbatim output + `CONFIRMED|FALSIFIED` disposition). A reconcile
+or dedup premise triggers too; full set:
+`agents/code-architect-lens.md` §Claim-Verifications.
 
 ### 1.7. Critical-path placement (MUST)
 
 `milestone` + `priority` encode **path-position**, not topic-fit.
-Before writing (§4), read `plan_engine.py --boot` (critical path +
-milestone gates + next-actions) and place the task against the path,
-not by subject-matter resemblance:
+Before writing (§4), read `plan_engine.py --boot` (critical path,
+milestone gates, next actions) and place the task against the path:
 
-- **Milestone by dependency, not topic.** Pick the `milestone` where
-  the task's dependencies actually sit, not the topically-nearest
-  one. `--critical-path` shows where the target runs and which
-  milestone gates it.
-- **On-path vs off-path.** If the task is NOT on the critical path to
-  the target, say so in the MD body. Off-path work defaults
-  `priority` **away from `high`** unless a *named active consumer*
-  demands it (same L→G→C floor as §1.5, applied to placement, not
-  filing).
-- **Priority semantics.** Name which the `priority:` field means:
-  critical-path-priority (gates the path) vs user-value-priority
-  (valuable but off-path). A high-user-value off-path task is not
-  `priority: high`.
-- **Forward blast radius.** When the new task blocks or unblocks
-  existing work, `plan_engine.py --after <id>` shows what unblocks
-  downstream — set `blocked_by` edges deliberately from that, not
-  pairwise guesses alone.
+- **Milestone by dependency, not topic:** the milestone where the
+  task's dependencies sit; `--critical-path` shows where the target
+  runs and which milestone gates it.
+- **On-path vs off-path:** an off-path task says so in the MD body;
+  its `priority` defaults **away from `high`** unless a *named active
+  consumer* demands it (§1.5's floor, applied to placement).
+- **Priority semantics:** name whether `priority:` means
+  critical-path priority (gates the path) or user-value priority
+  (valuable but off-path).
+- **Forward blast radius:** when the task blocks or unblocks work,
+  set `blocked_by` from `plan_engine.py --after <id>`.
 
-The result feeds §4: `milestone` + `priority` justified against
-path-position, not topic. Placing the task into an agreed programme ahead of its
-next task is an order change: it needs the user's confirmation
+Placing the task into an agreed programme ahead of its next task is
+an order change: it needs the user's confirmation
 (`agents/buddy/coordinating-sessions.md` §Programme order).
+
+### 1.8. Size (MUST)
+
+A task is one capability a person can verify end to end; `effort`
+sizes it by files touched: XS 1, S 1–2, M 3–5, L 5–8, XL 8+; an L
+or XL task is split. Split it at creation when it would touch more than about 5 files,
+need more than one focused session (about 2 h of agent work), or its title joins two
+independent behaviours with "and"; otherwise the MD body states why
+not. Split parts share one `feature:` (§4), so the split keeps the
+overview. Purpose: a large task grows into a work log and loses its
+acceptance. Source: agent-skills (MIT, © 2025 Addy Osmani), BMAD-METHOD
+(MIT, © 2025 BMad Code, LLC); `framework/adopted-methods.md`.
 
 ### 2. Triage (MUST)
 
@@ -197,18 +192,28 @@ content, don't default to the last-used one). If no existing
 milestone fits, read and follow `REFERENCE.md` §No milestone fits
 before continuing.
 
-**`spec_ref`** required when the task implements an existing spec
-(`null` only when no spec exists).
+**`feature`** names the `docs/plan.yaml` `features` key of the
+capability the task builds (key, title, spec, sections); a new
+capability gets its key there first. `--validate` refuses an
+unknown key.
 
-**Dependency-spike check:** new external dependency with >1
-integration point → it gets a spike (PoC / eval). When the spike
-needs its own decision or authorization (the user decides from its
-result if the dependency is adopted at all, or it needs a
-permission the build does not), it is a
-separate spike task, `blocked_by` ahead of the build. Otherwise the
-spike is the task's first step, with a stop point before the build:
-a failed spike stops the task and reports instead of building.
-Detail: `REFERENCE.md`.
+**`spec_ref`** required when the task implements an existing spec
+(`null` only when no spec exists). **`covers`**, when that spec
+marks its rules (`<!-- rule: <ID>; … -->`): the quoted IDs of the
+rules the task builds; another spec's rule as `<spec>#<ID>`. A task
+building a component of class `<c>` (its rules carry `class: <c>`)
+also lists each rule of that spec marked `applies-to: <c>`, unless
+marked `gap:` or `deferred:` (a new gap: the user's call). Purpose: a rule for every component is built or forgotten at
+its component's task (owner:
+`framework/spec-engineering-rule-placement.md` §Cross-cutting rules).
+
+**Dependency-spike check:** a new external dependency with >1
+integration point gets a spike (`REFERENCE.md` §Dependency-spike
+check).
+
+**Body:** goal, acceptance, status and references; the running
+work log goes to the build folder. `--validate` warns over the
+schema's bound.
 
 **MD content quality** — problem (why understandable?), intent
 (goal not path?), description (self-contained?), priority
@@ -239,32 +244,26 @@ and follow `REFERENCE.md` §Field vocabulary before writing on.
 ```
 Task creation: [NNN] [title]
 Duplicate check: no duplicate / duplicate of [NNN] / subset of [NNN]
-Bundling: none / folded [NNN|sibling] in / kept apart from [NNN|sibling] — [owner|timing|authorization|safety floor]
+Bundling: none / folded [NNN|sibling] in / kept apart from [NNN|sibling] — [owner|timing|authorization|safety floor|size]
+Size: [XS..L] one capability / split into [NNN, ...] / not split — [why]
 Triage: fix immediately / create task — [rationale]
-milestone: [key from plan.yaml]
+milestone: [key from plan.yaml]  feature: [key | none]
+covers: [IDs incl. cross-cutting | none — spec unmarked]  cross-cutting: [ID listed | ID gap | none]
 File: docs/tasks/<NNN>.yaml + <NNN>.md
 Validate: plan_engine --validate PASS
 ```
 
 ## Anti-patterns
 
-- **NOT** skip the duplicate check ("my task is certainly new") —
-  always scan; duplicates arise from slightly different wording.
+- **NOT** skip the duplicate check ("my task is certainly new"):
+  duplicates hide behind other wording.
 - **NOT** set `blocked_by: []` without running step 1b
   substantively — parallel tasks with implicit dependency produce
   rework (B documents while A changes the state, B redoes).
-- **NOT** skip triage and always create a task — backlog bloat from
-  5-minute tasks that could be done directly.
-- **NOT** accept an empty `## Not yet` block — ask actively; scope
-  drift across the lifecycle when boundaries are unstated.
-- **NOT** `spec_ref: null` on implementing tasks — assign a spec
-  or hold the task. Breaks `consistency_check` spec coverage
-  (exception: REFERENCE_SPECS).
+- **NOT** skip triage: 5-minute tasks bloat the backlog.
 - **NOT** fill required fields with "see above" / "current
   conversation" — tasks are picked up later without session
   context.
-- **NOT** embed build-workflow route decisions in task notes
-  (`--route sub-build`) — route-determination at workflow-start
-  time per `workflows/runbooks/build/WORKFLOW.md` based on current
-  task properties. Stale hints in notes anchor toward outdated
-  paths.
+- **NOT** embed build route decisions in task notes (`--route
+  sub-build`): the route is decided at workflow start from the task
+  as it is then; a stale hint anchors an outdated path.

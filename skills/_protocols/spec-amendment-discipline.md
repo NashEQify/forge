@@ -26,6 +26,16 @@ part it has. The spec keeps one changelog line per version; the change list (ADD
 other place updated) goes into the commit message or the review return, never into the spec. Source: spec-kit (MIT
 License, © GitHub, Inc.); OpenSpec (MIT License, © 2025 Fission AI Inc.); Forge's register of adopted methods.
 
+In a spec that marks its rules (`<!-- rule: <ID>; … -->`), a new rule gets a new ID and its place in the same change
+(a task's `covers`, or `gap:` / `deferred:` with its reason); a changed rule keeps its ID; a dropped one keeps its
+marker with `dropped:` and the reason; no ID is reused. A Buddy-direct amendment that adds or changes a rule (text or
+marker, dropping included) lists the stale tasks, archive included, with their `feature:`: those whose `covers` lists
+a changed rule (a `class`-only marker edit excluded), each class-`<c>` task that does not list a new or changed
+`applies-to: <c>` rule, and each task listing a rule newly marked `class: <c>` without every `applies-to: <c>` rule
+(`gap`/`deferred` rules never required); it adjusts an open one (acceptance changes go
+to the user) and reopens a done one or files a new task, never rewriting it (owner:
+`framework/spec-engineering-rule-placement.md` §Placement at a spec change).
+
 ## Pre-edit code-source-grounding gate (applies to all amendment paths)
 
 Before authoring an amendment to an existing §-section that describes

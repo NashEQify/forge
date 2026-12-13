@@ -105,6 +105,11 @@ Off-plan starts and held-back work never pass silently. Before Step 2:
    records the qualification. Each criterion counted as met carries the
    evidence its claim's row in `skills/_protocols/evidence-author-claims.md`
    §8.5 requires, in the task's return or records.
+4. **Spec coverage (`done`).** When the task lists `covers`, run
+   `python3 $FRAMEWORK_DIR/scripts/spec_coverage.py --task <id>` from the
+   project root and report each line in the return: `WARN untested` (a
+   covered rule no test names) and any ERROR about the task. It does not
+   refuse the close. Purpose: a rule the task claims reaches a test.
 
 ### Step 2: write YAML
 
@@ -190,6 +195,7 @@ Status update: [{task_id}] {title}
   order: agreed next | agreed next beside {ids}, parallel-start record in agreement | deviation confirmed by {who} | n/a
   commit: {hashes} | not committed: {reason}, owner {who}, when {event} | n/a
   acceptance: executed | unexecuted {which}, owner {who}, follow-up {id} | n/a
+  coverage: clean | {spec_coverage --task lines} | n/a (no covers)
 ```
 
 `n/a` for `order` only off `in_progress` or outside a programme; for `commit`

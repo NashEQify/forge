@@ -92,7 +92,11 @@ Read all specs in the verification scope. For large specs: the
 sections that contain cross-references (interface tables, import
 lists, type definitions, message-channel lists such as NATS subjects, consumer configs).
 For the `Independent references` row, also the references it finds
-under the test tree.
+under the test tree. For the `Rule placement` row, the task files
+under `docs/tasks/` and `docs/tasks/archive/`, and run
+`python3 $FRAMEWORK_DIR/scripts/spec_coverage.py --rev <before>..` in the
+project root (`<before>`: the commit before the amendment; an empty end
+reads the worktree): its lines are the row's evidence.
 
 ### 3. CHECK
 
@@ -110,6 +114,7 @@ For every changed spec, against every referenced spec:
 | **Derived-state routes** | Amendment touches an "X changes only via Y" invariant → every input-changing operation (withdraw, processing / meaning successor, scope move, replacement field edits, cross-principal acts) is a matrix column with a guard or a stated unreachability reason (`skills/spec_board/checklist-and-dispatch.md` §4b) |
 | **Fix values** | A new validator / rule taken from a review finding or ruling agrees with every spec that produces or consumes the field, and names the contract-owner spec |
 | **Supplied sweep** | Perform the verifier responsibilities in `_protocols/spec-amendment-discipline-reconcile.md` §Bounded amendment sweep against actual applied consumers and protected text. |
+| **Rule placement** | The changed spec marks its rules (`<!-- rule: … -->`, `framework/spec-engineering-rule-placement.md`) → each rule the amendment adds has a new ID and a place (a task's `covers`, or `gap:` / `deferred:` with its reason); no marker was removed and no ID reused (a dropped rule keeps its marker with `dropped:`); every `covers` entry naming this spec (a bare ID with this `spec_ref`, or `<spec>#<ID>`) exists in it; no `gap`/`deferred` rule is listed in a `covers`; in a spec with an `applies-to` rule, every rule carries `class` or `applies-to`. Under `Stale tasks`, with status and `feature:`, archive included: each task whose `covers` lists a rule whose text or marker the amendment changed (git diff against the version before; a dropped rule counts; a `class`-only marker edit does not); for a new or changed `applies-to: <c>` rule, each task of class `<c>` that does not list it; for a rule newly marked `class: <c>`, each task that lists it without every `applies-to: <c>` rule of the spec (`gap`/`deferred` rules never required). An unplaced new rule, a removed or reused ID, an unknown `covers` entry, a covered gap or deferral, or a rule without `class`/`applies-to` in such a spec is an issue; a stale task is not. No marker in the spec: not applicable, stated in Notes. |
 | **Independent references** | The amendment changes what a clause requires → find the references that encode it yourself: those the spec and its test plan name, and the test tree searched for the identifiers the clause had before the amendment. Compare them with the edit-list entries (`_protocols/spec-amendment-discipline-reconcile.md` §Independent references of a changed clause). An issue: no entries where a reference encodes a changed clause, a reference missing from them, an `unchanged` reason the change does reach. No reference found: not applicable, with the search in Notes. |
 
 No completeness check on the spec itself — only cross-spec
@@ -124,6 +129,8 @@ VERIFICATION-RESULT:
   Status: PASS | ISSUES_FOUND
   Issues:
     - [Spec-A §X ↔ Spec-B §Y]: description of the inconsistency
+  Stale tasks:
+    - <rule ID> → Task <id> (<status>, feature <key>)
   Notes:
     - [observations that aren't issues but are relevant]
 ```
@@ -132,10 +139,18 @@ For supplied sweep context, include checked outcomes and comparison
 evidence in Notes; put unmet required outcomes or comparisons in Issues,
 as defined by the amendment protocol. Retain the existing result format.
 
-On `PASS`: Buddy logs and moves on.
+On `PASS` with no `Stale tasks`: Buddy logs and moves on.
 On `ISSUES_FOUND`: Buddy escalates to the user with the issue
 list. Buddy does NOT fix autonomously — the user decides whether
 a fix is needed or acceptable.
+
+On `Stale tasks`: in the change that integrates the amendment,
+Buddy adjusts each open task to the changed rule; an
+acceptance-criteria change goes to the user (owner:
+`skills/_protocols/approved-acceptance.md` §Change, resume and
+re-brief). A done task is never rewritten: Buddy reopens it
+(`task_status_update`) or files a new task covering the rule
+(`task_creation`), and names the affected features to the user.
 
 ## Contract
 
@@ -159,6 +174,8 @@ a fix is needed or acceptable.
 - Scope documentation (N changed specs, M cross-refs checked).
 - On ISSUES_FOUND: issue list with spec references (Spec-A §X ↔
   Spec-B §Y).
+- Stale tasks: the tasks covering a changed rule, with status and
+  feature (row Rule placement).
 - Notes: observations that are not issues but are relevant.
 
 **DOES NOT DELIVER:**
@@ -191,7 +208,6 @@ a fix is needed or acceptable.
 - No spec review → `spec_board` (amendment-verification is
   POST-amendment, not pre).
 - No code review → `code_review_board`.
-- No completeness check on a spec → `spec_board` §Completeness.
 - No pre-amendment cross-spec coherence →
   `architecture_coherence_review`.
 - Read-only: Buddy does not fix here, only verifies.
@@ -202,10 +218,11 @@ a fix is needed or acceptable.
   changed specs. INSTEAD: `git diff --stat` + an explicit scan
   for amendment markers. Because: missed amendments =
   unverified changes.
-- **NOT** fix yourself when issues are found. INSTEAD escalate
-  to the user with the issue list. Because: amendment
-  verification is read-only — otherwise role conflict.
+- **NOT** fix yourself when issues are found: escalate the issue
+  list; the verifier is read-only.
 - **NOT** push cross-spec consistency off as "the board's job".
   INSTEAD check it here, that's the main purpose. Because: the
   board checks single-spec quality, not cross-spec effects of
   amendments.
+
+Source: BMAD-METHOD (MIT License, © 2025 BMad Code, LLC); Forge's register of adopted methods.

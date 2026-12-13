@@ -9,14 +9,14 @@ set -euo pipefail
 # .git/hooks/commit-msg from any consumer repo. Idempotent installer:
 # scripts/install-git-hooks.sh.
 #
-# Post hook-paradigm-shift (capability-first, hooks-minimal): 6 checks.
-# 4 BLOCK + 2 WARN. Shared Git hook for repositories where installed;
+# Post hook-paradigm-shift (capability-first, hooks-minimal): 7 checks.
+# 4 BLOCK + 3 WARN. Shared Git hook for repositories where installed;
 # runtime prerequisites and actual Git invocation determine coverage.
 # This does not establish equal host loading or enforcement.
 #
 # Each check runs once per commit: pre-commit (git commit) and
 # pre-merge-commit (a merge commit that git merge creates) run checks 1, 3,
-# 4, 5 and 6; commit-msg runs check 2 only, except for a merge commit in an
+# 4, 5, 6 and 7; commit-msg runs check 2 only, except for a merge commit in an
 # install without the pre-merge-commit hook, where it runs every check.
 #
 # Checks (ordered; 1, 3 and 5 share one captured indexed candidate):
@@ -45,6 +45,10 @@ set -euo pipefail
 #                                     that removes framework/invariants.md
 #                                     from the index while HEAD holds it
 #                                     blocks (check 6 would stop).
+#   7. SPEC-COVERAGE        (WARN)  — spec_coverage.py --staged when a
+#                                     docs/specs or docs/tasks path is
+#                                     staged; findings new against HEAD;
+#                                     never blocks; skipped under --portable
 # Check 6 runs only in a Forge framework checkout (the index, else HEAD,
 # holds framework/invariants.md and scripts/consistency_check.py; the working
 # tree is not read); in any other repository it does nothing and prints
@@ -384,7 +388,7 @@ fi
 # ---------- Hook-Mode-Detection ----------
 #
 # This script handles three hook events, selected by the $0 basename:
-#   - pre-commit:       no args; checks 1, 3, 4 and 5
+#   - pre-commit:       no args; checks 1, 3, 4, 5, 6 and 7
 #   - pre-merge-commit: no args; runs exactly as pre-commit, for the merge
 #                       commit git merge creates (a conflicted merge ends in
 #                       git commit, which fires pre-commit instead)
@@ -439,7 +443,7 @@ run_consumer_checks() {
 # Scope optional, Task-Ref optional (entfaellt bei save/checkpoint)
 #
 # commit-msg mode receives fresh message path as $1 from git, runs only this
-# check and exits: checks 1, 3, 4 and 5 already ran for the same commit in
+# check and exits: checks 1, 3, 4, 5, 6 and 7 already ran for the same commit in
 # pre-commit or pre-merge-commit mode. Fallback: for a merge commit (MERGE_HEAD
 # exists) in an install without the pre-merge-commit hook, it does not exit
 # and runs every check, as such installs always did; a conflicted merge
@@ -491,7 +495,7 @@ if [ "$HOOK_MODE" = "commit-msg" ]; then
     fi
     exit 0
   fi
-  # Merge-commit fallback: continue with checks 1, 3, 4 and 5 below.
+  # Merge-commit fallback: continue with checks 1, 3, 4, 5, 6 and 7 below.
 fi
 
 # ---------- Checks 1, 3, 5: indexed candidate (one capture) ----------
@@ -646,6 +650,38 @@ if [ "$FORGE_CHECKOUT" -eq 1 ] && [ "$PORTABLE" -eq 0 ]; then
       echo "pre-commit: INSTRUCTION-UNIT-SIZE BLOCK — check could not run: ${SIZE_OUT%%$'\n'*} (consistency_check.py exit ${SIZE_RET})"
       indent_head 5 "$SIZE_OUT"
       BLOCK=1
+    fi
+  fi
+fi
+
+# ---------- Check 7: SPEC-COVERAGE (WARN) ----------
+#
+# Every repository, not only the Forge checkout; skipped under --portable.
+# When a docs/specs or docs/tasks path is staged, the trusted
+# spec_coverage.py --staged prints the rule-placement findings of the index
+# that HEAD does not have (framework/spec-engineering-rule-placement.md); it
+# is silent when no spec carries a rule marker. A check that cannot run
+# (python3 missing, exit other than 0/1) is one WARN entry. Never blocks.
+
+if [ "$PORTABLE" -eq 0 ] && ! git --no-replace-objects diff --cached --quiet --no-renames -- docs/specs docs/tasks 2>/dev/null; then
+  COVERAGE_CMD="python3 ${FRAMEWORK_ROOT}/scripts/spec_coverage.py --staged"
+  if ! command -v python3 >/dev/null 2>&1; then
+    WARNINGS+=("SPEC-COVERAGE could not run: python3 not found")
+  else
+    set +e
+    COVERAGE_OUT=$(python3 "${FRAMEWORK_ROOT}/scripts/spec_coverage.py" --staged 2>&1)
+    COVERAGE_RET=$?
+    set -e
+    if [ "$COVERAGE_RET" -eq 0 ] || [ "$COVERAGE_RET" -eq 1 ]; then
+      if [ -n "$COVERAGE_OUT" ]; then
+        COVERAGE_ENTRY="SPEC-COVERAGE (WARN, never blocks):"$'\n'"$(indent_head 40 "$COVERAGE_OUT")"
+        if [ "$(grep -c '' <<< "$COVERAGE_OUT")" -gt 40 ]; then
+          COVERAGE_ENTRY+=$'\n'"    (output cut at 40 lines; the full list: ${COVERAGE_CMD})"
+        fi
+        WARNINGS+=("$COVERAGE_ENTRY")
+      fi
+    else
+      WARNINGS+=("SPEC-COVERAGE could not run: ${COVERAGE_OUT%%$'\n'*} (exit ${COVERAGE_RET}; ${COVERAGE_CMD})")
     fi
   fi
 fi

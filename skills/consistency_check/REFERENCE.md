@@ -135,8 +135,10 @@ table (manual).
 **Spec added / removed:** `docs/specs/SPEC-MAP.md` deps +
 consumers (when present) · at
 least one task with `spec_ref` (required for implementation
-specs; exception: REFERENCE_SPECS list) · regenerate the
-status overlay.
+specs; a `Category: reference` spec is exempt,
+`scripts/generate-status.py`); a spec with rule markers: each
+rule placed (`framework/spec-engineering-rule-placement.md`) ·
+regenerate the status overlay.
 
 **File / folder moved or renamed:** every active cross-ref
 grep + update · navigation / file trees · adapter paths (when

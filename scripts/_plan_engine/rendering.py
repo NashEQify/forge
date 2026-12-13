@@ -1,7 +1,7 @@
-"""_plan_engine.rendering — output formatters (the 9 fmt_* functions).
+"""_plan_engine.rendering — output formatters (the 10 fmt_* functions).
 
 Renders the loaded + computed model into the CLI surfaces (--boot / --status /
---next / --critical-path / --check / --after / --spec-pipeline / --validate /
+--next / --critical-path / --check / --after / --spec-pipeline / --features / --validate /
 --dashboard-json). Output strings are load-bearing: the pre-commit PLAN-VALIDATE
 BLOCK greps fmt_validate's "Summary: 0 errors" / "CLEAN:" lines.
 
@@ -509,6 +509,52 @@ def fmt_spec_pipeline(tasks: dict) -> str:
         f"  Total tracked:   {total_specs} specs across {len(task_set)} tasks"
     )
 
+    return "\n".join(lines)
+
+
+def _fmt_task_block(tasks: list, indent: str) -> list[str]:
+    """open / done / dropped lines for a feature or spec group; "dropped" = terminal other than done."""
+    ordered = sorted(tasks, key=lambda t: (t._repo, t.id))
+    lines = []
+    for label, part in (("open", [t for t in ordered if not t.is_terminal]),
+                        ("done", [t for t in ordered if t.is_done]),
+                        ("dropped", [t for t in ordered if t.is_terminal and not t.is_done])):
+        if not part:
+            continue
+        lines.append(f"{indent}{label} ({len(part)}):")
+        lines.extend(f"{indent}  [{_format_tid(t)}] {t.title} ({t.status})" for t in part)
+    return lines
+
+
+def fmt_features(by_feature, by_spec, features, aggregate=False) -> str:
+    """--features: open and done tasks per feature (plan order) and per spec (path order)."""
+    lines = [f"FEATURES ({len(features)}):"]
+    if aggregate:
+        lines.append("  (aggregate: archived tasks not included)")
+    if not features:
+        lines.append("  (none declared)")
+    for key, feat in features.items():
+        group = by_feature.get(key, [])
+        if not group:
+            state = "no tasks"
+        elif not all(t.is_terminal for t in group):
+            state = "open"
+        else:
+            state = "done" if any(t.is_done for t in group) else "dropped"
+        lines.append(f"  {key}: {feat.title} \u2014 {state}")
+        if feat.spec:
+            sections = ", ".join(f"\u00a7{s}" for s in feat.sections)
+            lines.append(f"    spec: {feat.spec}" + (f" {sections}" if sections else ""))
+        else:
+            lines.append("    spec: none")
+        lines.extend(_fmt_task_block(group, "    "))
+    lines.append("")
+    lines.append(f"SPECS ({len(by_spec)}):")
+    if not by_spec:
+        lines.append("  (no task names a spec)")
+    for path in sorted(by_spec):
+        lines.append(f"  {path}")
+        lines.extend(_fmt_task_block(by_spec[path], "    "))
     return "\n".join(lines)
 
 

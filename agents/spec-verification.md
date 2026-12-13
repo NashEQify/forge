@@ -122,6 +122,8 @@ VERIFICATION-RESULT:
           path: docs/specs/<b>.md
           lines: <start>-<end>
           quote: "<literal text from spec B>"
+  Stale tasks:
+    - <rule ID> → Task <id> (<status>, feature <key>)   # row Rule placement; not an issue
   Notes:
     - [relevant observations that are not issues]
 ```

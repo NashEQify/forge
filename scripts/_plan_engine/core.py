@@ -10,6 +10,7 @@ is re-exported from scripts/plan_engine.py.
 
 from __future__ import annotations
 
+import re
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -38,7 +39,7 @@ def _emit_warn(msg: str, stacklevel: int = 3) -> None:
     warnings.warn(msg, stacklevel=stacklevel)
 
 
-EFFORT_WEIGHTS = {"S": 1, "M": 3, "L": 8, "XL": 20}
+EFFORT_WEIGHTS = {"XS": 1, "S": 1, "M": 3, "L": 8, "XL": 20}
 DEFAULT_EFFORT_WEIGHT = 3  # M equivalent
 
 TERMINAL_STATUSES = {"done", "superseded", "wontfix", "absorbed"}
@@ -69,6 +70,7 @@ class Task:
     area: str = ""
     assignee: str = ""
     spec_ref: str = ""
+    feature: str = ""  # docs/plan.yaml `features` key (framework/task-format.md §Features)
     board_result: str = ""
     readiness: str = ""
     summary: str = ""
@@ -99,84 +101,15 @@ class Task:
     legacy_milestone_key: str = ""
     migration_note: str = ""
 
-    @classmethod
-    def from_dict(cls, data: dict) -> Task:
-        """Build Task from yaml-loaded dict. Type-Coercion-disziplin:
-        - int-fields: int(raw) with ValueError-fallback
-        - str-fields: explicit None-Check -> "" default
-        - list-fields: isinstance-check, sonst [] default
-
-        Used by tests + load_tasks-callers. Mirrors the inline construction
-        in load_tasks but with explicit type-safety fuer Sub-Tags."""
-        tid_raw = data.get("id")
-        try:
-            tid = int(tid_raw) if tid_raw is not None else 0
-        except (TypeError, ValueError):
-            tid = 0
-
-        bb = data.get("blocked_by") or []
-        if isinstance(bb, int):
-            bb = [bb]
-        if not isinstance(bb, list):
-            bb = []
-        bb = [int(x) if isinstance(x, str) and x.isdigit() else x
-              for x in bb if x is not None]
-        bb = [x for x in bb if isinstance(x, int)]
-
-        bbe = data.get("blocked_by_external") or []
-        if not isinstance(bbe, list):
-            bbe = []
-
-        spec_states = data.get("spec_states")
-        if not isinstance(spec_states, dict):
-            spec_states = {}
-
-        def _str(key: str) -> str:
-            v = data.get(key)
-            return str(v) if v is not None else ""
-
-        intent_chain_raw = data.get("intent_chain")
-        intent_chain: dict = intent_chain_raw if isinstance(intent_chain_raw, dict) else {}
-        sub_tasks_raw = data.get("sub_tasks")
-        sub_tasks: list = sub_tasks_raw if isinstance(sub_tasks_raw, list) else []
-        parent_task_raw = data.get("parent_task")
-        parent_task: int = parent_task_raw if isinstance(parent_task_raw, int) else 0
-
-        return cls(
-            id=tid,
-            title=_str("title"),
-            status=_str("status") or "pending",
-            milestone=_str("milestone"),
-            blocked_by=bb,
-            effort=_str("effort") or "M",
-            area=_str("area"),
-            assignee=_str("assignee"),
-            spec_ref=_str("spec_ref"),
-            board_result=_str("board_result"),
-            readiness=_str("readiness"),
-            summary=_str("summary"),
-            blocked_by_external=bbe,
-            created=_str("created"),
-            updated=_str("updated"),
-            intent_chain=intent_chain,
-            notes=_str("notes"),
-            note=_str("note"),
-            blocking_note=_str("blocking_note"),
-            sub_tasks=sub_tasks,
-            parent_task=parent_task,
-            deploy_gate=_str("deploy_gate"),
-            closed=_str("closed"),
-            workflow_template=_str("workflow_template"),
-            ac_schema_validation=_str("ac_schema_validation"),
-            spec_version=_str("spec_version"),
-            spec_states=spec_states,
-            legacy_milestone_key=_str("legacy_milestone_key"),
-            migration_note=_str("migration_note"),
-        )
-
     @property
     def effort_weight(self) -> int:
         return EFFORT_WEIGHTS.get(self.effort, DEFAULT_EFFORT_WEIGHT)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> Task | None:
+        """Task built from a yaml-loaded dict; the one constructor body is loading._construct_task_from_dict."""
+        from .loading import _construct_task_from_dict
+        return _construct_task_from_dict(data)[1]
 
     @property
     def is_done(self) -> bool:
@@ -226,6 +159,26 @@ def spec_ref_text(spec_ref: object) -> str | None:
     (standard vs standard-implementation-only) and fmt_boot's sizing line prints the same route.
     """
     return spec_ref if isinstance(spec_ref, str) and spec_ref.strip() else None
+
+
+def spec_path_key(text: object) -> str | None:
+    """The spec file a spec reference names, or None when it names no file.
+
+    The one derivation of the per-spec grouping key, applied to a task's free-text `spec_ref` and to a
+    feature's `spec`. The key is the path relative to the specs folder: "docs/specs/x.md §3", "`specs/x.md`"
+    and "x.md" all give "x.md"; prose such as "to-be-authored — later" or "TBD." gives None.
+    """
+    ref = spec_ref_text(text)
+    if ref is None:
+        return None
+    token = ref.split()[0].strip("\"'`[]()")
+    token = re.split(r"[§#:]", token, maxsplit=1)[0].rstrip(",;:.)")
+    token = token.removeprefix("./")
+    for prefix in ("docs/specs/", "specs/"):
+        if token.startswith(prefix):
+            token = token[len(prefix):]
+            break
+    return token if re.search(r"\.[A-Za-z0-9]{2,5}$", token) else None
 
 
 def _format_tid(t: Task) -> str:
@@ -325,6 +278,16 @@ class Milestone:
 
 
 @dataclass
+class Feature:
+    """A capability built by one or more tasks (docs/plan.yaml `features:`). No stored status: it is done
+    when all its tasks are terminal (framework/task-format.md §Features)."""
+    key: str
+    title: str = ""
+    spec: str = ""
+    sections: list[str] = field(default_factory=list)
+
+
+@dataclass
 class ValidationIssue:
     check: str
     severity: str  # ERROR or WARN
@@ -341,6 +304,8 @@ class PlanResult:
     north_star: str
     operational_intent: dict
     phases: list[Phase] = field(default_factory=list)
+    # Outside __iter__: the 4-tuple unpacking of existing callers stays unchanged.
+    features: dict[str, Feature] = field(default_factory=dict)
 
     def __iter__(self):
         """Backward-compatible tuple unpacking for existing callers."""

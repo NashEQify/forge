@@ -113,8 +113,10 @@ any archive write. Identify the same document by its ID or content.
   case, year or review means adding links to that existing case file. A second
   physical copy requires an explicit copy request.
 - **Still unarchived:** when the document is available only in mail, a portal
-  or temporary storage, save it once at the approved destination when source
-  rules and access allow. Verify it there and record that path in the case.
+  or temporary storage, choose its folder within the approved store. Use the
+  existing topic structure to decide where it belongs. Create a folder only
+  when the structure offers no suitable place. Save the document once when
+  source rules and access allow, verify it there, and record that path in the case.
 - **Storage check or archive blocked:** record the available retrieval route
   and the open step. Establish the existing storage state before writing a copy.
 

@@ -46,7 +46,7 @@ Format and types are enforced by the `pre-commit` hook (CG-CONV).
 Forge's shared git hooks run when installed in the active repository:
 `pre-commit.sh` (pre-commit, pre-merge-commit and commit-msg; PLAN-VALIDATE / CG-CONV /
 SKILL-FM-VALIDATE BLOCK; INSTRUCTION-UNIT-SIZE BLOCK in a Forge framework checkout only;
-SECRET-SCAN / SOURCE-VERIFICATION WARN). The directly installed hook also runs the repository's
+SECRET-SCAN / SOURCE-VERIFICATION / SPEC-COVERAGE WARN). The directly installed hook also runs the repository's
 staged `.pre-commit-config.yaml` checks in a temporary checkout when `pre-commit` is available.
 The plugin's SessionStart hook is Claude-specific and conditional, not a universal Codex
 boot hook. Codex boots through the plugin's `forge:boot` skill, asked for by the

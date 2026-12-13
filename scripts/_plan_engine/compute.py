@@ -13,11 +13,13 @@ from dataclasses import dataclass
 
 
 from _plan_engine.core import (
+    Feature,
     Milestone,
     PhaseProgress,
     Task,
     _emit_warn,
     _GateObservation,
+    spec_path_key,
 )
 from _plan_engine.loading import (
     _archived_task_status,
@@ -79,6 +81,43 @@ def compute_phase_progress(
         pct=pct, tasks_done=tasks_done,
         tasks_total=tasks_total, remaining_effort=remaining_effort,
     )
+
+
+def _merged_tasks(tasks: dict, archived: dict) -> dict:
+    """Archived tasks updated by the loaded ones, so a loaded task wins over its archived copy."""
+    merged = dict(archived)
+    merged.update(tasks)
+    return merged
+
+
+def group_tasks_by_feature(tasks: dict, archived: dict, features: dict[str, Feature]) -> dict[str, list[Task]]:
+    """Tasks (loaded and archived) per declared feature, in plan order; every declared key is present.
+
+    A task whose feature is not declared is left out (validate reports it as UNKNOWN_FEATURE).
+    """
+    grouped: dict[str, list[Task]] = {key: [] for key in features}
+    for t in _merged_tasks(tasks, archived).values():
+        if t.feature in grouped:
+            grouped[t.feature].append(t)
+    return grouped
+
+
+def group_tasks_by_spec(tasks: dict, archived: dict, features: dict[str, Feature]) -> dict[str, list[Task]]:
+    """Tasks (loaded and archived) per spec file, keyed by spec_path_key.
+
+    A task's spec is its own spec_ref; without one, its declared feature's spec. A task naming no spec
+    file is in no group; one task maps to at most one spec.
+    """
+    grouped: dict[str, list[Task]] = {}
+    for t in _merged_tasks(tasks, archived).values():
+        key = spec_path_key(t.spec_ref)
+        if key is None and t.feature in features:
+            key = spec_path_key(features[t.feature].spec)
+        if key is not None:
+            if t._repo:
+                key = f"{t._repo}:{key}"
+            grouped.setdefault(key, []).append(t)
+    return grouped
 
 
 def assign_tasks_to_milestones(tasks: dict, milestones: dict[str, Milestone]):

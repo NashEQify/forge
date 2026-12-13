@@ -208,9 +208,8 @@ Steps:
    (BEFORE commit, so the YAML lands in the commit).
 2. BUILD-TEST — local link + anchor check, or
    `mkdocs build --strict` when a site config exists.
-3. COMMIT-GUARD — the pre-commit hook (PLAN-VALIDATE,
-   CG-CONV, SKILL-FM-VALIDATE BLOCK; SECRET-SCAN,
-   SOURCE-VERIFICATION WARN).
+3. COMMIT-GUARD — the pre-commit hook (its checks: `CLAUDE.md`
+   §Active Hooks).
 4. COMMIT — only with applicable authorization from the request or standing
    repository policy; push separately per `framework/process-map.md`.
 5. DEPLOY — `$FRAMEWORK_DIR/scripts/deploy-docs.sh` only when deployment was

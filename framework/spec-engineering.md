@@ -187,6 +187,16 @@ finding touches a mechanism, at the spec-board pre-gate, at test design and when
 matrix: read and follow `framework/spec-engineering-mechanism-lifecycle.md` (the section's content, its single
 home, enforcement, no-retrofit boundary, what it is not).
 
+### Convention: rule placement for implementation specs
+
+Every normative rule of an implementation spec carries a stable ID and a place: a task listing it in `covers`, a
+recorded gap, or a recorded deferral with its reason; a rule for every component of a class is listed by every task
+of that class unless it is marked gap or deferred. A §Mechanism-Lifecycle section is one such rule whose place derives from its
+cells. When writing or amending such a spec,
+writing a task that implements one, or acting on a spec change's stale tasks: read and follow
+`framework/spec-engineering-rule-placement.md` (markers, IDs, cross-cutting rules, placement at a spec change,
+no-retrofit boundary).
+
 ### Convention: §Complexity-Tracking for specs and briefs
 
 When writing a spec that prescribes code or an implementation or fix brief, and when review traces a diff back to
@@ -212,7 +222,7 @@ spec_authoring              (NEW specs + new feature sections, interview-based)
 retroactive_spec_update     (EXISTING specs, code-as-evidence catch-up,
                              prevents feature creep)
      ?
-spec_amendment_verification (read-only cross-spec consistency check)
+spec_amendment_verification (read-only cross-spec consistency check; rule placement, stale tasks)
      ?
 spec_board                  (rebuild-ready quality review against 5 dimensions)
 ```

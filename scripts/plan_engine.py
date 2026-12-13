@@ -17,6 +17,7 @@ Usage:
     python3 scripts/plan_engine.py --dashboard-json
     python3 scripts/plan_engine.py --validate
     python3 scripts/plan_engine.py --spec-pipeline
+    python3 scripts/plan_engine.py --features
 
 Structure: this file is the thin CLI entry + public re-export shim. The engine
 bodies live in the sibling ``_plan_engine`` package (core / loading / compute /
@@ -71,6 +72,7 @@ from _plan_engine.core import (  # noqa: E402,F401
     SPEC_PHASE_ENUM,
     SPEC_PHASE_TRANSITIONS,
     TERMINAL_STATUSES,
+    Feature,
     Milestone,
     Phase,
     PhaseProgress,
@@ -78,6 +80,7 @@ from _plan_engine.core import (  # noqa: E402,F401
     Task,
     ValidationIssue,
     _emit_warn,
+    spec_path_key,
 )
 
 # ---------------------------------------------------------------------------
@@ -105,6 +108,8 @@ from _plan_engine.compute import (  # noqa: E402,F401
     compute_milestone_status,
     compute_next_actions,
     compute_phase_progress,
+    group_tasks_by_feature,
+    group_tasks_by_spec,
 )
 from _plan_engine.validation import (  # noqa: E402,F401
     validate,
@@ -116,6 +121,7 @@ from _plan_engine.rendering import (  # noqa: E402,F401
     fmt_check,
     fmt_critical_path,
     fmt_dashboard_json,
+    fmt_features,
     fmt_next,
     fmt_spec_pipeline,
     fmt_status,
@@ -195,11 +201,13 @@ def assemble(args):
         target = aggregate.target
         north_star = aggregate.north_star
         op_intent = aggregate.operational_intent
+        features = aggregate.features
         phases_for_json = []  # phases are per-repo; aggregate doesn't merge them
     else:
         tasks = load_tasks()
         plan = load_plan()
         milestones, target, north_star, op_intent = plan
+        features = plan.features
         phases_for_json = plan.phases
 
     assign_tasks_to_milestones(tasks, milestones)
@@ -228,7 +236,7 @@ def assemble(args):
     # Compute
     critical_path = compute_critical_path(tasks, milestones, target, plan_data_for_cp)
     blocking_scores = compute_blocking_score(tasks, milestones)
-    issues = validate(tasks, milestones, archived_ids=archived_ids)
+    issues = validate(tasks, milestones, archived_ids=archived_ids, features=features)
     # Autonomy-Consistency-Checks.
     # Additiv — keine Beeinflussung bestehender Task/Milestone-Checks.
     # Skipped in aggregate mode (operates on FRAMEWORK_ROOT, not per-repo).
@@ -261,7 +269,7 @@ def assemble(args):
     next_actions = compute_next_actions(tasks, milestones, critical_path, blocking_scores,
                                         target=target, limit=args.limit)
     return (tasks, milestones, target, north_star, op_intent, critical_path,
-            blocking_scores, next_actions, issues, phases_for_json)
+            blocking_scores, next_actions, issues, phases_for_json, features)
 
 
 def main():
@@ -286,6 +294,8 @@ def main():
              "exit 0/1 on schema ERROR.")
     group.add_argument("--spec-pipeline", action="store_true",
                        help="Spec review pipeline status")
+    group.add_argument("--features", action="store_true",
+                       help="Open and done tasks per feature and per spec")
     parser.add_argument("--limit", type=int, default=10, help="Limit for --next")
     parser.add_argument(
         "--project-root",
@@ -346,7 +356,7 @@ def main():
         sys.exit(0 if clean else 1)
 
     (tasks, milestones, target, north_star, op_intent, critical_path,
-     blocking_scores, next_actions, issues, phases_for_json) = assemble(args)
+     blocking_scores, next_actions, issues, phases_for_json, features) = assemble(args)
     # Output
     if args.boot:
         print(fmt_boot(tasks, milestones, target, north_star, op_intent,
@@ -380,6 +390,12 @@ def main():
         sys.exit(0 if clean else 1)
     elif args.spec_pipeline:
         print(fmt_spec_pipeline(tasks))
+    elif args.features:
+        # Aggregate: archive-naive (fmt_features says so), as _milestone_archived_credit.
+        archived = {} if args.aggregate else load_archived_tasks(loading.PROJECT_ROOT)
+        print(fmt_features(group_tasks_by_feature(tasks, archived, features),
+                           group_tasks_by_spec(tasks, archived, features),
+                           features, aggregate=args.aggregate))
 
 
 if __name__ == "__main__":

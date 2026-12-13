@@ -201,7 +201,7 @@ spec_board                  (rebuild-readiness quality review)
 |---|---|---|---|
 | spec_authoring | create new spec/section (interview) | user intent, solution space | new spec/section with artifact checklist (incl. implementation-surface estimate) |
 | retroactive_spec_update | align existing specs to as-is code state | target specs + source code | updated specs along 5 primitives |
-| spec_amendment_verification | cross-spec consistency after amendment | changed specs | PASS / ISSUES_FOUND |
+| spec_amendment_verification | cross-spec consistency after amendment | changed specs | PASS / ISSUES_FOUND; stale tasks with their features |
 | spec_board | rebuild-readiness quality check | spec + 5 dimensions | verdict PASS / NEEDS-WORK |
 
 All four share the guiding motif: spec defines the product, incidents

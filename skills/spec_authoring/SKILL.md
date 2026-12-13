@@ -94,7 +94,7 @@ approaches as input (no fresh start).
 
 When the interview moves to writing the spec, before drafting a new spec or section, and before locking a
 recommendation or a named external or internal surface in it: read and follow `skills/spec_authoring/writing.md`
-(artifact checklist, REQUIRED on every new spec, items 1–7; verify-before-recommend; integration-surface grounding,
+(artifact checklist, REQUIRED on every new spec, items 1–8; verify-before-recommend; integration-surface grounding,
 REQUIRED; mediator pass-through audit; the 5 primitives).
 
 ## Phase 3 — Contribution path, before lock
@@ -142,6 +142,9 @@ threshold fires.
 
 **Amendment discipline** (pre-edit gate, dispatch threshold, dispatch
 shape, greenfield-direct rationale): `_protocols/spec-amendment-discipline.md`.
+In a spec that marks its rules, a new rule is placed in the same change and
+a changed rule's covering tasks are listed and handled (owner:
+`skills/_protocols/spec-amendment-discipline.md` §Amend in place).
 
 ## Why orchestrator-direct (no fresh-context architect)
 

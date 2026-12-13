@@ -44,11 +44,11 @@ Required fields:
 
 Optional fields:
 
-  effort: [enum]               # S | M | L | XL � t-shirt size for critical-path weighting.
+  effort: [enum]               # XS | S | M | L | XL � t-shirt size for critical-path weighting.
                                # REQUIRED on open (non-terminal) tasks.
-                               # Strict vocab: exactly S|M|L|XL (no S-M, no aliases).
-                               # S=1, M=3, L=8, XL=20 (engine weights).
-                               # XL tasks: plan_engine warns (DECOMPOSE � split into subtasks).
+                               # Strict vocab: exactly XS|S|M|L|XL (no S-M, no aliases).
+                               # XS=1, S=1, M=3, L=8, XL=20 (engine weights).
+                               # L, XL: split at creation; plan_engine warns on XL.
   priority: [enum]             # high | medium | low � REQUIRED on open
                                # (non-terminal) tasks. Write-strict (only the
                                # 3 values). Tolerant READ-aliases (mid|med|
@@ -59,19 +59,16 @@ Optional fields:
   area: [string]               # thematic area (optional, for dashboard filters).
   assignee: [string]           # buddy | main-code-agent | human | null
   spec_ref: [string|null]      # path to design spec (e.g. "personal-chat-backend.md").
+  feature: [string|null]       # docs/plan.yaml `features` key; unknown key = ERROR.
+  covers: [str[]]              # rule IDs the task builds, strings; another spec's as <spec>#<ID>
+                               # (framework/spec-engineering-rule-placement.md).
   board_result: [string|null]  # pass | pass_with_risks | needs_work | null
   readiness: [enum|null]       # raw | specced | reviewed | ready | implementing | done
   summary: [string|null]       # one-liner: current state for boot output and dashboard.
   intent_chain: [object|list]  # context for agents/humans (domain, objective, action).
   sub_tasks: [int[]]           # empty: []
-  parent_task: [int|null]      # subtask hierarchy (this task has parent NNN).
-                               # Scope: docs/tasks/<NNN>.yaml ONLY. NOT to be used
-                               # as state-file frontmatter — there `task_ref:` is
-                               # the canonical form (see
-                               # workflows/workflow-template.md §Frontmatter
-                               # schema). workflow_engine `_discover_state_file`
-                               # matches `task_ref` primarily; `parent_task` in
-                               # state files is only a legacy fallback.
+  parent_task: [int|null]      # subtask hierarchy (parent NNN); task YAML only — a workflow state file uses
+                               # `task_ref:` (workflows/workflow-template.md §Frontmatter schema).
   blocked_by_external: [list]  # cross-project dependencies. Engine treats as NOT ready.
   spec_version: [string]       # start value v1, increment on semantic spec changes.
   workflow_template: [string]  # templates from workflows/templates/
@@ -149,6 +146,9 @@ Readiness levels (dashboard):
   - [what is explicitly out of scope]
 
 Required rules:
+0. The body holds goal, acceptance, status and references; the running work log (attempts, findings, returns,
+   review rounds) goes to the build folder (`docs/build/`) and the body links it. `plan_engine --validate` warns
+   (`TASK_BODY_LONG`) when an open task's body exceeds `body_bound.md_lines` in `framework/task-schema.yaml`.
 1. `## Workflow` is required when the task has more than one step.
 2. `## Not yet` is required — empty block is invalid (scope must be explicitly bounded).
 3. Workflow steps are always checkboxes, never prose.
@@ -157,6 +157,22 @@ Required rules:
 6. Nothing meant to outlive the task goes into it (`framework/spec-engineering-implementation-specs.md`
    §Convention: spec carriers).
 7. In task prose, cite the user's words for each delivery date and label other timing as the writer's estimate. A hard domain limit goes into the plan as a sourced fact, never as a development deadline, so estimates and domain facts do not gain the authority of a user deadline. (owner: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy)
+
+## Features
+
+A feature is a capability a person can verify, built by one or more tasks: `docs/plan.yaml` declares it next to the
+milestones, a task names it in `feature:`. It has no status of its own: it is done when its tasks are
+terminal and at least one is `done`; terminal without one `done` it shows as dropped.
+Milestones group by stage or date, features by capability.
+
+  features:
+  - key: work-unit-model       # the value of a task's `feature:`
+    title: Work-unit model
+    spec: docs/specs/<name>.md # or null
+    sections: ['9.2', '10.9']  # sections it builds; [] without spec
+
+`plan_engine --features` shows open, done and dropped tasks per feature and per spec (archive included; a spec
+keyed by its path with `docs/specs/` dropped); no plan file per spec or feature is kept by hand.
 
 ## Workflow templates
 

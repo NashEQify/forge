@@ -51,7 +51,8 @@ fields:
   blocked_by: {type: list_int, note: "ints; empty allowed: []"}
   effort:
     type: enum
-    values: [S, M, L, XL]            # strict — no S-M / aliases
+    values: [XS, S, M, L, XL]        # strict — no S-M / aliases; L and XL are
+                                     # split at creation (task_creation §1.8)
     required_when: open
   priority:
     type: enum
@@ -72,6 +73,10 @@ fields:
   area:                {type: str,            required: false}
   assignee:            {type: str_or_null,    required: false}
   spec_ref:            {type: str_or_null,    required: false}
+  feature:             {type: str_or_null,    required: false,
+                        note: "MUST be a key in docs/plan.yaml features; unknown key = ERROR UNKNOWN_FEATURE"}
+  covers:              {type: list,           required: false,
+                        note: "strings: IDs of the spec rules the task builds, another spec's as <spec>#<ID> (framework/spec-engineering-rule-placement.md); quote IDs that read as numbers"}
   board_result:        {type: str_or_null,    required: false}
   summary:             {type: str_or_null,    required: false}
   intent_chain:        {type: object_or_list, required: false}
@@ -107,6 +112,17 @@ fields:
   # (shaping-contract): the writer draws from it; the warning surfaces
   # typos/aliases plus per-repo-domain fields a repo has not declared in
   # its extension list. Forward-compatible additions are not rejected.
+
+# --- Task body bound ---------------------------------------------------
+# The MD body holds goal, acceptance, status and references; the running
+# work log goes to the build folder (framework/task-format.md §MD format).
+# plan_engine --validate warns (TASK_BODY_LONG) when an OPEN task's
+# <NNN>.md exceeds this many lines; terminal and archived tasks are
+# history and are not checked.
+# 200: above the 95th percentile of Forge's task bodies (177 lines when set),
+# well under the 540-line task work logs that motivated the bound.
+body_bound:
+  md_lines: 200
 
 # --- Validator behaviour ---------------------------------------------
 validator:

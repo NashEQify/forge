@@ -121,6 +121,10 @@ Corollaries:
 - The `blocked_by` edge (or, for `beyond-MVP`, the plan / milestone entry) is
   wired at the moment the cell is placed, not at close; this task's close
   checks it exists.
+- In a spec that marks its rules, the section carries one rule marker; each
+  task a cell is placed on lists that ID in `covers`, and the section is
+  deferred when every cell is `beyond-MVP`
+  (`framework/spec-engineering-rule-placement.md`).
 
 ## Bind rules (downstream)
 

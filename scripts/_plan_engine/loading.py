@@ -23,6 +23,7 @@ import yaml
 
 from _plan_engine.core import (
     KNOWN_TASK_STATUSES,
+    Feature,
     Milestone,
     Phase,
     PlanResult,
@@ -447,6 +448,7 @@ def _construct_task_from_dict(
         area=data.get("area", ""),
         assignee=data.get("assignee", ""),
         spec_ref=data.get("spec_ref", "") or "",
+        feature=_coerce_str(data.get("feature"), "feature"),
         board_result=str(data.get("board_result", "") or ""),
         readiness=data.get("readiness", ""),
         summary=data.get("summary", "") or "",
@@ -1010,12 +1012,30 @@ def load_plan(project_root: Path | None = None) -> PlanResult:
         for gate in milestone.gate:
             gate._project_root = plan_path.parent.parent
 
+    # `features:` list (framework/task-format.md §Features). Mirrors the `milestones:` list loop: a non-list
+    # value, a non-mapping entry or an entry without key is skipped; a later duplicate key overwrites.
+    features: dict[str, Feature] = {}
+    features_raw = data.get("features")
+    for entry in features_raw if isinstance(features_raw, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        fkey = _coerce_str(entry.get("key"), "features.key")
+        if not fkey:
+            continue
+        features[fkey] = Feature(
+            key=fkey,
+            title=_coerce_str(entry.get("title"), "features.title") or fkey,
+            spec=_coerce_str(entry.get("spec"), "features.spec"),
+            sections=_coerce_str_list(entry.get("sections"), f"features[{fkey}].sections"),
+        )
+
     return PlanResult(
         milestones=milestones,
         target=target,
         north_star=north_star,
         operational_intent=op_intent,
         phases=phases,
+        features=features,
     )
 
 
@@ -1113,6 +1133,8 @@ class AggregateResult:
     # Union der per-repo archived task-IDs,
     # namespaced als "<repo>#<id:03d>" damit validate-Loop direkt match macht.
     archived_ids: set[str] = field(default_factory=set)
+    # Union of the per-repo features, keyed "<repo>:<key>" like the milestones.
+    features: dict[str, Feature] = field(default_factory=dict)
 
 
 def load_aggregated(projects_arg: str | None = None) -> AggregateResult:
@@ -1199,11 +1221,19 @@ def load_aggregated(projects_arg: str | None = None) -> AggregateResult:
             )
             result.milestones[namespaced_key] = new_m
 
+        # Namespace features like milestones: key becomes "<repo>:<key>".
+        for fkey, feat in repo_plan.features.items():
+            namespaced_fkey = f"{repo_name}:{fkey}"
+            result.features[namespaced_fkey] = Feature(
+                key=namespaced_fkey, title=feat.title, spec=feat.spec, sections=list(feat.sections))
+
         # Namespace each task's milestone field + rewrite blocked_by from int
         # to namespaced string keys.
         for task_key, task in repo_tasks.items():
             if task.milestone:
                 task.milestone = f"{repo_name}:{task.milestone}"
+            if task.feature:
+                task.feature = f"{repo_name}:{task.feature}"
             task.blocked_by = [
                 f"{repo_name}#{int(dep):03d}" for dep in task.blocked_by
                 if isinstance(dep, int)

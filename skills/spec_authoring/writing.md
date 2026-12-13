@@ -50,11 +50,23 @@ User + agent write together. Agent proposes; user decides.
    locus. Rule: protocol §Scope and placement. Phase 1 elicits it with the user: walk each
    state and ask "what can happen to it, who does that, what must hold
    afterwards?" — one table instead of one rule per scenario.
+8. **Rule IDs (implementation spec, no `Category: reference`):** one
+   marker per normative rule (a MUST, a required behaviour, a limit, an
+   invariant): `<!-- rule: <ID>; class: <c> -->`, or `applies-to: <c>`
+   for a rule every component of a class must meet; once a spec has an
+   `applies-to` rule, every rule carries `class` or `applies-to`
+   (`class: none` for a rule outside any class). IDs are
+   unique in the spec and never reused. Each rule is placed when the
+   spec's tasks are created (a task's `covers`), or marked `gap:` /
+   `deferred:` with its reason.
+   Owner: `framework/spec-engineering-rule-placement.md`.
 
 **Without 1-2 spec is not findable. Without 3 not reviewable. Without
 4 brief author re-derives surface. Without 5 test contract is implicit
 — post-build coverage gaps then spawn bundle-tasks. Without 7 the
-mechanism is reviewed one route at a time, across many passes.**
+mechanism is reviewed one route at a time, across many passes. Without 8
+a rule has no owner, and a spec change cannot name the tasks it makes
+stale.**
 
 ### Verify-before-recommend
 

@@ -88,6 +88,10 @@ tasks and decides with their head, not with grep.
 C-VERIFY is an authoring discipline applied by the agent; no hook enforces it, so no doc claims a `BLOCK` for it. The
 safeguard is the C-VERIFY block itself.
 
+The canonical trigger set — incl. the spec-citation and cross-producer dedup/collision/reconcile classes — lives in
+`agents/code-architect-lens.md` §Claim-Verifications; a task that locks a reconcile/dedup premise triggers the
+cross-producer class (verify producer key-assignment co-location, not mere existence).
+
 ## Triage table (Step 2)
 
 | Criterion | Fix immediately | Create a task |

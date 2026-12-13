@@ -21,6 +21,7 @@ from _plan_engine.core import (
     KNOWN_TASK_STATUSES,
     SPEC_PHASE_ENUM,
     TERMINAL_STATUSES,
+    Feature,
     Milestone,
     ValidationIssue,
 )
@@ -39,8 +40,13 @@ def validate(
     tasks: dict,
     milestones: dict[str, Milestone],
     archived_ids: set | None = None,
+    *,
+    features: dict[str, Feature] | None = None,
 ) -> list[ValidationIssue]:
     """Validate tasks + milestones.
+
+    features: the plan's declared features (docs/plan.yaml `features:`). When given, an open task whose
+    `feature` is not a declared key is ERROR UNKNOWN_FEATURE; None means no feature check.
 
     uses t.key (namespaced in aggregate).
     archived_ids -> Silent-Pass fuer
@@ -92,6 +98,10 @@ def validate(
             # milestone keys after a reorg; that is audit-trail, not a defect.
             issues.append(ValidationIssue("UNKNOWN_MILESTONE", "ERROR", task_id=tid_for_issue,
                                           detail=f"milestone '{t.milestone}' not in plan.yaml"))
+        # UNKNOWN_FEATURE: terminal tasks are history and get a free pass, as for UNKNOWN_MILESTONE.
+        if features is not None and t.feature and not t.is_terminal and t.feature not in features:
+            issues.append(ValidationIssue("UNKNOWN_FEATURE", "ERROR", task_id=tid_for_issue,
+                                          detail=f"feature '{t.feature}' not in plan.yaml features"))
         # BROKEN_DEP (Silent-Pass: archived Tasks skipped)
         for dep in t.blocked_by:
             if dep not in task_keys:
@@ -444,6 +454,12 @@ _TASK_SCHEMA_SHAPE: dict = {
             "what": "a mapping",
             "each_value": _FIELD_DEF_SHAPE,
         },
+        # Task body bound (TASK_BODY_LONG); a non-int md_lines would otherwise raise in the comparison.
+        "body_bound": {
+            "type": dict,
+            "what": "a mapping",
+            "children": {"md_lines": {"type": int, "what": "an int"}},
+        },
         "validator": {
             "type": dict,
             "what": "a mapping",
@@ -725,6 +741,10 @@ def validate_task_schema_conformance(
     # advisory while strict_after_backfill is false).
     soft_severity = "ERROR" if strict_after_backfill else "WARN"
 
+    # Task body bound: open tasks only, always WARN; absent body_bound / md_lines -> no check.
+    body_bound_raw = schema.get("body_bound")
+    body_md_lines = body_bound_raw.get("md_lines") if isinstance(body_bound_raw, dict) else None
+
     name_re = re.compile(task_basename_re)
 
     # Resolve the tasks directory (mirror load_tasks path-resolution).
@@ -850,6 +870,19 @@ def validate_task_schema_conformance(
         if isinstance(raw_status, str) and raw_status in terminal_statuses:
             is_open = False
         # raw_status not in the schema status enum → unknown → stays open.
+
+        if is_open and isinstance(body_md_lines, int):
+            md_path = yaml_path.with_suffix(".md")
+            try:
+                n_lines = len(md_path.read_text(encoding="utf-8").splitlines())
+            except (OSError, UnicodeDecodeError):
+                n_lines = 0  # missing or unreadable body: no issue
+            if n_lines > body_md_lines:
+                issues.append(ValidationIssue(
+                    "TASK_BODY_LONG", "WARN", task_id=tid_for_issue,
+                    detail=(f"{md_path.name} has {n_lines} lines, over the bound {body_md_lines} "
+                            "(body_bound.md_lines in task-schema.yaml); move the running work log "
+                            "to the build folder")))
 
         # Required-set checks. Terminal tasks (done / superseded / wontfix /
         # absorbed) enforce ONLY required_when_terminal (id + status): history
