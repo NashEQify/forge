@@ -7,7 +7,7 @@ path routing, step patterns, and multi-machine warnings live here.
 ## Step-loop
 
 ```bash
-# 1. Start (default route: "standard"; "standard-implementation-only" for a task without spec_ref)
+# Build defaults to standard, or standard-implementation-only without spec_ref.
 python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --start <name> --task <id>
 
 # 1a. With explicit path-route (build/sub-build, build/full):
@@ -87,7 +87,8 @@ classification primitive is a deferred option, not done.
 |---|---|---|---|
 | `build` | standard, full, sub-build | standard | sub-build = nested on an existing locked spec (skips interview/spec-write/board + task-status-done) |
 | `fix` | standard, full, sub-fix | standard | sub-fix = nested in a parent build (skips task-status-done — the parent owns task-level status) |
-| `solve` / `research` / `docs-rewrite` | (no top-level routes) | n/a | nested-iteration use-case not yet confirmed |
+| `solve` | standard, full | standard | `--start decision` returns a Solve ID. Resume with that ID. |
+| `research` / `docs-rewrite` | none | n/a | No top-level routes. |
 | `spec_board` | classification-step routes (standard/deep) | mid-flow | choose mid-workflow via `--complete classify --route deep` |
 
 ## Workflow step patterns

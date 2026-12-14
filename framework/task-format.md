@@ -177,12 +177,9 @@ keyed by its path with `docs/specs/` dropped); no plan file per spec or feature 
 
 ## Workflow templates
 
-When `workflow_template` is set, Buddy instantiates the `## Workflow`
-section from `workflows/templates/<n>.yaml` when creating the task.
-
-Available templates: `decision`, `research`; a build task runs through
-`workflows/runbooks/build/WORKFLOW.md`.
-If no template is set, Buddy writes the workflow manually.
+At execution, use `decision` or `research` from `workflows/templates/` as the task's
+`## Workflow` checklist. Start `decision` as Solve and `research` as Research.
+Follow the runbook's gates. Omit the template for Build.
 
 ## Lifecycle and archiving
 
@@ -208,7 +205,6 @@ docs/tasks/<NNN>.yaml:
   milestone: cross-session-continuity
   assignee: main-code-agent
   ephemeral: false
-  workflow_template: build
   intent_chain:
     domain: framework/persistence
     objective: cross-session-continuity

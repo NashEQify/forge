@@ -180,8 +180,8 @@ context_manifest:
 
 Does a standard template fit?
 - **Build task** (code, docs with spec process) -> no template, build via `workflows/runbooks/build/WORKFLOW.md` (standard-build deprecated)
-- **Decision task** (evaluate options) -> `workflow_template: decision`
+- **Decision task** (evaluate options) -> `workflow_template: decision` (`--start decision` runs Solve)
 - **Research task** (gather information + incorporate) -> `workflow_template: research`
-- **None fits** -> no template, Buddy writes the workflow manually at execution
+- **None fits** -> omit the template and follow the process map at execution
 
-The template is set in the YAML. Buddy instantiates the `## Workflow` section from the template when the task comes up for execution.
+Use [Workflow templates](../../framework/task-format.md#workflow-templates) to translate the YAML field into the task checklist and runbook at execution.

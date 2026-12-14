@@ -4144,6 +4144,9 @@ def main() -> None:
 
 def cmd_start(args: argparse.Namespace) -> None:
     workflow_name = args.start
+    if workflow_name == "decision":
+        print("The 'decision' template uses the 'solve' workflow.", file=sys.stderr)
+        workflow_name = "solve"
     task_id = resolve_task_id(args.task)
 
     yaml_path = discover_workflow_yaml(workflow_name)
