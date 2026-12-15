@@ -169,6 +169,11 @@ MAX_FORCE_PER_WORKFLOW = 10
 # board step it takes `at-the-cap: <verdict path>` instead, a record with a
 # non-empty `remaining_findings` list (skills/convergence_loop/at-the-cap.md).
 DEFAULT_ITERATION_CAP = 3
+# Hard stop: past the cap Buddy continues on his own `override:`;
+# at this many runs (or the workflow's iteration_cap, if higher) a retry needs
+# `user-approved: "<the user's words>"`. Intent: no endless loop on one step.
+HARD_ITERATION_LIMIT = 9
+_USER_APPROVED_RE = re.compile(r'user-approved:\s*"[^"]+"', re.IGNORECASE)
 CODE_REVIEW_BOARD_SKILL = "skills/code_review_board/SKILL.md"
 _CAPTURE_CORRECTION_RE = re.compile(r"^capture-correction:\s*\S", re.IGNORECASE)
 _AT_THE_CAP_RE = re.compile(r"at-the-cap:\s*(\S+)", re.IGNORECASE)
@@ -2556,12 +2561,22 @@ def retry_step(
     counted = not _CAPTURE_CORRECTION_RE.match(reason.strip())
     at_the_cap: dict[str, str] | None = None
     step_def = _get_step_def(workflow_def, step_id)
+    hard_limit = max(HARD_ITERATION_LIMIT, iteration_cap)
+    user_approved = bool(_USER_APPROVED_RE.search(reason))
+    if counted and iterations >= hard_limit and not user_approved:
+        return False, (
+            f"Step '{step_id}' has run {iterations} times (hard stop at {hard_limit}). "
+            f"Ask the user; continue only with --reason containing "
+            f'user-approved: "<the user\'s words>".'
+        )
     if not counted:
         if refusal := _capture_correction_refusal(step_state, current_status):
             return False, (
                 f"Step '{step_id}' retry refused as capture correction: {refusal}. "
                 f"A counted retry is needed instead."
             )
+    elif user_approved and iterations >= hard_limit:
+        pass  # the user's quoted approval crosses the hard stop and the cap
     elif iterations >= iteration_cap and step_def and step_def.get("skill_ref") == CODE_REVIEW_BOARD_SKILL:
         # Code board: the skill's per-mechanism limit ends the loop; crossing
         # the engine cap names the at-the-cap ruling record, not free text.
