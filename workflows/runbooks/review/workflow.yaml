@@ -96,7 +96,7 @@ steps:
     on_fail: block
 
   - id: convergence-loop
-    name: "Convergence loop on NEEDS-WORK (max 3 passes)"
+    name: "Convergence loop on NEEDS-WORK (while findings fall, stop at 9)"
     category: content
     instruction: >
       Current NEEDS-WORK completes board-dispatch under evidence policy so repair

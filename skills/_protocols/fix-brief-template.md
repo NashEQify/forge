@@ -2,8 +2,6 @@
 
 Mandatory sections in fix-pass briefs (handed to the reviewer/MCA after pass-1
 findings). Prevents overcorrection caused by briefs that are too broad.
-Loose-phrasing risk is the single most common fix-pass failure class — not
-missing line numbers.
 
 **Skeleton:** copy `skills/_protocols/fix-brief-skeleton.md` and fill its slots; keep its first line, which the
 brief-acceptance check reads. The sections below say what each slot holds.
@@ -32,10 +30,7 @@ the seam it is repairing instead of re-deriving the architecture from
 licenses widening the fix; the scope bound + out-of-scope sections below
 stay the hard boundary. Generic by contract — reference the map only if the
 project's `intent.md` declares one; no path is hard-coded here (it lives in
-the consumer's `intent.md`). Same deliberate selectivity as
-`mca-brief-template-decision-classes.md` §5 — and the same reason it is kept OUT of
-`dispatch-template.md` / the board scaffolds: those strip context for
-anti-bias fresh-read review.
+the consumer's `intent.md`).
 
 ---
 
@@ -122,6 +117,10 @@ out_of_scope:
 
 Below threshold (no adjacent bleed risk identified): section is a one-liner
 `out_of_scope: []  # no adjacent bleed-risk identified`.
+
+`not_yet` (every fix brief on a task): copy each `## Not yet` entry of the task a fix could reach. A fix adding
+content one excludes is not made; the finding gets a gap owned by the task that builds it. Purpose: drafting excluded
+content yields new defects, not convergence.
 
 ### Section 4: Mechanism cells (MUST when the fix touches a state carrier)
 

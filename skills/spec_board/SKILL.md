@@ -185,9 +185,8 @@ follow `framework/process-map.md` §Authorization; retain any authorized
 missing publication as an unresolved obligation. Local completion grants
 no publication authority.
 
-**FAIL handling:** NEEDS-WORK → fix → next pass (max 3 via
-`convergence_loop`). Standard → Deep on ≥1C or ≥3H. After max →
-ESCALATE.
+**FAIL handling:** NEEDS-WORK → fix → next pass via `convergence_loop`, while findings fall, stop at 9.
+Standard → Deep on ≥1C or ≥3H. At the stop → ESCALATE.
 
 ## 9. Boundary
 

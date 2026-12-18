@@ -176,7 +176,7 @@ Final: 2 agents (Adv + Impl). 0C + 0H → `board_result = APPROVED` after curren
 ### FAIL
 - **Retry:** NEEDS-WORK → fix within the group → `spec_version`
   bump → next pass (convergence_loop).
-- **Escalate:** Deep Convergence max 3 passes without 0C+0H →
+- **Escalate:** Deep Convergence stops (findings not falling, or 9 passes) without 0C+0H →
   escalate to the user.
 - **Abort:** not foreseen — escalate to the user instead of
   aborting.

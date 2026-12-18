@@ -8,18 +8,16 @@ as or with a persistent session. Applicability: the core's (`software`). Under
 §Coordinator to §Session end, §Buddy-to-Buddy, `agents/buddy/delegation.md`
 §Vehicle choice and `skills/return_summary/SKILL.md` apply too.
 
-**Coordinator.** One chat holds the whole and sends out work whose volume would fill it.
-Buddy starts a session for each task of its own (`agents/buddy/delegation.md` §Vehicle choice);
-`framework/direct-eligibility.md` decides who builds and checks a change. Inline, isolated-agent and quick work keep
-their own rules. A chat that commissions no session has no coordination duty unless the user hands it the role.
+**Coordinator.** One chat holds the whole and sends out work too big for it.
+Buddy starts each task of its own in a visible session, unasked (`agents/buddy/delegation.md` §Vehicle choice);
+`framework/direct-eligibility.md` decides who builds and checks a change. A chat that commissions no session has no coordination duty unless the user hands it the role.
 
 Record the coordinator role in the handoff before the first start or a takeover authorized by the user or recorded
 handover. Record a handover on the user's word.
 The next commissioner may take the free role if the handoff lists no running session or remaining programme item.
 Leave an occupied programme, its entries and sessions to its owner. Do your own request inline or with isolated
 agents. After compaction reread the named
-units. Write briefs and decide on returns (§Buddy-to-Buddy), record state and integrate
-(`agents/buddy/concurrent-writers.md`).
+units. Write briefs and decide on returns (§Buddy-to-Buddy), record state and integrate.
 
 Run prerequisites in the foreground, including verification and integration of the preceding return and checks
 on the integrated base for sequential work (`agents/buddy/concurrent-writers.md`). Log long checks to a file and
@@ -106,7 +104,9 @@ Contents of a first or further session brief. Before writing, read and follow
 - **Model.** Name the session's model (`framework/models.md` §A persistent session's model).
 - **Effort budget.** Label the coordinator's estimate (Cumulative effort).
 - **Checkout.** Name the shared checkout or the assigned worktree and branch (`agents/buddy/concurrent-writers.md`).
-- **Division of work.** Name ownership under this section and, for programme tasks, the coordinator's recorded start.
+- **Division of work.** The session runs its task's whole workflow from the recorded step (or selects one) with its
+  own implementer and reviewers, never as main-code-agent. Name ownership under this section and, for programme tasks,
+  the coordinator's recorded start.
 - **Open approval boundaries.** Compare the order with the handoff, the programme agreement, earlier returns and this chat's user turns. Quote every open boundary that concerns the brief's subject with its source, or state that none is open; mark a constraint you set yourself as yours. Complete this before dispatch.
 - **Date source.** In brief and task prose, cite the user's words for each delivery date and mark other timing as the writer's estimate. A hard domain limit goes into the plan as a sourced fact; a brief names it as context, never as a deadline.
 - **Commit duties and session tests.** State both. When authorizing local commits, copy the exact wording from `agents/buddy/concurrent-writers.md` §Commit, push and transfer.
@@ -129,9 +129,8 @@ its checkout again; it orders or commissions no programme work. A
 compacted session can take a further brief. It is replaced
 by a new session briefed from its returns and records when its return shows that
 context it needs is missing, or when the user asks. The session owns its work
-item: its task or incident files, its build/research artifacts, the paths in its
-manifest and its own close (where the project uses Forge tasks:
-`task_status_update` with persist gate and cross-task sweep). The commissioning
+item: its task or incident files, artifacts, manifest paths and its own close
+(Forge tasks: `task_status_update` with persist gate and sweep). The commissioning
 Buddy owns integration, the handoff, plan or programme agreements and other
 items, including the shared save. After compaction or resume the session rereads
 its brief and its own build record (the decision file holds its budget, design

@@ -20,12 +20,12 @@ at the next step, which is why it is mechanically checkable.
 ## Sub-workflow override
 
 A sub-workflow may define its own convergence parameters that
-override the SKILL defaults (3 passes, BLOCKER / MAJOR / MINOR) —
+override the SKILL defaults (passes while blocking findings fall, stop at 9; BLOCKER / MAJOR / MINOR) —
 pass limits, severity labels, or scope-narrowing rules. When it
 does, the sub-workflow values apply; without an override the SKILL
 defaults apply mechanically.
 
-**Example `spec-board-convergence.yaml`:** safety valve at 5 passes, severities
+**Example `spec-board-convergence.yaml`:** safety valve at 9 passes, severities
 critical / high / medium / low. Mapping: BLOCKER = critical, MAJOR =
 high, MINOR = medium + low.
 
@@ -83,17 +83,17 @@ narrowing and the severity threshold still apply.
 
 ## Outer-loop bound (inter-gate loop)
 
-The inner loop has a pass bound (default 3). The outer loop —
+The inner loop stops at 9 passes at the latest. The outer loop —
 inter-gate: NOT RELEASED → sharpen spec → new convergence loop — is
 unbounded by default and can spiral (each cycle introduces new
 findings via fix side effects, workflows churn for hours with no
 convergence in sight).
 
-**Bound:** max 3 outer-loop cycles per gate owner, override per
-sub-workflow.
+**Bound:** Buddy starts a further outer cycle himself while the unresolved findings fall from cycle to cycle;
+he stops when they do not fall, or at 9 cycles per gate owner.
 
-**At bound hit** (inner CONVERGED, result NOT RELEASED, outer count
-== 3): STOP, escalate to the user with the outer-cycle spec-edit
+**At bound hit** (inner CONVERGED, result NOT RELEASED, outer findings
+not falling, or 9 cycles): STOP, escalate to the user with the outer-cycle spec-edit
 diff trail, the per-cycle unresolved findings, and a recommendation
 (rethink the spec, trigger a council, reduce scope).
 

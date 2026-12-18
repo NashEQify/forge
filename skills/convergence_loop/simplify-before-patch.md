@@ -1,7 +1,7 @@
 # Convergence loop — simplify-before-patch gate
 
 Step-loaded unit of `skills/convergence_loop/SKILL.md`. Read it before writing the brief for any fix pass ≥ 2 on a
-mechanism (§Counting), before approving a new review owner or extension on it, and before the pass-4 extension.
+mechanism (§Counting), before approving a new review owner or extension on it, and before every pass after 3.
 
 ### Simplify-before-patch gate (before every fix pass ≥ 2, MUST)
 
@@ -33,6 +33,7 @@ state file (spec-only review: consolidated file):
 - same_class: yes|no — {mechanism or guiding rule}; prior {ids} vs new {ids}; cells: {matrix cells the findings sit on}
 - simpler_mechanism: yes|no — {named candidate + the cells / invariant locus it removes + the finding ids}
 - spec_is_problem: yes|no — {clause}; open readings: {n} ({RL ids})
+- not_yet: yes|no — {finding ids whose fix, earlier or planned, adds content the task's `Not yet` excludes}
 - causes: {id}: wrong-finding|intent|spec|mechanism|stuck|code — {the check that holds}; … each open blocking finding and recurrence trigger
 - decision: per cause group — patch ({cells changed}; {cells confirmed intact}) | propose-simplification → {caller / PMO / user} | amend-spec ({§}) → re-derive {unit} | patch | ask → {caller} | fresh-implementer {model} | rule {ids} | accept-limit {ids}
 - class_witness: {command} — red: {open ids} at {HEAD}, {prior ids} at {rev}; sharpened: {what was added for a finding it missed} | n/a (same_class: no)
@@ -65,6 +66,7 @@ code, the table decides:
 | `same_class: yes`, both others `no` | Patch, but the effect-asserting invariant and applicable class witness must stand before the fix brief, the record names why no simpler mechanism exists, and the fix brief carries the `§Mechanism-cells` block (`_protocols/fix-brief-template.md`). |
 | `same_class: yes` in two consecutive checks | **Propose-simplification regardless** of the other answers: the invariant route already failed once. |
 | `same_class: no` | Patch normally (cells named). |
+| `not_yet: yes` (before any other row) | Withdraw that content from the fix: each such finding gets a gap owned by the task that builds the content, not a patch; the other rows decide the rest. |
 
 Recommend one simplification with recurring IDs and cells. Use the existing spec amendment threshold and spec-drift
 check for spec simplifications and edit the matrix in the same change. Deferred cells travel as `blocked_by` edges

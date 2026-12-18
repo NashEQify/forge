@@ -73,7 +73,7 @@ see "Retired / deprecated skills" at the end of this section.
 | `spec_board` | multi-perspective spec review (4-7 agents) | build specify, review execute |
 | `code_review_board` | code review (L1/L2) with checked-scope enforcement | build verify |
 | `spec_board` (`mode=ux`) | UX review as spec_board mode (3 UX personas) | build verify (conditional) |
-| `convergence_loop` | bounded fix->review loop, max 3 passes | review verify, spec_board internal |
+| `convergence_loop` | fix->review loop while findings fall, stop at 9 | review verify, spec_board internal |
 | `council` | architecture decision with 3+ council members | solve refine (conditional) |
 | `impl_plan_review` | MCA implementation plan review | build execute (conditional) |
 | `sectional_deep_review` | cross-reference-based sectional review | review execute (type: sectional) |

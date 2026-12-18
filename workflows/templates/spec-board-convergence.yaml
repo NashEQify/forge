@@ -12,14 +12,13 @@
 # Deep laeuft bis konvergiert, mit drei Safety-Mechanismen:
 #   1. Divergenz-Erkennung (stoppt wenn Spec schlechter wird)
 #   2. Stagnation-Warning (meldet wenn nach 3 Passes noch neue Findings)
-#   3. Safety Valve (harter Stop bei 5 Passes)
+#   3. Safety Valve (harter Stop bei 9 Passes)
 #
 # Abgrenzung zu convergence_loop/SKILL.md:
 #   convergence_loop/SKILL.md definiert das generische Intra-Gate-Protokoll
-#   (Default: max 3 Passes, BLOCKER/MAJOR/MINOR).
+#   (Default: weiter solange Findings fallen, Stopp bei 9; BLOCKER/MAJOR/MINOR).
 #   spec-board.yaml definiert den Board-spezifischen Konvergenz-Mechanismus
 #   der die generischen Defaults UEBERSCHREIBT:
-#     - 5 statt 3 max Passes (Board hat mehr Reviewer → braucht mehr Raum)
 #     - critical/high/medium/low statt BLOCKER/MAJOR/MINOR
 #     - Divergenz-Erkennung (nicht im generischen Protokoll)
 #   Mapping: BLOCKER = critical, MAJOR = high, MINOR = medium + low.
@@ -245,13 +244,11 @@ process:
         reason: "Spec divergiert — neue Findings uebersteigen or gleichen vorherige"
         recommendation: "Council statt weiterer Passes"
       stagnation:
-        action: user_decision
-        reason: "Pass >= 3, weiterhin neue high-Findings"
-        options: ["continue", "stop", "council"]
-        tier_2_default: "stop (nach 5 Min Timeout)"
+        action: buddy_decision
+        reason: "Pass >= 3, weiterhin neue high-Findings: Buddy laeuft selbst weiter, solange die offenen high+ fallen; fallen sie nicht, gilt divergence"
       safety_valve:
         action: escalate_to_human
-        reason: "5 Passes, nicht konvergiert"
+        reason: "9 Passes, nicht konvergiert"
 
   phase_4_final_decision:
     title: Final Decision

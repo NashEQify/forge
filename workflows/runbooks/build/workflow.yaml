@@ -223,8 +223,8 @@ steps:
       `--review-adopt`; adopt on success, then check the declared policy before completion
       or review-derived task writes. For a changed subject or relevant fix, retry and freshly capture before
       the applicable review (owner: skills/_protocols/evidence-review-adoption.md §9.4).
-      spec_board/SKILL.md (spec-quality review). Convergence_loop max 3
-      passes. Output: docs/reviews/board/{spec_name}-consolidated-pass{N}.md
+      spec_board/SKILL.md (spec-quality review). Convergence_loop: further passes while
+      findings fall, stop at 9. Output: docs/reviews/board/{spec_name}-consolidated-pass{N}.md
       per pass (history, never rewritten) and, at adoption with 0C+0H, the
       adoption verdict docs/reviews/board/{task_id}-spec-verdict.md (spec_board
       §7: adopted pass, reviewed revision, pivotal pointers re-checked

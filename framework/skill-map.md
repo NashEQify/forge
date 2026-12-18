@@ -156,7 +156,7 @@ Detailed mechanics (input/output/gate/failure/autonomy/protocols) live in runboo
 | **Specify/Frame** | frame (8 sub-steps) + research sub-workflow conditional | frame (as interview building block), council, spec_board, testing (§design) | review routing (type+depth) | root_cause_fix phase A | question + scope |
 | **Prepare/Refine** | user dialog, council conditional | testing (§design), delegation, impl_plan_review conditional | dispatch-ready | fix plan conditional | — |
 | **Execute/Artifact** | write artifact (runbook/skill/spec/ADR/plan) | MCA inline: plan->[plan-review]->implement->L0 | spec_board / sectional_deep / arch_coherence / spec_board(mode=ux) -> chief -> [discourse] | root_cause_fix phase B | WebSearch, get_api_docs, synthesis |
-| **Verify/Validate** | board matching artifact type (spec_board / code_review_board / impl_plan_review / spec_board(mode=ux)) | code_review_board (L1/L2), spec_board(mode=ux) conditional, spec_amendment | convergence_loop (max 3) | code_review_board (L1) + retest | — |
+| **Verify/Validate** | board matching artifact type (spec_board / code_review_board / impl_plan_review / spec_board(mode=ux)) | code_review_board (L1/L2), spec_board(mode=ux) conditional, spec_amendment | convergence_loop (stop at 9) | code_review_board (L1) + retest | — |
 | **Close/Execute** | state file done + handoff to fitting workflow or self-apply + commit | task_status_update, knowledge_processor, commit guard, deploy | task_status_update (board_result+readiness), commit | task_status_update, lessons learned, commit | knowledge_processor, commit |
 
 ---

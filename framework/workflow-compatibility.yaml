@@ -415,3 +415,11 @@ mappings:
   - upgrade
   review_status: accepted
   preserved_obligations: framework/workflow-compatibility-gate-removal.md
+- workflow: build
+  prior: 81f2f3b7ca1838a853f80565b28e0cc6a9cb21b58bd5b50fb03c09f967febe29
+  current: 1cae221c5e037e947f8085dcb31e359d248166a7b60cc6c858f68845bba95159
+  allowed_directions:
+  - upgrade
+  - rollback
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-review-gates.md

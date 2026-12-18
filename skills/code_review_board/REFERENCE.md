@@ -299,28 +299,16 @@ undermines the board verdict. The proportionality triage is the chief's
 principled per-finding disposition, not a severity menu offered to the
 user.
 
-## Re-review limit (foundation override)
+## Re-review limit
 
-Default: **max 2 re-reviews**, then `skills/convergence_loop/at-the-cap.md` §At the cap. But:
+Buddy orders each further re-review himself, without asking the user, while the open blocking findings fall from one
+re-review to the next (e.g. pass 1 FAIL 3C+16H → pass 2 FAIL 0C+4H → pass 3 FAIL 0C+1H → pass 4 PASS) and none needs
+the user's decision. The limit is reached, and `skills/convergence_loop/at-the-cap.md` §At the cap applies, when:
 
-- **Foundation tasks** (a build whose code later work builds on: the plan
-  names it as the base of a later milestone, or two or more open tasks name
-  it in `blocked_by`; a placement edge under
-  `skills/_protocols/mechanism-model.md` alone does not count): Buddy may
-  override the limit if convergence / severity drop per
-  re-review is measurable (e.g. pass 1 FAIL 3C+16H → pass 2 FAIL
-  0C+4H → pass 3 FAIL 0C+1H → pass 4 PASS). Foundation work needs
-  to settle — better 4 reviews than permanent architecture drift.
-- **Buddy decision per pass:** if severity does NOT drop from
-  pass N to pass N+1 (e.g. the same convergence cluster shows up
-  again) → run the Simplify-before-patch gate (`checklist-and-dispatch.md` §4) and
-  take its decision rule (simplify or invariant), or ESCALATE, instead of continuing. The limit override
-  applies only on measurable progress.
-- **User-override pattern:** the user may say "re-review more than
-  2x if needed — your call", which explicitly empowers Buddy without
-  pre-escalation.
-
-Non-foundation tasks: max 2 re-reviews stays strict.
+- severity does NOT drop from pass N to pass N+1 (e.g. the same convergence cluster shows up again): run the
+  Simplify-before-patch gate (`checklist-and-dispatch.md` §4) and take its decision rule (simplify or invariant), or
+  ESCALATE, instead of continuing;
+- the mechanism reaches 9 runs: Buddy asks the user (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
 
 A mechanism with an owner-approved exit criterion (`skills/convergence_loop/at-the-cap.md` §Exit criterion) closes only when
 every part holds; a PASS with a part open does not close it. When the criterion includes a closing review, it runs at full breadth, with the seat

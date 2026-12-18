@@ -89,9 +89,7 @@ this format:
 ```
 # Intent — [Name]
 
-> Changed only on the user's confirmation: propose the change, write it after the user agrees, and quote the
-> confirming words in the commit. A question is not a confirmation; the agent's own choices never stand under the
-> user's name or words. Purpose: every agent reasons from this file (owner: `framework/intent-tree.md` §Intent update).
+> Change only on the user's yes; quote it in the commit. Only what holds now: no history, no names, no dates.
 
 ## Vision
 [Why does this folder exist? What should exist at the end? 1-3 sentences.
@@ -117,10 +115,12 @@ this format:
 
 The intent holds purpose and far goal. In software mode a decision with its rationale moves to a spec rule and ADR (one
 purpose sentence stays), a guard against a recent failure to acceptance criteria or a known-error list outside the working records, and `## Context` names the spec
-register that taking up a task reads first.
+register that taking up a task reads first. It states only what holds now: no history, no who said it, no dates or
+task numbers; the confirming words go in the commit, history in `context/history/`. Purpose: every agent reads each
+sentence as a current goal.
 
-The quoted line under the title is the rule of §Intent update, standing in the file its actor edits; for an intent.md
-without it, the boot proposes adding it (`agents/buddy/boot-routing.md` §Routing).
+The quoted line under the title carries §Intent update and this section's rule into the file its actor edits; for an
+intent.md without it, or with an older wording, the boot proposes the current one (`agents/buddy/boot-routing.md` §Routing).
 
 `## Core mechanisms` is optional, after `## Context`: one entry per mechanism the owner names as core, nothing else
 makes a mechanism core.

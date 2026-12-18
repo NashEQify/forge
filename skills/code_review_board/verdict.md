@@ -29,7 +29,7 @@ adopt.
 PASS:            0C + 0H
 PASS_WITH_RISKS: 0C + ≤2H (carry-forward MANDATORY), no open finding the Mechanism-cell floor blocks
 FAIL:            ≥1C or >2H, or an open finding the Mechanism-cell floor below blocks
-                 → triage → MCA fixes fix-now → re-review (max 2)
+                 → triage → MCA fixes fix-now → re-review (while findings fall; stop at 9)
 ```
 
 **Risk carry-forward** (on PASS_WITH_RISKS / FAIL non-fix-now /
@@ -143,7 +143,8 @@ findings row (owner: `skills/code_review_board/test-findings.md` §What follows)
 = closed); self-introduced narrower than original → `accept`; Buddy
 MUST NOT offer paths A/B/C.
 
-**Re-review:** max 2, counted per mechanism across review
+**Re-review:** Buddy orders each further re-review himself while the open blocking findings fall and none needs the
+user's decision; the limit is reached when they do not fall, or at 9 runs (user's call there) (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds). Counted per mechanism across review
 owners, workflows and tasks (`skills/convergence_loop/simplify-before-patch.md`
 §Simplify-before-patch gate, Counting), then
 `skills/convergence_loop/at-the-cap.md` §At the cap. Default: §4 re-verify

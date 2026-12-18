@@ -92,7 +92,7 @@ flag changed; steps, order, routes, completion predicates and variables did not.
 | Review adoption | Light / L1 / L2 selection, pivotal-source checks, dispositions and the commit gate remain. A run whose code review is unfinished adopts its current decision at `docs/reviews/code/{task_id}-verdict.md` before completion. Re-adoption there moves the earlier adoption to `adoption_history`; the path must lie outside the captured subject or be excluded, or the capture becomes noncurrent. |
 | Regression evidence | A fix still makes the test its fix brief names fail before and pass after, or records a command's output before and after where no test applies, and runs the selected set for its changes; a due broad run (`skills/testing/run-strategy.md` §Test selection) is retained, once, after the last pass. |
 | Review findings | Wrong product behaviour, evidence a rule requires and an owner-approved exit criterion still change the verdict; a defect in retained required behaviour still requires correction. A test-only finding is still recorded and routed. |
-| Rounds already run | A retained run counts the re-reviews it already ran per mechanism. The limit is the one the earlier definition's owner unit already set (`skills/code_review_board/verdict.md` §Re-review): two, or more under the foundation or user override of `REFERENCE.md` §Re-review limit. Past it the run commissions none and follows `skills/convergence_loop/at-the-cap.md`: each open finding gets a class and a ruling; a critical, safety-floor or blocking finding is never accepted, parked or carried to other work, its smallest change goes to the caller and stays open as the verdict's ESCALATE; no finding leaves without a `remaining_findings` entry or a `blocked_by` edge. |
+| Rounds already run | A retained run counts the re-reviews it already ran per mechanism. The limit is the owner unit's (`skills/code_review_board/verdict.md` §5): open findings no longer falling, or 9 runs per mechanism. Past it the run commissions none and follows `skills/convergence_loop/at-the-cap.md`: each open finding gets a class and a ruling; a critical, safety-floor or blocking finding is never accepted, parked or carried to other work, its smallest change goes to the caller and stays open as the verdict's ESCALATE; no finding leaves without a `remaining_findings` entry or a `blocked_by` edge. |
 | Retained runs | Workflow state, completed step evidence and pauses are not rewritten, replayed or recertified. |
 | Review currentness | Applicable current capture/adoption remains required; earlier reports do not become current through this mapping. |
 
@@ -102,6 +102,9 @@ this pair, and the rows describe that text. There is no reverse allowance: the e
 dispatch for `update` entries. There is no transitive allowance: the intermediate definitions of those days have no
 pair, and older build pairs do not chain to this one. Any further definition change fails closed until separately
 reviewed.
+
+The build pair `81f2f3b7…` to `1cae221c…` (upgrade and rollback) changes one sentence of `board-spec`'s instruction:
+the convergence loop runs further passes while findings fall and stops at 9, instead of "max 3 passes". Steps, order, routes, completion predicates and variables are unchanged; the pass count is the skill's.
 
 ## Review basis through adoption
 

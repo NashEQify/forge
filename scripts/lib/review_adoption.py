@@ -518,11 +518,34 @@ def _report(
 def check_subject(project_root: Path, capture: dict[str, Any]) -> dict[str, Any]:
     """Require the retained subject and digest to match, and return the normalized request."""
     normalized, subject, digest = capture_subject(project_root, capture["request"])
-    _require(
-        subject == capture["subject"] and digest == capture["review_subject_digest"],
-        "review subject is noncurrent; retry and capture before review",
-    )
+    if subject != capture["subject"] or digest != capture["review_subject_digest"]:
+        changed = changed_subject_paths(capture.get("subject"), subject)
+        named = f" changed since capture: {', '.join(changed)};" if changed else ""
+        raise ReviewRefusal(
+            f"review subject is noncurrent;{named} review-derived writes to captured files come after the step's"
+            " review: adopt, --complete, then review-derived writes. Restore the reviewed content and complete, or"
+            " retry and capture before review"
+        )
     return normalized
+
+
+def changed_subject_paths(old: Any, new: dict[str, Any]) -> list[str]:
+    """The paths whose captured entry differs between two subjects (the refusal names them)."""
+
+    def entries(subject: Any) -> dict[str, Any]:
+        if not isinstance(subject, dict):
+            return {}
+        out = {item.get("path"): item.get("entry") for item in subject.get("files") or [] if isinstance(item, dict)}
+        code = subject.get("code_diff")
+        if isinstance(code, dict):
+            for item in code.get("changes") or []:
+                if isinstance(item, dict):
+                    out[("diff", item.get("path"))] = (item.get("before"), item.get("after"))
+        return out
+
+    before, after = entries(old), entries(new)
+    keys = {key for key in before.keys() | after.keys() if before.get(key) != after.get(key)}
+    return sorted({key[1] if isinstance(key, tuple) else key for key in keys if key is not None} - {None})
 
 
 def qualify_decision(

@@ -60,6 +60,8 @@ out_of_scope:   # or: out_of_scope: []  # no adjacent bleed-risk identified
   - location:  "<file:section>"
     why_close: "<why it is near the scope>"
     do_not:    "<what not to do there>"
+not_yet:        # or: not_yet: []  # no Not yet entry a fix could reach; no task: n/a
+  - "<an entry of the task's ## Not yet, copied>"  # a fix adding what it excludes becomes a gap for the owning task
 ```
 
 ## Section 4: mechanism cells

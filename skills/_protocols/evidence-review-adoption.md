@@ -28,7 +28,9 @@ distinct from Buddy's decision.
 
 After retaining the reports and writing the decision, run `--review-subject-check STEP --id WORKFLOW` on
 the exact owner. Adopt on success. A changed subject requires retry and a fresh capture before applicable
-review. The check compares the retained subject and digest without writing state or reading the decision, and
+review. The subject stays frozen until the step completes, not until adoption: order adopt, `--complete`, then
+review-derived writes to captured files (task YAMLs, the spec). A write before completion makes it refuse; the
+refusal names the changed paths, and restoring their reviewed content lets it complete. The check compares the retained subject and digest without writing state or reading the decision, and
 adoption repeats the comparison. Evaluate the adopted result separately under §9.5.
 
 Adoption refuses when:

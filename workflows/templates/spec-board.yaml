@@ -97,7 +97,7 @@ mode_selection:
       wird for pass == 2 UND escalated_from == standard AUSGESETZT.
       Ab pass == 3 gelten die normalen Divergenz-Regeln.
       pass-Zaehler: Standard-Pass-1 = pass 1 (global). Deep startet bei pass = 2.
-      Stagnation-Check (pass >= 3) and Safety Valve (pass >= 5) zaehlen global.
+      Stagnation-Check (pass >= 3) and Safety Valve (pass >= 9) zaehlen global.
       gates.yaml update: spec_review.mode: deep, spec_review.escalated_from: standard.
 
 # ============================================================

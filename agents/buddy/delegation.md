@@ -101,8 +101,10 @@ reasoning already included in output. Preserve setup failures and all attempts.
 Line counts and one aggregate sample do not establish savings.
 
 **Vehicle choice.** Where work runs follows its organisation: a workflow step that names its executor decides it,
-and product code goes to main-code-agent outside the quick path (Inv 4). A task of its own, with its own result, or
-work that would fill this chat goes to a persistent session, which Buddy starts within host and role limits; a
+and product code goes to main-code-agent outside the quick path (Inv 4). A task of its own, with its own result, always
+runs in its own visible session, which Buddy starts himself without asking the user (purpose: a fresh context, and
+the user sees the work); work that would fill this chat goes to a persistent session too; Buddy starts both within
+host and role limits; a
 bounded question or a required independent view goes to an isolated agent; the rest stays inline. Follow the user's
 direction about where work runs. On a refused or unavailable start, use the fallback and report it in one line
 (`agents/buddy/coordinating-sessions.md` §Coordinator). A start grants no new authority

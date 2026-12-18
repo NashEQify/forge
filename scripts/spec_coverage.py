@@ -304,6 +304,12 @@ def resolve_covers(task: TaskRec, specs: dict, id_re: re.Pattern) -> tuple:
         else:
             out.append((spec, rid))
             continue
+        if "#" not in entry and id_re.fullmatch(rid):
+            # A bare ID that another spec marks needs the cross-spec form; say which.
+            holders = sorted(key for key, held in specs.items() if key != spec and rid in held.rules)
+            if holders:
+                problem += f"; {', '.join(holders)} marks{'' if len(holders) == 1 else ' each'} {rid}: write " + \
+                    " or ".join(f"'{key}#{rid}'" for key in holders)
         findings.append(Finding("ERROR", "unknown-covers", None, entry, task.key, f"'{entry}': {problem}"))
     return out, findings
 

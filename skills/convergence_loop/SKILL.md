@@ -2,7 +2,7 @@
 name: convergence-loop
 description: >
   Intra-gate iteration protocol. Bounded convergence with a rising
-  severity threshold and narrowing scope. Max 3 passes.
+  severity threshold and narrowing scope. Passes continue while blocking findings fall; stop at 9.
   Triggers when a fix-then-review cycle needs bounded iteration with a rising severity threshold (review verify, spec_board internal); NOT for one-shot reviews.
 status: active
 relevant_for: ["main-code-agent", "tester"]
@@ -22,7 +22,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 ## Purpose
 
 Intra-gate iteration protocol: how a gate step iterates internally
-instead of running single-pass. Bounded convergence — max 3 passes
+instead of running single-pass. Bounded convergence — further passes while blocking findings fall, stop at 9,
 with a rising severity threshold and narrowing scope. Not a new
 gate; a mechanic inside existing gates (cascade:
 `workflows/runbooks/build/WORKFLOW.md` phase Specify / Verify,
@@ -52,7 +52,7 @@ tests).
 2. **Scope declaration:** "full scope" on pass 1. Pass 2-3:
    `affected_scope` from the predecessor.
 
-### Three passes, narrowing analytical lens
+### Passes, narrowing analytical lens
 
 Iterations with progressively narrowing scope and rising severity
 threshold. Each pass has a different analytical lens that can
@@ -65,18 +65,18 @@ narrowing lens itself is the load-bearing mechanism.
 | 1 | Full artifact scope | All (BLOCKER + MAJOR + MINOR) | Broad analysis, varied patterns — what's there at full scope |
 | 2 | `affected_scope` from pass 1 + direct dependencies | BLOCKER + MAJOR | Second-order effects from pass-1 fixes; the narrower scope + tighter threshold can also surface things the broad lens missed at depth |
 | 3 | `affected_scope` from pass 2 | BLOCKER only | Verification of pass-2 fix side-effects AND deeper findings the focused BLOCKER-only lens surfaces that pass 1/2 couldn't see |
+| 4–9 | the open BLOCKERs of the previous pass | BLOCKER only | Verification of the last fix; runs only while the open BLOCKERs fall (§Pass-3 termination) |
 
 Pass 3 surfaces NEW BLOCKERs from multiple legitimate sources:
 (a) caused by pass-2 fix side-effects; (b) deeper findings only the
 narrow lens reveals; (c) rare pass-1 broad-lens miss. All three are
 real outcomes of the narrowing-lens mechanism.
 
-**Mechanical stop after pass 3 (with one conditional pass-4
-extension — see §Pass-3 termination).** Sub-workflow overrides
-preserved (e.g. `spec-board-convergence.yaml` safety valve at pass 5, →
+**No fixed stop at pass 3 (§Pass-3 termination); hard stop at pass 9.** Sub-workflow overrides
+preserved (e.g. `spec-board-convergence.yaml` safety valve at pass 9, →
 `REFERENCE.md`).
 
-### Pass-3 termination (and conditional pass-4 extension)
+### Pass-3 termination (and further passes)
 
 When pass 3 surfaces BLOCKERs, the agent classifies before
 terminating:
@@ -85,16 +85,15 @@ terminating:
 |---------------|----------|
 | 0 BLOCKERs | **CONVERGED** (MINORs carried as annex) |
 | BLOCKERs are architectural / cross-cutting / require human decision | **ESCALATE immediately** — not iteration territory |
-| BLOCKERs are scoped + clearly fixable within current scope without architecture change | **Pass-4 extension** (one focused fix-verify cycle) |
+| BLOCKERs are scoped + clearly fixable within current scope without architecture change | **Next pass**, started by Buddy himself, while the open BLOCKERs fall from pass to pass; when they do not fall, the Simplify-before-patch decision rule decides |
 
-**Pass-4 extension (one-shot, conditional):**
-- Scope = the specific pass-3 BLOCKER(s) only
-- Threshold = BLOCKER only
-- Buddy fixes between pass 3 and pass 4 per normal fix scope
-- Pass-4 outcomes: 0 BLOCKERs → CONVERGED; BLOCKERs remain →
-  ESCALATE (no further extension)
+**Passes after 3:**
+- Scope = the open BLOCKER(s) of the previous pass only; threshold = BLOCKER only
+- Buddy fixes between passes per normal fix scope and starts the next pass himself, without asking the user, while
+  the open BLOCKERs fall and none needs the user's decision
+- 0 BLOCKERs → CONVERGED
 
-**Hard mechanical cap at pass 4.**
+**Hard stop at pass 9:** Buddy asks the user, with the pass trail (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
 
 ### Severity definitions (L2 constrained judgment)
 
@@ -163,15 +162,15 @@ that supports a qualified historical attribution; no baseline leaves it unknown.
 | Mechanism with an owner-approved exit criterion (before every other row, §Pass-3 termination's too) | **CONVERGED** only when every part holds (`at-the-cap.md` §Exit criterion); zero findings above the threshold is not enough |
 | Pass N (pass 1 included) has 0 findings above the threshold | **CONVERGED** — proceed to the next gate |
 | Finding requires an architecture decision | **ESCALATE immediately** — not an iteration problem (any pass) |
-| Pass 3 BLOCKERs | see §Pass-3 termination (and conditional pass-4 extension) |
-| Pass 4 (extension) BLOCKERs remain | **ESCALATE** — no further extension |
+| Pass 3 or later BLOCKERs | see §Pass-3 termination (and further passes) |
+| Pass 9 BLOCKERs remain | **ESCALATE** to the user |
 
 ESCALATE signals "this needs architect / human judgment, not more
 agent iteration".
 
-Pass counts and the pass-4 extension count per mechanism across review
+Pass counts count per mechanism across review
 owners, workflows and tasks (`simplify-before-patch.md` §Simplify-before-patch gate, Counting). Apply `agents/buddy/delegation.md` §Delegation
-hygiene (cumulative effort) before any extension.
+hygiene (cumulative effort) before any pass after 3.
 
 ### Simplify-before-patch gate (before every fix pass ≥ 2, MUST)
 
@@ -232,8 +231,8 @@ fix responsibility: `REFERENCE.md`.
 - **NOT** set severity abstractly. **INSTEAD** anchor it at the
   next step ("can the next step proceed?"). Because: only that
   is mechanically checkable.
-- **NOT** force CONVERGED at pass 3 to avoid ESCALATE or skip the
-  pass-4 extension. **INSTEAD** classify pass-3 BLOCKERs honestly:
-  architectural → ESCALATE; scoped + fixable → pass-4 extension;
+- **NOT** force CONVERGED at pass 3 to avoid ESCALATE or a further
+  pass. **INSTEAD** classify pass-3 BLOCKERs honestly:
+  architectural → ESCALATE; scoped + fixable → next pass while they fall;
   none → CONVERGED. Because: deadline framing produces premature
   CONVERGED + severity-downgrade.

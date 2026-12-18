@@ -14,7 +14,7 @@ Input: working directory. Output: active intent + mode.
 2. A path → that's the active intent. Mode comes from the Context
    field (first sentence). Read with `cat` if not already in context.
    Without the confirmation line under its title (`framework/intent-tree.md`
-   §intent.md format), propose adding it to the user, so the rule stands
+   §intent.md format), or with an older wording, propose the current one to the user, so the rule stands
    in the file an agent edits; a decline recorded in the session handoff
    ends the proposal.
 3. `none` → "No intent. New project? Should I create an

@@ -254,6 +254,25 @@ def check_transaction(source):
             check_landing(old, new, source)
 
 
+def check_range(old, new, source):
+    """The landing check a checkout at `old` would run when it fast-forwards to `new`.
+
+    The release routine runs it over tracked-remote..HEAD before the private push, so the remote never holds a
+    workflow fingerprint change that a guarded checkout refuses to pull.
+    """
+    resolved = [git("rev-parse", "--verify", f"{rev}^{{commit}}").strip() for rev in (old, new)]
+    if resolved[0] != resolved[1]:
+        check_landing(*resolved, source)
+
+
+if __name__ == "__main__" and len(sys.argv) == 4 and sys.argv[1] == "range":
+    try:
+        check_range(sys.argv[2], sys.argv[3], Path(__file__).resolve().parents[1])
+    except (CheckError, OSError, ValueError, ImportError) as error:
+        print(f"workflow compatibility: {error}", file=sys.stderr)
+        sys.exit(1)
+    print("workflow compatibility: ok")
+
 if __name__ == "__main__" and sys.argv[1:] == ["prepared"]:
     try:
         check_transaction(Path(__file__).resolve().parents[1])
