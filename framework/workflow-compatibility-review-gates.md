@@ -103,8 +103,9 @@ dispatch for `update` entries. There is no transitive allowance: the intermediat
 pair, and older build pairs do not chain to this one. Any further definition change fails closed until separately
 reviewed.
 
-The build pair `81f2f3b7…` to `1cae221c…` (upgrade and rollback) changes one sentence of `board-spec`'s instruction:
-the convergence loop runs further passes while findings fall and stops at 9, instead of "max 3 passes". Steps, order, routes, completion predicates and variables are unchanged; the pass count is the skill's.
+The build pairs `81f2f3b7…` to `1cae221c…` to `c73d8446…` (each upgrade and rollback) change one sentence each of
+`board-spec`'s text: passes run while findings fall, stop at 9 (not "max 3"); a spec changing a rule that code
+outside the change reads FAILs without a recorded caller walk. Steps, order, routes, predicates and variables stay.
 
 ## Review basis through adoption
 

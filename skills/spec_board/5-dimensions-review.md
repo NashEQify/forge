@@ -27,7 +27,7 @@ the finding ID):
 | **COMP** | Completeness | Are scenarios missing? Error cases? Edge cases? Migration paths? What is NOT in the spec that should be? |
 | **CONS** | Consistency | Do parts of the spec contradict each other? Are terms used uniformly? Do internal references match (section numbers, links)? |
 | **IMPL** | Implementability | Can a developer build this 1:1 without follow-up questions? Are magic numbers explained? Are mechanisms described in full (not "see code")? |
-| **INTF** | Interface contracts | Are all inputs/outputs specified exactly? Types, formats, bounds? Event payloads? State enums? API signatures? |
+| **INTF** | Interface contracts | Are all inputs/outputs between independently built units specified exactly? Types, formats, bounds? Event payloads? State enums? API signatures? |
 | **DEPS** | Dependencies | What must exist for this to work? Are external libraries, browser APIs, services named explicitly? Are version requirements clear? |
 
 ---

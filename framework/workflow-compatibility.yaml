@@ -423,3 +423,11 @@ mappings:
   - rollback
   review_status: accepted
   preserved_obligations: framework/workflow-compatibility-review-gates.md
+- workflow: build
+  prior: 1cae221c5e037e947f8085dcb31e359d248166a7b60cc6c858f68845bba95159
+  current: c73d84465e004d767bc432db202bed64e188351906c92084f47b96cea8301383
+  allowed_directions:
+  - upgrade
+  - rollback
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-review-gates.md

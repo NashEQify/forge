@@ -14,7 +14,8 @@ existing specs (pointer). The build workflow's interview step
 ---
 
 An amendment that changes an objective, score, ranking or rule set runs `skills/spec_authoring/SKILL.md` §Phase 3
-items 2–4 for the changed part before it is locked.
+items 2–4 for the changed part before it is locked; one that adds or changes a rule code outside the change reads runs
+items 1–5, with the caller walk of §Pre-edit code-source-grounding gate step 4.
 
 ## Amend in place
 
@@ -64,6 +65,15 @@ ground against the actual code state:
      three things, grep the class.
 2. **Read the matching code paths** to determine actual current state.
 3. **Compare** current code state vs the §-section text being amended.
+4. **Caller walk,** when the change adds or changes a rule that code this change does not edit reads (a query, a
+   result, an event, a state): grep the rule's symbols outside the change for the callers; with none yet, name the
+   planned first caller. Walk the rule through each caller on real data, once for each input class the rule touches,
+   and write per caller what it sends, what it gets back and whether the rule's cases hold; for a planned caller, its
+   smallest running call. Record the walk in the change spec
+   (`framework/spec-engineering-implementation-specs.md` §Convention: spec carriers) and name the callers under
+   `## Contribution path` Use (`skills/spec_authoring/SKILL.md` §Phase 3) before board pass 1; without it the spec
+   board FAILs before depth is chosen (`skills/spec_board/depth-and-team.md` §1.0). Purpose: a contract checked only
+   against its own section is designed by the review passes, one edge per pass.
 
 ### Bounded amendment sweep, same-commit reconciliation, divergence categories
 

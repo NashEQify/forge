@@ -41,10 +41,18 @@ carries its checked path, evidence and conclusion.
    terms used uniformly?
 3. **Implementability:** can a developer build this 1:1 without
    follow-up questions?
-4. **Interface contracts:** are all inputs/outputs specified
-   exactly? Types, formats, bounds?
+4. **Interface contracts:** are all inputs/outputs between
+   independently built units specified exactly? Types, formats, bounds?
 5. **Dependencies:** what must already exist for this to work? Is
    it documented?
+
+**What a finding asks of a durable spec:** a missing or wrong rule,
+case, invariant, or contract between independently built units. Field
+names, types, call order and where state is held inside one unit
+belong to the brief and its tests: note them for the brief, not as a
+spec finding (`framework/spec-engineering-implementation-specs.md`
+§Convention: spec carriers). Purpose: code form written into the spec
+grows the surface the next pass attacks.
 
 ## Reference
 

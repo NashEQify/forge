@@ -58,6 +58,17 @@ X" invariant; a hold / settlement / undo flow) and the owning spec has no
 too once the amendment touches the mechanism (the no-retrofit boundary
 ends at the touch).
 
+**Pre-gate FAIL (any spec above L0, new or amended) — caller walk:**
+the diff adds or changes a rule that code this change does not edit
+reads (grep the changed symbols outside the change), or that a named
+planned first caller will read, and the change spec records no caller
+walk: each caller walked on real data once for each input class the
+rule touches, a planned one by its smallest running call → **FAIL
+before §1.0 runs.** Author walks and records it per
+`skills/_protocols/spec-amendment-discipline.md` §Pre-edit
+code-source-grounding gate step 4. Purpose: without the walk each pass
+closes one caller edge and the fix adds the next.
+
 **Board review of §Test-Strategy** (when present): every AC ≥1
 bug_class row (no orphan); no duplicate bug_class (semantic dedup);
 each bug_class is a noun phrase (not test-case name). Vague /

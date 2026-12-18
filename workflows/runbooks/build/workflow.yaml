@@ -231,7 +231,10 @@ steps:
       against the adopted spec). Completion binds to that verdict only.
       Pre-gate: a diff that introduces or changes a state carrier without a
       complete §Mechanism-Lifecycle section in the owning spec FAILs before
-      depth is chosen (spec_board/depth-and-team.md §1.0); reviewers check cells, no PASS with
+      depth is chosen (spec_board/depth-and-team.md §1.0); so does a spec or amendment that adds
+      or changes a rule that code this change does not edit reads, now or as its planned first
+      caller, without a caller walk recorded on real data (each caller, each input class the
+      rule touches); reviewers check cells, no PASS with
       an empty cell, no blocking finding on a now cell in residual;
       board-implementer joins the pass that adds or changes an unbuilt or
       placed cell (§2b). Before every fix pass >= 2,
