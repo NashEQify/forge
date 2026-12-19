@@ -116,10 +116,11 @@ For every changed spec, against every referenced spec:
 | **Supplied sweep** | Perform the verifier responsibilities in `_protocols/spec-amendment-discipline-reconcile.md` §Bounded amendment sweep against actual applied consumers and protected text. |
 | **Rule placement** | The changed spec marks its rules (`<!-- rule: … -->`, `framework/spec-engineering-rule-placement.md`) → each rule the amendment adds has a new ID and a place (a task's `covers`, or `gap:` / `deferred:` with its reason); no marker was removed and no ID reused (a dropped rule keeps its marker with `dropped:`); every `covers` entry naming this spec (a bare ID with this `spec_ref`, or `<spec>#<ID>`) exists in it; no `gap`/`deferred` rule is listed in a `covers`; in a spec with an `applies-to` rule, every rule carries `class` or `applies-to`. Under `Stale tasks`, with status and `feature:`, archive included: each task whose `covers` lists a rule whose text or marker the amendment changed (git diff against the version before; a dropped rule counts; a `class`-only marker edit does not); for a new or changed `applies-to: <c>` rule, each task of class `<c>` that does not list it; for a rule newly marked `class: <c>`, each task that lists it without every `applies-to: <c>` rule of the spec (`gap`/`deferred` rules never required). An unplaced new rule, a removed or reused ID, an unknown `covers` entry, a covered gap or deferral, or a rule without `class`/`applies-to` in such a spec is an issue; a stale task is not. No marker in the spec: not applicable, stated in Notes. |
 | **Independent references** | The amendment changes what a clause requires → find the references that encode it yourself: those the spec and its test plan name, and the test tree searched for the identifiers the clause had before the amendment. Compare them with the edit-list entries (`_protocols/spec-amendment-discipline-reconcile.md` §Independent references of a changed clause). An issue: no entries where a reference encodes a changed clause, a reference missing from them, an `unchanged` reason the change does reach. No reference found: not applicable, with the search in Notes. |
+| **General rule** | Spec >1000 lines, behaviour passage changed → `_protocols/spec-amendment-discipline-general-rule.md` §Readers |
 
 No completeness check on the spec itself — only cross-spec
 consistency of the changed places and the completeness of the
-amendment's own entries the rows above name.
+amendment's own entries the rows above name (General rule reaches other sections).
 
 ### 4. RETURN
 
@@ -182,8 +183,6 @@ re-brief). A done task is never rewritten: Buddy reopens it
 
 **DOES NOT DELIVER:**
 - No fixes — read-only, only findings.
-- No completeness check — only cross-spec consistency of the
-  changed places, beyond the amendment's own entries the §3 rows name.
 - No pre-amendment review — this is POST-amendment.
 
 **ENABLES:**

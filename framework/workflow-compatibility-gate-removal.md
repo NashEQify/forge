@@ -1,6 +1,6 @@
 # Workflow compatibility — removed review checks and task-file upkeep (build and fix)
 
-Edges to build, fix and spec_board without the removed review checks, with task-file upkeep.
+Edges of build, fix, spec_board, solve: removed review checks, task-file upkeep, instruction text.
 
 The build and fix definitions lost obligations that caught no defect. Steps, ids, order,
 routes, variables and the review adoption check are unchanged. Removed:
@@ -33,3 +33,12 @@ upgrade-only, from each generation above and the one before it.
 
 The spec_board definition's step texts name the merged reviewer protocol (`agents/_protocols/reviewer-base.md`,
 §Checked scope) instead of `reviewer-checked-scope.md`. Nothing else changes; completed steps keep their evidence.
+
+## Solve review of instruction text
+
+The solve definition's `validate` step (`922afe6e…` to `f65912d9…`) now says which existing class instruction text
+takes (`code`) and which review and readings stand behind it (`framework/agent-autonomy.md` §Review of instruction
+text); `write-artifact` names the current-text reading. Steps, order, routes, predicates, gates, variables and the other classes are unchanged. A completed `validate`
+keeps its evidence, also one that recorded instruction text as `architecture-decision`. The edge lets a retained run be
+observed; an unfinished run still needs its creation-bound definition before it progresses. Upgrade-only: the earlier
+text names no review for instruction text.

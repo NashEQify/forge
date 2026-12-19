@@ -1,8 +1,6 @@
 # solve Workflow — REFERENCE
 
-Detail mechanics. Reference for state-file format, slug convention,
-first-run, problem decomposition, variant details. The Buddy-facing WORKFLOW.md is
-the checklist.
+Detail mechanics for the checklist in WORKFLOW.md.
 
 ## State file — detail format
 
@@ -174,6 +172,7 @@ observes file identity and records the method as agent-confirmed.
 1. Retain the artefact validated in Phase 4; commit only under the authorization rule above
 2. Extend process-map.md (routing + skill taxonomy + composition map + maturity)
 3. Stale cleanup: grep for replaced artefacts, fix all references
+   (instruction text: 2 and 3 come before the Validate capture)
 4. Only when deployment is authorized for the intended target: deploy via `$FRAMEWORK_DIR/scripts/deploy-docs.sh`; a docs/ edit alone does not authorize it
 5. After authorized deployment, verify the actual intended outcome visually per `framework/invariants.md` §Deployment verification; if unavailable, request user inspection and retain the unverified boundary
 6. knowledge_processor wrap-up -> history entry

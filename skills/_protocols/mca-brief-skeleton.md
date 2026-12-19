@@ -27,7 +27,7 @@ Report: <path of the report file> (skills/_protocols/mca-dispatch.md)
 ```yaml
 implicit_decisions_surfaced:
   schema_and_contract:   {locked: "<status>", value: "<decision>"}
-  error_and_stop:        {locked: "<status>", value: "<decision>"}
+  error_and_stop:        {locked: "<status>", value: "<decision; at an open point (agents/main-code-agent.md §Stop conditions): the slice ends | the rest is built>"}
   layer_discipline:      {locked: "<status>", value: "<decision>"}
   structural_invariants: {locked: "<status>", value: "<decision>"}
   vision_alignment:      {locked: "<status>", value: "<decision>"}

@@ -138,7 +138,8 @@ fact; the failure type and form from steps 2 and 5; the readings when step 7 app
 
 ### DONE
 Every written or changed rule stands in the text its actor has at its moment, or is marked on-demand without a claim
-that it is read; its form follows its failure type; the record is written.
+that it is read; its form follows its failure type; the record is written; someone who did not write a substantive
+change reviewed it (owner: `framework/agent-autonomy.md` §Review of instruction text).
 
 ### FAIL
 A rule whose actor no carrier reaches is reported as on-demand, not as solved. A reading that does not show an observed
@@ -147,8 +148,7 @@ failure sends you to what the live session had loaded at that moment (step 7), n
 ## Standalone justification
 
 Against the inflation guard (`framework/skill-anatomy.md` §Inflation guard): the methodology (placing each rule by its actor's
-moment, choosing its form from the failure, recording the read path) is not a mode of an existing skill:
+moment, choosing its form from the failure, recording the read path) is no mode of an existing skill:
 `documentation_and_adrs` writes text for people, `spec_authoring` writes specs; its outputs, the per-rule carrier
-line and the read path, belong to no other skill; the writing rules are a protocol a Forge author meets at
-the commit, and an author in another project has no such path: the skill listing is the only channel that reaches
-them; its cost is one listing line in every session and one read when called.
+line and the read path, are no other skill's; the writing rules are a protocol a Forge author meets at
+the commit; the skill listing alone reaches other projects' authors.

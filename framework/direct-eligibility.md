@@ -57,7 +57,8 @@ preference in the user profile the session supplies; neither lifts a safety floo
 work outside them gets one sentence saying why, and the path it takes instead.
 Interactive and autonomous work choose the same way. A question, a lookup or a
 request that changes no code has no path to choose and gets no question about
-one.
+one; a substantive change to instruction text takes **reviewed**, written by Buddy
+himself (owner: `framework/agent-autonomy.md` §Review of instruction text).
 
 ## The DIRECT run
 
@@ -70,7 +71,7 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    This record is the delegation.
 2. **Build:** if a proposed or discovered change alters the producer, its consumers or
    their expectations, the builder holds that deviation while Buddy checks eligibility again.
-   On checked and reviewed, main-code-agent receives the record in its prompt,
+   On checked and reviewed, main-code-agent (instruction text: Buddy himself) receives the record in its prompt,
    implements, runs the relevant tests and returns inline (`agents/main-code-agent.md` §Direct path).
    On quick, Buddy makes the change himself and runs the relevant test (the exception in Invariant 4): the selected
    set (`skills/testing/run-strategy.md` §Test selection), never the whole suite, and after a failure only the failing
@@ -81,7 +82,8 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    `code-verification` seat, started as its own agent run and never the
    implementer. Dispatch either host role form through
    `skills/_protocols/role-dispatch.md` §The call with the record, the implementer's
-   return and the diff. The seat independently runs the required reproduction
+   return and the diff; for instruction text also with the list of affected statements and actors. The seat
+   independently runs the required reproduction
    and assigned direct exercises. For a boundary fix, it also derives a counterexample from
    the recorded guarantee and executes it through the normal entry on the outgoing diff.
    Hold publication until that check verifies the exact value or disposition and its effect.

@@ -10,7 +10,7 @@ in `evidence-review-adoption.md`.
 ## 8. Author-side pointers (Buddy-authored artifacts)
 
 §§1-6 define the pointer format the **reviewer** owes in a review
-output (machine-checked by the validator + pre-commit Check 5
+output (checked by the validator + pre-commit Check 5
 SOURCE-VERIFICATION). This section extends the same evidence discipline
 to the **author** — the orchestrator writing an artifact a downstream
 consumer will trust as authority for code behaviour. It is
@@ -20,7 +20,7 @@ the machine-checked reviewer mandate. SoT for the author obligation:
 
 The author is the worst checker of their own mechanical claims (shared
 lens): the same reading that produced a wrong claim re-reads it as
-correct. Two failure shapes, two author obligations:
+correct. Two failure shapes, two duties:
 
 ### 8.1 Positive claim — pointer at write time (Inv 10)
 
@@ -141,7 +141,7 @@ separate list. Without that evidence, write what holds instead of the claim: "no
 |---|---|---|
 | Tests pass | The selection's command (`skills/testing/run-strategy.md` §Test selection), its exit status and counts (passed, failed, skipped), from a run started after the last edit to the paths it covers; a reused run only under that unit's qualified execution evidence | A run before the last edit; a hand-picked subset; skipped or `unexecuted` cases counted as passing |
 | A test guards the change | Its failure before the change and its pass after: command and observed output (`skills/testing/SKILL.md` §Meaningful pre-fix witness) | A test seen passing only |
-| Instruction-only change verified | The light-path checks (`framework/installation-activation.md` §Light path), each command and result on the final bytes | A pytest run in their place |
+| Instruction-only change verified | The light-path checks and, when substantive, the review (`framework/installation-activation.md` §Light path), each result on the final bytes | A pytest run in their place |
 | A check is clean (consistency, generator `--check`, lint, hook) | That check's command and result on the final bytes | Another check passing; a hook run on an earlier commit |
 | Build succeeds | The build command and exit status 0 on the final source | A clean lint or type check; logs that look right |
 | Defect fixed | The retest command and result (`skills/root_cause_fix/SKILL.md` Step 4), the original symptom's reproduction among them, passing | Code changed; other tests passing |

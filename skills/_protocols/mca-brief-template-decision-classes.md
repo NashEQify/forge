@@ -33,6 +33,16 @@ stop and escalate. Covers:
 - STOP+escalate conditions: architecture conflict, spec-authority
   violation, cross-layer impact > brief scope, > N file changes
   without anticipation, non-resolvable test failure.
+- A stop for a missing rule or a brief/spec contradiction states what
+  is not missing: a point the spec settles through its general rule,
+  another section, a table row or a worked case, the MCA decides and
+  names that place in its return. Only an open point stops
+  (`agents/main-code-agent.md` §Stop conditions, which also says which
+  defaults the MCA chooses), with everything that depends on its answer; the value says whether the slice then ends or
+  the MCA builds the parts that do not depend on it and returns the
+  question. Purpose: a stop on every point one passage leaves silent
+  sends back questions the spec already answers, one round each; a part
+  built on an open point is built on a guess.
 
 ### 3. layer_discipline
 

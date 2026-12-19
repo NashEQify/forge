@@ -202,7 +202,9 @@ outputs differ. Mode-specific notes are inline.
    - **`mode=spec_amendment`:** perform the author responsibilities in
      `skills/_protocols/spec-amendment-discipline-reconcile.md`
      §Bounded amendment sweep and §Independent references of a changed
-     clause (its search covers the test tree). Ground the live inventory by meaning and
+     clause (its search covers the test tree), and for a spec over 1000 lines
+     `skills/_protocols/spec-amendment-discipline-general-rule.md` §Author
+     (entries in the edit-list). Ground the live inventory by meaning and
      actual dependency, including differently named consumers; carry
      input observations, dispositions and expected checks in the existing
      edit-list. For cross-spec coupling, read each coupled spec end-to-end
@@ -393,6 +395,8 @@ For each change disposition:
     §Same-commit reconciliation; default is amendment)
   Expected consumer result/check:
     <affected consumer outcome and post-application check>
+  General rule (spec over 1000 lines, behaviour passage):
+    <one line per entry, shape of `skills/_protocols/spec-amendment-discipline-general-rule.md` §Author Record>
 
 (repeat per change)
 

@@ -69,6 +69,13 @@ before §1.0 runs.** Author walks and records it per
 code-source-grounding gate step 4. Purpose: without the walk each pass
 closes one caller edge and the fix adds the next.
 
+**Pre-gate FAIL (spec over 1000 lines, amended) — general rule, every
+pass:** a behaviour passage changed since the last pass has no
+general-rule entry → **FAIL before §1.0 runs.**
+Author records it per
+`skills/_protocols/spec-amendment-discipline-general-rule.md`. Purpose:
+a review of the amended text does not search the rest of the spec.
+
 **Board review of §Test-Strategy** (when present): every AC ≥1
 bug_class row (no orphan); no duplicate bug_class (semantic dedup);
 each bug_class is a noun phrase (not test-case name). Vague /

@@ -19,6 +19,8 @@ taken, or `absorbed` / `still open`.
 3. **RISK ASSESSMENT** — concurrent access, error paths, interface
    breaks, state machines, external deps.
 4. **REQUIREMENTS MAP** — spec_ref ACs + delegation done-criteria.
+   Instruction text in the diff: the questions of `framework/agent-autonomy.md`
+   §Review of instruction text, item 2.
    For any AC describing a producer→consumer / cross-process wire
    (integration / end-to-end), a GREEN wire-proving test is required
    evidence — a `skip`/`xfail` stub does NOT satisfy it (skipped E2E

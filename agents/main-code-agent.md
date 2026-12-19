@@ -133,6 +133,22 @@ valid path → STOP, escalate to Buddy. Don't guess.
 
 Any → STOP, escalate to Buddy.
 
+**Open point** (E1, E2, §Architecture escalation): binding texts contradict, or no binding text settles which of
+several valid paths holds. Not open, where no other binding text contradicts it: a point the spec settles through its
+general rule, another section, a table row or a worked case (decide it, name the place), and a default or limit no
+binding text mentions, when any sensible value meets the acceptance and changes no contract or architecture
+(Decisions-For-User; in a fix brief `spec_gaps`).
+- **It stops** itself and everything that depends on its answer, tests included. Dependent work already written is not
+  extended.
+- **The rest:** the brief's `error_and_stop` says whether you build it or the slice ends (backlog path: the sequence);
+  where it says nothing, the slice ends. In a fix brief each finding that depends on the point gets its `unclear` row
+  with that protocol's line and Status, and the others go on.
+- **The return** otherwise: `INCIDENT: No`, Status `PARTIAL` (`BLOCKED` when nothing is built), and the Concerns line
+  (direct path: after Changes) `open point: <question>; <places read>; unbuilt: <parts, tests>; already written:
+  <files or commit | none>`.
+Purpose: an open point holds up what rests on it and nothing is built on a guess (brief's side:
+`skills/_protocols/mca-brief-template-decision-classes.md` §2).
+
 **Background work.** You have no later turn: do not return while a command or agent you started still runs; wait for it in the foreground and return its result (owner: agents/buddy/background-wait.md §Ending a turn on a wait). Purpose: work nobody watches stands still unseen, and a return before it ends reports a result that does not exist yet.
 
 ## Observation masking

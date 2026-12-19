@@ -70,7 +70,8 @@ required behavior and blocking defects in behavior this change introduces to
 meet an acceptance criterion are never closed as limits; narrow or escalate them.
 
 **Weight by what can break.** Outside the safety floors the default per task
-is one review, a re-review only after a CRITICAL or HIGH finding, and one gate
+is one review, a re-review only after a CRITICAL or HIGH finding (instruction text: also
+`framework/agent-autonomy.md` §Review of instruction text, item 3), and one gate
 run and one deploy per bundle. A follow-up round inside a task joins the open
 pieces into one package unless the user names a reason for one to go live
 earlier. A gate runs when the change touches what the gate protects, not because

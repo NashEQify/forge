@@ -96,6 +96,9 @@ lands in process-map / STRUCTURE.md / handoff fields.
   `board-ux-heuristic`. Use `spec_success` for all three Spec Board classes.
   Capture the selected artifact on this exact Solve's `validate` step and
   adopt its current decision.
+- For instruction text (standing text an agent follows) use class `code`, reviewed per
+  `framework/agent-autonomy.md` §Review of instruction text: a separate seat
+  always, readings on the final text where an observed behaviour is to stop.
 - For an architecture decision, run Council on the selected artifact and
   record the authorized decision maker's disposition. For an implementation
   plan, apply `impl_plan_review` after delegation and before coding when the

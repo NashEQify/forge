@@ -74,6 +74,9 @@ ground against the actual code state:
    `## Contribution path` Use (`skills/spec_authoring/SKILL.md` §Phase 3) before board pass 1; without it the spec
    board FAILs before depth is chosen (`skills/spec_board/depth-and-team.md` §1.0). Purpose: a contract checked only
    against its own section is designed by the review passes, one edge per pass.
+5. **General rule,** when the spec has over 1000 lines and the amendment adds or changes a passage stating what the
+   system does in a case (every amendment: before board pass 1, between passes, after adoption, during the build):
+   read and follow `skills/_protocols/spec-amendment-discipline-general-rule.md` before it goes on.
 
 ### Bounded amendment sweep, same-commit reconciliation, divergence categories
 
@@ -97,7 +100,7 @@ column / env-var / YAML key / migration / CLI flag / config key.
 Identifier-mentioned → gate fires, even when other clauses in the
 same paragraph are pure intent.
 
-Skip the gate when the §-section is **identifier-free**:
+Skip the gate (step 5 keeps its own condition) when the §-section is **identifier-free**:
 
 - Pure design intent (no symbol references)
 - Non-implementation prose (rationale, history, glossary)

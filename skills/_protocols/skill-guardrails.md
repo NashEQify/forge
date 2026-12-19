@@ -1,7 +1,7 @@
 # Protocol: Skill Guardrails (boundary + anti-patterns)
 
 Required structure for skill failure-mode documentation. Loaded by
-spec_board when reviewing SKILL.md artifacts. Ensures every skill in
+the seat that reviews a SKILL.md (`framework/agent-autonomy.md` §Review of instruction text). Ensures every skill in
 the framework names its mis-application risks explicitly.
 
 ## Two distinct guardrails
@@ -86,15 +86,16 @@ NOT/INSTEAD is more direct.
    worthless. "DO NOT skip step 3 because it looks like a
    protocol" is skill-specific.
 
-## Spec Board enforcement
+## Review enforcement
 
-When reviewing a SKILL.md artifact via spec_board:
+When reviewing a new SKILL.md or a change to its boundary or anti-patterns (`framework/agent-autonomy.md` §Review of
+instruction text):
 
-1. Chief checks the required matrix against the skill type.
-2. Missing required section → automatic HIGH finding.
+1. The reviewing seat checks the required matrix against the skill type.
+2. Missing required section → automatic HIGH finding; a gap the change did not cause is noted, not graded.
 3. Generic anti-patterns (not skill-specific) → MEDIUM finding.
 4. Fewer than 3 anti-patterns for a required type → HIGH finding.
-5. The board cannot PASS while a guardrail finding is open.
+5. The review cannot PASS while a guardrail finding is open.
 
 ## Relation to other protocols
 
@@ -104,4 +105,5 @@ When reviewing a SKILL.md artifact via spec_board:
 - `skill-guardrails.md` (this one): prevents skills being created
   without misapplication protection.
 
-All three are hard gates in the spec_board review loop.
+Each is a hard gate in that review where it applies; the first only where several
+reviewers are consolidated.

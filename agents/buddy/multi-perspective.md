@@ -95,7 +95,8 @@ Chief consolidation, and Buddy's decision/claim verification are distinct.
   reads consolidation, decides. Standard / full also: `council-adversary`
   + pre-council frame check (plan-adversary on briefing draft) +
   post-council re-apply of `architecture-comprehension.md` §B (unconditional).
-- **Code-Review-Board** (code diff): `skills/code_review_board/SKILL.md`
+- **Code-Review-Board** (code diff; instruction text, with the seats and their task per
+  `framework/agent-autonomy.md` §Review of instruction text): `skills/code_review_board/SKILL.md`
   (light / L1 default / L2 on named triggers; fix-pass re-verify per its
   §4 table). The check of DIRECT work that closes in its turn is step 3 of
   `framework/direct-eligibility.md` §The DIRECT run; it needs no board skill.

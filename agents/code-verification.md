@@ -44,6 +44,11 @@ table misses an exit the code has, or you find a dangerous invariant
 falsification (`skills/_protocols/finding-verification.md` step 4), say so
 first: the review is then set again by `skills/code_review_board/SKILL.md` §1.1.
 
+**Scope on instruction text** (a skill, role, rules file, protocol, template or step text): answer the questions of
+`framework/agent-autonomy.md` §Review of instruction text, item 2. Read each changed rule literally against its named
+case. Your evidence is the search command with its result and the quoted lines; a check or engine step the text
+prescribes is run where that is possible without changing state.
+
 **Scope on a finding verification:** you verify other reviewers' findings
 at the reviewed bytes, one row each, per
 `skills/_protocols/finding-verification.md`; you grade, you do not review

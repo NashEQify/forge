@@ -134,7 +134,9 @@ the report under `## Re-dispatch <n>`. Buddy then:
 2. routes on the `INCIDENT` line as `agents/buddy/operational.md` §Sub-Agent Return sets, on `Status` (`PARTIAL` or
    `BLOCKED`: Concerns holds the remaining work or the blocker), on each Concerns line (a discovery goes to
    `knowledge_processor`, a test written but not run is run before adoption), on a `SPEC_VERIFICATION: NEEDED`
-   line, and on each `pushed back` or `unclear` row under `## Findings received`, which gets a ruling before step 3
+   line, on each `open point` line, answered before step 3 (through the spec amendment when the item is to change,
+   `solution-expert` for an architecture choice; then a re-dispatch for what is unbuilt or the answer changes), and on each
+   `pushed back` or `unclear` row under `## Findings received`, which gets a ruling before step 3
    (`skills/convergence_loop/cause-before-answer.md` §Ruling on a pushed-back finding), and on each
    `## Still-failing tests` row before any ruling on it:
    - an oracle or fixture row on a test the skeleton return lists goes back to the skeleton writer with the row and

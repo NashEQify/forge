@@ -25,7 +25,8 @@ the framework root: `framework/`, `skills/`, `workflows/` runbook text, `agents/
 `AGENTS.md`, `orchestrators/` rule text, and project docs. Steps: edit in the framework root; when skill frontmatter or
 the skill inventory changes, regenerate the derived wrappers (`scripts/generate_skill_wrappers.py`, then `--check`)
 and the generated navigation; run the router check (`scripts/generate_workflow_router.py --check`) and the
-consistency check; commit under the repository's commit rules. Sessions read the change on their next read; a session
+consistency check; a substantive change gets its review (owner: `framework/agent-autonomy.md` §Review of instruction
+text); commit under the repository's commit rules. Sessions read the change on their next read; a session
 that already loaded a changed boot or always-loaded file keeps the old text, so start a fresh session before relying
 on such a change. Markdown that an engine or generator reads as data is not plain instruction text: skill frontmatter
 fields such as `status`, `invocation` and `evidence_layout`, and workflow definitions. Such a change, and a new or

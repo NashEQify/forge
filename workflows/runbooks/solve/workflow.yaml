@@ -150,6 +150,10 @@ steps:
       or Build commission. Hold both for a missing, unreachable or incomplete
       plan or evidence due now, or unresolved authority (owner: REFERENCE.md §Planning and plan maintenance).
 
+      For instruction text that is to stop an observed behaviour, take the
+      current-text reading before writing (owner:
+      skills/_protocols/instruction-form.md §Reproduce before rewriting).
+
       Create the artefact based on the sharpened frame + chosen approach.
       Type is context-dependent (spec, workflow, protocol, code plan).
       Keep essential guidance self-contained and conditional detail reachable
@@ -214,6 +218,29 @@ steps:
       Retain originals, verify pivotal evidence and adopt the current
       decision before completing. Keep code PASS_WITH_RISKS distinct from a
       specification PASS (owner: skills/_protocols/evidence-pointer-schema.md §9).
+
+      For instruction text (standing text an agent follows: a skill, role,
+      rules file, protocol, template or step text) use class code, in this
+      order (owner: framework/agent-autonomy.md §Review of instruction text):
+      (1) Finish the registration and cleanup edits: a later edit inside the
+      subject makes Apply refuse. (2) Capture before any dispatch, with the
+      change's paths as diff roots and the Solve record, the readings folder,
+      the review records and the session handoff as exclusions; a project
+      without Git has no code capture and uses family and class spec, every
+      changed file listed. (3) One fresh code-verification seat on the most
+      capable tier, which did not write the text, always reviews it, with the
+      captured run and your list of the statements and actors the change
+      affects, each by path and section. Code or a spec in the same change also
+      gets its own review, as further slots of the same capture; the selected
+      artifact sets the class. (4) A HIGH or CRITICAL finding, or a statement or
+      actor your list lacks, adds one code-adversary scoped to the changed rule,
+      once, on the fixed text; a later fix of a HIGH or CRITICAL finding goes to
+      one code-verification seat scoped to it. Every fix retries Validate and
+      captures again before the next seat. (5) Where the change is meant to stop
+      an observed behaviour, the new-text readings of
+      skills/_protocols/instruction-form.md §Reproduce before rewriting pass on
+      the final text, and the verdict names them; readings never replace the
+      review. (6) Adopt, then complete.
 
       For architecture-decision use Council to review this artifact.
       Retain the actual authorized decision maker's ACCEPTED disposition

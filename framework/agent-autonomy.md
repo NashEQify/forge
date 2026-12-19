@@ -105,7 +105,7 @@ for reference only.
 
 | Category | Who edits | Who must review | On conflict |
 |---|---|---|---|
-| **Orchestrator-text** (`agents/`, `framework/`, `skills/`, `workflows/`, `references/`, `context/`, `docs/`) | Buddy directly | spec_board on substantive changes; none on wording/typo | run `plan_engine --validate`; on disagreement, escalate to user |
+| **Orchestrator-text** (`agents/`, `framework/`, `skills/`, `workflows/`, `references/`, `context/`, `docs/`; in any project, text an agent follows) | Buddy directly | text an agent follows: §Review of instruction text; other text: spec_board on substantive changes; none on wording/typo | run `plan_engine --validate`; on disagreement, escalate to user |
 | **Consumer code** (`src/`, `scripts/` consumer-side, `tests/`) | main-code-agent (NOT Buddy, except the quick path of Invariant 4) | code_review_board post-write; on DIRECT, the check its path names | MCA iterates; spec change ⇒ escalate to Buddy |
 | **Spec** (`docs/specs/*.md`) | Buddy in Specify, or at a decision | spec_board pre-write (Standard or Deep); a decision taken is written at once, reviewed at its next review | convergence_loop (while findings fall, stop at 9) → user escalation |
 | **ADR** (`docs/decisions/` or the project's ADR path) | Buddy | council on architecture decisions; none on small docs | council decision binds |
@@ -124,6 +124,37 @@ A wording/typo fix:
 
 If any criterion is violated, it is **substantive** → trigger the
 review for the artefact category.
+
+### Review of instruction text
+
+Instruction text is standing text that later sessions load and an agent follows, in any project: a skill, a role or
+agent file, a rules file such as `CLAUDE.md` or `AGENTS.md`, a protocol, a template, a workflow's step text. A spec has
+its own row; a task file and a brief for one dispatch are work records.
+
+1. **Review, always.** A substantive change is reviewed by someone who did not write it before the work is reported
+   done. Purpose: the author's own readings pass on a text that contradicts a unit the reader never saw.
+   - **Solve and DIRECT:** one fresh `code-verification` seat on the most capable tier (`framework/models.md`, row
+     Final review). On DIRECT that is path reviewed, and Buddy writes the text. In Solve the seat also reads a
+     wording-only change, because `validate` completes only on an adopted review.
+   - **Build and Fix:** the level's roster and re-verify table (`skills/code_review_board/SKILL.md` §1, §4); the review
+     brief carries the questions of item 2.
+   - **Mixed changes:** code or a spec in the same change also gets its own row's review (§Path precedence).
+2. **The reviewer's questions,** answered by its own search: (a) other statements of the same rule, (b) every actor
+   and upkeep path the rule reaches, (c) cases outside the author's scenario, (d) obligations the old text carried,
+   (e) with readings, whether their load set is what the actor has at that moment, (f) for a new `SKILL.md` or a change
+   to its boundary or anti-patterns, the matrix of `skills/_protocols/skill-guardrails.md`. A gap the change did not
+   cause is noted, not graded. In Solve and on DIRECT the dispatch also gives the author's list of affected statements
+   and actors, each by path and section, and the seat returns each one that list lacks; a dispatch without the list
+   counts as lacking one.
+3. **Second seat** (Solve and DIRECT): when the first seat returns a HIGH or CRITICAL finding, or a statement or actor
+   the author's list lacks, one `code-adversary` scoped to the changed rule reads the fixed text, once. Purpose: one
+   seat misses part of what several find. Every later fix of a HIGH or CRITICAL finding goes to one
+   `code-verification` seat scoped to that fix; the rounds count under `agents/buddy/delegation.md` §Cumulative effort.
+4. **Readings last.** Where the change is meant to stop an observed behaviour, the current-text reading of
+   `skills/_protocols/instruction-form.md` §Reproduce before rewriting comes before the writing, and the new-text
+   readings run on the final text, after the review's fixes: a fix can break the wording. A reading that forces a
+   change sends that change to one `code-verification` seat scoped to it, and the readings run again. Readings never
+   replace the review.
 
 ### Path precedence
 
