@@ -52,3 +52,11 @@ and `at-the-cap:` once the loop's limit is ruled on. The stop at 9 runs, the rul
 predicates and variables are unchanged. A retained run takes the current text at its next retry. Both edges
 also exist from each earlier generation that reached the previous definition directly. Upgrade-only: the earlier engine
 refuses `override:` on this step.
+
+## Fix rounds without the effort budget
+
+The build (`efcc1dc3…` to `87c4ca44…`) and fix (`3ac937f9…` to `33dc4102…`) definitions change what a fix brief's `## Round`
+block names: the round and whether the open blocking findings fell, no longer the task's effort budget, which counts
+added work outside a review loop only (`agents/buddy/delegation.md` §Cumulative effort). Steps, order, routes, gates,
+predicates and variables are unchanged; a fix brief already written keeps its block. Upgrade-only, also from each
+earlier generation that reached the previous definition directly.

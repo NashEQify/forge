@@ -108,8 +108,8 @@ steps:
       for unchanged behaviour
       (skills/_protocols/mca-brief-template-verification.md §Tests the brief
       orders). The brief is written from skills/_protocols/fix-brief-skeleton.md: its
-      `## Round` block names the round against the
-      rounds in the task's effort budget, and its `Verdict:` line the verdict file it
+      `## Round` block names the round and whether
+      the open blocking findings fell, and its `Verdict:` line the verdict file it
       answers. DIRECT eligibility is defined by framework/direct-eligibility.md; verified
       known fixes meeting all criteria use an inline delegation.
 
@@ -227,7 +227,7 @@ steps:
       whose remaining_findings list is not empty; after 9 runs ask the user and quote
       the answer: `user-approved: "<the user's words>"`. The fix brief of a pass is written from
       skills/_protocols/fix-brief-skeleton.md; its `## Round` block names the round
-      against the task's budget.
+      and whether the open blocking findings fell.
 
       On post-board FAIL with `target: spec_text` entries: Buddy
       dispatches MCA fix-execute + spec-text-drift-batch agent in

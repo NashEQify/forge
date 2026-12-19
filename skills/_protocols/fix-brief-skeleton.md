@@ -23,9 +23,10 @@ delete this section.>
 ## Round
 
 ```yaml
-round: "<n> of <the rounds in the task's effort budget>"
+round: "<<n> review runs finished on <mechanism>, at most 9; open blocking findings <last run, or first> → <now> | n/a: no review yet>"
+first_output: "<shown | due <date> | overdue: <close, narrow or escalate> | n/a: none named>"
 machinery: "<none | the findings concern machinery this solution added: <what>; kept because <the outcome it serves> | removed>"
-choice: "<another pass, within the budget | close: <the limit recorded> | narrow: <what leaves> | escalate: <to whom, with cost and risk>>"  # never close: a review floor, a regression this change caused, a blocking defect in retained or acceptance-required behaviour, a blocking live mechanism cell
+choice: "<another pass: <first | the open findings fall | ruling <path> | user-approved '<words>'> | close, when they no longer fall: <the limit recorded> | narrow: <what leaves> | escalate, always after 9 runs: <to whom, with cost and risk>>"  # never close: a review floor, a regression this change caused, a blocking defect in retained or acceptance-required behaviour, a blocking live mechanism cell
 tasks: "<none | <finding id>: <what breaks if it is not done, for whom>>"  # never solely because a finding exists
 ```
 

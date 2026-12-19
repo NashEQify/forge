@@ -45,22 +45,24 @@ the brief points to their format contract
 
 **Cumulative effort.** When a task, repair or extension starts, its owner
 states in the existing brief or first decision record the expected effort for
-the task's value (rounds, calls and test runs) and what would justify more.
-Test runs count as rounds (`skills/testing/run-strategy.md` §Test selection). Before
-commissioning any further round — a fix pass, an added or
-repeated review, a new review owner or sub-fix for the same task, an extension
-or re-prepare, a test run beyond the selected sets and a due broad run —
+the task's value (calls, test runs and added work) and what would justify more. A fix pass or re-review of an open
+review loop, and a seat its level or rule prescribes, is not measured against it: the loop goes on while its open
+findings fall and the user decides at 9 runs (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review
+rounds). Before commissioning added work — a review or review owner nothing prescribes, a sub-fix outside an open
+loop's findings, an extension or re-prepare, a test run beyond the selected sets and a due broad run
+(`skills/testing/run-strategy.md` §Test selection) —
 compare the task's actual cumulative effort across all owners, and the
-remaining risk, with that statement. Within it, proceed; a round after the date the brief or spec gives for its first
-running output, while that output is missing, is beyond it, however small each round was. Beyond it, record one
+remaining risk, with that statement. Within it, proceed. Any round, a review loop's included, after the date the brief
+or spec gives for its first running output, while that output is missing, is beyond it. Beyond it, record one
 choice in that decision before commissioning: **close** with the remaining
 risk recorded as a known limit (the default when the risk is pre-existing,
 latent or has a known fallback), **narrow** (remove scope or machinery so the
-next round is smaller than the last), or **escalate** to the user, through the
+next step is smaller than the last), or **escalate** to the user, through the
 commissioning coordinator, with cumulative cost and remaining risk. A new
 owner, workflow, iteration counter or defect name does not reset the
 cumulative effort. The coordinating Buddy applies the same check before
-recommending or approving an extension or a new review owner; acceptance
+recommending or approving an extension or a new review owner nothing prescribes (one taking over an open loop
+continues its run count); acceptance
 completeness alone does not justify one. Both name the state carrier the next
 round touches: work on a carrier that already drew unresolved blocking
 findings, in this task or an earlier one, continues that mechanism's count and Simplify-before-patch gate

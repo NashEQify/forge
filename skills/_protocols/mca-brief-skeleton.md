@@ -11,7 +11,7 @@ Serves: <the spec rule (section or ID)> and <the acceptance line (AC-n)> this or
 Size: goal: <the one user-facing goal, one sentence>; brief <bytes> bytes (`wc -c`), with the files it tells the
 implementer to read <bytes>, against a third of the implementer's window (<window> tokens, about 3 bytes each);
 past it: split by goal, narrow the files to read, or cut the goal into steps that each end in a commit
-Effort budget: <rounds, agent calls and test runs expected for the task's value>; more only if <what would justify it>
+Effort budget: <agent calls, test runs and added work expected for the task's value; review rounds are not counted>; more only if <what would justify it>
 Cut: <n> sections — <each boundary's reason: dependency, integration risk or a live consumer>; runnable between sections: <only if something live consumes the path, else no: superseded structure and its tests are deleted>
 Review: <once at the end of the task | per section because <safety floor>>; this round <joins the open package | goes live alone because <the user's reason>>
 Gate: per section <the section's own tests + the checks of what is live at that point, each with what it protects>; once at the package end <the selected set; the project's full gate only where the selector answers `broad`, a safety floor is touched or the project's rule requires it for this change> (skills/_protocols/mca-brief-template-verification.md §Verification-gate cadence)

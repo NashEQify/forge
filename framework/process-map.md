@@ -100,7 +100,7 @@ user holds only what needs the user: a reason to ask named above, a cost,
 possible data loss, or access the agent lacks. Work the agent can do within
 the order is done, not listed. Work that waits on an outside event (an offline
 host, a scheduled run) goes to its tracking owner with its trigger. Failures,
-partial fixes, limits recorded at a budget close and unverified results are
+partial fixes, limits recorded at a budget or loop close and unverified results are
 still reported, as facts rather than questions.
 
 Live changes follow the consumer's host/session approvals. Recovery does not

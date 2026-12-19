@@ -169,8 +169,8 @@ ESCALATE signals "this needs architect / human judgment, not more
 agent iteration".
 
 Pass counts count per mechanism across review
-owners, workflows and tasks (`simplify-before-patch.md` §Simplify-before-patch gate, Counting). Apply `agents/buddy/delegation.md` §Delegation
-hygiene (cumulative effort) before any pass after 3.
+owners, workflows and tasks (`simplify-before-patch.md` §Simplify-before-patch gate, Counting). An overdue first running output stops any pass
+(`agents/buddy/delegation.md` §Cumulative effort).
 
 ### Simplify-before-patch gate (before every fix pass ≥ 2, MUST)
 

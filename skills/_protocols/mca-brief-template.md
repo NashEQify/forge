@@ -14,7 +14,7 @@ acceptance line the order serves, or `no spec governs <component>` (owner: `agen
 RECEIVE). **Size**, the goal in one
 sentence and the brief's bytes with the files it names; past a third of the implementer's window, split by goal, narrow the files to
 read or cut the goal into committed steps (owner: `framework/spec-engineering-implementation-specs.md` §Convention: one goal per change). **Effort budget**,
-the rounds, calls and test runs expected for the task's value and what would justify more (owner:
+the calls, test runs and added work expected for the task's value and what would justify more (owner:
 `agents/buddy/delegation.md` §Cumulative effort), with the section cut and review cadence derived from risk (owner:
 `agents/buddy/delegation.md` §Weight by what can break). **Tests**, the tests the implementer writes, these and no others;
 an unchanged behaviour names its guard or `unguarded` (owner: `skills/_protocols/mca-brief-template-verification.md`

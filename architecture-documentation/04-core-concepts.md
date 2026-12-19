@@ -105,8 +105,8 @@ decision. The route decision records three facts first: the open points the user
 would notice, what cannot be undone, and the footprint. A change works toward one
 goal; a second goal is offered as its own task, and a long change spec prompts a
 split the user may decline. Conditional stages such as UX and architecture run only on their trigger.
-Before each further fix round or review, total effort is weighed against the
-remaining risk. [Process map](../framework/process-map.md) ·
+A review loop goes on while its open findings fall, and the user decides at nine
+runs; added work outside it is weighed against the remaining risk. [Process map](../framework/process-map.md) ·
 [Short-path eligibility](../framework/direct-eligibility.md) ·
 [Sizing facts](../workflows/runbooks/build/lifecycle.md#sizing-facts) ·
 [One goal per change](../framework/spec-engineering-implementation-specs.md#convention-one-goal-per-change)

@@ -614,7 +614,7 @@ steps:
       whose remaining_findings list is not empty; after 9 runs ask the user and quote
       the answer: `user-approved: "<the user's words>"`. The fix brief of a pass is written from
       skills/_protocols/fix-brief-skeleton.md; its `## Round` block names the round
-      against the task's budget.
+      and whether the open blocking findings fell.
 
       On post-board FAIL with `target: spec_text` entries in
       remaining_findings (per spec 306 §4.7 + §4.8): Buddy dispatches

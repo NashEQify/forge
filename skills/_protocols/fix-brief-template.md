@@ -186,12 +186,12 @@ implementer deletes them in this pass, and the re-verify confirms it.
 
 ### Section 6: Round (every fix brief)
 
-The pass's number against the task's effort budget, and the choice: within it, another pass; beyond it, close with
-the limit recorded, narrow, or escalate. Never closed as a limit: a required review
+The pass's number and whether the open blocking findings fell. While they fall: another pass. No longer: close with the
+limit recorded, narrow or escalate. At 9 runs: the user decides. Never closed as a limit: a required review
 floor, a regression this change caused, a blocking defect in retained or acceptance-required behaviour, a blocking
 live mechanism cell. Findings mainly about machinery this solution added: reassess its need first. A
 further task only with its operational impact, never solely because a finding exists. Purpose: each pass is a
-budget decision. (owner: `agents/buddy/delegation.md` §Cumulative effort;
+decision (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds;
 `agents/buddy/architecture-comprehension.md` §B; `skills/code_review_board/verdict.md` §5)
 
 ---

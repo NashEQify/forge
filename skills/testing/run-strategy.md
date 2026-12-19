@@ -88,8 +88,8 @@ unchanged and each path is hash-checked, the broad suite is not run again: activ
 verifies the installation (entrypoints, fingerprint, closure, a fresh session), not the
 code. A selected-set run on the target is optional evidence about its environment.
 
-**Test runs are rounds.** A budget names its test runs, and a run beyond the selected
-sets and a due broad run takes the same comparison as any further round
+**Test runs are effort.** A budget names its test runs, and a run beyond the selected
+sets and a due broad run takes the same comparison as any added work
 (`agents/buddy/delegation.md` §Delegation hygiene, Cumulative effort).
 
 The selector follows imports, repository paths written in test and module code, copied

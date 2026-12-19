@@ -150,7 +150,8 @@ its own row; a task file, a brief for one dispatch, the session handoff and a co
 3. **Second seat** (Solve and DIRECT): when the first seat returns a HIGH or CRITICAL finding, or a statement or actor
    the author's list lacks, one `code-adversary` scoped to the changed rule reads the fixed text, once. Purpose: one
    seat misses part of what several find. Every later fix of a HIGH or CRITICAL finding goes to one
-   `code-verification` seat scoped to that fix; the rounds count under `agents/buddy/delegation.md` §Cumulative effort.
+   `code-verification` seat scoped to that fix; this goes on while the open findings fall, then each
+   is ruled per `skills/convergence_loop/at-the-cap.md`, and the user decides at 9 runs (`framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
 4. **Readings last.** Where the change is meant to stop an observed behaviour, the current-text reading of
    `skills/_protocols/instruction-form.md` §Reproduce before rewriting comes before the writing, and the new-text
    readings run on the final text, after the review's fixes: a fix can break the wording. A reading that forces a

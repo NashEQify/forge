@@ -121,7 +121,9 @@ This step applies when a change to standing instruction text is meant to stop a 
    again on the final text.
 5. **Record** the scenario, each reading verbatim, the classification and the result in the change's record.
 
-Readings count as rounds under `agents/buddy/delegation.md` §Cumulative effort; a gap past the budget is recorded as
+The current-text reading, the first pair of the new text and a pair repeated after a review's change are prescribed;
+every further pair counts as effort under `agents/buddy/delegation.md` §Cumulative effort, and a gap past the budget is
+recorded as
 a watch item. Two readings catch a failure that shows in most sessions, not a rare one, and a reading shows how the
 text is understood, not how a live session behaves under pressure. A later live failure starts this step again.
 

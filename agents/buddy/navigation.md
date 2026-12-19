@@ -42,7 +42,8 @@ a trigger.
 | An agent call and its model | `framework/models.md` §Naming the model | standing block "Agent call"; `skills/_protocols/role-dispatch.md` step 4 |
 | Briefing a session, coordinating, integrating, a second writer | `coordinating-sessions.md`, `concurrent-writers.md` | the paragraph in `operational.md` §Coordinating sessions and writers |
 | A request that adds or changes a specced component's behaviour; a build order or a message adding work to a running build | `operational.md` §Phase 1: RECEIVE | standing block "Change to a specced component"; the `Serves:` slot of `skills/_protocols/mca-brief-skeleton.md` |
-| A further round: fix pass, re-review, extension | `delegation.md` §Cumulative effort; `architecture-comprehension.md` §B | the review step texts in an engine run; the brief's effort budget |
+| A further round of a review loop: fix pass, re-review | `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds; `architecture-comprehension.md` §B | the review step texts in an engine run; the fix brief's `Round` block |
+| Added work: an extra review, a sub-fix, an extension | `delegation.md` §Cumulative effort | the brief's effort budget |
 | Choosing or waiving a review; about to ask the user | `multi-perspective.md` | the review step texts; standing block "Decision to the user" |
 | Scoping outcomes, comparing structures, adding machinery | `architecture-comprehension.md` | none (on demand) |
 | Adopting a return | `skills/return_summary/SKILL.md` | the return's adoption lines |

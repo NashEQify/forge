@@ -48,8 +48,9 @@ cannot verify, say so instead of claiming it.
 Effort matches consequences, reversibility and uncertainty. Safety floors (security/auth/secrets, data migration,
 public contracts, live infrastructure where a failure outlasts a rollback) come before any shortcut. A gate, step or
 check outside them stays only while it catches defects in product code or consumer outcomes; adding one names that
-catch. Before each further round, weigh the total effort against the remaining risk and a first running output
-still missing (`agents/buddy/delegation.md` §Cumulative effort).
+catch. A review loop goes on while its open findings fall; the user decides at 9 runs. Before added work outside it,
+weigh the total effort against the remaining risk, and before any round a first running output past its date
+(`agents/buddy/delegation.md` §Cumulative effort).
 
 ### 10. Verify mechanical claims
 Check file existence, counts, versions, code behaviour and command results against the files or a run before

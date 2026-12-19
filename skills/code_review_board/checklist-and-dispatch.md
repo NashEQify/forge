@@ -45,7 +45,6 @@ when running the L2 pre-board frame check, and before a fix pass or re-verify. S
 8. SAVE.
 
 **Fix-pass dispatch (post-FAIL):** before briefing any fix pass, apply
-`agents/buddy/delegation.md` §Delegation hygiene (cumulative effort) and
 `agents/buddy/architecture-comprehension.md` §B (machinery reassessment); the fix brief records
 the choice. It carries each fix-now finding's verified row (`skills/_protocols/finding-verification.md`
 §What follows), and the `§Complexity-Tracking` rows the fix

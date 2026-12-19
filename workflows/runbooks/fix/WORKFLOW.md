@@ -64,7 +64,7 @@ mechanically excludes `close-bookkeeping` and `commit-deploy` — the
 parent owns task-level status.
 
 Opening a SUB-FIX or a new fix for a task whose repair or review is still open
-is a further round of that task: apply `agents/buddy/delegation.md`
+is added work on that task unless it answers an open loop's findings: apply `agents/buddy/delegation.md`
 §Delegation hygiene (cumulative effort) first.
 
 ## Named gates
@@ -102,7 +102,7 @@ test list follows the count rule: the reproduction of the test-plan step,
 one test per further behaviour the fix promises, none for unchanged
 behaviour (`skills/_protocols/mca-brief-template-verification.md` §Tests
 the brief orders). The brief is written from `skills/_protocols/fix-brief-skeleton.md`; its Round
-block names the round against the task's budget. DIRECT path: Buddy authors inline as today. **On external library API
+block names the round and whether findings fall. DIRECT path: Buddy authors inline as today. **On external library API
 references in the fix scope: invoke `get_api_docs` BEFORE writing
 the fix plan** (source-grounding, mirrors build's spec-write hook).
 
