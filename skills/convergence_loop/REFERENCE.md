@@ -39,8 +39,8 @@ Between passes, who fixes the findings depends on the gate type:
 | Self-service gate (agent iterates on its own artifact) | The agent itself | Tester design / eval mode, L1 simulation |
 
 Review-gate flow: agent pass 1 → caller fixes → agent pass 2 on
-`affected_scope` → caller fixes → agent pass 3 → CONVERGED /
-ESCALATE. Self-service runs entirely inside the agent, no hand-off.
+`affected_scope` → caller fixes → further passes while open findings
+fall → CONVERGED / ESCALATE. Self-service runs entirely inside the agent, no hand-off.
 
 **Fix-brief obligation (inter-pass):** the brief handed to the
 next-pass reviewer/MCA MUST follow `_protocols/fix-brief-template.md`
@@ -111,8 +111,8 @@ sessions, the exact failure class this prevents.
 ```yaml
 # In <workflow>.yaml top-level:
 convergence_bounds:
-  inner_pass_max: 3        # default 3
-  outer_cycle_max: 3       # default 3
+  inner_pass_max: 9        # default 9
+  outer_cycle_max: 9       # default 9
 ```
 
 The two bounds are orthogonal — inner terminates per gate, outer per

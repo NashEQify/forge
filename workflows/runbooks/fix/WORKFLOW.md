@@ -167,7 +167,7 @@ task status).
 |------|-----|--------------|
 | root-cause | 3 drill rounds | escalate to user (root cause unclear) |
 | fix-execute | 3 recorded attempts to make test green | stop and question the mechanism (`root_cause_fix/SKILL.md` Step 4) |
-| code-review | 2 review-fix rounds | escalate (review NEEDS-WORK persistent) |
+| code-review | while the open findings fall, at most 9 runs | no longer falling: rule per `skills/convergence_loop/at-the-cap.md`; at 9: ask the user (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds) |
 
 ## References
 

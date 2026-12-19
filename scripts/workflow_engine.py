@@ -166,8 +166,9 @@ MAX_FORCE_PER_WORKFLOW = 10
 # `iteration_cap: <int>` changes it. The cap counts review rounds: every --retry
 # counts except a `capture-correction:` retry before any producer output was
 # adopted. Crossing it takes `override:` / `override-rationale:`; on the code
-# board step it takes `at-the-cap: <verdict path>` instead, a record with a
-# non-empty `remaining_findings` list (skills/convergence_loop/at-the-cap.md).
+# board step the same override is accepted while no `at-the-cap:` reference is
+# named, and a reference is always checked: a record with a non-empty
+# `remaining_findings` list (skills/convergence_loop/at-the-cap.md).
 DEFAULT_ITERATION_CAP = 3
 # Hard stop: past the cap Buddy continues on his own `override:`;
 # at this many runs (or the workflow's iteration_cap, if higher) a retry needs
@@ -2517,6 +2518,17 @@ def _at_the_cap_record(reason: str) -> tuple[dict[str, str] | None, str]:
     return None, f"no non-empty remaining_findings in {written}"
 
 
+def _is_override_reason(reason: str) -> bool:
+    """True when the reason carries a structured `override:` / `override-rationale:`."""
+    lowered = reason.lower().strip()
+    return (
+        lowered.startswith("override:")
+        or lowered.startswith("override-rationale:")
+        or " override:" in lowered
+        or " override-rationale:" in lowered
+    )
+
+
 def retry_step(
     state: dict[str, Any],
     workflow_def: dict[str, Any],
@@ -2528,8 +2540,8 @@ def retry_step(
     Preserve prior review evidence in retry history; pending steps need no retry.
     The cap counts review rounds: a `capture-correction:` retry (no producer
     output adopted yet) keeps the iteration and skips the cap. A counted retry
-    at the cap needs a structured override; on the code board step, the
-    at-the-cap ruling record instead of free text.
+    at the cap needs a structured override; on the code board step an
+    `at-the-cap:` reference is checked as the ruling record instead.
     """
     if refusal := _progress_refusal(state):
         return False, refusal
@@ -2578,30 +2590,35 @@ def retry_step(
     elif user_approved and iterations >= hard_limit:
         pass  # the user's quoted approval crosses the hard stop and the cap
     elif iterations >= iteration_cap and step_def and step_def.get("skill_ref") == CODE_REVIEW_BOARD_SKILL:
-        # Code board: the skill's per-mechanism limit ends the loop; crossing
-        # the engine cap names the at-the-cap ruling record, not free text.
-        at_the_cap, failed = _at_the_cap_record(reason)
-        if at_the_cap is None:
+        # Code board: an `at-the-cap` mention is checked as the ruling record
+        # (also beside `override:`); without one, an `override:` carries the
+        # round while open findings fall (code_review_board/verdict.md §5).
+        if "at-the-cap" in reason.lower():
+            at_the_cap, failed = _at_the_cap_record(reason)
+            if at_the_cap is None:
+                return False, (
+                    f"Step '{step_id}' has iterated {iterations}/{iteration_cap} "
+                    f"times (cap reached). On the code board step, crossing the cap "
+                    f"requires the ruling record of skills/convergence_loop/at-the-cap.md: "
+                    f"--reason must contain 'at-the-cap: <project-relative verdict path>' "
+                    f"naming a file with a non-empty remaining_findings list. Failed: {failed}. "
+                    f"While the open findings still fall, use 'override:' without naming at-the-cap."
+                )
+        elif not _is_override_reason(reason):
             return False, (
                 f"Step '{step_id}' has iterated {iterations}/{iteration_cap} "
-                f"times (cap reached). On the code board step, crossing the cap "
-                f"requires the ruling record of skills/convergence_loop/at-the-cap.md: "
-                f"--reason must contain 'at-the-cap: <project-relative verdict path>' "
-                f"naming a file with a non-empty remaining_findings list. Failed: {failed}."
+                f"times (cap reached). On the code board step, --reason MUST contain "
+                f"'override: <how the open findings fell>' while they fall, or "
+                f"'at-the-cap: <project-relative verdict path>' (ruling record of "
+                f"skills/convergence_loop/at-the-cap.md, non-empty remaining_findings) "
+                f"when the loop has reached its limit."
             )
     elif iterations >= iteration_cap:
         # Override allowed via structured reason ("override:" or
         # "override-rationale:" prefix) — log but accept. Audit-trail in
         # retry_history catches abuse. Loose substring "override" rejected
         # to avoid false-positives ("no override here" etc.).
-        reason_lower = reason.lower().strip()
-        is_override = (
-            reason_lower.startswith("override:")
-            or reason_lower.startswith("override-rationale:")
-            or " override:" in reason_lower
-            or " override-rationale:" in reason_lower
-        )
-        if not is_override:
+        if not _is_override_reason(reason):
             return False, (
                 f"Step '{step_id}' has iterated {iterations}/{iteration_cap} "
                 f"times (cap reached). For legitimate override, --reason MUST "

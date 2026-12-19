@@ -24,10 +24,11 @@ that carries out a decision the user already made does not fire it, whatever
 its line count: Buddy's bounded verification above covers it.
 Team: `board-adversary` + `board-implementer` (both deliver the `## Checked scope` section; no chief), on the
 standard tier unless the delta touches a safety floor (`framework/models.md`, Review by diff size and risk). Acceptance: 0 new BLOCKER + 0 new
-MAJOR. Max 3 review rounds per spec subject within one change, counted across its versions and
-counting every dispatched review round (full pass, delta, own reviewer pairs): at the cap, stop and ESCALATE to
-the user with what is still open; a new version is not a fresh count (intent: the user, not the loop, decides
-whether more review is worth its cost). Detail: REFERENCE.md.
+MAJOR. Buddy orders further review rounds himself while the open findings fall and none needs the user's decision.
+When they no longer fall, or at 9 rounds per spec subject within one change, stop and ESCALATE to the user with what is
+still open (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds). Count every dispatched
+review round (full pass, delta, own reviewer pairs) across the spec's versions; a new version is not a fresh count.
+Detail: REFERENCE.md.
 
 ## 6. Post-pass (NON-NEGOTIABLE)
 

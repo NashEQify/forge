@@ -24,7 +24,7 @@ again once it is reconciled. `status` lists what the setup finds without writing
 
 Check `claude plugin list` (or `codex plugin list`, with input from `/dev/null`) for
 `forge@forge`. Buddy starts only where the project's `AGENTS.md` carries the activation
-line, in the checkout or on another local branch of the repository; without it the plugin
+line, in the checkout or, on Claude Code, on another local branch of the repository; without it the plugin
 only lists its skills. Where the line is missing but a rules file still boots Forge by path
 or `intent.md` has a `Forge workflows:` line, Claude Code says at session start that Buddy
 is off and offers the setup; `forge_setup.py status --project DIR` lists such older entries

@@ -43,12 +43,11 @@ The engine cap (default 3, or the workflow's `iteration_cap`) counts a step's ru
 starts with `capture-correction:`, the entry says `counted: false`. The claim is Buddy's, refused when the step is not
 `in_progress` or its review record holds an adopted decision (current or in history).
 
-On the code board the skill's limit ends the loop (`skills/code_review_board/verdict.md` §5: findings no
-longer falling, or 9 runs), then the rulings of `skills/convergence_loop/at-the-cap.md`. A retry
-there at the cap names that verdict, `at-the-cap: <project-relative path>`, with a non-empty `remaining_findings`
-list (no free text; path, SHA-256 recorded). Other steps cross it with `override:
-<rationale>`; the spec board's pass limit is the skill's (`skills/convergence_loop/SKILL.md` §Pass-3 termination).
-Buddy crosses it himself while open findings fall and no user decision is open. At 9 runs
+Every step crosses it with `override: <rationale>`; Buddy does so himself while open findings fall and no user
+decision is open. On the code board the skill's limit ends the loop (`skills/code_review_board/verdict.md` §5: findings
+no longer falling, or 9 runs), then the rulings of `skills/convergence_loop/at-the-cap.md`; a retry after those rulings
+names that verdict, `at-the-cap: <project-relative path>`, with a non-empty `remaining_findings` list (path, SHA-256
+recorded). The spec board's pass limit is the skill's (`skills/convergence_loop/SKILL.md` §Pass-3 termination). At 9 runs
 (or a higher `iteration_cap`) Buddy asks the user; a retry then carries `user-approved: "<the user's words>"`.
 No endless loop.
 

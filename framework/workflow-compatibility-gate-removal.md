@@ -42,3 +42,13 @@ text); `write-artifact` names the current-text reading. Steps, order, routes, pr
 keeps its evidence, also one that recorded instruction text as `architecture-decision`. The edge lets a retained run be
 observed; an unfinished run still needs its creation-bound definition before it progresses. Upgrade-only: the earlier
 text names no review for instruction text.
+
+## Code review rounds past the engine cap
+
+The build (`c73d8446…` to `efcc1dc3…`) and fix (`3b0d19fd…` to `3ac937f9…`) definitions change two sentences of their
+code review step: further re-reviews run while the open blocking findings fall, at most 9 runs (not "at most two"), then the user is asked;
+past the cap of 3 runs a retry takes `override:` while the open findings fall, as every other step,
+and `at-the-cap:` once the loop's limit is ruled on. The stop at 9 runs, the ruling record, steps, order, routes, gates,
+predicates and variables are unchanged. A retained run takes the current text at its next retry. Both edges
+also exist from each earlier generation that reached the previous definition directly. Upgrade-only: the earlier engine
+refuses `override:` on this step.

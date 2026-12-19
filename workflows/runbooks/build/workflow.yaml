@@ -576,8 +576,9 @@ steps:
       their own; which of them is fixed now, which is carried, and what is
       not such a finding (evidence a rule requires, wrong product behaviour,
       an owner-approved exit criterion):
-      skills/code_review_board/test-findings.md. Before commissioning a fix pass or a re-review: re-reviews are at most two per
-      mechanism, counted across review owners, workflows and tasks, then
+      skills/code_review_board/test-findings.md. Before commissioning a fix pass or a re-review: further re-reviews
+      run while the open blocking findings fall, at most 9 runs per mechanism,
+      counted across review owners, workflows and tasks, then
       skills/convergence_loop/at-the-cap.md (owner: skills/code_review_board/verdict.md
       §Re-review); where the
       findings mainly concern machinery this solution introduced, reassess that
@@ -608,8 +609,10 @@ steps:
       pass with its re-review is `--retry code-review-board --reason "<what changed>"`,
       counted against the engine cap of 3 runs; a corrected capture before any
       reviewer ran is `--reason "capture-correction: <what>"`, not counted; past the
-      cap the reason is `at-the-cap: <verdict path>`, naming a verdict whose
-      remaining_findings list is not empty. The fix brief of a pass is written from
+      cap the reason is `override: <how the open findings fell>` while they fall, and
+      once the loop's limit is ruled on `at-the-cap: <verdict path>`, naming a verdict
+      whose remaining_findings list is not empty; after 9 runs ask the user and quote
+      the answer: `user-approved: "<the user's words>"`. The fix brief of a pass is written from
       skills/_protocols/fix-brief-skeleton.md; its `## Round` block names the round
       against the task's budget.
 

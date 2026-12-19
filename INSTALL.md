@@ -8,8 +8,8 @@ report.
 
 Forge is one plugin for Claude Code and Codex. The plugin, switched on for the user or per project in the host,
 decides whether Forge's skills are available; it does not start Buddy by itself. Buddy, its orchestrator, starts only
-in a project whose `AGENTS.md` carries Forge's activation line (in the checkout or on another local branch of the
-repository), which the setup writes
+in a project whose `AGENTS.md` carries Forge's activation line (in the checkout or, on Claude Code, on another local
+branch of the repository), which the setup writes
 ([Two switches](architecture-documentation/05-installation.md#two-switches)). OpenCode has no plugin, but the same
 line works there: the setup gives it a `forge:boot` skill pointing at a Forge folder, and OpenCode reads the
 `AGENTS.md` lines itself.

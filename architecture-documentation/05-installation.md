@@ -81,8 +81,9 @@ Two separate switches decide what Forge does in a project:
   trusted project's `.codex/config.toml`. A project where the plugin is switched off
   lists none of Forge's skills.
 - **The activation line** decides whether Buddy, Forge's orchestrator, starts. Buddy
-  starts only in a project whose `AGENTS.md` carries it; the line on any local branch
-  starts him in every checkout of that repository. Where it is missing but the project
+  starts only in a project whose `AGENTS.md` carries it. On Claude Code the line on any
+  local branch starts him in every checkout of that repository; on Codex and OpenCode the
+  checkout's own `AGENTS.md` must carry it. Where it is missing but the project
   shows an older Forge entry, Claude Code says at session start that Buddy is off and
   offers the setup. You do not write it by hand:
   ask Buddy or the setup to switch Buddy on in the project, and `forge:setup` writes

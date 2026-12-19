@@ -222,7 +222,7 @@ slot: `verdict.md` §5 (verdict, triage, causes, value floor) and this file (sch
 # Verdict — task <id>, review pass <n>
 
 review: <light | L0 | L1 | L2>, seats: <names; a joined lens: its trigger; a substituted seat: asked → used> | waived because <reason>   # owner: agents/buddy/multi-perspective.md
-re_reviews: <n> of 2 on <mechanism>   # past 2: at-the-cap, or the foundation override with its measured severity drop
+re_reviews: <n> on <mechanism>   # goes on while the open blocking findings fall, at most 9 runs (§Re-review limit)
 verdict: <PASS | PASS_WITH_RISKS | FAIL | PARTIAL>   # 0C+0H | 0C+<=2H, carry-forward, no blocked live mechanism cell | >=1C, >2H or a blocked live cell | incomplete evidence
 
 ## Findings

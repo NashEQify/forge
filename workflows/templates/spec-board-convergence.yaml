@@ -62,7 +62,7 @@ convergence_loop:
          d. Divergence-Check (pass > 1):
             new_count >= prev_new_count UND > 0 → WARNING. Loop laeuft weiter.
             Ausnahme pass 2 + escalated_from quick: ausgesetzt.
-         e. Kein Pass-Limit. Loop laeuft bis 0C+0H.
+         e. Loop laeuft bis 0C+0H, solange die offenen high+ fallen; nach 9 Passes fragt Buddy den User.
          f. Stagnation-Check (pass 3-4): new_count > 0 → WARNING.
          g. Schreibt Findings-Briefing for synthesize (Input for Step 4a).
          h. Schreibt consolidated-passN.md + Signal-Zeile for Buddy.
@@ -241,7 +241,7 @@ process:
     fail_paths:
       divergence:
         action: escalate_to_human
-        reason: "Spec divergiert — neue Findings uebersteigen or gleichen vorherige"
+        reason: "Spec divergiert — die offenen high+ fallen von Pass zu Pass nicht"
         recommendation: "Council statt weiterer Passes"
       stagnation:
         action: buddy_decision
@@ -270,7 +270,8 @@ process:
       ZURUECK-Handling: Buddy dispatcht synthesize-Run mit Arbiter-Feedback
       als Findings-Briefing. Chief aggregiert and baut neue Spec-Version
       (spec_version++). Danach Board re-run von Pass 1 mit frischen Reviewern.
-      Max 2 volle Board-Reruns. Danach: User-Eskalation.
+      Weitere volle Board-Reruns, solange die offenen Findings fallen; fallen sie nicht
+      oder nach 9 Zyklen: User-Eskalation (skills/convergence_loop/REFERENCE.md §Outer-loop bound).
     output: "docs/reviews/board/{spec-name}-final.md"
     gate_update: "spec_review.status: pass | pass_with_risks | fail"
 
@@ -319,9 +320,9 @@ failure_modes:
 
   fm_5_escalation_loop:
     description: "Quick eskaliert zu Deep, Deep divergiert, User eskaliert erneut"
-    detection: "ZURUECK nach 2 Board-Reruns"
+    detection: "ZURUECK, und die offenen Findings fallen von Zyklus zu Zyklus nicht, oder 9 Zyklen"
     mitigation: >
-      Max 2 volle Board-Reruns. Danach: User-Eskalation mit Empfehlung
+      User-Eskalation (skills/convergence_loop/REFERENCE.md §Outer-loop bound) mit Empfehlung
       Council or fundamentale Spec-Ueberarbeitung.
     severity: high
 

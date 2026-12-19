@@ -179,8 +179,9 @@ Forge: start Buddy. Before the first answer, run the forge:boot skill and follow
 
 You do not write it by hand. Ask your agent to switch Buddy on in the project: the
 `forge:setup` skill writes the line and offers to commit it, so the whole team and
-every machine get it. Committed on any local branch, the line switches Buddy on in every
-checkout of that repository. [Two switches](architecture-documentation/05-installation.md#two-switches)
+every machine get it. On Claude Code, a line committed on any local branch switches Buddy
+on in every checkout of that repository; on Codex and OpenCode the checkout's own
+`AGENTS.md` must carry it. [Two switches](architecture-documentation/05-installation.md#two-switches)
 
 Start your assistant in that folder. Look for a line naming the machine, time and
 folder at the start of Buddy's first reply. On the first start, Buddy helps you write

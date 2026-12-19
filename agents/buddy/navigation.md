@@ -51,6 +51,7 @@ a trigger.
 | Receiving a wait report | `background-wait.md` §Receiving a wait report | from a session: `coordinating-sessions.md` §One reading place; from an agent: none (on demand), the dispatch's "No return while its own work runs" prevents it |
 | Proposing a simpler mechanism; a pattern-replacing MCA dispatch | `multi-perspective.md` | none (on demand) |
 | Writing or changing a rule | `skills/_protocols/instruction-form.md` | the commit checks' refusal text |
+| Reporting a directly edited rule as done | `framework/agent-autonomy.md` §Review of instruction text | standing block "Direct change to instruction text" |
 | A required skill the host cannot invoke | `skill-fallback.md` | none (on demand) |
 
 ## Inventory (auto)

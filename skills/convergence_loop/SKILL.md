@@ -203,7 +203,7 @@ The gate skill = **lens** (what is being checked). The convergence
 loop = **iteration** (how often, which scope, when to stop).
 Agents load it in addition to their gate skill: step 0 → pass 1
 with varied patterns → fixes → pass 2 `affected_scope` → fixes →
-pass 3 → CONVERGED / ESCALATE. Varied patterns per gate type +
+further passes while open findings fall → CONVERGED / ESCALATE. Varied patterns per gate type +
 fix responsibility: `REFERENCE.md`.
 
 ## Boundary

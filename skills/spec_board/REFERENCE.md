@@ -159,7 +159,7 @@ block: workflow step skips with rationale "no remaining findings".
 **Acceptance scenarios that require the block:**
 - User says "cherry-pick: fix only blockers, defer the rest" — verdict
   carries deferred findings.
-- Convergence valve (5 passes) hits with open findings the user accepts.
+- Convergence valve (9 passes) hits with open findings the user accepts.
 - Outer-loop bound reached (`convergence_loop` REFERENCE.md) and user
   accepts the residual.
 - ESCALATE returned to user and user decides "ship anyway".

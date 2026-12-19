@@ -43,11 +43,13 @@ not read or parse the host files yourself.
 ## 2. The choice
 
 Buddy runs in a project that carries Forge's activation line in its `AGENTS.md`; teammates get it when the line is
-committed. The line on any local branch starts Buddy in every checkout of that repository. Without the line the
+committed. On Claude Code the line on any local branch starts Buddy in every checkout of that repository; on Codex and
+OpenCode the checkout's own `AGENTS.md` must carry it. Without the line the
 plugin's listed skills stay usable and Buddy does not start. The plugin's own switch, for the user or per project in
 the host's settings, decides only whether Forge's skills are available; switching it on does not start Buddy. When the
 user asks to stop Buddy in a project, take the line out (`project --off`), then run `status`: while it shows
-`line_inherited`, the line still stands in a folder above or on another local branch and Buddy keeps starting; tell
+`line_inherited`, the line still stands in a folder above or on another local branch and Buddy keeps starting there (a
+line on another branch: on Claude Code only); tell
 the user that Buddy stays on until the line is out there too; switching the plugin off for that project is not the
 way: while the line stays, a Codex session can still reach Forge's boot (owner:
 `architecture-documentation/05-installation.md` §Two switches). If the status shows a setting an earlier Forge version

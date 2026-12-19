@@ -129,13 +129,14 @@ review for the artefact category.
 
 Instruction text is standing text that later sessions load and an agent follows, in any project: a skill, a role or
 agent file, a rules file such as `CLAUDE.md` or `AGENTS.md`, a protocol, a template, a workflow's step text. A spec has
-its own row; a task file and a brief for one dispatch are work records.
+its own row; a task file, a brief for one dispatch, the session handoff and a context note are work records.
 
 1. **Review, always.** A substantive change is reviewed by someone who did not write it before the work is reported
    done. Purpose: the author's own readings pass on a text that contradicts a unit the reader never saw.
    - **Solve and DIRECT:** one fresh `code-verification` seat on the most capable tier (`framework/models.md`, row
-     Final review). On DIRECT that is path reviewed, and Buddy writes the text. In Solve the seat also reads a
-     wording-only change, because `validate` completes only on an adopted review.
+     Final review). On DIRECT that is path reviewed, Buddy writes the text, and one seat takes all such edits of the
+     turn. In Solve the seat also reads a wording-only change, because `validate` completes only on an adopted review.
+     Where no agent can be started, the report says the change has no independent check.
    - **Build and Fix:** the level's roster and re-verify table (`skills/code_review_board/SKILL.md` §1, §4); the review
      brief carries the questions of item 2.
    - **Mixed changes:** code or a spec in the same change also gets its own row's review (§Path precedence).
