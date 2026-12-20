@@ -17,7 +17,7 @@ knowledge, continuation checkpoints, handoffs, history and FACTS candidates befo
 1. **Required record:** an explicit request to retain a particular item or a domain
    audit obligation goes to its specified owner with its required evidence.
 2. **Knowledge:** retain facts about the subject, the content of statements, commitments,
-   decisions with their reasons, scoped preferences, events and observed experiences/outcomes. Record their meaning,
+   decisions with their reasons, the user's objections and doubts about the subject, scoped preferences, events and observed experiences/outcomes. Record their meaning,
    implications and necessary detail. A statement being made, repeated or processed
    does not by itself add knowledge about its subject.
 3. **Open work:** name the unfinished goal, leading owner or artifact, next action or
@@ -75,8 +75,8 @@ interpretations, retained erroneous claims, events) are not copies; leave them.
 FACTS line while continuous maintenance applies, the reply's last line:
 `FACTS: keine | {Fakt} → {Ziel} [geschrieben|blockiert:{Grund}]`.
 Its reader is the user, who checks in it what this maintenance put into the knowledge kept for the project.
-`{Ziel}` is a file under the project's `context/`; `maintenance-pending.md`, the session handoff,
-`overview.md` and `history/` are never one. An entry names a write admitted by §Admission to such a file, or one
+`{Ziel}` is a file under the project's `context/`; `maintenance-pending.md`, the session handoff
+and `history/` are never one. An entry names a write admitted by §Admission to such a file, or one
 whose write was blocked. A task file, spec, ADR or build record, return, brief and message to a session are work
 records, never a `{Ziel}` either: a turn whose writes went only to work records or the excluded files, or that hands
 an item to the owner of a task or a session, ends with `FACTS: keine`; when such a write records a decision or

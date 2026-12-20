@@ -77,7 +77,7 @@ After a change, the local run covers the tests the change touches: the selected 
 plus the tests that failed before it (`run-strategy.md` §Test selection). It is not the whole suite. The whole suite
 runs at the project's **full gate**, which the project names with its runner and moment: CI before a merge, or without
 CI the role that merges, before a merge whose broad run is due (`run-strategy.md` §Test selection) and before a
-release. The full gate runs every test, the full-gate list included.
+release, unless the project's rules name releases that need only the selected set. The full gate runs every test, the full-gate list included.
 
 ## pytest shape
 

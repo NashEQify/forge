@@ -17,7 +17,7 @@ Wakeup expands to a full overview:
 3. **On-demand reload:** whatever is listed in the Context field
    under "On-demand" — filtered by relevance: in-progress tasks →
    load their task YAML + MD. History points to active areas → load
-   their overview.md. Not blind everything.
+   their topic files. Not blind everything.
 4. **Task resume:** in-progress tasks from the --boot output →
    offer to resume. For active tasks: task YAML → spec_ref → load
    the spec when needed.

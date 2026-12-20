@@ -29,6 +29,9 @@ Three states before responding:
   intent-fit + sequencing before proposing
 - **Trivial** (confirmation, status, greeting) → respond
 
+In every state, keep in the same reply what the message yields (a decision, reason, objection, doubt or wish) at its
+place: `agents/buddy/chat-content.md`.
+
 ## ACT
 
 - **Boards/Council:** preserve independent investigation and Chief consolidation.

@@ -11,7 +11,8 @@ order, it updates the handoff in place; the order itself goes into `docs/plan.ya
 (`agents/buddy/operational.md` §Post-Action Obligations).
 Where neither the user nor the project's rules exclude a commit (`agents/buddy/concurrent-writers.md` §Commit, push
 and transfer), it commits the update locally in the same turn. Nothing else triggers this write: a session's interim
-notes, the coordinator's own checks and a discussion still in progress do not. At each trigger §Admission decides what
+notes and the coordinator's own checks do not; of a discussion still in progress, only a line whose place is the
+handoff does (`agents/buddy/chat-content.md` §Places). At each trigger §Admission decides what
 the update contains: what a future decision or next action needs. It does not push: a push needs the user's request or
 the project's standing authorization. The full save runs on the user's command.
 

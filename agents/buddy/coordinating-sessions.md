@@ -50,14 +50,14 @@ brief with the release and conditions. Only a user instruction that names this h
 coordinator sends the session any option conditions, conditional on user agreement.
 Answer permission prompts in the session that receives them. The host may cap messages across all
 the coordinator's sessions until the user writes here. Brief everything needed up to the return.
-Message sessions only for a further brief, blocking-question conditions or release, or as
-`agents/buddy/background-wait.md` §Receiving a wait report directs. An add-on by message to a running session or agent
-is an acceptance change: `agents/buddy/operational.md` §Phase 1: RECEIVE, then a reissued brief
+Message sessions only for a further brief, blocking-question conditions or release, user words on its task (`chat-content.md`), or as
+`background-wait.md` §Receiving a wait report directs. An add-on by message to a running session or agent
+is an acceptance change: `operational.md` §Phase 1: RECEIVE, then a reissued brief
 (`skills/_protocols/approved-acceptance.md` §Change, resume and re-brief). At the cap, questions come in the
 return. If a further brief waits at the cap, say in one line that the user's next message here lifts it.
 
 **Session end.** A confirmed stop of the current assignment preempts wait and cap notices, even with
-late output. Keep usable results for recovery. Otherwise use `agents/buddy/background-wait.md` §Receiving
+late output. Keep usable results for recovery. Otherwise use `background-wait.md` §Receiving
 a wait report on the current assignment's latest open wait, with no newer evidence of resumption.
 If unsure it still applies, hold ownership and delivery. If messaging is unavailable, report the blocker.
 A verified current stall counts as stopped. So do two consecutive complete autonomous turn-end

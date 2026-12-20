@@ -40,7 +40,7 @@ Decided once at boot (ROUTE step), holds for the entire session.
 ### Project navigation at boot
 
 After resolving the active intent and project rules, read the project's declared
-boot navigation before the overview, handoff or topic files. If neither the
+boot navigation before the handoff or topic files. If neither the
 rules nor the intent names a boot navigation, check `navigation.md`, then
 `context/navigation.md`, under the active project root and read the first
 existing file. With no map, continue from the project's declared start files.
@@ -54,7 +54,7 @@ Writes to the session handoff and other context files publish through
 
 - **CWD with `context/`:** project-local (`<CWD>/context/`).
 - **CWD without `context/`:** at the first write there (not at boot), create
-  `context/` with `history/` and `overview.md`, then write project-local. The
+  `context/` with `history/`, then write project-local. The
   intent exists, so the intention is clear — no clarifying round trip.
 - **Facts about the person** (not the project) are not project context: Forge keeps none. Where the session start
   supplied a personal layer that names a place for them, follow it; otherwise report the fact as unroutable and never

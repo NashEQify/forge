@@ -30,13 +30,14 @@ SoT: `docs/STRUCTURE.md`. Consistency cascade: `context-rules.md`.
 ## Tests
 An edit runs the selected set (`scripts/select_tests.py`, `skills/testing/run-strategy.md` §Test selection);
 instruction-only Markdown runs the light-path checks, no pytest. After a failure, rerun only the failing test. The
-whole suite (`FORGE_FULL=1`) runs once per release, at its start.
+whole suite (`FORGE_FULL=1`) runs once per release, at its start; a release that changes only Markdown runs the
+selected set instead (`scripts/release.sh` decides it from the last release's commit). Purpose: test effort follows what can break.
 
 ## Bookkeeping
 The answer comes first. Commit, push and release run after it, together in one command: in the background with a
 completion notice where the host offers one, otherwise right after the answer text. Commit per finished work package,
 not per edit; push at save or release. The session handoff changes at save, topic switch and
-task close; the public release is recorded by the public repository's log, not in the handoff.
+task close, and by one line in the same reply where what the user said waits there (`agents/buddy/chat-content.md`); the public release is recorded by the public repository's log, not in the handoff.
 
 ## Commit
 Format and types are enforced by the `pre-commit` hook (CG-CONV).

@@ -154,7 +154,7 @@ Required rules:
 2. `## Not yet` is required — empty block is invalid (scope must be explicitly bounded).
 3. Workflow steps are always checkboxes, never prose.
 4. Last `in_progress` step = entry point for the next session (NDI principle).
-5. `## Blockers` only when a blocker currently exists.
+5. `## Blockers` only while one exists, `## Open points` only while one is open (`agents/buddy/chat-content.md`).
 6. Nothing meant to outlive the task goes into it (`framework/spec-engineering-implementation-specs.md`
    §Convention: spec carriers).
 7. In task prose, cite the user's words for each delivery date and label other timing as the writer's estimate. A hard domain limit goes into the plan as a sourced fact, never as a development deadline, so estimates and domain facts do not gain the authority of a user deadline. (owner: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy)

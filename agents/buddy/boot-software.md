@@ -38,7 +38,9 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
        Non-Goals; ask if uncertain.
    - No intent.md found: only always-load, then create intent.md
      together.
-6. **RESUME:** read the session handoff the probe found (`handoff:`) after
+6. **RESUME:** beside what the intent lists under Boot, the handoff is the one state file read; history is looked up
+   when a question needs it.
+   Read the session handoff the probe found (`handoff:`) after
    project navigation, completely, with a pending session buffer (`session-buffer: pending
    N`). It carries the last session's context (open goals/state, leading files
    and next steps/blockers, with necessary decisions, approvals and failed

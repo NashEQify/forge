@@ -117,7 +117,8 @@ The intent holds purpose and far goal. In software mode a decision with its rati
 purpose sentence stays), a guard against a recent failure to acceptance criteria or a known-error list outside the working records, and `## Context` names the spec
 register that taking up a task reads first. It states only what holds now: no history, no who said it, no dates or
 task numbers; the confirming words go in the commit, history in `context/history/`. Purpose: every agent reads each
-sentence as a current goal.
+sentence as a current goal. An edit keeps the order of what stands there: what comes first was put first because it
+matters most, so a new sentence goes into its section and moves nothing down.
 
 The quoted line under the title carries §Intent update and this section's rule into the file its actor edits; for an
 intent.md without it, or with an older wording, the boot proposes the current one (`agents/buddy/boot-routing.md` §Routing).

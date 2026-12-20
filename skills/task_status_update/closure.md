@@ -8,8 +8,8 @@ critical path on every change, Step 5 moves the task to or from the archive, Ste
 
 ### Step 4: cross-task graph closure + critical-path blast radius
 
-Two parts: **(A)** graph closure on terminal status (MUST), **(B)**
-critical-path blast-radius visibility on every status change.
+Three parts: **(A)** graph closure on terminal status (MUST), **(B)**
+critical-path blast-radius visibility on every status change, **(C)** open points on terminal status.
 
 #### (A) Graph closure — MUST on terminal status
 
@@ -69,6 +69,11 @@ silently. Non-terminal transitions change no `blocked_by` edges —
 this is visibility (path-position seen now), not a YAML write, and
 not deferred to `save`.
 
+#### (C) Open points — every terminal status
+
+Before Step 5 moves the file: settle each line under the task's `## Open points`, or move it to the task or handoff that
+takes it up (`agents/buddy/chat-content.md`). Purpose: a closed task is not opened again.
+
 ### Step 5: auto-archive / reverse move
 
 Lifecycle move between `docs/tasks/` (active) and
@@ -111,9 +116,8 @@ keep writing there per contract (see
 
 On flip to `done` the agent MUST:
 
-1. Patch `context/overview.md`.
-2. Add `context/history/<entry>.md` close-out.
-2a. Replace the task's handoff entries (running, next, held-back) with one line naming
+1. Add `context/history/<entry>.md` close-out.
+2. Replace the task's handoff entries (running, next, held-back) with one line naming
    its closure, where this actor owns the handoff; otherwise name it in the return for
    its owner. A later session's save removes that line (`workflows/runbooks/save/WORKFLOW.md` §2).
 3. If `workflow_engine.py --find --task {task_id}` shows an active

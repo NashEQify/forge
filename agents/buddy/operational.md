@@ -139,9 +139,9 @@ machine warnings, and skip-eligible workflow list:
 ### Post-Action Obligations
 
 After state-changing actions:
-- **Context:** learned something new → write it (active context path).
+- **Context:** something learned → active context path; from chat → `chat-content.md`.
 - **History and backlog:** a task status change runs through `task_status_update`; on a close its
-  persist gate (Step 5.5) writes the overview and the close-out before the next task starts.
+  persist gate (Step 5.5) writes the close-out before the next task starts.
 - **Decision:** when the user, an adopted Council, solve or board recommendation or a replan settles a decision that
   a leading text states (`framework/spec-engineering-implementation-specs.md`; order, scope and acceptance are work
   state), the same change rewrites its block there in place, writes the ADR when the `documentation_and_adrs` triple holds, and updates or

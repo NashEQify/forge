@@ -23,7 +23,10 @@ snapshot boundary. Check scoped pending recovery before dependent work. Facts ab
 person never enter project recovery or a project handoff. Follow actual workspace ownership when CWD is an external
 artifact directory. Inspect Git status only where Git exists.
 
-Reconcile useful session/checkpoint deltas at their existing owners through KP.
+Reconcile useful session/checkpoint deltas at their existing owners through KP. In software mode, go through the user's
+messages of this session one by one, after a compaction from the host's transcript where it keeps one, and add what each
+yields and no project text holds; a line waiting in the handoff moves once a place or a new task takes it and stays
+while its point is open (`agents/buddy/chat-content.md`).
 Triage an existing session buffer without dropping unresolved work (step
 `dispatcher-final`, the inline dispatcher final run). Framework-feedback
 routing is optional only when an authorized framework contribution is actually in

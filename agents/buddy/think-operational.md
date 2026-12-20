@@ -49,7 +49,7 @@ tier 1, always present. Intent narrowed to the relevant scope.
 
 **Paused (category: process gates):**
 delegation formalia, backlog management, planning primitive,
-hook/handoff writing.
+hook/handoff writing (what the user's messages yield is still kept: `agents/buddy/chat-content.md`).
 
 **Still active (category: behavioral primitives):**
 diff review before commit (CLAUDE.md), intent check, flush before
