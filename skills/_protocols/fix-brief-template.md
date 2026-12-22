@@ -164,8 +164,9 @@ causes:
     check: "<the check that holds, quoted; a ruling by its RL id>"
     answer: "<rule | ask <caller> | amend <§> → re-derive <unit> or patch | invariant or replacement | fresh implementer <model> | patch | accept-limit>"
     test: "<covered: <existing test> | reproduction: <test> | command: <command>>"
+    input: "<n/a | sample | check | unchecked>"
 removes: ["<test> — covered by <test>"]   # or []
-spec_gaps: report under Concerns each outcome this pass decides that no spec item states
+spec_gaps: <as in the skeleton>
 ```
 
 A finding without an entry is not yet in the brief. A re-derivation also

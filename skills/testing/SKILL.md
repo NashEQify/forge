@@ -138,12 +138,10 @@ Pure preservation/refactor work demonstrates its unchanged contract without
 fabricating a missing-behavior failure. This is a testing rule for behavior changes,
 not a test ceremony for ordinary prose or every activity.
 
-### Derivation, execution-faithfulness and oracle discipline
+### Derivation and execution-faithfulness
 
-In design mode, before deriving test cases from the spec: read and follow `skills/testing/test-design.md`
-(derivation from specs, from a §Test-Strategy catalog and from a §Mechanism-Lifecycle matrix; bug-class dedup;
-execution-faithfulness for producer seams, pooled resources and golden corpora; oracle discipline; L1 logic /
-semantic checks and the iteration protocol).
+In design mode, before deriving test cases: read and follow `skills/testing/test-design.md`
+(derivation, dedup, execution-faithfulness, oracles).
 
 ## Coverage matrix (MUST output)
 
@@ -161,6 +159,9 @@ the spec catalog (else: spec amendment first, see `test-design.md` "Derivation f
 **AC quality** (required): **clear** / **vague** (annotate what's
 missing) / **contradictory** (which contradiction). Vague /
 contradictory → spec review BEFORE execution. No opt-out.
+
+**External inputs** (when the changed code parses one): per input and variant, `<input>, <variant>: sample <path>, recorded by <run> |
+check <command> | unchecked <reason> | not supplied <reason>` (owner: `test-design.md` §Execution-faithfulness).
 
 Persistence: section in `docs/tasks/<NNN>.md`. Update on a spec
 change, do not recreate.

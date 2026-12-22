@@ -80,6 +80,7 @@ causes:
     check: "<the check that holds, quoted; a ruling by its RL id>"
     answer: "<rule | ask <caller> | amend <§> → re-derive <unit> or patch | invariant or replacement | fresh implementer <model> | patch | accept-limit>"
     test: "<covered: <existing test> | reproduction: <test> | command: <command>>"
+    input: "<n/a: the test supplies no external input | <input>, <variant>: sample <path>, recorded by <run or command>, copied with secrets and personal values replaced by the same form | check <command>, run on the case data, result in the return | unchecked <reason>>"   # owner: skills/testing/test-design.md §Execution-faithfulness
 removes: []   # or ["<test> — covered by <test>"]
 spec_gaps: report under Concerns each outcome this pass decides that no spec item states
 ```

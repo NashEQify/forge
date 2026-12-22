@@ -24,6 +24,10 @@ none. Each entry names the test, the behaviour it covers and who relies on that 
 4. **Cases:** each entry names its parameter cases. An axis stays only where its values change an assertion or the
    code path; values that pass through one branch are one case.
 
+A test of any item, the reproduction of a defect included, that supplies an external input
+(`skills/testing/test-design.md` §Execution-faithfulness) carries the plan's line for it, or its own where no plan
+exists. A type the brief defines for such an input follows the line's sample.
+
 ## Test/Verification scope (DoD)
 
 Brief encodes the **selected set** once per package (per pass in a fix brief), not the full repo suite;

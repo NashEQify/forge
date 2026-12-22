@@ -57,6 +57,8 @@ literal is a false-green in waiting.
 
 Challenged test plan v2 = existing TCs (refined or consolidated where
 applicable) + any justified adversary-added TCs with `pattern_class` annotation.
+An added TC that supplies an external input or variant the plan has no line for adds that line
+(`framework/test-plan-format.md` §External inputs).
 Zero additions are valid when the existing coverage rationale identifies the
 assertions/fixtures strengthened or the evidence supporting sufficient coverage.
 
@@ -73,7 +75,8 @@ Non-included TCs are adversary private notes, not skill output.
 ### 5. Buddy integration
 
 - v2 written to `docs/tasks/<id>.md` test-plan section (replaces v1
-  with consolidations).
+  with consolidations). A missing external-input line is completed before
+  the skeleton dispatch.
 - `test-skeleton-writer` consumes v2 and writes assertions for all planned
   TCs (tester + adversary). Apply `skills/testing/SKILL.md` §Meaningful pre-fix
   witness for intended behavior changes; retain valid green controls and

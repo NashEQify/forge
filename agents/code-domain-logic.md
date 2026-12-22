@@ -62,6 +62,13 @@ error.
   the brief's added-tests check rejects is a finding whose fix is its
   removal.
 
+- **External inputs, when no `code-spec-fit` seat runs:** per line of the
+  brief's `External inputs` block, compare each field the code reads (path
+  from the root, key, value form) with the sample or the producer's
+  definition. A field that stands in neither at that path, key and form, an external
+  input the code parses without a line, and a brief without the block are
+  findings; for an `unchecked` line, only a reason that does not hold.
+
 - **State machines:** every transition valid? Invalid ones
   caught? Idempotency? With a `§Mechanism-Lifecycle` matrix in the
   brief (`skills/_protocols/mechanism-model.md`): walk the matrix cell by

@@ -54,6 +54,28 @@ Status: `pending` -> `covered` -> `pass` | `fail` | `skipped`
 
 ---
 
+## External inputs (required when the changed code parses one)
+
+One line per external input the changed code parses and variant (what counts as one, which variants, and the order
+sample, check, unchecked: `skills/testing/test-design.md` §Execution-faithfulness). A plan in a project's own table form carries the
+same lines. The changed code parses none: no section.
+
+```markdown
+## External inputs
+
+- order plan, `deliver`: sample `data/runs/1105/plan.json` (first `deliver` action), recorded by the planner run 1105
+- order plan, `cancel`: check `python3 -m planner.validate <case file>`
+- payment event, `refund`: unchecked — no record in `data/events/`, provider schema not available
+- quay reading, `closed`: not supplied — no AC names a closed quay
+```
+
+A sample is a record of that same input: a real sent request is no sample of the plan it came from.
+The line says what recorded it (run, date or command); a file under the tests counts only with that origin. Variants share a
+line only when the named evidence covers each of them. The plan names the check; whoever writes the case data copies
+the sample, secrets and personal values replaced by the same form, or runs the check, and reports its result.
+
+---
+
 ## TC block schema
 
 ```markdown
@@ -160,7 +182,8 @@ executed TCs, plus a note for active scope.
 ## Allowed adjustments by tester execution mode
 
 **Allowed:**
-- ADJUST assertions (field names, types aligned to actual implementation)
+- ADJUST assertions (field names, types aligned to actual implementation; those of an external input follow its
+  producer)
 - TRANSLATE setup into testcontainers fixtures
 - ADD fixture details
 

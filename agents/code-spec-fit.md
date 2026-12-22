@@ -117,6 +117,14 @@ Protocols: `_protocols/reviewer-base.md`.
   imagines but no AC asserts = NOT a finding (out of scope; if a
   new bug class is real it belongs to the next task that owns the
   work).
+- **External inputs:** per line of the brief's `External inputs` block,
+  compare each field the code reads (path from the root, key, value form)
+  with the sample or the producer's definition. A field that stands in
+  neither at that path, key and form is a finding by its effect on the AC. For an
+  `unchecked` line report only a reason that does not hold (a record or
+  check exists). A brief without the block, or an external input the code
+  parses without a line, is a finding too; the coverage-finding contract
+  does not apply to these.
 - **Constraint adherence:** MUST / MUST NOT from the spec
   honoured?
 - **Failure modes:** defined by the spec — implemented?

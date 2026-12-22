@@ -80,12 +80,25 @@ real defects (real follow-up tasks), not preemptive imagined edges.
 **A test artifact is not coverage until a collected test EXECUTES it
 against the real surface.** A green per-module suite is
 necessary-not-sufficient — it proves module contracts, not assembled
-behaviour. General discipline: for each AC's GREEN test, name the
-production producer of every hand-passed input; if that producer is
-the function-under-test's own caller (or an async/upstream service),
-the unit is necessary-not-sufficient — require a wired companion that
-drives the real producer, do not fabricate its output. Three
-design-time triggers:
+behaviour. For each AC's GREEN test, name the production producer of
+every hand-passed input; when it is the function-under-test's own
+caller (or an async/upstream service), the unit is
+necessary-not-sufficient — require a wired companion that drives the
+real producer, do not fabricate its output.
+
+**External inputs.** An external input is data that reaches the component serialised (a file, a message, a request, a
+stored row), written by something else in a shape this component does not define. Its own configuration, a request or
+user input whose contract it owns, and a row read through the schema its writer uses are none. List them from what the
+changed code parses, not from the tests, each with the variants (action class, event type) whose handling the change
+alters or a case supplies. A hand-built one starts from a recorded output of the
+producer that writes this input, same variant, and changes only what the case needs; every secret and personal value
+is replaced by one of the same form. A hand-written fixture is no record. Without a record, the producer's own check or schema runs on it. Without either
+it is `unchecked`, with the reason; that does not replace a required wired companion. One that no case supplies is
+`not supplied`, with the reason. Each gets its line in the test plan (`framework/test-plan-format.md` §External
+inputs) or, without a plan, beside the test in the brief. Purpose: a shape the producer never writes passes every
+test, and two implementations that share it agree with each other.
+
+Three design-time triggers:
 
 - **Multi-module pipeline / instrument / orchestrator** — when the
   public entry point drives a real downstream **producer whose output

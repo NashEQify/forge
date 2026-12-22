@@ -36,6 +36,7 @@ Before any substantive work:
 - **Spec** (path in the call prompt) — for AC context.
 - **test-plan-format.md** (`framework/test-plan-format.md`) —
   schema reference.
+- **Recorded samples** the plan's external-input lines name.
 - **Testing discipline** (`skills/testing/SKILL.md`) — the canonical
   meaningful pre-fix witness rule, including valid passing controls.
 - **Reference oracle** (only when the test plan names one, e.g. a
@@ -60,7 +61,15 @@ Without a TC scope: every TC.
 ## Flow
 
 1. Read the test plan. Check the `tc_count`.
-2. Derive the fixture needs (from the declarative TC setup).
+2. Derive the fixture needs (from the declarative TC setup). An
+   external input is copied from the sample its plan line names and
+   changed only where the case needs it, with every secret and personal
+   value replaced by one of the same form; where the line names a
+   check, run it on the case data. A refused check or a missing line
+   goes to the parent in the output's `External inputs` line; do not
+   change the case to pass the check. On a case that is invalid on
+   purpose the check may refuse only the defect the case names: report
+   `refused as intended`.
 3. Per TC: a test function with real assertions (from the TC
    block). Tag every test with an **INFRA header** (see step 4 ↓).
    File convention: `tests/{spec_name}/test_{tc_group}.py`.
@@ -136,6 +145,7 @@ Oracle unverified: {U; TC IDs whose only failure is the missing interface under 
 Passing controls/regressions/already-satisfied behavior: {P; TC IDs and reasons}.
 Skipped/unverified: {S; TC IDs and blockers}. Unexpected errors: {E; details}.
 Reference-oracle disagreements: {none | n/a (no reference) | list TC → expected vs reference}
+External inputs: {none | per plan line: copied from <path> | check passed | check refused: <message> | refused as intended: <message> | unchecked | not supplied | no line in the plan: <input>}
 References rewritten: {n/a | per entry: path, the clause cited, the witness command and its result}
 Files (new and rewritten; for a rewritten file, the tests in it you changed):
   - tests/{spec_name}/test_{group1}.py
@@ -148,7 +158,8 @@ Files (new and rewritten; for a rewritten file, the tests in it you changed):
 Input: rows of an implementer's `## Still-failing tests` table classed `oracle` or `fixture`
 (`skills/_protocols/mca-dispatch.md` §Tests still failing at the return), or finding-verification rows whose origin is
 the oracle or its fixture (`skills/_protocols/finding-verification.md` step 2), each with the spec item the TC tests.
-Context isolation still holds: read the rows, the spec, the test plan and the tests, not the implementation. A setup
+Context isolation still holds: read the rows, the spec, the test plan, the recorded samples it
+names and the tests, not the implementation. A setup
 fact a row states (a clock source, a host check) is a run observation you may use; you do not open the code to
 confirm it.
 

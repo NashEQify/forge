@@ -33,12 +33,16 @@ taken, or `absorbed` / `still open`.
    then the board is the earliest net, not the cheapest one.
    **Faithfulness-evidence (the green suite must exercise the real
    surface, not a fabricated one):**
-   - **Producer-faithfulness** — for each AC's GREEN test, name the
-     production producer of every hand-passed input or polled state. If
-     that producer is the function-under-test's own caller, require a
-     wired (L3) companion; if it is an async/upstream service, the test
-     must NAME the producer's floor latency and assert the poll budget
-     brackets it (not a fabricated value, not a premature settled-empty).
+   - **Producer-faithfulness** — every brief carries the block `External inputs: <the plan's lines, or written here> |
+     none parsed: <the search that shows it>` (owner: `skills/testing/test-design.md` §Execution-faithfulness).
+     `code-spec-fit` compares each field the code reads, by its path from the root, key and value form, with the
+     line's sample or the producer's definition; without that seat `code-domain-logic`, at light
+     `code-verification`. A field in neither at that path, key and form, and an input without a line, are
+     findings; for an `unchecked` line only a reason that does not hold. The verdict
+     rules on every `unchecked` and `not supplied` line. For each AC's GREEN test, name the producer of every
+     hand-passed input or polled state: if it is the function-under-test's own caller, require a wired (L3)
+     companion; if it is an async/upstream service, the test must NAME the producer's floor latency and assert the
+     poll budget brackets it (not a fabricated value, not a premature settled-empty).
    - **Test-hollowing** — when the diff REWRITES an adversarial test's
      assertions, require a mutation-or-equivalent proof it still goes
      RED on the original defect-class (vacuity signature: the rewrite

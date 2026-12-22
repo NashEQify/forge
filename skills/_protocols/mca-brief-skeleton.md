@@ -54,6 +54,8 @@ addition the table does not list is dropped, or reported in the return with a pr
 - Limit: one test per behaviour the change promises, one reproduction failing at BASE per defect, none for unchanged
   behaviour (owner: skills/_protocols/mca-brief-template-verification.md §Tests the brief orders)
 - <test name> — <the behaviour it covers> — relied on by <whom>; cases: <the cases that change an assertion>
+- External input: <input>, <variant>: sample <path>, recorded by <run or command>, copied with secrets and personal
+  values replaced by the same form | check <command>, run on the case data, result in the return | unchecked <reason>   # or: none (owner: skills/testing/test-design.md §Execution-faithfulness)
 - Unchanged: <behaviour> — guarded by <existing test> | unguarded
 - Run: as the `Gate:` line says; the selected set (`python3 $FRAMEWORK_DIR/scripts/select_tests.py <changed paths>`),
   not the whole suite

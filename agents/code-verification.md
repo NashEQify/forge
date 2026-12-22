@@ -234,6 +234,13 @@ Functional tests confirm the happy path. Also try to break it:
 - **Idempotency**: same mutating request twice — duplicate
   created? error? correct no-op?
 - **Orphan operations**: delete/reference IDs that don't exist
+- **External inputs** (required on a board review when neither
+  `code-spec-fit` nor `code-domain-logic` runs): compare each field the
+  code reads (path from the root, key, value form) with the sample or the
+  producer's definition named in the brief's `External inputs` block. A
+  field that stands in neither at that path, key and form, an external
+  input the code parses without a line, and a brief without the block are
+  findings; for an `unchecked` line, only a reason that does not hold
 
 These are seeds, not a checklist — pick the ones that fit what
 you're verifying.

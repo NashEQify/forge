@@ -93,6 +93,7 @@ the bug. Do NOT patch symptoms.
 **2. test-plan** — write one failing test that triggers the bug
 symptom, or strengthen the existing test that reaches its path; several
 routes to the defect are cases of that test. MUST be RED before the fix.
+Hand-built external input: `skills/testing/test-design.md` §Execution-faithfulness, line beside the test.
 
 **3. fix-brief** — architect-authored fix-brief on substantial
 fixes per spec 306 §4.5. Brief covers: root-cause hypothesis (from
@@ -102,9 +103,9 @@ test list follows the count rule: the reproduction of the test-plan step,
 one test per further behaviour the fix promises, none for unchanged
 behaviour (`skills/_protocols/mca-brief-template-verification.md` §Tests
 the brief orders). The brief is written from `skills/_protocols/fix-brief-skeleton.md`; its Round
-block names the round and whether findings fall. DIRECT path: Buddy authors inline as today. **On external library API
+block names the round and whether findings fall. DIRECT path: Buddy authors inline. **On external library API
 references in the fix scope: invoke `get_api_docs` BEFORE writing
-the fix plan** (source-grounding, mirrors build's spec-write hook).
+the fix plan**.
 
 **4. brief-signoff** — Mirrors build's brief-signoff (same step
 ID, path-agnostic — single signoff shared across DIRECT/STANDARD/
