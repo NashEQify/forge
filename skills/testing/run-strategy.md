@@ -71,14 +71,33 @@ for a code change unless it also exercises the changed module. A code path no te
 (`lean-suite.md` §Change-scoped runs and the full gate). It is due for a change only when the
 selector returns `broad` (shared test infrastructure, a path no test maps, a cross-cutting
 entry) or when the change touches a safety floor (`skills/adversary_test_plan/SKILL.md` §When
-to call), or when the project's rule requires its full gate for this change. Imported code is the selector's
-question: its `broad` is the reason. That due run is the broad run: once, after the last change to the code under test
-and before the merge, by the full gate's runner (without a named runner, the role that merges). With no broad run due
+to call); a project's rule that names a gate and its moment (a push, a merge, a review round, a close, a release)
+holds (`lean-suite.md` §Change-scoped runs and the full gate). Imported code is the selector's
+question: its `broad` is the reason. The run due by `broad` or a safety floor is the broad run: once, after the last change to the code under test
+and before the merge, by the full gate's runner (without a named runner, the role that merges). It starts only when no
+change to the tested state is in work; an idle wait is no reason for one, and a run on an interim state proves nothing
+about the end state. With no broad run due
 and a project rule that merges a bounded change on targeted tests, the project's gate script does not run. A small code change after that run, such as a fix pass, runs only the tests
 that exercise the changed module directly. The broad run stands when no other code changed
 after it. A small fix after a review in which every seat passed runs only the tests that
 failed before it, until green (`skills/code_review_board/review-package.md` §Small fix after a
 passing review).
+
+**Every run beyond the selected set names what it protects.** Before such a run or gate is ordered, announced or
+started, its actor names what in this change it protects and runs only that part; a hook's, an order's or an earlier
+brief's demand is no reason. `broad` or a safety floor makes the project's test suite due, unreduced; separate
+acceptance or container cases follow the change's reach, all of them only where the cases reach the changed shared
+part in different ways (a new engine version, a new image base); a shared file in the diff is no reason by itself:
+name the changed behaviour and the cases that exercise it. The live path keeps its full gate
+(`skills/code_review_board/live-path.md`); a release runs the full gate unless the project's rules say otherwise
+(`lean-suite.md` §Change-scoped runs and the full gate). No run beyond the selected set starts while a change to the
+tested state is in work; an idle wait is no reason for one. Nothing to name: the smallest check that executes the change (a selected set
+that is green on a stub of the changed script proves nothing about it). A project gate (a hook, CI or a rule in the project's rules file; a task's acceptance, an agreement or an order is
+none: propose its correction to the user before the run) that demands more than the
+change can break still holds: name the mismatch, propose the gate's correction to its owner, never bypass it; the user
+chooses between the correction and the run. Propose once per gate: a recorded answer (in the project's rules file,
+else the handoff) stands until the gate or the kind of change differs; without an answer the gate runs at its moment.
+Purpose: a run the change cannot fail only costs time.
 
 **Every run is parallel** (`lean-suite.md`). A selected-set run, which names test paths, runs
 the tests on the project's full-gate list that it picks (`lean-suite.md` §pytest shape).

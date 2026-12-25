@@ -84,7 +84,7 @@ already passed on: `git rev-parse <merged-commit>^{tree}` prints the tree id tha
 fast-forward while the target did not move. Otherwise it is due only where `skills/testing/run-strategy.md` §Test
 selection makes it due: the selector answers `broad` for the branch's changes (`select_tests.py --diff
 <target>...<branch>` from the branch's worktree; while the target has not moved since the cut, the session's returned
-line is that answer) or the change touches a safety floor. It then runs once, on the merged result. Then come activation where the change needs it (a merge that changes a non-Markdown
+line is that answer), the change touches a safety floor, or a project gate names this merge. It then runs once, on the merged result. Then come activation where the change needs it (a merge that changes a non-Markdown
 source hosts read in place is a full-path activation:
 `framework/installation-activation.md` §Choosing the path), and push where
 authorized; then the worktree and branch are removed. Commits in a shared
@@ -101,9 +101,16 @@ dispatch. Use this wording for a work item that authorizes local commits:
 > checked changes locally in the assigned checkout and return the commit ID, the
 > check results and the selector's result line for your whole range
 > (`select_tests.py --diff <base>..HEAD`), so I know whether a broad run is due.
+> Runs beyond the selected set: <none | each case or gate — what in this change it exercises>; the full run:
+> <none planned; a `broad` answer changes that | owner, moment>.
 > If a push or live transfer is due, identify the
 > outgoing commits or exact artifact and its intended destination. I handle
 > integration, push and live transfers from the coordinating chat.
+
+A run without its reason in that slot is not ordered, also when a hook, the programme's acceptance or an earlier
+brief demands it; a project gate still holds at its own moment: write it in the `full run:` slot with its owner (for a
+push or merge gate, whoever pushes or merges), its moment, the mismatch and the user's choice
+(`skills/testing/run-strategy.md` §Test selection).
 
 The working chat can make those commits without another user confirmation,
 including while a transfer is pending. An explicit no-commit instruction or a

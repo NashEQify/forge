@@ -14,7 +14,7 @@ past it: split by goal, narrow the files to read, or cut the goal into steps tha
 Effort budget: <agent calls, test runs and added work expected for the task's value; review rounds are not counted>; more only if <what would justify it>
 Cut: <n> sections — <each boundary's reason: dependency, integration risk or a live consumer>; runnable between sections: <only if something live consumes the path, else no: superseded structure and its tests are deleted>
 Review: <once at the end of the task | per section because <safety floor>>; this round <joins the open package | goes live alone because <the user's reason>>
-Gate: per section <the section's own tests + the checks of what is live at that point, each with what it protects>; once at the package end <the selected set; the project's full gate only where the selector answers `broad`, a safety floor is touched or the project's rule requires it for this change> (skills/_protocols/mca-brief-template-verification.md §Verification-gate cadence)
+Gate: per section <the section's own tests + the checks of what is live at that point, each with what it protects>; once at the package end <the selected set; the test suite where the selector answers `broad` or a safety floor is touched, by the full gate's runner; of acceptance or container cases only those the change touches, each with its reason; the full gate on the live path; a project gate only at its own moment and by its runner, and where it demands more than the change can break it still holds and its correction is proposed> (skills/_protocols/mca-brief-template-verification.md §Verification-gate cadence)
 Report: <path of the report file> (skills/_protocols/mca-dispatch.md)
 
 ## Approved acceptance (read-only)

@@ -45,6 +45,8 @@ a trigger.
 | A request that adds or changes a specced component's behaviour; a build order or a message adding work to a running build | `operational.md` §Phase 1: RECEIVE | standing block "Change to a specced component"; the `Serves:` slot of `skills/_protocols/mca-brief-skeleton.md` |
 | A further round of a review loop: fix pass, re-review | `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds; `architecture-comprehension.md` §B | the review step texts in an engine run; the fix brief's `Round` block |
 | Added work: an extra review, a sub-fix, an extension | `delegation.md` §Cumulative effort | the brief's effort budget |
+| Ordering, announcing or starting a run or gate beyond the tests that exercise the change | `skills/testing/run-strategy.md` §Test selection | standing block "Scope of a run"; the brief wording of `concurrent-writers.md` §Commit, push and transfer; the skeleton's `Gate:` line |
+| Writing or changing a programme agreement (its one full run); writing or reviewing a project's push or merge gate | `skills/testing/lean-suite.md` §Change-scoped runs and the full gate | the agreement's full-run line, the `full run:` slot of the copied brief wording; otherwise none (on demand) |
 | Choosing or waiving a review; about to ask the user | `multi-perspective.md` | the review step texts; standing block "Decision to the user" |
 | Scoping outcomes, comparing structures, adding machinery | `architecture-comprehension.md` | none (on demand) |
 | Adopting a return | `skills/return_summary/SKILL.md` | the return's adoption lines |

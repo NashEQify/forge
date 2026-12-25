@@ -74,11 +74,12 @@ meet an acceptance criterion are never closed as limits; narrow or escalate them
 **Weight by what can break.** Outside the safety floors the default per task
 is one review, a re-review only after a CRITICAL or HIGH finding (instruction text: also
 `framework/agent-autonomy.md` §Review of instruction text, item 3), and one gate
-run and one deploy per bundle. A follow-up round inside a task joins the open
+run and one deploy per bundle, a programme's full run once on its final state (`skills/testing/lean-suite.md`
+§Change-scoped runs and the full gate). A follow-up round inside a task joins the open
 pieces into one package unless the user names a reason for one to go live
 earlier. A gate runs when the change touches what the gate protects, not because
-a file is in its fingerprint: a docs-only change goes out without one unless the
-project's rules say otherwise. A brief cuts sections by dependency and
+a file is in its fingerprint: a docs-only change goes out without one, unless a project gate demands it: that gate holds while its
+correction is proposed (`skills/testing/run-strategy.md` §Test selection). A brief cuts sections by dependency and
 integration risk, not one per module; it keeps a path runnable between sections
 only when something live consumes it, and otherwise deletes superseded structure
 and the tests whose only subject it is instead of shimming and re-deriving them. Tests run per section only where

@@ -38,7 +38,8 @@ definitions and compatibility mappings, engine-read YAML/JSON, state formats, an
    read or write the changing set while it changes: work on a branch in a worktree outside the framework tree and
    change the read-in-place checkout only by the merge. A running agent may load another skill or call a script later
    even if its earlier instructions are cached.
-2. **Check:** the change-scoped tests during the work, and the project's full gate before the merge
+2. **Check:** the change-scoped tests during the work; before the merge the broad run where
+   `skills/testing/run-strategy.md` §Test selection makes it due, and the full gate on the live path
    (`skills/testing/lean-suite.md` §Change-scoped runs and the full gate); `scripts/plugin_release_check.py` when the
    plugin's manifests, hooks or shipped files change; the light-path checks for the Markdown in it.
 3. **Activate:** merge when no session is in the middle of an operation the change alters (a workflow-engine run, a

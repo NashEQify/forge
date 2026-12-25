@@ -76,8 +76,8 @@ Governs **when** a test run fires in a package of several sections or commits; t
 
 - **Per section:** the tests the section writes or changes, L0 on its touched files, and a check of what something live
   consumes at that point (a fallback golden, a parity test), each named with what it protects.
-- **Once at the package end, before the merge:** the selected set, any broader subset, and real-container or external
-  gates. A path nothing live consumes may be broken between sections (`agents/buddy/delegation.md` §Weight by what can
+- **Once at the package end, before the merge:** the selected set, any broader subset, and the real-container or external
+  cases the package touches. A path nothing live consumes may be broken between sections (`agents/buddy/delegation.md` §Weight by what can
   break), so its tests find nothing a section may not leave behind.
 - **A gate step taken from an earlier brief, handover or record** is re-derived against this rule, not copied.
 

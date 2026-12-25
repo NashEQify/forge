@@ -84,6 +84,23 @@ runs at the project's **full gate**, which the project names with its runner and
 CI the role that merges, before a merge whose broad run is due (`run-strategy.md` §Test selection) and before a
 release, unless the project's rules name releases that need only the selected set. The full gate runs every test, the full-gate list included.
 
+**A programme has one full run.** Several tasks toward one go-live, release or deployment get one full run of the
+suite and the acceptance, on the final state: the release run above, owned by the coordinator or the go-live task and
+named once in the programme's agreement (`docs/plan.yaml` `operational_intent.current_assignment`). A task order
+inside the programme names the acceptance or container cases its change touches, each with its reason; „all cases“ is
+a brief defect unless the cases reach the changed shared part in different ways (`run-strategy.md` §Test selection
+has the test). The programme run removes only runs nothing else makes
+due: a `broad` answer or a safety floor keeps the suite due per change, the live path its full gate, a project gate
+its own moment (`run-strategy.md` §Test selection). A live service makes each deployment its own end. Accepted cost: a side effect
+in an untouched case surfaces at the end.
+
+**A push or merge gate that runs stages** (a project's own gate script) selects its stages by what the change can
+break, measured from the last state the gate passed, and reuses a stage's green record only on the identical tree of
+the files the gate checks, so a rerun after a red stage repeats that stage and the ones that did not run; an input
+nobody listed counts as touched. A key over all files that always runs every
+stage, or a green record reused across trees, is a finding when the gate is written or reviewed; an existing gate
+changes only when its owner adopts this.
+
 ## pytest shape
 
 Other runners take the equivalent: a worker count, a tag only the full gate includes, a variable the full gate sets.
