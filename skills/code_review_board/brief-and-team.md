@@ -64,7 +64,10 @@ taken, or `absorbed` / `still open`.
    the board brief of the next pass then carries it.
    **Added tests.** A test the diff adds that breaks a rule of `skills/testing/lean-suite.md` §Each test earns
    its place (irrelevant, a guard of unchanged behaviour, a near-duplicate, a test of the harness) is noted in the
-   verdict with `file:line`, a `low` finding at most; it never fails a review or starts a fix round on its own.
+   verdict with `file:line`, a `low` finding at most; it never fails a review or starts a fix round on its own. A
+   test fate of the brief or of a spec change in the range (`framework/spec-engineering-rule-placement.md`
+   §Placement at a spec change) that neither the diff nor a task's `## Open points` carries is a finding, medium at
+   most.
    **Additions (the reverse trace).** Map the diff back as well: every
    added layer, abstraction, dependency, configuration option, guard or
    public surface traces to a spec item, an AC, the brief or a

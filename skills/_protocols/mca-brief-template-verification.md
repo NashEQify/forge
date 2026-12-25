@@ -23,6 +23,10 @@ none. Each entry names the test, the behaviour it covers and who relies on that 
    `skills/testing/test-design.md` §Execution-faithfulness.
 4. **Cases:** each entry names its parameter cases. An axis stays only where its values change an assertion or the
    code path; values that pass through one branch are one case.
+5. **Fates and rule IDs:** the brief lists as required work each open test fate of its task
+   (`framework/spec-engineering-rule-placement.md` §Placement at a spec change); an `open:` line of its task is
+   decided before the brief goes out, never passed on; in a spec that marks its rules, each test entry names the
+   rule ID the test carries.
 
 A test of any item, the reproduction of a defect included, that supplies an external input
 (`skills/testing/test-design.md` §Execution-faithfulness) carries the plan's line for it, or its own where no plan

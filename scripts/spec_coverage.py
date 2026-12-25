@@ -11,7 +11,8 @@ Usage:
     python3 scripts/spec_coverage.py --staged     pre-commit: the findings of the index that HEAD does not have;
                                                   silent unless a spec, the config or a task file is staged
     python3 scripts/spec_coverage.py --rev A..B   spec change A..B (B empty: the worktree): changed, new and
-                                                  dropped rules, the stale tasks, then the placement findings at B
+                                                  dropped rules, the stale tasks, the test lines that name such a
+                                                  rule at A or B, then the placement findings at B
 
 Config (optional) docs/specs/spec-coverage.yaml: id_pattern (regex for one rule ID, default 'R-\\d+'), specs (globs
 under docs/specs/, default ['*.md']), tests (directories under the root, default ['tests']).
@@ -23,16 +24,24 @@ Warnings: stale (the commit that introduced a rule's current text is neither the
 task's current covers/acceptance nor an ancestor of it, or the rule's text at that task commit is not the current
 one; each commit found by walking back from HEAD, or the snapshot, through same-value parents; a rule's first
 version is no change, spec renames are followed), untested (a done
-task covers a rule no test names). A line that starts like a marker (`<!--rule:`, indented up to 3, any case) but is
-not one is bad-marker. --rev also prints NOTE changed/new/dropped per rule.
+task covers a rule no test names), test-of-dropped (a test line names a dropped rule: the test is deleted, adjusted
+or relabelled to the rule that stays, rule-placement §Placement at a spec change). A line that starts like a marker
+(`<!--rule:`, indented up to 3, any case) but is not one is bad-marker. --rev also prints NOTE changed/new/dropped
+per rule and, per changed, new, dropped or removed rule, `test` lines: each test file naming it at A or B with its
+line numbers and `removed`, `still names it` or `new`; STALE when the rule is dropped or removed and the file still
+or newly names it, else NOTE (the author's input for the fates); then one NOTE with the scanned roots, the count of
+text files under them at B (helpers and fixtures included) and how many name no rule. A test names a rule when the ID
+stands in it as a whole token of the project's id_pattern (one scan per file). IDs are unique within a spec, not
+across specs: a test naming an ID two specs use counts for both. test-of-dropped is identified per test file.
 
 For callers: findings about covers (unknown-covers, covers-type, covered-gap, covered-deferred) come only from
 placing tasks (open and done); superseded, wontfix and absorbed tasks get none. untested skips dropped rules.
 unreadable (ERROR, subject the file) marks a current spec or task file that cannot be read. --staged compares the
 index with HEAD under the index's config and prints only findings whose (LEVEL, kind, spec, rule, task) HEAD lacks
-(rule is the entry text in a covers finding), then a NOTE count of the findings HEAD has. --staged and --rev run from the repository's top level (else exit 2); the other modes skip
+(rule is the entry text in a covers finding; test-of-dropped adds the test file), then a NOTE count of the findings HEAD has. --staged and --rev run from the repository's top level (else exit 2); the other modes skip
 stale with a NOTE line outside it. --rev prints its per-rule lines at level NOTE (NOTE changed|new|dropped
-<spec>#<ID>), then ERROR removed-id/reused-id, STALE lines (status, feature), and every placement finding at B.
+<spec>#<ID>), then ERROR removed-id/reused-id, STALE lines (status, feature), the `test` lines, the NOTE on the test
+roots, and every placement finding at B.
 
 Exit codes: 0 no ERROR (warnings allowed), 1 at least one ERROR, 2 usage, config or git failure or an internal
 error (never 1, which means findings).
@@ -48,6 +57,7 @@ import argparse
 import fnmatch
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -100,10 +110,11 @@ class Finding:
     rule: str | None = None
     task: int | None = None
     detail: str = ""
+    path: str | None = None  # a test file the finding is about (test-of-dropped), part of the identity
 
     @property
     def identity(self) -> tuple:
-        return (self.level, self.kind, self.spec, self.rule, self.task)
+        return (self.level, self.kind, self.spec, self.rule, self.task, self.path)
 
     def subject(self) -> str:
         parts = []
@@ -314,10 +325,60 @@ def resolve_covers(task: TaskRec, specs: dict, id_re: re.Pattern) -> tuple:
     return out, findings
 
 
+_GLOBAL_FLAGS_RE = re.compile(r"^\(\?([aiLmsux]+)\)")
+
+
+def _token_re(pattern: str) -> re.Pattern:
+    """An ID of the given form as a whole token: not inside a word, not a part of a dotted number. Global flags at the
+    pattern's start (`(?i)`) are hoisted, since Python allows them only at the start of the whole expression."""
+    flags = _GLOBAL_FLAGS_RE.match(pattern)
+    prefix = ""
+    if flags:
+        prefix, pattern = flags.group(0), pattern[flags.end():]
+    return re.compile(prefix + r"(?<![\w.])(?:" + pattern + r")(?![\w]|\.\w)")
+
+
+class TestIndex(dict):
+    """path -> {ID token -> [line numbers]}; `fold` is True when the project's id_pattern ignores case, so tokens and
+    looked-up IDs are compared case-folded."""
+    fold = False
+
+    def key(self, rid: str) -> str:
+        return rid.casefold() if self.fold else rid
+
+
+def index_tests(tests: dict, id_re: re.Pattern) -> TestIndex:
+    """path -> {ID token -> [line numbers]} for every ID-shaped token (the project's id_pattern) in the test files:
+    one pass per file, whatever the rule count. tests: path -> text."""
+    token, index = _token_re(id_re.pattern), TestIndex()
+    index.fold = bool(token.flags & re.IGNORECASE)
+    for path, text in tests.items():
+        found: dict = {}
+        for i, line in enumerate(text.splitlines(), 1):
+            for m in token.finditer(line):
+                lines = found.setdefault(index.key(m.group(0)), [])
+                if not lines or lines[-1] != i:
+                    lines.append(i)
+        index[path] = found
+    return index
+
+
 def test_names(test_texts: list, rid: str) -> bool:
-    """A test names a rule when its ID stands in a test file as a whole token."""
-    token = re.compile(r"(?<![\w.])" + re.escape(rid) + r"(?![\w]|\.\w)")
-    return any(token.search(t) for t in test_texts)
+    """A test names a rule when its ID stands in a test file as a whole token (one rule against texts)."""
+    token = _token_re(re.escape(rid))
+    return any(rid in t and token.search(t) for t in test_texts)
+
+
+def test_hits(index: TestIndex, rid: str) -> dict:
+    """path -> [line numbers] of the test lines where the rule's ID stands as a whole token (from index_tests)."""
+    key = index.key(rid)
+    return {path: tokens[key] for path, tokens in index.items() if key in tokens}
+
+
+def unlinked_tests(index: TestIndex, specs: dict) -> list:
+    """The files under the test roots whose ID-shaped tokens name no rule of any marked spec."""
+    ids = {index.key(rid) for sp in specs.values() for rid in sp.rules}
+    return sorted(path for path, tokens in index.items() if ids.isdisjoint(tokens))
 
 
 @dataclass
@@ -333,9 +394,10 @@ class Ranks:
     fits: Callable = lambda spec, rid, commit: True
 
 
-def analyze(specs: dict, tasks: list, id_re: re.Pattern, test_texts: list | None = None,
+def analyze(specs: dict, tasks: list, id_re: re.Pattern, tests: dict | None = None,
             ranks: Ranks | None = None, untested_task: int | None = None) -> list:
-    """Every placement finding of one snapshot. specs: name -> SpecParse (marked only); tasks: TaskRec list."""
+    """Every placement finding of one snapshot. specs: name -> SpecParse (marked only); tasks: TaskRec list; tests:
+    test file path -> text (None: no test findings)."""
     findings = [f for sp in specs.values() for f in sp.findings]
     lists: dict = {}  # task key -> set of (spec, id)
     for t in tasks:
@@ -416,13 +478,22 @@ def analyze(specs: dict, tasks: list, id_re: re.Pattern, test_texts: list | None
                 findings.append(Finding("WARN", "stale", spec, rid, t.key,
                                         f"rule changed {ranks.label[r_commit]}, task covers/acceptance last changed "
                                         f"{ranks.label[t_commit]}"))
-    if test_texts is not None:
+    if tests is not None:
+        index = index_tests(tests, id_re)
         for t in tasks:
             if not (t.status == "done" and t.placing) and t.key != untested_task:
                 continue
             for spec, rid in sorted(lists[t.key]):
-                if "dropped" not in specs[spec].rules[rid].keys and not test_names(test_texts, rid):
+                if "dropped" not in specs[spec].rules[rid].keys and not test_hits(index, rid):
                     findings.append(Finding("WARN", "untested", spec, rid, t.key, "no test names the rule ID"))
+        for spec, sp in sorted(specs.items()):
+            for rid, rule in sp.rules.items():
+                if "dropped" not in rule.keys:
+                    continue
+                for path, lines in sorted(test_hits(index, rid).items()):
+                    findings.append(Finding("WARN", "test-of-dropped", spec, rid, None,
+                                            f"{path}:{','.join(map(str, lines))} names the dropped rule "
+                                            f"({rule.keys['dropped']}); delete, adjust or relabel the test", path))
     return findings
 
 
@@ -486,6 +557,29 @@ def rev_changes(before: dict, after: dict, tasks: list, id_re: re.Pattern) -> li
             seen.add(f.identity)
             unique.append(f)
     return unique
+
+
+def rev_tests(changes: list, after: dict, index_a: dict, index_b: dict) -> list:
+    """--rev: per changed, new, dropped or removed rule (the NOTE and removed-id lines of rev_changes), each test
+    file that names it at A or B with its line numbers: `removed` (A only, A's lines), `still names it` or `new`
+    (B's lines). STALE when the rule is dropped or removed at B and the file still or newly names it; else NOTE, the
+    author's input for the fates. index_a/index_b: index_tests of the test files at A and B."""
+    out = []
+    for f in changes:
+        if f.kind not in ("new", "changed", "dropped", "removed-id"):
+            continue
+        a, b = test_hits(index_a, f.rule), test_hits(index_b, f.rule)
+        gone = f.kind == "removed-id" or "dropped" in after[f.spec].rules[f.rule].keys
+        kind = "removed" if f.kind == "removed-id" else f.kind
+        for path in sorted(set(a) | set(b)):
+            if path in b:
+                state, lines = ("still names it" if path in a else "new"), b[path]
+            else:
+                state, lines = "removed", a[path]
+            level = "STALE" if gone and state != "removed" else "NOTE"
+            out.append(Finding(level, "test", f.spec, f.rule, None,
+                               f"{path}:{','.join(map(str, lines))} {state} ({kind} rule)", path))
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -612,11 +706,27 @@ def load_config(snap) -> dict:
     for key in ("specs", "tests"):
         if not isinstance(cfg[key], list) or not all(isinstance(x, str) for x in cfg[key]):
             raise UsageError(f"{CONFIG_PATH}: {key} must be a list of strings")
+    cfg["tests"] = [posixpath.normpath(root) for root in cfg["tests"]]  # './tests', 'tests/' and 'tests' are one root
     try:
         cfg["id_re"] = re.compile(cfg["id_pattern"])
+        _token_re(cfg["id_re"].pattern)  # the test scan embeds the pattern; a global flag such as (?i) breaks that
     except re.error as exc:
-        raise UsageError(f"{CONFIG_PATH}: id_pattern is not a regex: {exc}") from exc
+        raise UsageError(f"{CONFIG_PATH}: id_pattern is not a regex usable inside a line: {exc}") from exc
+    for root in cfg["tests"]:
+        if root in (".", "..") or root.startswith("../") or root.startswith("/"):
+            raise UsageError(f"{CONFIG_PATH}: tests root '{root}' must be a directory inside the project")
     return cfg
+
+
+def check_id_pattern(cfg: dict, specs: dict) -> None:
+    """The test scan finds an ID as a whole token of id_pattern inside a line; an anchored pattern (^R-\\d+$) matches
+    the ID alone but never inside a line, so every test would read as naming no rule. Raise UsageError on that."""
+    token = _token_re(cfg["id_re"].pattern)
+    for name, sp in specs.items():
+        for rid in sp.rules:
+            if not token.search(f" {rid} "):
+                raise UsageError(f"{CONFIG_PATH}: id_pattern '{cfg['id_pattern']}' does not find {name}#{rid} inside "
+                                 "a line; drop anchors such as ^ and $")
 
 
 def spec_name(path: str, cfg: dict) -> str | None:
@@ -666,14 +776,15 @@ class Project:
     load_findings: list
     snap: object
 
-    def test_texts(self) -> list:
-        texts = []
+    def test_files(self) -> dict:
+        """path -> text of every text file under the configured test roots."""
+        files = {}
         for root in self.cfg["tests"]:
             for path in self.snap.list(root):
                 data = self.snap.read(path)
                 if data is not None and b"\0" not in data:
-                    texts.append(data.decode("utf-8", "ignore"))
-        return texts
+                    files[path] = data.decode("utf-8", "ignore")
+        return files
 
 
 def load_project(snap, cfg: dict) -> Project:
@@ -689,6 +800,7 @@ def load_project(snap, cfg: dict) -> Project:
             continue
         if sp.marked:
             specs[name] = sp
+    check_id_pattern(cfg, specs)
     tasks: dict = {}
     for path in by_precedence(snap.list(TASKS_DIR)):
         found = task_key(path)
@@ -965,7 +1077,7 @@ def run_worktree(git: Git, task: int | None) -> int:
         ranks = history.ranks(proj, True, history._renames("HEAD") if history.head else {})
     else:
         notes.append("NOTE stale skipped: the cwd is not the top level of a git repository")
-    findings = proj.load_findings + analyze(proj.specs, proj.tasks, cfg["id_re"], proj.test_texts(), ranks, task)
+    findings = proj.load_findings + analyze(proj.specs, proj.tasks, cfg["id_re"], proj.test_files(), ranks, task)
     if task is not None:
         findings = [f for f in findings if f.task == task]
     _emit(notes + [f.line() for f in findings])
@@ -986,13 +1098,13 @@ def run_staged(git: Git) -> int:
     if not proj_i.specs and not (proj_h and proj_h.specs):
         return 0
     history = History(git, cfg)
-    found = proj_i.load_findings + analyze(proj_i.specs, proj_i.tasks, cfg["id_re"], proj_i.test_texts(),
+    found = proj_i.load_findings + analyze(proj_i.specs, proj_i.tasks, cfg["id_re"], proj_i.test_files(),
                                            history.ranks(proj_i, True, history._renames("--cached", "HEAD")
                                                          if has_head else {}))
     before = set()
     if proj_h is not None:
         before = {f.identity for f in proj_h.load_findings + analyze(
-            proj_h.specs, proj_h.tasks, cfg["id_re"], proj_h.test_texts(), history.ranks(proj_h, False))}
+            proj_h.specs, proj_h.tasks, cfg["id_re"], proj_h.test_files(), history.ranks(proj_h, False))}
     new = [f for f in found if f.identity not in before]
     _emit([f.line() for f in new])
     unchanged = len(found) - len(new)
@@ -1018,10 +1130,17 @@ def run_rev(git: Git, spec: str) -> int:
     if not proj_a.specs and not proj_b.specs:
         print(f"NOTE no spec under {SPECS_DIR} carries a rule marker at {a} or {b or 'the worktree'}")
         return 0
-    findings = rev_changes(proj_a.specs, proj_b.specs, proj_b.tasks, cfg["id_re"])
-    findings += proj_b.load_findings + analyze(proj_b.specs, proj_b.tasks, cfg["id_re"])
-    _emit([f.line() for f in findings])
-    return _exit_code(findings)
+    changes = rev_changes(proj_a.specs, proj_b.specs, proj_b.tasks, cfg["id_re"])
+    _emit([f.line() for f in changes])  # the rule and task lines first; the test scan follows
+    index_a = index_tests(proj_a.test_files(), cfg["id_re"])
+    index_b = index_tests(proj_b.test_files(), cfg["id_re"])
+    tests = rev_tests(changes, proj_b.specs, index_a, index_b)
+    _emit([f.line() for f in tests])
+    print(f"NOTE tests {', '.join(cfg['tests'])}: {len(index_b)} text files under the test roots at {snap_b.label}, "
+          f"{len(unlinked_tests(index_b, proj_b.specs))} name no rule")
+    placement = proj_b.load_findings + analyze(proj_b.specs, proj_b.tasks, cfg["id_re"])
+    _emit([f.line() for f in placement])
+    return _exit_code(changes + tests + placement)
 
 
 def main(argv: list | None = None) -> int:

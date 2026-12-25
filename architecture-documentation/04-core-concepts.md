@@ -322,7 +322,8 @@ unnoticed.
 - **A check for the placement.** `scripts/spec_coverage.py` reports an unplaced rule
   and a bad `covers` entry as errors, and coverage that went stale or that no test
   names as warnings. It runs at commit as a warning, at task close with `--task`, and
-  at a spec change with `--rev`, which also lists the tasks the change makes stale.
+  at a spec change with `--rev`, which also lists the tasks the change makes stale and the
+  tests that name a changed or dropped rule, so the change can say which tests go or change.
 - **Creating a task.** `python3 scripts/plan_engine.py --new-task "<title>"` takes
   the next free ID and writes the task files with `<FILL: …>` slots; it accepts
   `--spec <path>` and `--feature <key>` and prints what each slot needs. `--validate`

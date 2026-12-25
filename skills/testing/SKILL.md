@@ -102,10 +102,10 @@ test.
 Each test covers one distinct behaviour or risk, every test runs in
 parallel with every other, and after a change only the tests it touches
 run. When designing a test plan, ordering tests in a brief or fix brief,
-writing a test, checking the tests a change adds, retiring a mechanism
-that has tests, or setting up a test runner: read and follow
-`skills/testing/lean-suite.md` (the rules each test is checked against
-and who removes one, parallel safety, change-scoped runs, the full gate).
+writing a test, checking the tests a change adds, retiring a mechanism or
+changing a spec rule that has tests, or setting up a test runner: read and
+follow `skills/testing/lean-suite.md` (the rules each test is checked
+against, parallel safety, change-scoped runs, the full gate).
 
 ### Meaningful pre-fix witness
 

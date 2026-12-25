@@ -204,7 +204,14 @@ outputs differ. Mode-specific notes are inline.
      §Bounded amendment sweep and §Independent references of a changed
      clause (its search covers the test tree), and for a spec over 1000 lines
      `skills/_protocols/spec-amendment-discipline-general-rule.md` §Author
-     (entries in the edit-list). Ground the live inventory by meaning and
+     (entries in the edit-list), and in a spec that marks its rules the
+     moment of `dropped` (`framework/spec-engineering-rule-placement.md`
+     §IDs: a replaced rule is marked in this change, also while its code
+     runs) and the test fates of its §Placement at a
+     spec change: search the test roots for each ID the amendment drops or
+     changes (`--rev` shows nothing before Buddy integrates the prose) and
+     write the fates as that section says, grouped where one reason holds;
+     Buddy runs `--rev` after integration and completes the list. Ground the live inventory by meaning and
      actual dependency, including differently named consumers; carry
      input observations, dispositions and expected checks in the existing
      edit-list. For cross-spec coupling, read each coupled spec end-to-end

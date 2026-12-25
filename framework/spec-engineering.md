@@ -193,7 +193,7 @@ Every normative rule of an implementation spec carries a stable ID and a place: 
 recorded gap, or a recorded deferral with its reason; a rule for every component of a class is listed by every task
 of that class unless it is marked gap or deferred. A §Mechanism-Lifecycle section is one such rule whose place derives from its
 cells. When writing or amending such a spec,
-writing a task that implements one, or acting on a spec change's stale tasks: read and follow
+writing a task that implements one, or acting on a spec change's stale tasks and tests: read and follow
 `framework/spec-engineering-rule-placement.md` (markers, IDs, cross-cutting rules, placement at a spec change,
 no-retrofit boundary).
 

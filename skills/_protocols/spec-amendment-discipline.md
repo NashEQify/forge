@@ -29,11 +29,11 @@ License, © GitHub, Inc.); OpenSpec (MIT License, © 2025 Fission AI Inc.); Forg
 
 In a spec that marks its rules (`<!-- rule: <ID>; … -->`), a new rule gets a new ID and its place in the same change
 (a task's `covers`, or `gap:` / `deferred:` with its reason); a changed rule keeps its ID; a dropped one keeps its
-marker with `dropped:` and the reason; no ID is reused. A Buddy-direct amendment that adds or changes a rule (text or
-marker, dropping included) lists the stale tasks, archive included, with their `feature:`: those whose `covers` lists
-a changed rule (a `class`-only marker edit excluded), each class-`<c>` task that does not list a new or changed
-`applies-to: <c>` rule, and each task listing a rule newly marked `class: <c>` without every `applies-to: <c>` rule
-(`gap`/`deferred` rules never required); it adjusts an open one (acceptance changes go
+marker with `dropped:` and the reason; no ID is reused. A rule the change replaces is marked `dropped` in this change,
+also while its code still runs (§IDs of the owner). A Buddy-direct amendment that adds or changes a rule (text or
+marker, dropping included) lists the stale tasks, archive included, with their `feature:`, and the tests naming a
+changed or dropped rule (`spec_coverage.py --rev <before>..`), as the owner defines them; each hit on a dropped rule
+gets its fate, and a fate not carried out goes on its task; it adjusts an open stale task (acceptance changes go
 to the user) and reopens a done one or files a new task, never rewriting it; an open task it adjusts or whose
 `covers` takes a new rule gets the size rule again in that change (owner:
 `framework/spec-engineering-rule-placement.md` §Placement at a spec change).
@@ -129,9 +129,12 @@ how they resolve; what is reported; what is not checked).
 
 ## Retiring a capability
 
-When the owner retires a capability (a feature, a history, a stored-data path), the amendment that records it also
-removes from the spec what served only that capability, and the build's brief deletes the matching code and the tests
-whose only subject it is (`agents/buddy/delegation.md` §Weight by what can break; Invariant 5).
+When the owner retires a capability (a feature, a history, a stored-data path), the amendment that records it removes
+from the spec what served only that capability and, in a spec that marks its rules, marks them `dropped` and gives
+each test naming them its fate
+(`framework/spec-engineering-rule-placement.md` §Placement at a spec change); the build's brief deletes the matching
+code, the tests marked `delete` and every other test whose only subject it is, also one without a rule ID
+(`agents/buddy/delegation.md` §Weight by what can break; Invariant 5).
 
 ## Architect-dispatch threshold (spec 306 §14.2 — Variante B)
 
@@ -166,7 +169,9 @@ Buddy dispatches via the `Agent` tool:
 The architect returns amendment prose + cross-ref edit-list +
 `spec_version` bump suggestion + §Changelog entry, **inline** (no
 Write target — orchestrator writes per spec 306 §14.4). Buddy integrates
-the prose and version/changelog changes, then dispatches
+the prose and version/changelog changes; in a spec that marks its rules he
+runs `spec_coverage.py --rev <before>..`, completes the fates and writes
+each one not carried out on its task; then he dispatches
 `spec_amendment_verification`
 (`skills/spec_amendment_verification/SKILL.md`).
 

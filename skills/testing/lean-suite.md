@@ -1,8 +1,8 @@
 # Testing — lean, parallel suites
 
 Step-loaded unit of `skills/testing/SKILL.md`. Read it when designing a test plan, ordering tests in a brief or a fix
-brief, writing a test, checking the tests a change adds, retiring a mechanism that has tests, and setting up a
-project's test runner. It applies in every project Forge works in. The
+brief, writing a test, checking the tests a change adds, retiring a mechanism or changing a spec rule that has
+tests, and setting up a project's test runner. It applies in every project Forge works in. The
 consumer is the developer who runs the tests after every change; the cost it prevents is a suite that grows with
 near-duplicates and dead cases until every change waits on a long run.
 
@@ -44,8 +44,13 @@ first, second, fourth and sixth (`skills/code_review_board/brief-and-team.md` §
   per-finding test of an earlier pass that the shared test or the witness covers is a near-duplicate: the fix brief
   of the pass that lands the shared test or the witness lists it (`skills/_protocols/fix-brief-template.md` Section
   5, `removes`), and that pass's implementer deletes it.
-- **No tests for retired mechanisms.** The change that retires a mechanism removes its tests; a test kept for a
-  remaining path names that path in its Covers.
+- **No tests for a dropped rule.** The spec change that drops or changes a rule lists each test naming it with its
+  fate (`framework/spec-engineering-rule-placement.md` §Placement at a spec change); the implementer carries the
+  fates the brief lists: `delete` in that change or the next build order on the spec, `adjust` with the code it
+  asserts; a test marked `delete` is not evidence until it is gone, and a test kept for a rule that stays names that
+  rule in its Covers and its text. A new or touched test of a spec that marks its rules names the rule it
+  asserts, the ID as a token in the test, so the next spec change finds it; existing tests are not retrofitted. A
+  test of a retired mechanism that names no rule goes with the change that retires the mechanism.
 - **Cheap setup, shared deliberately.** A small fixture instead of the project's live data (a test that reads the whole
   task tree or history gets slower with every entry the project adds); a fake instead of a subprocess, network or full
   tree copy where the behaviour does not live in that dependency; setup several tests share is a fixture of wider
