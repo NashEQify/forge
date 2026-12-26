@@ -58,7 +58,7 @@ use `~/forge` as `<root>`.
 ## 4. Set Buddy up
 
 This session started before the plugin existed, so the plugin's skills are not listed here yet. Read
-`<root>/skills/setup/SKILL.md` and follow it: it writes the activation line into the user's project, Claude Code's `Read` allow rule and the deny rules that refuse reading secrets (`.env` files, SSH keys named `id_*`), and OpenCode's boot skill, and
+`<root>/skills/setup/SKILL.md` and follow it: it writes the activation line into the user's project, Claude Code's `Read` allow rule and the deny rules that refuse reading secrets (`.env` files, SSH keys named `id_*`), on Linux with the temp folder in memory Claude Code's temp folder on disk, and OpenCode's boot skill, and
 checks that a fresh session opens with Buddy's orientation line.
 
 ## 5. Report

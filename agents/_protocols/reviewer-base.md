@@ -42,7 +42,7 @@ review. A `quote` is one double-quoted string copied character for character fro
 `\n`, leading spaces kept, no `...`, no `|` or `>` block), at most 3 lines and 200 codepoints. Code from another
 branch or a scratch copy goes into the description as `<ref>:<path>:<line>`. A pointer shown as an example, not as
 evidence, goes in a fence that is not `yaml` (adoption reads every `yaml` fence as evidence). Before returning, write
-your draft to a temporary file outside the repository and run
+your draft to a file in your scratch folder (none named: a `mktemp -d` folder), never in the repository or the home directory, and run
 `python3 <root>/scripts/validate_evidence_pointers.py --strict --repo-root <checkout> <file>`; correct what it prints.
 
 **Severity:** critical, high, medium, low.

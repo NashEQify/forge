@@ -37,15 +37,17 @@ The binary then lives at `~/.local/bin/yt-dlp`.
 
 ### 1. Download subtitles
 
+`<scratch>` is the scratch folder your host names (owner: `agents/buddy/context-rules.md` §Working files).
+
 ```bash
-~/.local/bin/yt-dlp --write-auto-sub --sub-lang en --skip-download --sub-format vtt -o "/tmp/yt-<topic>" "<youtube-url>"
+~/.local/bin/yt-dlp --write-auto-sub --sub-lang en --skip-download --sub-format vtt -o "<scratch>/yt-<topic>" "<youtube-url>"
 ```
 
 - `--write-auto-sub`: auto-generated subtitles (when no manual
   ones are available).
 - `--sub-lang en`: language (adjust as needed, e.g. `de`).
 - `--skip-download`: don't download the video.
-- Output: `/tmp/yt-<topic>.en.vtt`.
+- Output: `<scratch>/yt-<topic>.en.vtt`.
 
 ### 2. Clean up and read the subtitles
 
@@ -56,7 +58,7 @@ escaping):
 ```bash
 python3 -c "
 import re
-with open('/tmp/yt-<topic>.en.vtt') as f:
+with open('<scratch>/yt-<topic>.en.vtt') as f:
     lines = f.readlines()
 seen = set()
 out = []
@@ -65,7 +67,7 @@ for line in lines:
     if line and line[0].isalpha() and line not in seen:
         seen.add(line)
         out.append(line)
-with open('/tmp/yt-<topic>-clean.txt', 'w') as f:
+with open('<scratch>/yt-<topic>-clean.txt', 'w') as f:
     f.write('\n'.join(out))
 print(len(out), 'lines')
 "
@@ -76,7 +78,7 @@ Extract a specific time range (e.g. 25:00 to 45:00):
 ```bash
 python3 -c "
 import re
-with open('/tmp/yt-<topic>.en.vtt') as f:
+with open('<scratch>/yt-<topic>.en.vtt') as f:
     content = f.read()
 ts = ''
 seen = set()
@@ -100,8 +102,8 @@ for line in content.splitlines():
 
 - Auto-generated subtitles have errors (proper names, technical
   terms). Interpret in context.
-- `/tmp/` files are volatile — persist relevant excerpts when
-  needed.
+- Files in `<scratch>` may be cleared — persist relevant excerpts
+  when needed.
 
 ## Boundary
 

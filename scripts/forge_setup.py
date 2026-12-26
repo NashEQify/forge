@@ -2,7 +2,8 @@
 """Forge's setup writer: every deterministic fact and write of the plugin setup (skills/setup/SKILL.md).
 
 The agent decides in conversation (which project); this script gathers the facts and does the writes: the
-project's activation line, Claude Code's plugin-root Read allow rule and secret-read deny rules, and OpenCode's boot
+project's activation line, Claude Code's plugin-root Read allow rule and secret-read deny rules, on Linux with the
+temp folder in memory Claude Code's temp folder on disk, and OpenCode's boot
 skill. user_scope.py owns the activation line; this script imports it and re-implements none of it.
 Settings earlier Forge versions wrote to start Buddy in every session (the `buddy: every-session` key of the machine
 setting user.yaml, the line in Codex's and OpenCode's global AGENTS.md, the user-repo allow rule) are still reported
@@ -30,6 +31,7 @@ conflict; all are checked before the first removal. A scan that could not inspec
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import functools
 import hashlib
 import json
@@ -226,6 +228,13 @@ def root_rule(root: Path) -> str:
 
 # Invariant 2's secret-read refusal, written as Claude Code deny rules into the user's settings.
 DENY_RULES = ("Read(//**/.env)", "Read(~/.ssh/id_*)")
+
+
+# Claude Code's working files on disk (env in the user's settings), where the system temp folder is in memory.
+TMPDIR_VAR, DISK_TMP = "CLAUDE_CODE_TMPDIR", "/var/tmp"
+MEMORY_FILESYSTEMS = ("tmpfs", "ramfs")
+PROBE_TIMEOUT = 5  # seconds for each command that asks the system
+TMPDIR_PRESENT = "already set in the settings"
 
 
 # --- the plan: every target read and checked before the first write ----------------------------------------------
@@ -630,6 +639,134 @@ def drop_rules(plan: Plan, record: dict, rules: list[str], kind: str = "allow") 
             plan.same(path, f"{kind} rule kept: a copy outside Forge's record: {rule}")
 
 
+# --- Claude Code's temp folder ---------------------------------------------------------------------------------
+
+
+def _output(*command: str) -> str | None:
+    """A probe's stdout; None when the command is missing, fails or times out."""
+    try:
+        done = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=PROBE_TIMEOUT)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def _filesystem(path: str) -> str | None:
+    return (_output("stat", "-f", "-c", "%T", path) or "").strip() or None
+
+
+def _writable_dir(path: str) -> bool:
+    return os.path.isdir(path) and os.access(path, os.W_OK | os.X_OK)
+
+
+def _glob(pattern: str, path: str) -> bool:
+    """A tmpfiles.d path pattern against a path, component by component."""
+    parts, names = pattern.rstrip("/").split("/"), path.split("/")
+    return len(parts) == len(names) and all(map(fnmatch.fnmatchcase, names, parts))
+
+
+def _aged(folder: str) -> bool:
+    """True when systemd removes old files there: no x or X line excludes the folder or Claude Code's folder in it,
+    the first tmpfiles.d line that creates the folder (the one that applies) has an age, and the clean-up timer is
+    active. Boot-only lines (a `!` in the type) do not count: the timer skips them."""
+    config = _output("systemd-tmpfiles", "--cat-config") or ""
+    lines = [f for f in map(str.split, config.splitlines()) if len(f) > 1 and "!" not in f[0]]
+    used = (folder, f"{folder}/claude-{os.getuid()}")
+    if any(f[0][0] in "xX" and any(_glob(f[1], path) for path in used) for f in lines):
+        return False
+    made = next((f for f in lines if f[0][0] in "dDevqQ" and f[1].rstrip("/") == folder), [])
+    if len(made) <= 5 or made[5] == "-":
+        return False
+    return (_output("systemctl", "is-active", "systemd-tmpfiles-clean.timer") or "").strip() == "active"
+
+
+def _elsewhere(record: dict) -> str | None:
+    """The settings file the recorded variable was set in, when it is not this run's."""
+    path = record["tmpdir_file"]
+    return path if path and os.path.realpath(path) != os.path.realpath(settings_path()) else None
+
+
+def tmpdir_check(obj: dict | None, record: dict) -> tuple[bool, str | None]:
+    """(the system temp folder is in memory, why the variable is not set; None when it can be). Asks about memory
+    only on Linux: elsewhere the answer is False."""
+    if not sys.platform.startswith("linux"):
+        return False, "not Linux"
+    temp = tempfile.gettempdir()
+    if _filesystem(temp) not in MEMORY_FILESYSTEMS:
+        return False, f"the temp folder {temp} is not in memory"
+    env = (obj or {}).get("env", {})
+    if not isinstance(env, dict):
+        return True, "env in the settings is not an object"
+    if TMPDIR_VAR in env:
+        return True, TMPDIR_PRESENT
+    if TMPDIR_VAR in os.environ:
+        return True, "already set in the environment"
+    if not _writable_dir(DISK_TMP):
+        return True, f"{DISK_TMP} is not a writable directory"
+    disk = _filesystem(DISK_TMP)
+    if disk is None or disk in MEMORY_FILESYSTEMS:
+        return True, f"{DISK_TMP} is in memory or its filesystem cannot be read"
+    if not _aged(DISK_TMP):
+        return True, f"no age clean-up of {DISK_TMP} by systemd found"
+    if other := _elsewhere(record):
+        return True, f"Forge's record holds it for {other}; remove it there first (remove under that config folder)"
+    return True, None
+
+
+def add_tmpdir(plan: Plan, record: dict) -> None:
+    path = settings_path()
+    obj = load_settings(plan)
+    in_memory, why = tmpdir_check(obj, record)
+    if not in_memory:
+        return
+    if why == TMPDIR_PRESENT:
+        plan.same(path, f"{TMPDIR_VAR} {why}")
+        return
+    if why:
+        plan.skip(path, f"{TMPDIR_VAR} not set: {why}")
+        return
+    created = not os.path.lexists(path)
+    obj = {} if obj is None else obj
+    env_created = "env" not in obj
+    obj.setdefault("env", {})[TMPDIR_VAR] = DISK_TMP
+    plan.put(path, _dump_settings(obj), f"env {TMPDIR_VAR}={DISK_TMP} set (the temp folder is in memory)")
+    record.update(tmpdir=DISK_TMP, tmpdir_file=str(path))
+    record["tmpdir_file_created"] = record["tmpdir_file_created"] or created
+    record["env_created"] = record["env_created"] or env_created
+    record["settings_created"] = record["settings_created"] or created
+
+
+def drop_tmpdir(plan: Plan, record: dict) -> None:
+    """Take out the recorded variable, from the recorded settings file and while it has the recorded value. Runs
+    before drop_rules, so a file Forge created is removed once nothing is left."""
+    value, env_created, file_created = record["tmpdir"], record["env_created"], record["tmpdir_file_created"]
+    if value is None:
+        return
+    path = settings_path()
+    if other := _elsewhere(record):
+        plan.notes.append(f"{other}: env {TMPDIR_VAR} was set there by Forge's setup and is kept: this run's "
+                          f"settings file is {path}; run remove with CLAUDE_CONFIG_DIR={os.path.dirname(other)}")
+        return
+    record.update(tmpdir=None, tmpdir_file=None, tmpdir_file_created=False, env_created=False)
+    obj = load_settings(plan)
+    env = obj.get("env") if obj else None
+    if not isinstance(env, dict):
+        return
+    if TMPDIR_VAR in env:
+        if env[TMPDIR_VAR] != value:
+            plan.notes.append(f"{path}: env {TMPDIR_VAR} changed after Forge's setup wrote it, kept")
+            return
+        del env[TMPDIR_VAR]
+    elif env or not env_created:
+        return
+    if not env and env_created:
+        del obj["env"]
+    if not obj and file_created:
+        plan.remove(path, _dump_settings(obj), "file removed (it held only Forge's entries)")
+    else:
+        plan.put(path, _dump_settings(obj), f"env {TMPDIR_VAR} removed")
+
+
 # --- OpenCode's boot skill ------------------------------------------------------------------------------------
 
 
@@ -821,7 +958,8 @@ def put_setting(plan: Plan, path: Path, data: dict, what: str) -> None:
 def empty_record() -> dict:
     return {"version": 1, "projects": [], "codex": None, "opencode": None, "opencode_skill": None, "rules": [],
             "settings_created": False, "permissions_created": False, "allow_created": False,
-            "deny_rules": [], "deny_created": False}
+            "deny_rules": [], "deny_created": False, "tmpdir": None, "tmpdir_file": None, "tmpdir_file_created": False,
+            "env_created": False}
 
 
 def load_record() -> dict:
@@ -846,6 +984,10 @@ def load_record() -> dict:
     for key in ("rules", "deny_rules"):  # an older record without deny_rules reads as empty
         record[key] = [r for r in data.get(key, []) if isinstance(r, str)] if isinstance(
             data.get(key), list) else []
+    if isinstance(data.get("tmpdir"), str) and isinstance(data.get("tmpdir_file"), str):  # only with its file
+        record.update(tmpdir=data["tmpdir"], tmpdir_file=data["tmpdir_file"],
+                      tmpdir_file_created=data.get("tmpdir_file_created") is True,
+                      env_created=data.get("env_created") is True)
     for flag in ("settings_created", "permissions_created", "allow_created", "deny_created"):
         record[flag] = data.get(flag) is True
     return record
@@ -870,8 +1012,11 @@ def union_record(before: dict, after: dict) -> dict:
               "opencode": after["opencode"] or before["opencode"],
               "opencode_skill": _union_skill(before["opencode_skill"], after["opencode_skill"]),
               "rules": list(dict.fromkeys(before["rules"] + after["rules"])),
-              "deny_rules": list(dict.fromkeys(before["deny_rules"] + after["deny_rules"]))}
-    for flag in ("settings_created", "permissions_created", "allow_created", "deny_created"):
+              "deny_rules": list(dict.fromkeys(before["deny_rules"] + after["deny_rules"])),
+              "tmpdir": after["tmpdir"] or before["tmpdir"],
+              "tmpdir_file": after["tmpdir_file"] or before["tmpdir_file"]}
+    for flag in ("settings_created", "permissions_created", "allow_created", "deny_created", "env_created",
+                 "tmpdir_file_created"):
         merged[flag] = before[flag] or after[flag]
     return merged
 
@@ -902,7 +1047,7 @@ def project_dir_arg(value: str) -> Path:
 
 
 def claude_rules(plan: Plan, record: dict) -> None:
-    """Claude's share: the plugin-root rule, and the deny rules in every case."""
+    """Claude's share: the plugin-root rule, the deny rules in every case, and the temp folder where it applies."""
     path = settings_path()
     if not plan.host("claude-code"):
         plan.skip(path, "claude-code not selected (--host)")
@@ -913,6 +1058,7 @@ def claude_rules(plan: Plan, record: dict) -> None:
     else:
         add_rules(plan, record, [root_rule(root)])
     add_rules(plan, record, list(DENY_RULES), "deny")
+    add_tmpdir(plan, record)
 
 
 def cmd_project(args, plan: Plan, record: dict) -> None:
@@ -1004,6 +1150,7 @@ def cmd_remove(args, plan: Plan, record: dict) -> None:
             rules.append(root_rule(root))
         if legacy_repo_rule(data):
             rules.append(legacy_repo_rule(data))
+        drop_tmpdir(plan, record)
         drop_rules(plan, record, rules)
         drop_rules(plan, record, list(record["deny_rules"]), "deny")  # only what Forge recorded, never DENY_RULES
     if plan.host("opencode"):
@@ -1020,9 +1167,9 @@ def cmd_status(args) -> dict:
     setting = legacy_setting_path()
     data, warning = load_legacy_setting(setting) if setting is not None else (None, None)
     try:
-        obj = load_settings(Plan("status", True, []))
-    except Refusal:
-        obj = None
+        obj, refused = load_settings(Plan("status", True, [])), None
+    except Refusal as exc:
+        obj, refused = None, str(exc)
     allow = (obj or {}).get("permissions", {}).get("allow", [])
     deny = (obj or {}).get("permissions", {}).get("deny", [])
     rule = root_rule(root) if root else None
@@ -1041,6 +1188,9 @@ def cmd_status(args) -> dict:
     switch, codex_line = legacy_switch_on(data), has_activation_line(codex_agents)
     opencode_line = has_activation_line(opencode_agents_md)
     repo_rule = legacy_repo_rule(data)
+    env = (obj or {}).get("env")
+    in_memory, why = tmpdir_check(obj, load_record())
+    why = refused or why
     return {
         "hosts": {
             "claude-code": {
@@ -1048,6 +1198,9 @@ def cmd_status(args) -> dict:
                 "settings": str(settings_path()),
                 "rules": {"plugin_root": rule, "plugin_root_present": rule is not None and rule in allow,
                           "deny": {rule: rule in deny for rule in DENY_RULES}},
+                "tmpdir": {"value": env[TMPDIR_VAR] if isinstance(env, dict) and TMPDIR_VAR in env
+                           else os.environ.get(TMPDIR_VAR),
+                           "temp_in_memory": in_memory, "would_set": why is None, "reason": why},
             },
             "codex": {"cli": shutil.which("codex"), "plugin_root": str(croot) if croot else None},
             "opencode": {

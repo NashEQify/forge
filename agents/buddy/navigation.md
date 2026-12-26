@@ -50,6 +50,7 @@ a trigger.
 | Choosing or waiving a review; about to ask the user | `multi-perspective.md` | the review step texts; standing block "Decision to the user" |
 | Scoping outcomes, comparing structures, adding machinery | `architecture-comprehension.md` | none (on demand) |
 | Adopting a return | `skills/return_summary/SKILL.md` | the return's adoption lines |
+| Making or fetching files that are not part of the project; moving them out of `/tmp` | `context-rules.md` §Working files | standing block "Working files"; for sub-agents the host's prompt, and `skills/_protocols/role-dispatch.md` step 7 where the place differs |
 | Naming a task in text the user reads | `soul.md` §Personality | standing block "Task names" |
 | Ending a turn with own background work | `background-wait.md` | standing block "Turn end with own background work" |
 | Receiving a wait report | `background-wait.md` §Receiving a wait report | from a session: `coordinating-sessions.md` §One reading place; from an agent: none (on demand), the dispatch's "No return while its own work runs" prevents it |

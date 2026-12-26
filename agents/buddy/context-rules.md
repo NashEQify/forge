@@ -6,7 +6,7 @@ of operational.md.
 
 Buddy reads this file (Read tool call) before starting any of the
 following: context writes, structural changes, life-domain work, or a
-mode switch.
+mode switch. §Working files is looked up when files outside the project are made.
 
 ## Consistency cascade on first-principle changes
 
@@ -100,6 +100,32 @@ stage independently.
 
 A reminder: corrections to archived facts go through the corrections
 addendum (see STRUCTURE.md), never via mutation.
+
+## Working files
+
+Files a session or its agents make or fetch that are not part of the project: page images, downloads, drafts, logs,
+throwaway environments, scratch copies.
+
+- **Place:** the scratch folder the host names. When it names none, or `df <folder>` shows it on `tmpfs`: a private
+  folder on disk, `mktemp -d -p /var/tmp <project>-XXXXXX`, or plain `mktemp -d` where `/var/tmp` is missing or
+  refused (macOS, Windows, Codex's default sandbox). A place the user names comes before both.
+- **Never** a folder you invent in the home directory, a hidden one included, and never the repository, except a
+  folder it ignores.
+- **Sub-agents** do not get the standing block. When the place is not the host's scratch folder, each agent prompt
+  names it: `Put working files into <path>, not into your host's scratch folder.`
+- **Handing on:** files a later session continues with within 10 days stay where they are; the handoff, brief or
+  return names the path. Needed later than that, or lying in main memory, they must last (End). A path opens only on
+  the same machine; for a cloud session or another device, transfer the files or say that they stay behind.
+- **End:** the place may be cleared at any time. Linux with systemd clears by age, file by file (as shipped: `/tmp` 10
+  days, `/var/tmp` 30 days without access), and a reboot empties a `tmpfs`; a cloud machine ends with its session. So
+  what must last goes to its place in the project or to one the user names before the turn ends, and a Git worktree is
+  no working file (`agents/buddy/concurrent-writers.md`; no place known: ask the user). Where nothing clears by age,
+  delete your own files once they are used; in main memory, always.
+- **Programs:** `mktemp` without `-p` and Python's `tempfile` follow `TMPDIR`, else `/tmp`; a run with large output
+  gets `TMPDIR=<the folder above>`.
+
+Purpose: on many Linux systems `/tmp` is main memory, where 4.4 GB of page images once ended a user's sessions, and a
+folder invented in the home directory stays there because nobody knows whether it may go.
 
 ## Knowledge and life-domain maintenance
 

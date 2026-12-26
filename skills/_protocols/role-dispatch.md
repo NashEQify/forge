@@ -37,10 +37,12 @@ file path that resolves against the project instead of the framework, and a read
    (§Mandatory envelope and clean output, §Output format: frontmatter first with the captured run, subject and slot
    verbatim, then findings with their `evidence:` pointers); the dispatcher adds no return shape of its own. A review
    seat's prompt also tells it
-   to write its draft to a temporary file outside the repository, run
+   to write its draft to a file in its scratch folder (none named: a `mktemp -d` folder), never in the repository or the home directory, run
    `python3 <root>/scripts/validate_evidence_pointers.py --strict --repo-root <checkout> <file>` on it and correct what it prints before
    returning (the validator reads files only, not stdin). Purpose: the returner holds the contract and its check, and the adopter
    meets the check in the return.
+7. **Working files:** when they do not go into the host's scratch folder (`agents/buddy/context-rules.md` §Working
+   files), the prompt of every role that may write files or drafts says: `Put working files into <path>, not into your host's scratch folder.`
 
 With the plugin, Claude Code lists the roles whose file sets `disallowedTools` and Codex lists none, so every other
 role takes step 3.

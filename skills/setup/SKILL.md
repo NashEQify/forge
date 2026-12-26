@@ -36,7 +36,8 @@ else `<root>`, and the script then notes that the setup must be run again after 
 Run `S status --project <project folder>` as its own call (the project folder is the session's working folder unless
 the user named another). It prints JSON: the hosts found and their plugin roots (OpenCode: its CLI, the framework
 root its boot skill points at, and whether that skill is in place), whether the project carries the activation line,
-the allow rules and Forge's deny rules present, any setting an earlier Forge version wrote for every session, and
+the allow rules and Forge's deny rules present, Claude Code's temp folder variable (`tmpdir`: its value,
+whether the temp folder is in memory, whether `project` would set it and why not), any setting an earlier Forge version wrote for every session, and
 `project.old_boot`, each place the project's `AGENTS.md` or `CLAUDE.md` still starts Buddy by path. Decide from it; do
 not read or parse the host files yourself.
 
@@ -67,6 +68,10 @@ Run the one command that matches, as its own call; add `--dry-run` first when th
 | Remove an every-session setting an earlier version wrote | `S every-session --off` |
 | Buddy off in this project | `S project --project <folder> --off` |
 | Remove Forge | `S remove --project <folder>` (each project the user names), then the host's uninstall commands in `<root>/INSTALL.md` §Remove (OpenCode has none: `S remove` takes its skill and line out) |
+
+On Linux with the temp folder in memory, `project` also sets Claude Code's `CLAUDE_CODE_TMPDIR` to `/var/tmp` so
+sessions keep working files on disk; a session started before keeps its old folder, and rerunning `project` applies
+it on a machine already set up.
 
 The script writes for every host whose plugin it found, and for OpenCode when `opencode` is on `PATH`: its boot skill
 `forge:boot` (`${XDG_CONFIG_HOME:-~/.config}/opencode/skills/forge-boot/SKILL.md`) with `project`;

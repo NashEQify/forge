@@ -98,7 +98,8 @@ session to Forge's boot.
 ## Switch Buddy on
 
 `python3 <plugin root>/scripts/forge_setup.py` makes each of the writes below and is what the agent runs:
-`status` (what is set), `project --project DIR` (the line and Claude Code's `Read` rules),
+`status` (what is set), `project --project DIR` (the line, Claude Code's `Read` rules and, where it
+applies, its temp folder),
 `project --project DIR --off`, `every-session --off` (see [Earlier versions](#earlier-versions)) and `remove`.
 Each prints what it wrote; running it again changes nothing, and `--dry-run` writes nothing.
 
@@ -120,6 +121,16 @@ not prompt on every start: `Read(//<plugin root>/**)` for the checkout or cache 
 holds the plugin; without it, the boot's reads prompt. The setup also writes two deny
 rules that keep secret files (`.env`, SSH keys) unread. `additionalDirectories` is not a
 substitute: it also loads that folder's `.claude/skills` and `.claude/agents`.
+
+**Temp folder on disk.** On Linux, when the system temp folder lies in main memory (tmpfs or
+ramfs), `project` sets `env.CLAUDE_CODE_TMPDIR = "/var/tmp"` in Claude Code's user settings, so
+sessions keep their working files on disk, where systemd removes them by age. It does so only when
+`/var/tmp` is a writable folder on disk, systemd-tmpfiles has an age for it (boot-only lines do not
+count), no `x` or `X` line excludes it or Claude Code's folder in it, its clean-up timer is active,
+and the variable is set neither in the settings nor in the environment. Forge sets it in one settings
+file at a time: under a second `CLAUDE_CONFIG_DIR`, `project` skips it. `status` shows the result and
+the reason. `remove` takes the value out of that file, run under its config folder, while it is
+unchanged; `--off` keeps it.
 
 **Known limits.** A Claude Code session in the cloud works from committed files only
 and starts without the machine's plugin. If `env.FRAMEWORK_DIR` is set in

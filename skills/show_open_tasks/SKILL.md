@@ -193,7 +193,7 @@ folded by the CC UI with a `Ctrl+O to expand` marker. That blocks
 side-by-side typing and breaks the at-a-glance purpose.
 
 **Mitigation:** Buddy runs the pipeline with output captured (via
-tmpfile redirect, e.g. `bash … > /tmp/sot-$$.txt`) and **inlines
+a redirect into the host's scratch folder, e.g. `bash … > <scratch>/sot-$$.txt`) and **inlines
 the rendered table verbatim into the assistant message as a fenced
 code block**. Assistant-message text is not subject to the bash-
 output fold. The user reads the table in the reply, no Ctrl+O

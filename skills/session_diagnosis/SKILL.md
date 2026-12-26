@@ -98,7 +98,8 @@ The skill reports; it does not repair. A defect the report shows goes to `root_c
      place answers only in part: say so.
    - **Otherwise:** write the question and the run that would answer it; start that run only when the user asks.
 7. **Report.** Fill `dimensions.md` §Report in order. Write it to the folder the user names, or by default to a new
-   folder under the system's temporary directory; when the named folder lies inside a Git work tree, say so and ask
+   folder in the host's scratch folder (none named: a `mktemp -d` folder); it may be cleared, so tell the user to copy a
+   report worth keeping; when the named folder lies inside a Git work tree, say so and ask
    for another. Show the report and give the path. Before it is shared (a Forge report, a trial), prepare the shared
    copy (`dimensions.md` §Shared copy) and have the user read it.
 
