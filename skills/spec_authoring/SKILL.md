@@ -65,7 +65,8 @@ Buddy interviews the user:
   level?". Capture noun-phrase answers as `bug_class` rows in the
   §Test-Strategy catalog (Phase 2 checklist item 5). Dedup at
   elicitation; small variations within a bug class do not warrant a
-  new row (per `testing/SKILL.md` proportionality rules). When in
+  new row, and an edge case only per `testing/SKILL.md` §How many tests;
+  the rest stands as a sentence in the spec. When in
   doubt, drop.
 
 Goal: **uncover gaps together that neither saw before**, not "query

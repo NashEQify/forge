@@ -208,7 +208,7 @@ but call it out explicitly and create a follow-up task to converge.
 (`tests/<area>/`) are *organization* — they group related tests by
 domain. Markers (`@pytest.mark.integration`, `.contract`, `.property`,
 `.smoke`, `.e2e`, `.eval`) decide *which kind* of tests a CI step runs.
-Selecting tests by the changed code is the selector's job
+Which tests a change runs is named by file
 (`run-strategy.md` §Test selection).
 
 Consequence: a test in `tests/store/` can carry

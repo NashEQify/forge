@@ -152,7 +152,12 @@ the section.
 #### Vocabulary (strict)
 
 - **bug_class:** noun phrase, one per defect class. Free-text;
-  semantic dedup, not ID encoding.
+  semantic dedup, not ID encoding. A row is an AC's stated behaviour or an
+  edge case that earns a test (`skills/testing/SKILL.md` §How many tests)
+  or comes from the adversary plan (such a row is not struck);
+  a case that earns none stands as a sentence in the spec, not here. Buddy strikes an older row that earns
+  none when a change reaches it, before the test plan is derived (without a
+  plan, before the brief).
 - **AC ref:** AC-N matching the §Acceptance Criteria section.
 - **levels:** L0 / L1 / L2 / L3 / L4 / L5 per
   `skills/testing/SKILL.md` 6-level pyramid. Multiple levels allowed

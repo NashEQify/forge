@@ -70,3 +70,12 @@ cites a way, a question or the start order. Steps, order, routes, gates, predica
 unchanged. A completed `interview` or `brief-signoff` keeps its evidence; a pending one takes the current text. Edges also exist from each
 earlier generation that reached the previous definition directly. Upgrade-only: the earlier text let a reference close the
 step.
+
+## Spec Board leaves low findings open
+
+The spec_board definition (`98f19c04…` to `fa074fda…`) fixes the findings `skills/spec_board/post-pass.md` §6 names, every one above
+`low`, no longer all grades; a low is listed. `fix-findings` is no longer required: with nothing above `low` open the spec
+does not change, its completion check could not pass, and the step is skipped with that reason. Steps, order, routes,
+predicates, gates and variables are otherwise unchanged. A completed step keeps its evidence; a pending one takes the
+current text. Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier
+text demands the fix of every grade.

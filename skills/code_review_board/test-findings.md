@@ -20,8 +20,8 @@ Checked in this order; the first that holds decides.
    `skills/convergence_loop/at-the-cap.md` §Exit criterion decides. It is the next fix pass's input and never a
    limit.
 4. **A test finding.** The code does what is required and a test reaches the path, but no assertion fails without
-   the behaviour: a surviving mutant, a guard no test pins, a vacuous assertion. It is at most medium and does not
-   change the verdict.
+   the behaviour: a surviving mutant, a guard no test pins, a vacuous assertion. It is `medium` on the guarding test of a
+   HIGH-risk AC, else `low`, and does not change the verdict.
 5. **A rejected added test** (`brief-and-team.md` §2, Added tests). It does not change the verdict.
 
 ## What follows
@@ -30,7 +30,7 @@ Checked in this order; the first that holds decides.
 |---|---|---|
 | A test finding on the guarding test of a HIGH-risk AC | `fix-now`: that test is strengthened | the implementer, in the fix pass when one follows, else as the small fix after a passing review (`review-package.md` §Small fix after a passing review) |
 | A rejected added test | `fix-now`: the test is removed; a duplicate case is folded into the test it repeats | the same |
-| Any other test finding | `absorb_next`: closed in the test that reaches the path, with the next product pass on those files; or `accept` with the limit recorded | the implementer of that pass |
+| Any other test finding | `accept` with the limit recorded; strengthened only when the user names it | — |
 
 None of the three opens a fix pass or a re-review of its own: a fix pass is opened by product findings and by the
 findings of 1 to 3, and these ride with it. A test is strengthened by an assertion, a case or a fixed example in an

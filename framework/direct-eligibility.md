@@ -107,6 +107,11 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    verifier run that executed nothing or returned PARTIAL. When no separate
    agent run can be started for reviewed, the reply says the change has no
    independent check.
+   A low finding is neither fixed nor tested nor turned into a task, and no later review raises it again. The
+   final reply gives the number of lows and at most three of them, each in one everyday sentence with its
+   consequence. A low is fixed only when the user names it or when it is the defect the user reported. A
+   superfluous test the change added is still deleted (owner: `skills/_protocols/finding-verification.md` §What
+   follows).
 
 A role that is not installed as an agent type on the host runs as a general
 agent run told to read its role file (`agents/<role>.md`) first (`skills/_protocols/role-dispatch.md`); a missing

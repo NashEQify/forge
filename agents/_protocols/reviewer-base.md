@@ -46,6 +46,12 @@ your draft to a file in your scratch folder (none named: a `mktemp -d` folder), 
 `python3 <root>/scripts/validate_evidence_pointers.py --strict --repo-root <checkout> <file>`; correct what it prints.
 
 **Severity:** critical, high, medium, low.
+**`low`:** if it happens, no data or money is lost, nobody sees or reaches what they may not, no service stops and nothing stays stopped,
+nobody is told that something worked, failed or is safe when it is not, and nobody builds something different because
+of it. What remains is wording, looks, or a delay or wrong value that is gone by the next run. Any other real defect is at
+least `medium`, however rare. An acceptance criterion that is not met or has no
+test is at least `medium`. A grade above `low` names the harm. A low is listed; ask for no fix and no test. Findings
+about tests are graded below.
 
 ### Findings about tests
 
@@ -58,7 +64,8 @@ Decide in this order which finding you have:
    gap. That behaviour is the finding and sets its severity.
 3. **A test finding:** the code does what is required and a test reaches the path, but no assertion fails without
    the behaviour. Name the test (`file:line`); the fix strengthens it, a new test function only where no test reaches
-   the path. At most medium; it does not make your verdict FAIL.
+   the path. `medium` on the guarding test of a HIGH-risk AC, else `low`; it does not
+   make your verdict FAIL.
 
 A test the change adds that breaks a rule of `skills/testing/lean-suite.md` §Each test earns its place is a `low`
 note at most.

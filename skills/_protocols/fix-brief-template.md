@@ -176,10 +176,10 @@ carries its §Re-derive part (unit, amended item, KEEP notes).
 - **covered:** a test already reaches the finding's path. That test is strengthened (an assertion, a case, a fixed
   example in its generator) until it fails before the fix; no test function is added. A class witness or an
   oracle-backed generator is extended by its author, not by this pass's implementer.
-- **reproduction:** no test reaches the path, and the outcome is behaviour a consumer relies on: one new test, red
-  before the fix. Findings of one class (one outcome reached by several routes) name the same test, with a case per
+- **reproduction:** no test reaches the path, and the case earns one (`skills/testing/SKILL.md` §How many tests): one
+  new test, red before the fix. Findings of one class (one outcome reached by several routes) name the same test, with a case per
   route, from the first fix pass on; where a class witness stands (Section 4), they name it.
-- **command:** every other finding (text no test runs, a state shown once): the command and its output before and
+- **command:** every other finding: the command and its output before and
   after the fix are the evidence. No test is written.
 
 `removes` lists each per-finding test of an earlier pass that this pass's shared test or witness covers; the

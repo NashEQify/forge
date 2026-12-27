@@ -49,7 +49,8 @@ A probe a seat returns that should stay as a test goes to the authorized writer
   (N vs 4N, `skills/testing/test-design.md` §Oracle discipline) can fire.
 - [ ] Every kept finding verified at its cited spec location before the fix
   (`skills/_protocols/finding-verification.md`); the fix takes the verified rows.
-- [ ] All findings with a verified grade fixed (C+H+M+L); `false` rejected on
+- [ ] Every finding verified above `low` fixed; lows listed, not fixed
+  (`skills/_protocols/finding-verification.md` §What follows); `false` rejected on
   its refutation, `maybe-false` settled or routed.
 - [ ] Delta-Verify mini-board if §3a trigger fired — 0 new highs.
 - [ ] Current explicit decision adopted; `spec_success` passes before forward
@@ -63,7 +64,7 @@ A probe a seat returns that should stay as a test goes to the authorized writer
 ## 6a. Risk carry-forward (MANDATORY on user-override / cherry-pick / valve-hit / ESCALATE-accepted)
 
 Verdict file MUST carry unfixed findings forward in top-level YAML
-block `remaining_findings:` listing every unfixed finding with `id`,
+block `remaining_findings:` listing every unfixed finding above `low` (lows stay in the tracking table) with `id`,
 `severity`, `locator`, `title`, `rationale_for_carry_over`,
 `proposed_action`. The `close-bookkeeping` step of the review workflow
 (risk follow-up) reads the

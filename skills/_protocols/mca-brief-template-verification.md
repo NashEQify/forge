@@ -12,8 +12,8 @@ The tests the brief lists are the tests the implementer writes: these and no oth
 `skills/testing/lean-suite.md` §Each test earns its place. With a test plan, the list is the plan's rows and adds
 none. Each entry names the test, the behaviour it covers and who relies on that behaviour:
 
-1. **Promised behaviour:** one test per behaviour the change promises: each changed behaviour an AC names, and each
-   edge row the change spec names (an input class, a limit, a refusal). Where the behaviour crosses a producer seam,
+1. **Promised behaviour:** one test per behaviour the change promises: each changed behaviour an AC names, and
+   each edge case that earns a row (`skills/testing/SKILL.md` §How many tests), with its reason. Where the behaviour crosses a producer seam,
    a pooled resource with teardown or a no-change corpus, its test is the one `skills/testing/test-design.md`
    §Execution-faithfulness names.
 2. **A defect:** one test that reproduces it and fails at BASE. Several routes to one defect are cases of that test.
@@ -40,9 +40,7 @@ selection. When a broad run is due, the brief says which round carries
 it and that the full gate's runner runs it.
 
 Per-fix DoD:
-1. **Selected set** — `python3 "$FRAMEWORK_DIR/scripts/select_tests.py" <changed paths>`
-   (from the project root);
-   its files, not a `tests/` glob or a hand-picked list.
+1. **Selected set** — named by file, not a `tests/` glob or folder.
 2. **Cross-pass-binding test** — RED skeleton's test file (where
    applicable) locks the convergence cluster.
 3. **Integration smoke** — 0-1 test only if public-API contract or
@@ -58,8 +56,7 @@ Per-fix DoD:
    lifecycle test opts out of the reset). A green suite over a
    masked singleton proves nothing about teardown.
 
-**Bind rule:** MCA RETURN-SUMMARY reports per-fix scope (the selector's result
-line and files) and, where the round carries it, the broad run,
+**Bind rule:** MCA RETURN-SUMMARY reports per-fix scope (the files run and what stays unrun) and, where the round carries it, the broad run,
 distinguishing actual execution from inspected reuse with its original producer
 and applicability comparison. Retain the checked source boundary, failures,
 limits and outstanding obligations. Blanket `pytest tests/` without scope

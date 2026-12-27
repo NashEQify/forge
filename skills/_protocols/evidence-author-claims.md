@@ -139,7 +139,7 @@ separate list. Without that evidence, write what holds instead of the claim: "no
 
 | Claim | Required evidence | Not sufficient |
 |---|---|---|
-| Tests pass | The selection's command (`skills/testing/run-strategy.md` §Test selection), its exit status and counts (passed, failed, skipped), from a run started after the last edit to the paths it covers; a reused run only under that unit's qualified execution evidence | A run before the last edit; a hand-picked subset; skipped or `unexecuted` cases counted as passing |
+| Tests pass | The command naming its test files (`skills/testing/run-strategy.md` §Test selection), its exit status and counts (passed, failed, skipped) from a run after the last edit to the paths it covers; a reused run only per that unit's qualified evidence | A run before the last edit; an affected test omitted unsaid; skipped or `unexecuted` cases counted as passing |
 | A test guards the change | Its failure before the change and its pass after: command and observed output (`skills/testing/SKILL.md` §Meaningful pre-fix witness) | A test seen passing only |
 | Instruction-only change verified | The light-path checks and, when substantive, the review (`framework/installation-activation.md` §Light path), each result on the final bytes | A pytest run in their place |
 | A check is clean (consistency, generator `--check`, lint, hook) | That check's command and result on the final bytes | Another check passing; a hook run on an earlier commit |

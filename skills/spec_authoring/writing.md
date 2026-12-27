@@ -30,7 +30,7 @@ User + agent write together. Agent proposes; user decides.
    `framework/spec-engineering-l1-sections.md` §Convention: §Test-Strategy.
    Levels in scope + real-vs-mocked policy + table of
    `bug_class | AC ref | levels | implementation`. One row per
-   defect class; no duplicates. Phase 1 interview elicits the catalog.
+   defect class that earns a test (`skills/testing/SKILL.md` §How many tests); no duplicates. Phase 1 interview elicits the catalog.
 
 6. **Stored-data shape change:** when the spec changes a persisted
    payload / event / record shape, record the migration-needed check

@@ -14,7 +14,7 @@ past it: split by goal, narrow the files to read, or cut the goal into steps tha
 Effort budget: <agent calls, test runs and added work expected for the task's value; review rounds are not counted>; more only if <what would justify it>
 Cut: <n> sections — <each boundary's reason: dependency, integration risk or a live consumer>; runnable between sections: <only if something live consumes the path, else no: superseded structure and its tests are deleted>
 Review: <once at the end of the task | per section because <safety floor>>; this round <joins the open package | goes live alone because <the user's reason>>
-Gate: per section <the section's own tests + the checks of what is live at that point, each with what it protects>; once at the package end <the selected set; the test suite where the selector answers `broad` or a safety floor is touched, by the full gate's runner; of acceptance or container cases only those the change touches, each with its reason; the full gate on the live path; a project gate only at its own moment and by its runner, and where it demands more than the change can break it still holds and its correction is proposed> (skills/_protocols/mca-brief-template-verification.md §Verification-gate cadence)
+Gate: per section <the section's own tests + the checks of what is live at that point, each with what it protects>; once at the package end <the selected set; the test suite where a safety floor or what every test runs on is touched, by the full gate's runner; of acceptance or container cases only those the change touches, each with its reason; the full gate on the live path; a project gate only at its own moment and by its runner, and where it demands more than the change can break it still holds and its correction is proposed> (skills/_protocols/mca-brief-template-verification.md §Verification-gate cadence)
 Report: <path of the report file> (skills/_protocols/mca-dispatch.md)
 
 ## Approved acceptance (read-only)
@@ -64,13 +64,12 @@ return with a proposed row.
 <!-- The tests the implementer writes: these and no others (skills/_protocols/mca-brief-template-verification.md
 §Tests the brief orders). -->
 - Limit: one test per behaviour the change promises, one reproduction failing at BASE per defect, none for unchanged
-  behaviour (owner: skills/_protocols/mca-brief-template-verification.md §Tests the brief orders)
+  behaviour; an edge case only with its reason: AC-N states it | went wrong in use | loses data | wrong money | foreign access | outage (owner: skills/_protocols/mca-brief-template-verification.md §Tests the brief orders)
 - <test name> — <the behaviour it covers> — relied on by <whom>; cases: <the cases that change an assertion>
 - External input: <input>, <variant>: sample <path>, recorded by <run or command>, copied with secrets and personal
   values replaced by the same form | check <command>, run on the case data, result in the return | unchecked <reason>   # or: none (owner: skills/testing/test-design.md §Execution-faithfulness)
 - Unchanged: <behaviour> — guarded by <existing test> | unguarded
-- Run: as the `Gate:` line says; the selected set (`python3 $FRAMEWORK_DIR/scripts/select_tests.py <changed paths>`),
-  not the whole suite
+- Run: as the `Gate:` line says; the selected set: <test files edited or exercising what changed>; unrun: <what stays out>
 
 ## Stop limit
 

@@ -147,7 +147,7 @@ steps:
       - Merge-Stichprobe: 2-3 MERGED-Findings pruefen
       - Minority Re-Check: REMOVED + Low-Severity scannen
       - Piebald-Budget-Check bei Skill/Runbook/Persona-Reviews
-      - ALLE Findings gefixt (C+H+M+L)
+      - Findings nach post-pass.md SS6 gefixt
     completion:
       type: manual
     commit_gate: false
@@ -162,14 +162,15 @@ steps:
       as exact history. Below section 3a trigger Buddy records bounded current
       verification in a verification slot and an explicit decision. Triggered fixes
       retain adversary+implementer; final teams remain unchanged.
-      NEEDS-WORK: alle Findings fixen (C+H+M+L).
+      NEEDS-WORK: Findings nach post-pass.md SS6 fixen.
+      Kein Finding ueber low offen: `--skip fix-findings`.
       MCA fixt, Buddy dispatcht + committed.
       CONVERGED: DONE. Ref: checklist-and-dispatch.md SS4.9.
     completion:
       type: file_modified_after
       path: "{artifact_path}"
     commit_gate: false
-    required: true
+    required: false
 
   - id: delta-verify
     name: "Delta-Verify Mini-Board"

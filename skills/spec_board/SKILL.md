@@ -179,7 +179,7 @@ distribution), consolidated findings, tracking table on NEEDS-WORK,
 
 **DONE:** final applicable current decision adopted and spec_success checked;
 verdict 0C+0H every required pass; tracking table complete;
-merge + minority checks executed; all findings fixed; Delta-Verify
+merge + minority checks executed; findings fixed per `post-pass.md` §6; Delta-Verify
 done if triggered; Task YAML updated; result persisted. Commit/push/deploy
 follow `framework/process-map.md` §Authorization; retain any authorized
 missing publication as an unresolved obligation. Local completion grants

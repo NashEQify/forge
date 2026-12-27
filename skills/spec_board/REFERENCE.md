@@ -22,8 +22,8 @@ the task state file, not into the agents' review files.
 1. **Convergence threshold:** 0C + 0H. HIGHs are never accepted
    risk; a simplification that removes a recurring class fixes its
    HIGHs (`skills/convergence_loop/simplify-before-patch.md` §Simplify-before-patch gate).
-2. **Fix scope:** synthesize fixes ALL findings (C+H+M+L), not
-   just HIGHs.
+2. **Fix scope:** synthesize fixes every finding above `low`, not
+   just HIGHs; lows are listed (`post-pass.md` §6).
 3. **Context isolation:** pass 2+ reviewers receive NO previous
    findings.
 4. **Evidence grounding:** a finding without a concrete spec
@@ -130,13 +130,13 @@ it is not refused.
 When the board terminates without a clean 0C+0H PASS but the user
 accepts the result anyway (cherry-pick override, convergence-valve
 hit at safety limit, outer-loop bound reached), the consolidated
-verdict file MUST carry the unfixed findings forward in a top-level
+verdict file MUST carry the unfixed findings above `low` forward in a top-level
 YAML block:
 
 ```yaml
 remaining_findings:
   - id: F-H-014                                # finding ID
-    severity: high                             # critical | high | medium | low
+    severity: high                             # critical | high | medium
     locator: docs/specs/<name>.md:§3.4 lines 88-104
     title: "Pipeline phase 4 lacks fail-fast"
     rationale_for_carry_over: >

@@ -40,11 +40,11 @@ Schema + example: REFERENCE.md.
 
 **7-value `target:` enum:**
 
-- `spec_text` — batch-patched, no task
+- `spec_text` — MEDIUM+ only; batch-patched, no task
 - `new_task` — MEDIUM+ only; LOW FORBIDDEN
 - `watch_item` — appended to `context/risk-watch.md`
-- `accept` — DEFAULT non-blocking; MANDATORY standalone LOW
-- `absorb_next` — kept in the verdict, next file-touch closes
+- `accept` — DEFAULT non-blocking; MANDATORY for LOW (owner: `finding-verification.md` §What follows)
+- `absorb_next` — MEDIUM+ only; kept in the verdict, next file-touch closes
 - `closes_with: <id>` — duplicate / convergence to another fix
 - `re_review: <reviewer>` — scoped specialist re-look
 
@@ -58,7 +58,7 @@ re-verify table):
 
 | Disposition | Criterion |
 |---|---|
-| **fix-now** | blocks requirement OR reproduces reported defect; every CRITICAL and the safety floors below. MEDIUM/LOW reproducing defect = fix-now. HIGH narrow latent = `accept` unless a safety floor applies |
+| **fix-now** | blocks requirement OR reproduces reported defect; every CRITICAL and the safety floors below. HIGH narrow latent = `accept` unless a safety floor applies |
 | **accept** | non-blocking AND (narrow+backstopped OR latent OR self-introduced narrower than original). DEFAULT non-blocking |
 | **watch** | `accept` + named future trigger |
 | **fix-later** | MEDIUM+ only. Named concrete defect + measurable downstream cost. LOW FORBIDDEN |
@@ -106,7 +106,7 @@ impact does NOT doing this followup have?":
   rule 4 — the one home of the rule).
 
 `new_task` without operational-impact sentence = validation fail.
-Hard floors override: CRITICAL, security/auth/consent/crypto, schema
+Hard floors override, from MEDIUM up: CRITICAL, security/auth/consent/crypto, schema
 / public-API contract, full-path tasks stay `fix-now` / `new_task`.
 
 **Mechanism-cell floor (blocking severities only):** a CRITICAL / HIGH

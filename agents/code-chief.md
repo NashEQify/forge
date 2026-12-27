@@ -285,7 +285,7 @@ who/what the affected consumer is, (c) how the failure manifests.
 "Should have tests" / "could be cleaner" / "consistency with
 convention" are NOT impact sentences — re-route.
 
-Hard floors retain override regardless: CRITICAL, security / auth /
+Hard floors retain override from MEDIUM up: CRITICAL, security / auth /
 consent / crypto, schema or public-API contract changes, full-path
 tasks always stay `fix-now` or `new_task`.
 

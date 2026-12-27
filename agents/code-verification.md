@@ -184,7 +184,8 @@ for common cases.
    or inspect and qualify its receipt under the same rule; a broad run
    only where that section calls for one, never as a verifier default
    (`skills/testing/run-strategy.md` §Test selection).
-   Failing tests are an automatic FAIL.
+   Failing tests are
+   an automatic FAIL, except one shown red at BASE for the same reason: name it.
 4. Establish configured linter/type-checker evidence (eslint, tsc, mypy,
    etc.) by execution or qualified receipt inspection under the same rule.
 5. Check for regressions in related code.
@@ -281,7 +282,15 @@ check you haven't missed why it's actually fine:
   first thing you say, as your scope sets it: an AC with no test, a fix
   whose test does not fail before the fix, a missing class witness or
   wire-proving test the brief requires, or a run of yours that shows the
-  product behaving wrongly now.
+  product behaving wrongly now, unless the effect is `low`.
+
+- **The effect is `low`**: if it happens, no data or money is lost, nobody
+  sees or reaches what they may not, no service stops and nothing stays stopped, nobody is told
+  that something worked, failed or is safe when it is not, and nobody builds
+  something different because of it (owner: `agents/_protocols/reviewer-base.md`
+  §Findings, Severity). List it in one line; ask for no fix and no test, and
+  do not FAIL on it. Rarity alone does not make a finding low, and an
+  acceptance criterion that is not met or has no test is at least `medium`.
 
 Don't use these as excuses to wave away real issues — but don't
 FAIL on intentional behavior either.

@@ -53,7 +53,6 @@ A test plan covers what the change changes, and nothing else.
 
 - Each changed behaviour that an AC names gets one test that fails
   without the change (§Meaningful pre-fix witness).
-- A negative case is added only where the AC or change spec names a refusal.
 - Unchanged behaviour gets no new test and no speculative edge cases;
   a real gap surfaces later as a defect with its own test.
 - For text an outside agent runs on a user's machine (install, setup,
@@ -66,15 +65,17 @@ A test plan covers what the change changes, and nothing else.
   §When to call).
 
 **How many tests.** The count is fixed before code, as the coverage
-matrix's rows: one row per behaviour the change promises (each AC, and
-each edge row the change spec names: an input class, a limit, a
-refusal), plus an L1+ spec's §Test-Strategy rows and the
-§Mechanism-Lifecycle cells its generator does not reach
-(`test-design.md`), deduplicated by bug class; on an L1+ spec an edge
-row maps to a catalog bug class. A limit the change spec states gets the edge row in
-which that limit alone decides. A row added later enters only through
-the adversary test plan on a safety floor or a review finding about
-behaviour a consumer relies on that no existing test reaches (one row
+matrix's rows: one per behaviour an AC promises (a refusal it states
+included), an L1+ spec's §Test-Strategy rows and the §Mechanism-Lifecycle
+cells its generator does not reach (`test-design.md`), deduplicated by bug
+class. **An edge case** (a further input class, a limit, a restart, a clock
+change), also one a spec names or a variant of an AC, gets a row or a
+parameter case only when it has already gone wrong in use, or its failure
+loses data, moves wrong money, opens someone else's access or stops the
+service; its Covers says which. Otherwise the sentence in the spec is
+enough. An AC that itself states the case keeps its one test. A row
+added later enters only through the adversary test plan on a safety floor
+or a review finding to be fixed that no existing test reaches (one row
 per class), and amends the matrix. A row is covered
 only when its test ran and passed in this run (§Meaningful pre-fix
 witness). A bug fix gets one test that reproduces the bug (a
@@ -87,11 +88,10 @@ Each new test, whatever its source, names its consumer in its docstring or plan 
 relies on the behaviour it guards. A combination grid justifies each
 axis: an axis stays only where its values change an assertion or the
 code path under test, and combinations that assert nothing new are not
-written. A plan never obliges anyone to keep every cell of a grid ("do
-not omit cells"); dropping a cell that changes nothing is correct. A
-review finding becomes a test when it names behaviour a consumer relies
-on and no test reaches its path; otherwise that test is strengthened
-(`lean-suite.md`). A test the normal suite cannot
+written. A
+review finding to be fixed becomes a test when its case earns a row
+(above) and no test reaches its path; a test that reaches it is
+strengthened (`lean-suite.md`). A test the normal suite cannot
 execute (one that waits for external evidence, a native session or a
 manual run) is not written as a permanent test. Run that acceptance once
 and record its verdict, or write its mechanical part as an ordinary
@@ -199,7 +199,7 @@ design first. Fields missing → warning.
 When deciding a test plan's run strategy, before running tests in an implementation round, fix pass, review or
 verification, and before reusing an already executed check as evidence: read and follow
 `skills/testing/run-strategy.md` (run scope per trigger, qualified execution evidence, and §Test selection: the
-single home of the suite-scope rule, with the selector, the light path, when the broad run is due, no rerun after a
+single home of the suite-scope rule, with how to name the tests, the light path, when the broad run is due, no rerun after a
 hash-checked transfer, test runs as rounds, shared fixtures).
 
 ## Boundary

@@ -23,7 +23,8 @@ coverage is NOT required.** Classes without a clear code trigger go
 into `patterns_excluded` with rationale.
 
 **Per-TC value-floor (MANDATORY, framework/invariants.md Inv 9).** The growth guard
-(`skills/testing/SKILL.md` §Test design from the change) applies to every ADV-TC. In
+(`skills/testing/SKILL.md` §Test design from the change) applies to every
+ADV-TC, except its edge-case limit: the floor below takes its place. In
 addition, before adding any ADV-TC, name in one sentence on the TC: *what production-
 realistic failure-mode does this test catch that the implementer's
 tests, the existing scope-suite, and the integration / contract-

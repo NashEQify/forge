@@ -13,8 +13,8 @@ change):
 |---|---|---|
 | Every AC | One positive test per changed behaviour it names | L2 / L3 |
 | Every MUST NOT an AC names as a refusal | Negative test | L2 / L3 |
-| Every ESCALATE | Boundary test | L3 / L4 |
-| Edge cases (interview) | Regression test, only where the spec makes the case required behaviour | L2 |
+| Every ESCALATE an AC names | Boundary test | L3 / L4 |
+| Edge cases (interview) | Regression test, only where the case earns a row (`SKILL.md` §How many tests) | L2 |
 | Failure modes (constraint architecture) | Smart-but-wrong caught? On a safety floor, through the adversary test plan | L2 / L3 |
 | Process definitions | Simulation of concrete cases | L1 |
 | Verifiable assumptions | Eval test (hypothesis with code) | Eval (3e) |

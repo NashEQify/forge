@@ -32,7 +32,8 @@ checked on the diff and the records before dispatch:
 (d) **Full gate before merge:** the project's named full gate (its CI, or the
     role that merges) runs the whole suite before the merge
     (`skills/testing/lean-suite.md` §Change-scoped runs and the full gate),
-    also when no broad run is otherwise due; the dispatch and the verdict
+    also when no broad run is otherwise due, unless the project's rules file
+    waives it in the user's words; the dispatch and the verdict
     name it.
 
 The seat runs on the review package (§11); the verdict records (a)–(c) with

@@ -158,10 +158,8 @@ prior payloads before canonical replacement; never inherit approval from history
 
 When dispatching MCA after FAIL, the brief MUST explicitly state:
 
-- **Test scope:** the selected set for the fix's changes
-  (`python3 "$FRAMEWORK_DIR/scripts/select_tests.py" <changed paths>` from the
-  project root), NOT
-  `pytest tests/` and not a hand-picked list.
+- **Test scope:** the selected set for the fix's changes, named by file
+  (`skills/testing/run-strategy.md` §Test selection), NOT `pytest tests/`.
 - **L0 scope:** `ruff check <touched-files>` +
   `mypy <touched-files>` only. NOT the full repo.
 - **Broad run:** only where `skills/testing/run-strategy.md` §Test selection calls
@@ -191,13 +189,13 @@ remaining_findings:
     proposed_action: "Tighten regex per C2-004 — ~10 LOC"
   - id: C2-006
     target: spec_text                          # batch-patched, no task
-    severity: low
+    severity: medium
     locator: docs/specs/<spec>:651
     title: "Example block shows v1 syntax; should be v2"
     proposed_action: "Replace `foo_v1(...)` with `foo_v2(...)` at line 651"
   - id: C2-005
     target: absorb_next                        # kept in the verdict entry, no immediate action
-    severity: low
+    severity: medium
     locator: tests/foo/test_bar.py:123
     ...
   - id: C2-009
@@ -253,11 +251,11 @@ Next: <none | fix brief from skills/_protocols/fix-brief-skeleton.md at <path>>
 
 | `target` | Action | When to use |
 |---|---|---|
-| `spec_text` | batch-patched in same commit by `agents/spec-text-drift-batch.md` (per spec 306 §4.8) — no task | spec wording, example blocks, cross-ref drift, mirror-line inconsistency |
+| `spec_text` | batch-patched in same commit by `agents/spec-text-drift-batch.md` (per spec 306 §4.8) — no task | MEDIUM+ spec text: example blocks, cross-ref drift, mirror-line inconsistency |
 | `new_task` | `task_creation` skill dispatched per entry | real follow-up work (MEDIUM+ severity only, ≥M effort, new behaviour). **LOW is forbidden — see verdict.md §5 hard floor.** |
 | `watch_item` | appended to `context/risk-watch.md` per `skills/_protocols/risk-watch-template.md` | forward-looking risk that fires only on a future trigger |
-| `accept` | recorded in the verdict as a known accepted limitation — no fix, no task, no trigger | non-blocking finding that is narrow + backstopped, latent, or introduced by a prior fix-pass in this chain and narrower than the original defect — the DEFAULT disposition for any non-blocking finding, MANDATORY for any standalone LOW |
-| `absorb_next` | kept in the verdict entry — no immediate action; the next review brief for a touched file names it | LOW finding the next code-touch on the same file will trivially close |
+| `accept` | recorded in the verdict as a known accepted limitation — no fix, no task, no trigger | non-blocking finding that is narrow + backstopped, latent, or introduced by a prior fix-pass in this chain and narrower than the original defect — the DEFAULT disposition for any non-blocking finding, MANDATORY for any LOW |
+| `absorb_next` | kept in the verdict entry — no immediate action; the next review brief for a touched file names it | MEDIUM finding the next code-touch on the same file will trivially close |
 | `closes_with: <id>` | no action — references another finding's fix | duplicate / convergence — same root, two angles |
 | `re_review: <reviewer>` | dispatch the named reviewer with the finding cluster as scoped focus | chief uncertain, contradiction across reviewers, second specialist look |
 

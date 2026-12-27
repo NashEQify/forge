@@ -21,7 +21,7 @@ test_plan_spec_ref: v1          # Freshness: must == spec_version
 created: YYYY-MM-DD
 status: active                  # active | superseded
 tc_count: 24                    # total TCs — mechanically verifiable
-coverage_complete: true         # every AC + every FM has at least one TC
+coverage_complete: true         # every AC + every edge case that earns a row has at least one TC
 levels: [L2, L3, L4]            # included test levels (full path: grows)
 ---
 ```
@@ -37,7 +37,7 @@ no -> STOP, inconsistent.
 
 ## Coverage matrix (required)
 
-Every AC and every failure mode MUST have at least one row.
+Every AC and every edge case that earns a row (`skills/testing/SKILL.md` §How many tests) has at least one.
 
 ```markdown
 ## Coverage Matrix
@@ -84,7 +84,7 @@ the sample, secrets and personal values replaced by the same form, or runs the c
 - **Level:** L2 | L3 | L4 | L5
 - **Type:** Positive | Negative | Degradation | Boundary | Regression
 - **Source:** AC-{N} | FM-{N}
-- **Covers:** {the behaviour or risk only this TC covers}; in a spec that marks its rules, the rule ID the TC asserts; add `full gate: {the real expensive dependency it needs}`
+- **Covers:** {the behaviour or risk only this TC covers; for an edge case, the AC that states it, when it went wrong or which harm: data, money, access, outage}; in a spec that marks its rules, the rule ID the TC asserts; add `full gate: {the real expensive dependency it needs}`
   when it cannot run on a cheap fixture (`skills/testing/lean-suite.md` §Each test earns its place)
 - **Setup:**
   - {DB/service}: {declarative — WHAT must exist, not HOW}

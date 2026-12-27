@@ -52,13 +52,7 @@ convergence_loop:
          c. Convergence-Check: 0 critical + 0 high (in konsolidierten Findings)?
             Ja → Chief schreibt Final Arbiter Decision → DONE.
             Nein → weiter.
-         c2. Fix-Scope: ALLE Findings (critical + high + medium + low) werden
-             im synthesize-Step gefixt, nicht nur die ueber dem Convergence-Threshold.
-             Der Threshold (0 critical + 0 high) bestimmt wann KONVERGIERT wird,
-             nicht was GEFIXT wird. Ohne vollstaendige Fixes akkumulieren medium/low
-             Findings ueber Passes and werden nie adressiert.
-             (Empirisch bewiesen: nur-H-Fixes fuehrten zu stagnierender
-             M/L-Akkumulation in einem UX-Board-Lauf.)
+         c2. Fix-Scope: skills/spec_board/post-pass.md SS6 (alles ueber low; low nur auflisten).
          d. Divergence-Check (pass > 1):
             new_count >= prev_new_count UND > 0 → WARNING. Loop laeuft weiter.
             Ausnahme pass 2 + escalated_from quick: ausgesetzt.

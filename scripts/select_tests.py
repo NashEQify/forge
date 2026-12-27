@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """select_tests.py — choose the pytest files that exercise a set of changed paths.
 
-Agents run the set this prints for a change. The broad suite runs when the
-result is ``broad``, or when the change touches a safety floor (the testing
-skill, ``skills/testing/run-strategy.md`` §Test selection, decides that). The
+For projects whose rules file names this tool (Forge's own does): agents run
+the set it prints. The broad suite runs when the result is ``broad``, or when
+the change touches a safety floor. Every other project names its tests by hand
+(``skills/testing/run-strategy.md`` §Test selection). The
 selector reads the repository statically (``ast`` and ``git`` only): it never
 imports project code, never runs tests and never writes files. A missing
 exercising test is the failure that matters; over-selection only costs time.

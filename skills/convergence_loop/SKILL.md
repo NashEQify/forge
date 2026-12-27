@@ -101,17 +101,17 @@ terminating:
 |----------|------------|
 | BLOCKER | Artifact unusable as written. The next step cannot start. |
 | MAJOR | Usable but with a known defect. Predictably leads to problems / follow-up questions in the next step. |
-| MINOR | Improvement, not a defect. The next step's outcome doesn't change. |
+| MINOR | The next step's outcome doesn't change. Fixed only when it is `medium` by `agents/_protocols/reviewer-base.md`; else listed. |
 
 Definitions anchored at the next step — mechanically checkable.
 Guidance questions: `REFERENCE.md`.
 
 ### Fix scope (NON-NEGOTIABLE)
 
-Between passes, **ALL findings** are fixed — not just those above
-the current threshold. The threshold determines when CONVERGENCE
-is reached, not what gets FIXED. Rationale: high-only fixes
-accumulate M/L debt that compounds across passes. Exception: a
+Between passes every finding above `low` is fixed, also one below the
+pass's threshold: the threshold determines when CONVERGENCE is reached,
+not what gets FIXED. A low is listed, not fixed
+(`skills/_protocols/finding-verification.md` §What follows). Exception: a
 `code_review_board` FAIL fixes only the *fix-now set* per its §5
 proportionality triage.
 
@@ -218,10 +218,6 @@ fix responsibility: `REFERENCE.md`.
 
 ## Anti-patterns
 
-- **NOT** fix only findings above the threshold between passes.
-  **INSTEAD** fix ALL findings — the threshold determines
-  convergence, not fix scope. Because: MINOR accumulation compounds
-  across passes.
 - **NOT** treat pass 2 / 3 as fix verification. **INSTEAD** every
   pass is a fresh analysis. Because: anchoring bias — tainted
   passes miss high findings a fresh look catches.

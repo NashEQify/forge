@@ -166,7 +166,7 @@ Three categories, with reconciliation triggers:
 
 - **(f) §Test-Strategy bookkeeping append (adversary-mode discovery)** —
   when `skills/testing/SKILL.md` test-design surfaces a new
-  `bug_class` (typically via adversary-mode), appending the row to
+  `bug_class` (typically via adversary-mode), appending the row to (or striking one that earns no test from)
   §Test-Strategy is **bookkeeping-tier** (single section append, no
   contract change). No spec_board re-spin, no §Changelog ceremony
   per row; one §Changelog line summarising the batch is sufficient.

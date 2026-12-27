@@ -51,7 +51,7 @@ graded too low being parked.
    Such a check is not run again here. Buddy's pivotal-claim check before the verdict still re-executes a claim only its asserter ran.
 3. Give exactly one verdict:
    - **`critical`, `high`, `medium` or `low`:** the outcome occurs. Grade it by the harm on the scale of the
-     reviewer protocols (`agents/_protocols/reviewer-base.md` and
+     reviewer protocols (`agents/_protocols/reviewer-base.md` §Findings, Severity, which defines `low`; spec boards:
      `agents/_protocols/spec-reviewer-protocol.md`, §Output format), without regard to the reviewer's or the chief's
      grade. The evidence names the harm the grade rests on; a harm only to maintainers names where it causes trouble
      (which caller diverges, which rule breaks). When the harm is real and its size unclear, take the higher grade.
@@ -88,12 +88,17 @@ first. A seat's rows are persisted verbatim before adoption.
 
 - **Disposition runs on the verified grades** (`skills/code_review_board/verdict.md` §5, `skills/spec_board/post-pass.md`
   §6). A cluster takes the highest verified grade among its members.
+- **`low`:** A low finding is neither fixed nor tested nor turned into a task, and no later review raises it again.
+  The final reply gives the number of lows and at most three of them, each in one everyday sentence with its
+  consequence. A low is fixed only when the user names it or when it is the defect the user reported. A superfluous
+  test the change added is still deleted (`skills/code_review_board/test-findings.md`). It enters no fix pass, small
+  fix or `absorb_next`, and its row stays in the record.
 - **`false`:** rejected on its refutation. The row stays; it takes no target and is not carried forward.
 - **`maybe-false`:** enters no fix pass unsettled. One that step 2 settles by the skeleton writer's repair goes to that
   repair whatever its grade if true, and the repair's line replaces the verdict. For the others: when its grade if true
   is high or above, or it would block an acceptance criterion, Buddy runs the settling check before the verdict and replaces the verdict. Otherwise, on the
   code board, a grade if true of `low` takes `accept` and `medium` takes `watch_item` or `re_review`; on the spec
-  board it is carried forward (`skills/spec_board/post-pass.md` §6a). Either way the settling check goes into its
+  board a `low` stays in the tracking table and a `medium` is carried forward (`skills/spec_board/post-pass.md` §6a). Either way the settling check goes into its
   rationale, and a carried `severity` is the grade if true, marked unverified.
 - **The fix brief** carries, per finding it fixes, the finding's row: location at the reviewed bytes, verdict and
   evidence. The fix pass receives verified findings only; the implementer's own check of what it receives starts

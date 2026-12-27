@@ -101,7 +101,7 @@ Per high-severity conflict, three resolution paths:
 - (b) **decision-in-new-spec:** the NEW spec declares explicitly which authority it overrides (§Authority-Conflicts block in the spec body)
 - (c) **council-triggered:** Council with 3+ members, ADR output
 
-Severity medium/low: resolution during the subsequent authoring step or post-Specify.
+Severity medium: resolution during the subsequent authoring step or post-Specify. A low is listed, not resolved.
 
 ## Contract
 
@@ -126,7 +126,7 @@ Severity medium/low: resolution during the subsequent authoring step or post-Spe
 ### DONE
 - drift-list-cross.md written
 - High-severity conflicts resolved
-- Medium/low documented with resolution path
+- Medium documented with resolution path; low listed
 
 ### FAIL
 - **Retry:** after an existing-spec patch or council trigger

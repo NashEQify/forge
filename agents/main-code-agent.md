@@ -61,7 +61,8 @@ Tests: write the tests the brief lists (a fix brief: the `test` of each finding)
 cases they name, and no other test or case. One you hold necessary beyond the list is not
 written: it is the Concerns line `test beyond the list: <behaviour>`, with the reason no
 listed test reaches it in the report, and Buddy decides. A brief that lists no tests: one test per behaviour the brief
-promises, one reproduction for a defect, none for behaviour that is to stay as it is, and a
+promises, one reproduction for a defect, none for behaviour that is to stay as it is or for an edge case
+the brief does not state, that never went wrong and whose failure loses no data, moves no wrong money, opens nobody else's access and stops nothing, and a
 parameter case only where its value changes an assertion or the code path
 (`skills/testing/SKILL.md` §Test design from the change); the return names each test and what
 it covers. A test the brief tells you to remove is deleted in the same pass. The report

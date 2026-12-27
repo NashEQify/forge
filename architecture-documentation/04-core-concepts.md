@@ -47,7 +47,7 @@ Forge implements this with:
   decision enters it in place when made.
   [Spec carriers](../framework/spec-engineering-implementation-specs.md#convention-spec-carriers)
 - **A test matrix from the spec.** The behaviour spec gives one row per promised
-  behaviour, including edge rows for stated limits, and that matrix is the test plan
+  behaviour, an edge case only when it went wrong in use or does real harm, and that matrix is the test plan
   before any code. [Test design](../skills/testing/SKILL.md)
 - **A need for every addition.** A new layer, abstraction, dependency, configuration
   option or guard carries a row that states its need and the simpler alternative it

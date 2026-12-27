@@ -15,10 +15,11 @@ brief orders and the test of each finding in a fix brief follow them
 first, second, fourth and sixth (`skills/code_review_board/brief-and-team.md` §2, Added tests):
 - **Relevant to the change.** Each TC traces to a behaviour the change changes: an AC or a changed code path
   (`SKILL.md` §Test design from the change). Its purpose is one a consumer relies on, not the text or the presence of
-  an artifact. A TC that traces to no changed behaviour, or guards only an artifact's text or presence, is
+  an artifact. A TC that traces to no changed behaviour, is an edge case that earns
+  no row (`SKILL.md` §How many tests; not for an adversary-plan row), or guards only an artifact's text or presence, is
   dropped.
 - **No new guard for unchanged behaviour.** A new test whose behaviour no AC, no row of the brief's test list or test
-  plan (an adversary-plan row, a mechanism cell in scope and a limit the change spec names are such rows) and no
+  plan (an adversary-plan row and a mechanism cell in scope are such rows) and no
   verified finding names, and whose assertions already hold at BASE, guards what the change did not change and is
   dropped, also when it runs through a changed function. An item that must not change is guarded by an existing
   test, named where the change is ordered, or recorded there as unguarded.
@@ -90,7 +91,7 @@ named once in the programme's agreement (`docs/plan.yaml` `operational_intent.cu
 inside the programme names the acceptance or container cases its change touches, each with its reason; „all cases“ is
 a brief defect unless the cases reach the changed shared part in different ways (`run-strategy.md` §Test selection
 has the test). The programme run removes only runs nothing else makes
-due: a `broad` answer or a safety floor keeps the suite due per change, the live path its full gate, a project gate
+due: a change to what every test runs on or a safety floor keeps the suite due per change, the live path its full gate, a project gate
 its own moment (`run-strategy.md` §Test selection). A live service makes each deployment its own end. Accepted cost: a side effect
 in an untouched case surfaces at the end.
 
