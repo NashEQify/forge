@@ -28,8 +28,10 @@ SoT: `docs/STRUCTURE.md`. Consistency cascade: `agents/buddy/context-rules.md`.
 ## Tests
 An edit runs the selected set (`scripts/select_tests.py`, `skills/testing/run-strategy.md` §Test selection);
 instruction-only Markdown runs the light-path checks, no pytest. After a failure, rerun only the failing test. The
-whole suite (`FORGE_FULL=1`) runs once per release, at its start; a release that changes only Markdown runs the
-selected set instead (`scripts/release.sh` decides it from the last release's commit). Purpose: test effort follows what can break.
+release runs the selected set when the selector answers `targeted` for the change since the last release, else, or
+without a usable record of that release, the whole suite once at its start (`FORGE_FULL=1`; `scripts/release.sh`
+decides it). A change that touches a safety floor gets its whole-suite run before the merge, or before the release when
+committed directly to `main`. Purpose: test effort follows what can break.
 
 ## Bookkeeping
 The answer comes first. Commit, push and release run after it, together in one command: in the background with a

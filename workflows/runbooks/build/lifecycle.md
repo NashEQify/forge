@@ -47,7 +47,7 @@ footprint: <paths changed, estimated>; new: <what another unit will call, read o
   whatever their undo, and what the change's own undo cannot take back.
 
 The route follows from the lines and the floors:
-- an `asked` point is answered before the route runs on;
+- what depends on an `asked` point waits for the answer; the rest runs on;
 - a safety floor in the line excludes DIRECT;
 - a new thing whose consumer is built in a separate task or dispatch fires the Architecture stage;
 - two or more deliverables: before the spec, read and follow `framework/spec-engineering-implementation-specs.md`

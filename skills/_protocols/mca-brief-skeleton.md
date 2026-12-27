@@ -26,6 +26,10 @@ Report: <path of the report file> (skills/_protocols/mca-dispatch.md)
 
 ```yaml
 implicit_decisions_surfaced:
+  # locked: `yes — <source>` names approved acceptance, an approved spec, Solve, Council, ADR or intent passage, or
+  # `user: '<words that choose it>'` (more: template, decision classes §4); the task's text beyond these, a question or an
+  # idea is none. Otherwise no-NEEDS-LOCKING (Buddy decision: <choice>, over <other way>: <why it misses the need>)
+  # | no-but-derivable (<why>) | n/a (<why>).
   schema_and_contract:   {locked: "<status>", value: "<decision>"}
   error_and_stop:        {locked: "<status>", value: "<decision; at an open point (agents/main-code-agent.md §Stop conditions): the slice ends | the rest is built>"}
   layer_discipline:      {locked: "<status>", value: "<decision>"}
@@ -38,8 +42,16 @@ implicit_decisions_surfaced:
 
 ## Complexity-Tracking
 
-<The table of framework/spec-engineering-implementation-specs.md §Convention: §Complexity-Tracking, or `None.`. An
-addition the table does not list is dropped, or reported in the return with a proposed row.>
+| Addition | Need | Simpler alternative it beats |
+|---|---|---|
+| <layer, abstraction, dependency, store, option, guard; also each one the task or an older Solve names> | <the words that require it, copied, not only "AC-n": the acceptance result, the shown failure, the named consumer, or the user on what it is for; else `not yet: <task>`, or `asked: what do you want to do with <outcome, the way not named>?`> | <the more direct way, and why it misses that need> |
+
+<Nothing added: `None.` instead of the table. What is a need, what is decided (then the cell reads `decided: '<words>'`)
+and what is neither, such as the text or question that proposes the way: owner
+framework/spec-engineering-implementation-specs.md §Convention: §Complexity-Tracking.>
+
+A row with `asked` or `not yet` is not built; the rest is. An addition not listed here is dropped, or reported in the
+return with a proposed row.
 
 ## Acceptance-Criteria
 

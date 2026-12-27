@@ -54,6 +54,13 @@ scope_bound:
   loc_rationale: "<why N, from which findings>"
 ```
 
+## Complexity-Tracking
+
+<`None.`, or one row per addition of the owner's kinds and per public surface the fix adds:
+| Addition | Need (quoted: the shown failure, the acceptance result) | Simpler alternative it beats |
+A repair the task or a finding proposes is a candidate, not a need (owner:
+framework/spec-engineering-implementation-specs.md §Convention: §Complexity-Tracking).>
+
 ## Section 3: out of scope
 
 ```yaml

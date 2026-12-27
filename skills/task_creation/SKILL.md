@@ -214,9 +214,8 @@ check).
 work log goes to the build folder. `--validate` warns over the
 schema's bound.
 
-**MD content quality** — problem (why understandable?), intent
-(goal not path?), description (self-contained?), priority
-(plausible?), area (fits?). FAIL criteria: `REFERENCE.md`.
+**MD content quality** — problem (why understandable?),
+description (self-contained?), priority (plausible?), area (fits?). FAIL criteria: `REFERENCE.md`.
 
 **Optional but always check:** `context_manifest`,
 `workflow_template` (decision / research). Detail: `REFERENCE.md`.

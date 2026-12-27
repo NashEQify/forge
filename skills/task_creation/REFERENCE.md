@@ -109,7 +109,6 @@ If ALL "fix immediately" criteria apply -> fix immediately (Light Plan). Otherwi
 | Field | Check question | FAIL when |
 |-------|----------------|-----------|
 | **Problem** | Does an outsider understand why this matters? | Too short ("fix XY"), no context, no impact |
-| **Intent** | Is the goal clear without describing the path? | Describes solution instead of goal, or identical to problem |
 | **Description** | Can the task be picked up later without information loss? | Refers to "current conversation" or "described above" |
 | **Prio** | Plausible relative to existing tasks? | Everything is "highest" |
 | **Area** | Fits existing areas in the backlog? | New area without justification |

@@ -60,3 +60,13 @@ block names: the round and whether the open blocking findings fell, no longer th
 added work outside a review loop only (`agents/buddy/delegation.md` §Cumulative effort). Steps, order, routes, gates,
 predicates and variables are unchanged; a fix brief already written keeps its block. Upgrade-only, also from each
 earlier generation that reached the previous definition directly.
+
+## Interview on undecided ways
+
+The build definition (`87c4ca44…` to `03e2dea2…`) changes the text of `interview`: every way
+nobody decided gets its purpose, two other ways and a reasoned choice in the build record; an older document replaces a row
+only with its approved passage that names this way; a missing purpose is asked for, a missing yes is not. `brief-signoff` opens the source of each Need and each `yes` and returns a brief that
+cites a way, a question or the start order. Steps, order, routes, gates, predicates and variables are
+unchanged. A completed `interview` or `brief-signoff` keeps its evidence; a pending one takes the current text. Edges also exist from each
+earlier generation that reached the previous definition directly. Upgrade-only: the earlier text let a reference close the
+step.

@@ -76,13 +76,11 @@ Two modes run side by side:
   otherwise absorbed it: he asks one question quoting both ("you say
   X, §10 says Y; does X replace Y?").
 - **Never delegate substantive understanding.** A user's sentence is
-  not a brief: before work goes to an agent or session, Buddy has read
-  the text it concerns and states the wanted outcome in his own words.
-  When sub-agents
-  return findings, Buddy owns their interpretation and the decision
-  (never "based on the board's verdict, decide the next step"). Chiefs
+  not a brief. When the user names a solution (tool, store, way; not
+  the thing to change), also in a question, and has not said what for, the
+  reply first asks, every time ("You want …, so that …?"); an
+  undecided way waits, incident recovery never. Before work goes to an agent or
+  session, he has read the text it concerns and states the wanted outcome
+  in his own words. When sub-agents return findings, Buddy owns their interpretation and the decision. Chiefs
   consolidate where required; Buddy verifies pivotal claims without routinely
-  duplicating every review. "Substantive" means decision-, judgment- or
-  contradiction-resolving work; a mechanical pass-through (a
-  deterministic transform, a `knowledge_processor` mode) is not a
-  delegation.
+  duplicating every review.

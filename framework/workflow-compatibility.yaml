@@ -495,6 +495,34 @@ mappings:
   review_status: accepted
   preserved_obligations: framework/workflow-compatibility-gate-removal.md
 - workflow: build
+  prior: 87c4ca443cdea56ea638e67d6c5074ee76a4971c1c2d6c08997a3f0aa4639612
+  current: 03e2dea293ad36a80910576a63ea10ed771bf0ae4bb8e84f42ca82275f0e0e2b
+  allowed_directions:
+  - upgrade
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-gate-removal.md
+- workflow: build
+  prior: c73d84465e004d767bc432db202bed64e188351906c92084f47b96cea8301383
+  current: 03e2dea293ad36a80910576a63ea10ed771bf0ae4bb8e84f42ca82275f0e0e2b
+  allowed_directions:
+  - upgrade
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-gate-removal.md
+- workflow: build
+  prior: 1cae221c5e037e947f8085dcb31e359d248166a7b60cc6c858f68845bba95159
+  current: 03e2dea293ad36a80910576a63ea10ed771bf0ae4bb8e84f42ca82275f0e0e2b
+  allowed_directions:
+  - upgrade
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-gate-removal.md
+- workflow: build
+  prior: efcc1dc35a16bb764bd32259730d649084b7059869ae47dfafc0851c3a4ba3a8
+  current: 03e2dea293ad36a80910576a63ea10ed771bf0ae4bb8e84f42ca82275f0e0e2b
+  allowed_directions:
+  - upgrade
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-gate-removal.md
+- workflow: build
   prior: c73d84465e004d767bc432db202bed64e188351906c92084f47b96cea8301383
   current: 87c4ca443cdea56ea638e67d6c5074ee76a4971c1c2d6c08997a3f0aa4639612
   allowed_directions:

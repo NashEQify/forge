@@ -210,9 +210,9 @@ complementary to the four checks above. Run all five on the diff:
   signatures) or implicit?
 - **Tech debt:** new debt? Workarounds instead of clean
   solutions?
-- **Added complexity:** a layer, abstraction, dependency, option,
+- **Added complexity:** a layer, abstraction, dependency, store, option,
   guard or public surface that no spec item, AC, brief or
-  `§Complexity-Tracking` row asks for, or a fix's guard for a
+  `§Complexity-Tracking` row asks for, or whose row reads `asked` or `not yet`, or a fix's guard for a
   state the failure did not demonstrate, is an `unrequested` or
   `unjustified` finding (`skills/code_review_board/brief-and-team.md` §2
   step 4, additions). Name it and the simpler alternative.

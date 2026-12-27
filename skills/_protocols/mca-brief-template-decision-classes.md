@@ -65,8 +65,8 @@ Permitted `locked` values for this class:
   invariant the implementation preserves.
 - `"yes — pattern audited (paths considered: <list>)"` — Buddy has
   surveyed alternative patterns and the locked LD is the root-fix.
-- `"no-NEEDS-LOCKING (Buddy decision: <choice>)"` — Buddy locks in
-  the brief.
+- `"no-NEEDS-LOCKING (Buddy decision: <choice>, over <other way>:
+  <why>)"` — Buddy locks in the brief.
 - `"n/a — <why mechanical>"` — mechanical refactor / typo /
   no-architecture-touch. Reason MUST name what makes it mechanical.
 

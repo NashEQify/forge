@@ -183,7 +183,7 @@ sharpening.
 
 ## Anti-patterns
 
-- **NOT** write a spec without solution-space exploration. INSTEAD `frame` sub-steps 1-8 in the interview. Because:
+- **NOT** write a spec without solution-space exploration, unless every way is decided. INSTEAD `frame` sub-steps 1-8 in the interview. Because:
   without it the user falls back on the first solution.
 - **NOT** leave failure modes for later. INSTEAD a required Phase 2 output. Because: the author knows now what can go
   wrong, and the board fails P3 without it.

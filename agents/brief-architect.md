@@ -243,7 +243,8 @@ outputs differ. Mode-specific notes are inline.
    - Follow existing patterns where appropriate
    - **`mode=brief`:** create the brief design based on your
      assigned perspective; consider trade-offs and architectural
-     decisions. For each Implicit Decision (LD) you introduce: name
+     decisions. For each Implicit Decision (LD) you introduce, or
+     find in your input undecided (§Complexity-Tracking): name
      the pattern class (smell-transfer / cycle-symptom-cause /
      state-vocab-half / new-class-{name}); state the alternative-LD
      that would solve the root differently, and why this LD is

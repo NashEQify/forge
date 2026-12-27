@@ -130,8 +130,31 @@ steps:
     name: "Spec interview via frame skill"
     category: content
     instruction: >
-      Open the solution space via frame/SKILL.md (8 sub-steps). The frame report
-      is the basis for the spec. Pre-interview: cross-spec-consistency-check is
+      Design from the purpose. First list every way the request, the task, a
+      plan or an older Solve names, each with the words that decide it. Only
+      two things decide a way: the user choosing it by name in a message (also
+      one the task quotes), or approved acceptance or an approved Solve,
+      Council, ADR or spec passage that settles it by name. A question
+      ("shouldn't we use X?"), the order to start the task ("build task 12"),
+      a plan approved without naming it, and other task text decide nothing.
+      For each way without such words write into the build record, before any
+      spec text: (1) what it is for, in the user's copied words or an
+      acceptance result; (2) two other ways to that outcome, one of them
+      leaving the part out; (3) your choice and why each other way misses (1).
+      This is frame/SKILL.md (8 sub-steps; without agents its review waits,
+      the design does not), run once, also when the request names no way; the
+      frame report is the basis for the spec, its rows go into the spec's
+      §Complexity-Tracking. Skip frame only when such words decide every way
+      the change needs, also those nobody named; the cross-spec check still
+      runs. A decided way without a purpose is built, its purpose asked once.
+      A missing yes to a way is not a question to the user: with (1) known you
+      choose and report; with (1) missing you do not build it and ask `what do
+      you want to do with <outcome>?`, never whether the way is right; only
+      what depends on it waits. Approved acceptance stays as it reads: a
+      better way than one it names goes to the user as a question (owner:
+      framework/spec-engineering-implementation-specs.md §Convention:
+      §Complexity-Tracking).
+      Pre-interview: cross-spec-consistency-check is
       a frame sub-step (frame step 4 source-grounding) — high-severity conflicts
       must be resolved BEFORE the interview proceeds. Skip-eligible on greenfield
       spec without a source-grounding set.
@@ -459,7 +482,14 @@ steps:
       mca-brief-template.md §Trigger without its
       ## Implicit-Decisions-Surfaced block, or a brief
       touching a state carrier without its ## Mechanism-cells block, is
-      returned to the author — not signed off. A precedent ("as task N") is
+      returned to the author — not signed off. So is a brief with a Need or a
+      `yes` whose source, opened now, is a way in task or plan text outside
+      approved acceptance and the user's quoted choice, a question
+      or an idea of the user's, the order to start the task or a rule nobody
+      compared or approved, or a Buddy decision that takes such a way without
+      the other way it beats (owner: framework/spec-engineering-implementation-specs.md
+      §Convention: §Complexity-Tracking); the user is asked what the outcome is
+      for, never for a yes to the way. A precedent ("as task N") is
       not a reason to skip a block or a seat; the skip names the coverage
       that makes it redundant.
       If synthesis introduces a consequential decision, changed scope/risk,

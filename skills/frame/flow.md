@@ -85,7 +85,9 @@ to the steps defined here.
    approaches.
 8. **Evaluate + recommend** (always). Per approach: happy path +
    edge case + effort + reversibility. A recommendation FOR THIS
-   context, not "best practice".
+   context, not "best practice". Every approach not chosen gets its
+   reason against the problem, `not yet` for a part nobody needs today
+   included; one without a reason is still open.
 
 FIRST present all approaches fairly, THEN evaluate. No
 favourite-approach-first + strawmen.

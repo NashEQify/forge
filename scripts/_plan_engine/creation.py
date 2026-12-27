@@ -154,8 +154,11 @@ def slot_rules(task_id: int, yaml_rel: str, md_rel: str, *, spec_rel: str | None
         lines.append("- spec_ref and covers: when the task implements a spec, rerun with --spec <path> instead; "
                      "else spec_ref stays null.")
     lines += [
-        "- acceptance_criteria: one checkable result each (AC-1, AC-2 …), self-contained, no \"see above\".",
-        "- ## Problem and intended outcome: why the task exists and what a person can verify at the end.",
+        "- acceptance_criteria: one checkable result each (AC-1, AC-2 …), self-contained, no \"see above\"; a result, "
+        "never a file, tool or way, unless that is itself the result. A line that waits for a condition (\"as soon as\") goes to the task that brings it about.",
+        "- ## Problem and intended outcome: why the task exists, in the user's words what it is for, and what a person can "
+        "verify at the end. Findings and limits belong here too; so does a way the user chose, with his words and the date; a way nobody decided goes under ## Open points as a "
+        "proposal.",
         "- ## Not yet: what the task leaves out; when nobody named it, ask the user.",
         "- blocked_by: the IDs whose result this task needs; when an open task needs this one, add this ID to its "
         "blocked_by.",

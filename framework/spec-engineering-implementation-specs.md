@@ -111,28 +111,39 @@ Consumer repos export C4 diagrams to their own deploy target
 Added code structure needs a stated need, as added process effort does
 (Invariant 9). Every spec that prescribes code, and every implementation
 or fix brief, carries a `§Complexity-Tracking` table with one row per
-layer, abstraction, dependency, configuration option or guard the change
-adds:
+layer, abstraction, dependency, store, configuration option or guard the
+change adds:
 
 | Addition | Need | Simpler alternative it beats |
 |---|---|---|
-| <what, where> | <the acceptance criterion, the demonstrated failure or the named consumer that requires it> | <the more direct option, and why it does not meet that need> |
+| <what, where> | <the words that require it, copied> | <the more direct option, and why it does not meet that need> |
 
 - **Kinds.** Layer: a new module boundary, wrapper or indirection.
   Abstraction: a new interface, base class, registry, generic helper or
   second representation of one model. Dependency: a library, service or
-  tool. Configuration option: a flag, parameter, setting or environment
+  tool. Store: a database, data file or file format. Configuration option: a flag, parameter, setting or environment
   variable. Guard: a check, branch, fallback, retry or exception handler
   for a state other than the inputs and outcomes the acceptance criteria
   name; handling those is the requested behavior, not a guard. Calling
   existing code or following an existing pattern adds no layer or
   abstraction, but what the new code does still counts: a retry through an
   existing helper is still a guard.
-- **Need.** An acceptance criterion, a failure demonstrated through the
-  real entry point, or a consumer the intent or plan names (a specific
-  caller, user or system, not "users who might want it"). "Might be
-  needed", "defensive", "symmetry" or "flexibility" without such a
-  consumer is not a need: drop the addition instead of writing the row.
+- **Need.** Copy the words that require it: the result an acceptance
+  criterion states, a failure demonstrated through the real entry point, a
+  named consumer (caller, user or system in intent or plan), or the
+  user on what it is for. The text or question that proposes
+  a way is no need, nor is a condition not met today. Undecided and
+  without a need, it is not built: drop it, `not yet: <task>`, or
+  `asked: what do you want to do with <outcome>?`, the way not named.
+- **Decided** is what the user chose by name in a message, or approved
+  acceptance or an approved Solve, Council, ADR or spec passage settles by
+  name. It is built and not reopened; without a need the cell reads
+  `decided: '<words>'` and the purpose is asked once. A better way than
+  one in approved acceptance goes back as a question. A question, an idea,
+  the start order, silence, task text beyond his quoted choice and a rule
+  nobody compared or approved decide nothing. Every other way, the user's
+  idea included, is a candidate: compared by name, free to win, reported
+  as your choice, never as the user's yes.
 - **Nothing added:** the section reads `None.`, with no rows.
 - **Where the rows go.** The spec holds the rows of its design; a brief
   carries the rows it implements plus its own
@@ -142,8 +153,7 @@ adds:
 - **Project-owned and extensible.** These rules are deliberately few. A
   project extends them in its own rules, for example with further kinds of
   addition or a dependency policy a row's need must meet; an extension adds
-  to the rules and never removes the need column. Forge sets no fixed
-  project count and no architecture style.
+  to the rules and never removes the need column.
 
 Source: spec-kit (MIT License, © GitHub, Inc.); Forge's register of adopted methods.
 

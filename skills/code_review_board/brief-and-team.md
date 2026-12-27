@@ -68,21 +68,20 @@ taken, or `absorbed` / `still open`.
    test fate of the brief or of a spec change in the range (`framework/spec-engineering-rule-placement.md`
    §Placement at a spec change) that neither the diff nor a task's `## Open points` carries is a finding, medium at
    most.
-   **Additions (the reverse trace).** Map the diff back as well: every
-   added layer, abstraction, dependency, configuration option, guard or
+   **Additions (the reverse trace).** Map the diff back: every
+   added layer, abstraction, dependency, store, configuration option, guard or
    public surface traces to a spec item, an AC, the brief or a
    `§Complexity-Tracking` row (`framework/spec-engineering-implementation-specs.md`
    §Convention: §Complexity-Tracking). Code for behavior none of them asked
    for is `unrequested`. An addition of those kinds that serves requested
-   behavior but has no row, or a row that names no need, is
+   behavior but has no row, or a row with neither need nor `decided`, is
    `unjustified`; so is a fix's public surface or guard for a state the
    failure did not demonstrate, without a row
    (`_protocols/mca-brief-template.md` §Complexity-Tracking). The brief
    hands this trace to the L1 checklist (§3 item 5) and on L2 to the
    coverage owner as a focus point. A finding names the addition
    (`file:line`) and the missing trace, with severity by impact; its fix
-   is a deletion or a row with a named need, not another guard that makes
-   the addition safe.
+   is a deletion or a row with a named need, not another guard.
    Conversely, a finding that asks for a guard against a state it shows no
    input or producer reaching is not a defect: code that fails loudly on a
    state the program was never shown to reach is correct. Source:

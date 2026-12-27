@@ -103,14 +103,15 @@ implicit_decisions_surfaced:
 
 **`locked` values (enum):**
 
-- `"yes — spec §X.Y"` — decision is locked in the spec; MCA
-  follows spec authority.
+- `"yes — spec §X.Y"` — approved (board or user); or
+  `"yes — user: '<words choosing it>'"`. So is approved
+  acceptance; other task text is no source.
 - `"yes — sub-build §X"` — decision is locked in the sub-build
   spec.
 - `"no-but-derivable (<rationale>)"` — spec is implicit; MCA can
   derive without risk.
-- `"no-NEEDS-LOCKING (Buddy decision: <choice>)"` — Buddy locks
-  it in the brief.
+- `"no-NEEDS-LOCKING (Buddy decision: <choice>, over <other way>:
+  <why>)"` — Buddy locks it.
 - `"n/a (<rationale>)"` — class does not apply to the task.
 
 **`value`** is the concrete decision content (1-3 sentences).
@@ -217,9 +218,8 @@ Every brief, at any size, carries a `## Complexity-Tracking` section
 before `## Acceptance-Criteria`: the table of
 `framework/spec-engineering-implementation-specs.md` §Convention: §Complexity-Tracking, with
 the rows of the spec it implements plus every addition the brief itself
-prescribes, or `None.`. The brief tells the implementer that an addition
-the table does not list is dropped, or reported in the return with a
-proposed row (need and simpler alternative); the implementer does not
+prescribes, or `None.`. An addition the table does not list is dropped,
+or reported in the return with a proposed row; the implementer does not
 keep it on its own judgment.
 
 **Fixes.** A fix — a defect fix or a review fix pass — adds no public
