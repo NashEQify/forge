@@ -47,7 +47,8 @@ CLI mirrors generate_skill_map.py:
 Standalone script: reads skills/*/SKILL.md, writes only under the
 selected output root. No framework-runtime import, no release-sync call.
 Default output is `.claude/skills/` for Claude Code. Codex setup passes
-`--output-root ~/.agents/skills --tool-label Codex`. Codex output uses
+`--output-root ~/.agents/skills --tool-label Codex` (without the Forge plugin only:
+beside it, scripts/clean_installed_wrappers.py removes the links Codex lists from the plugin). Codex output uses
 concrete SoT paths and hash-owned installation; --portable generates templates.
 """
 from __future__ import annotations

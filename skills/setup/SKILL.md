@@ -112,8 +112,12 @@ command refuses a file that changed since it was listed. Report the wrapper chec
 `pending`, report the conflicts that remain. On `unavailable`, report its reason (the plugin skill list or a
 wrapper location could not be checked) and that the migration status remains unresolved.
 
+The links an earlier Forge version installed for the user in `~/.agents/skills` are not part of this check: on
+Claude Code the plugin's session start removes the unchanged ones whose skill Codex lists from the plugin or whose target is gone from an existing Forge checkout
+(`<root>/scripts/clean_installed_wrappers.py`; `--dry-run` shows them).
+
 Forge uninstall uses `S remove` and the host's uninstall commands. Outside
-uninstall, the approved wrapper cleanup, the marker blocks `project` takes out and an old boot entry the user
+uninstall, the approved wrapper cleanup, the plugin's removal of old links in `~/.agents/skills`, the marker blocks `project` takes out and an old boot entry the user
 approved, every file stays as it is, also one
 that mentions Forge (host caches, Forge checkouts, other settings): name such files to the
 user if you came across them, and delete or edit one only when the user asks for that file.

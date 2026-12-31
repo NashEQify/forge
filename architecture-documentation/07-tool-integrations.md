@@ -29,7 +29,8 @@ agent reading its role file. The plugin's SessionStart hook runs on start, resum
 compaction and boots Buddy only where the project's `AGENTS.md` carries the activation
 line; after a compaction it sends only the list of rule files to reread before the session
 resumes, not the start entry. It yields to a leftover machine or project entry so
-Buddy boots once. It is Claude-specific, not a hook for other hosts.
+Buddy boots once. In every project it also clears skill links an earlier version installed
+([Earlier versions](05-installation.md#earlier-versions)). It is Claude-specific, not a hook for other hosts.
 
 File access and role discovery are separate concerns. A path being readable does not
 prove that its instruction files or subagent wrappers were loaded, and a plugin user

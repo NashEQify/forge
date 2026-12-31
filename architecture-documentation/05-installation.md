@@ -112,7 +112,8 @@ Forge: start Buddy. Before the first answer, run the forge:boot skill and follow
 
 Codex reads `AGENTS.md` itself and runs the skill. Claude Code does not read
 `AGENTS.md`; the plugin's boot hook looks for the same line and injects the boot. Where
-the line is absent, the hook does nothing, so the plugin costs a project without it only
+the line is absent, the hook boots nothing (it only clears old skill links,
+[Earlier versions](#earlier-versions)), so the plugin costs a project without it only
 the skill listing. Buddy's first reply opens with a line naming the machine, the time and
 the folder; if the assistant answers without it, Forge did not load.
 
@@ -151,6 +152,14 @@ folder. A session started that way gets none of what the plugin delivers.
 `project --project DIR` takes out a block Forge wrote and puts the activation line in
 its place, and lists a hand-written entry without editing it: the agent shows it to you
 and edits it on your yes.
+
+Earlier versions also installed links to Forge's skills in `~/.agents/skills`, with a list
+of them in `.forge-managed.json`. Beside the plugin, Codex shows such a skill twice. At a
+Claude Code session start the plugin removes a listed link by itself when its file is
+unchanged and either Codex has the Forge plugin enabled and lists that skill from it (needs
+Python 3.11) or its target is gone from a Forge checkout that is still there. Links you changed or added stay, and so do links to skills the
+plugin does not list. `python3 <root>/scripts/clean_installed_wrappers.py --dry-run` prints
+what would go.
 
 ## CI in your repository (optional)
 

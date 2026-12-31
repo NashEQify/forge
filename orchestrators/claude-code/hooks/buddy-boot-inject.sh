@@ -20,6 +20,9 @@
 # activation line or shows a sign of Forge. If python3 fails, the same checks run
 # here: the static entry under the line, the notice for a sign.
 #
+# It also starts, in the background and in every project, the clean-up of an earlier version's skill links
+# (scripts/clean_installed_wrappers.py).
+#
 # Standing-block mode (--plugin --standing-block; the plugin's second
 # SessionStart handler): the same host guard as plugin mode, but no yield to a
 # leftover entry (the block is not a second Buddy, and a leftover entry never
@@ -46,6 +49,14 @@
 
 set -euo pipefail
 
+# Self-resolve FRAMEWORK_DIR from hook location. orchestrators/
+# claude-code/hooks/buddy-boot-inject.sh → the Forge checkout root is three
+# levels up. Canonical, no env-var dependency.
+FRAMEWORK_DIR="$(cd "$(dirname "$(readlink -f "$0")")/../../.." 2>/dev/null && pwd)"
+if [ -z "$FRAMEWORK_DIR" ] || [ ! -d "$FRAMEWORK_DIR/agents/buddy" ]; then
+  exit 0
+fi
+
 SCOPE_ARGS=(--plugin)
 MODE=machine
 RESOLVER_MODE=--hook-json
@@ -61,6 +72,12 @@ if [ "${1:-}" = "--plugin" ]; then
     cat > /dev/null 2>&1 || true
     exit 0
   fi
+  # The boot handler only, also where it then yields: remove the skill links an earlier Forge version installed in
+  # ~/.agents/skills that nothing needs any more (scripts/clean_installed_wrappers.py holds the conditions). In the
+  # background with every stream closed: it neither delays the start nor adds to its output.
+  if [ "$BLOCK" = 0 ] && [ -f "${HOME:-}/.agents/skills/.forge-managed.json" ]; then
+    python3 "$FRAMEWORK_DIR/scripts/clean_installed_wrappers.py" </dev/null >/dev/null 2>&1 &
+  fi
   # Yield to a leftover machine-wide hook entry: one Buddy per session (the boot handler only).
   if [ "$BLOCK" = 0 ] && [ -n "${HOME:-}" ] && grep -qs 'buddy-boot-inject\.sh' "$HOME/.claude/settings.json"; then
     cat > /dev/null 2>&1 || true
@@ -72,14 +89,6 @@ else
     claude-desktop|claude-web) ;;
     *) exit 0 ;;
   esac
-fi
-
-# Self-resolve FRAMEWORK_DIR from hook location. orchestrators/
-# claude-code/hooks/buddy-boot-inject.sh → the Forge checkout root is three
-# levels up. Canonical, no env-var dependency.
-FRAMEWORK_DIR="$(cd "$(dirname "$(readlink -f "$0")")/../../.." 2>/dev/null && pwd)"
-if [ -z "$FRAMEWORK_DIR" ] || [ ! -d "$FRAMEWORK_DIR/agents/buddy" ]; then
-  exit 0
 fi
 
 # Consume stdin (SessionStart JSON payload) and keep it for the resolver (its cwd names the project).
