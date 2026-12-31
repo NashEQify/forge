@@ -62,8 +62,8 @@ DIRECT is engine-skipped (Buddy inline). The other four routes are
 eager-activated via `workflow_engine.py --start build --task <id> --route
 <path>`. **Route step-sequences live in `workflow.yaml` `routes:` (runtime
 SoT)** — not re-listed here. What each route skips:
-- **SUB-BUILD** — skips Specify (parent owns spec) + Close (parent owns task status).
-- **STANDARD-IMPLEMENTATION-ONLY** — skips Specify; KEEPS Close (no active parent
+- **SUB-BUILD** — skips Specify (parent owns spec and the user's yes) + Close (parent owns task status).
+- **STANDARD-IMPLEMENTATION-ONLY** — starts with `clarify`, skips the rest of Specify; KEEPS Close (no active parent
   to inherit closing from). The engine's default for a task without `spec_ref` (the
   task's acceptance is the contract; `--route standard` authors a spec), or chosen
   explicitly when `spec_ref` names a spec locked upstream.
@@ -89,23 +89,24 @@ selected non-DIRECT path, skip an eligible gate via
 
 ## Named gates (standard route)
 
-12 named gates. Phase-status transitions are engine-internal. Per-gate operative
+13 named gates. Phase-status transitions are engine-internal. Per-gate operative
 detail + conditions = the step `instruction:` in `workflow.yaml`.
 
 | # | Gate | Phase | Skill |
 |---|------|-------|-------|
 | 1 | interview | Specify | `frame/SKILL.md` (+ cross-spec-consistency-check sub-step) |
-| 2 | spec-write | Specify | `spec_authoring/SKILL.md` (+ source-spec-reduce sub-step) |
-| 3 | board | Specify | **classification** → `--route spec` → `board-spec` (`spec_board`) or `--route council` → `board-council` (`council`, the ADR-007 spec-board substitute) |
-| 4 | test-design | Prepare | `testing/SKILL.md` (+ `adversary_test_plan` + `test-skeleton-writer` on a safety floor) |
-| 5 | architect-lens | Prepare | `agents/code-architect-lens.md` (preventive plan-time module lens; idle below scope-threshold) |
-| 6 | brief-author | Prepare | `agents/brief-architect.md` (single or multi-mode; inline only if DIRECT-eligible) |
-| 7 | brief-signoff | Prepare | Check the bound brief's declared structure, then record authorization coverage; ask only for a new decision (DIRECT skips) |
-| 8 | mca-implementation | Execute | `main-code-agent` (Plan → impl_plan_review cond. → Implement → L0) |
-| 9 | code-review-board | Verify | `code_review_board/SKILL.md` (light / L1 / L2 per §1) |
-| 10 | spec-drift-check | Verify | `spec_amendment_verification/SKILL.md` (when diff changes spec-defined behaviour) |
-| 11 | close-bookkeeping | Close | **distill** `close_retro` (FULL / new-pattern-STANDARD; skip-eligible) → **emit** `documentation_and_adrs` + `task_creation` + `knowledge_processor` + `risk_followup_routing` (consume the retro; each skip-eligible) |
-| 12 | commit-deploy | Close | **task status=done via `task_status_update`** (not a raw YAML edit); commit/push/deploy under `framework/process-map.md` §Authorization, with installed checks |
+| 2 | clarify | Specify | — (the user's decisions, one question per reply, then their yes to what they get; the step text holds it whole) |
+| 3 | spec-write | Specify | `spec_authoring/SKILL.md` (+ source-spec-reduce sub-step) |
+| 4 | board | Specify | **classification** → `--route spec` → `board-spec` (`spec_board`) or `--route council` → `board-council` (`council`, the ADR-007 spec-board substitute) |
+| 5 | test-design | Prepare | `testing/SKILL.md` (+ `adversary_test_plan` + `test-skeleton-writer` on a safety floor) |
+| 6 | architect-lens | Prepare | `agents/code-architect-lens.md` (preventive plan-time module lens; idle below scope-threshold) |
+| 7 | brief-author | Prepare | `agents/brief-architect.md` (single or multi-mode; inline only if DIRECT-eligible) |
+| 8 | brief-signoff | Prepare | Check the bound brief's declared structure, then record authorization coverage; ask only for a new decision (DIRECT skips) |
+| 9 | mca-implementation | Execute | `main-code-agent` (Plan → impl_plan_review cond. → Implement → L0) |
+| 10 | code-review-board | Verify | `code_review_board/SKILL.md` (light / L1 / L2 per §1) |
+| 11 | spec-drift-check | Verify | `spec_amendment_verification/SKILL.md` (when diff changes spec-defined behaviour) |
+| 12 | close-bookkeeping | Close | **distill** `close_retro` (FULL / new-pattern-STANDARD; skip-eligible) → **emit** `documentation_and_adrs` + `task_creation` + `knowledge_processor` + `risk_followup_routing` (consume the retro; each skip-eligible) |
+| 13 | commit-deploy | Close | **task status=done via `task_status_update`** (not a raw YAML edit); commit/push/deploy under `framework/process-map.md` §Authorization, with installed checks |
 
 `board` is a mid-flow classification: `--complete board --route
 spec|council` (selecting `board-spec` or `board-council`, respectively). The amendment path (mid-build mechanism shift,
@@ -115,7 +116,7 @@ than authoring inline; sub-threshold edits stay Buddy-direct.
 
 ## Phase intent (one line each)
 
-- **Specify** — what behaviour does this add (interview → spec → board)?
+- **Specify** — what behaviour does this add (interview → the user's yes → spec → board)?
 - **Prepare** — what do we test, how do we hand off (test-design → delegation)?
 - **Execute** — implement the change (MCA writes code, runs L0).
 - **Verify** — does the code do what the spec said (review → spec-drift)?

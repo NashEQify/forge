@@ -85,13 +85,38 @@ steps:
     on_fail: block
 
   - id: refine
-    name: "Refine (user dialog + optional council + refinement notes)"
+    name: "Refine (user's decisions and yes + optional council + refinement notes)"
     category: content
     instruction: >
       Three sub-steps:
-      (a) user-dialog — present the frame report, discuss the
-          recommendation, sharpen the direction. Purely dialogic, no
-          file output required.
+      (a) user-dialog — before the artifact is written, the user decides
+          what is theirs and confirms what they get. Theirs is what they
+          would notice later: what the result can do, what is left out, what
+          it costs, what is hard to undo. List these points from the request
+          and the frame report. Look up every fact yourself, and strike a
+          point the user's words or a text they approved already decide. The
+          technical way is yours: you choose it and report it with the
+          reason; where it has such a consequence, ask about the consequence,
+          not the technique.
+          Ask one question per reply, first the one other answers hang on, in
+          everyday words: your recommendation, its reason, its drawback,
+          worded so that a yes accepts it. End the turn, wait, write the
+          answer into "Phase 2", and list again what is still open.
+          With nothing open, also when nothing was open from the start, and
+          after (b), state in a few sentences what the user gets and what is
+          left out, and wait for their yes; a short yes is enough. An earlier
+          yes counts only when the user was shown this content, alone or as
+          part of a larger whole, and it has not changed since. The order to
+          start and a "go on" given before this summary are not that yes. The
+          artifact is written from what was confirmed.
+          Where that yes is still missing and no user can answer (headless,
+          scheduled, or the user said they are away), prepare only: the reply
+          holds what you looked up, that summary and all open questions with
+          their recommendations. Then stop with this step open; do not answer
+          for the user.
+          For a point of the user's that turns up in a later step, first finish
+          what does not depend on it, then ask in the same form, at the top of
+          the reply.
       (b) council — for either entry, invoke when the Council decision
           criteria apply to multiple viable paths and a hard-to-reverse
           choice (owner: skills/council/SKILL.md §1). Retain the result under
@@ -114,6 +139,8 @@ steps:
           plan there. Hold Refine completion and dependent work until coverage,
           first-slice prerequisites and authority are established
           (owner: REFERENCE.md §Planning and plan maintenance).
+      Complete with --evidence quoting the user's yes and its date.
+    evidence_required: true
     completion:
       type: compound
       checks:
@@ -130,8 +157,8 @@ steps:
     name: "workflow_phase=artifact (engine-internal)"
     category: deterministic
     instruction: >
-      Update state-file frontmatter: phase=artifact. User-confirm
-      required. If authorized, commit "solve(refine): refinement".
+      Update state-file frontmatter: phase=artifact.
+      The user's yes stands in refine; do not ask again. If authorized, commit "solve(refine): refinement".
       Add a task suffix only for an attached task.
     completion:
       type: file_content_check

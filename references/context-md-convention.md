@@ -110,7 +110,7 @@ and domain expert that makes term boundaries clear.
 
 When a term is resolved during a conversation → update CONTEXT.md
 **inline**. Don't batch. Pattern from `improve_codebase_architecture`
-and `spec_authoring` grilling mode.
+and `spec_authoring` §Grilling.
 
 ## Status for forge itself
 
@@ -138,7 +138,7 @@ CONTEXT.md there**.
 
 ## See also
 
-- `skills/spec_authoring/SKILL.md` phase 1 grilling mode — uses the
+- `skills/spec_authoring/REFERENCE.md` §Grilling — uses the
   CONTEXT.md inline update pattern.
 - `skills/improve_codebase_architecture/process.md` phase 3 — invokes
   the CONTEXT.md pattern on naming decisions.

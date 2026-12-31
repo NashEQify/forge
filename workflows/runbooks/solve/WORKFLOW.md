@@ -31,7 +31,7 @@ The standard and full routes share one path through all 7 named gates. Depth sca
 over the frame modes (quick / focused / deep) inside the
 `frame-report` gate. For "directed" runs where the user already has
 the problem + direction defined, Buddy can short-circuit through
-`refine` (one-line approach) and move on.
+`refine` with a one-line approach; the user's yes to what they get stays due.
 
 ## Named gates
 
@@ -41,7 +41,7 @@ are engine-internal.
 | # | Gate | Skill | Conditional |
 |---|------|-------|-------------|
 | 1 | frame-report | `frame/SKILL.md` (8 sub-steps) | depth: quick / focused / deep |
-| 2 | refine | — (user dialog + optional council + refinement notes) | council: only if >1 path AND hard-to-reverse |
+| 2 | refine | — (the user's decisions and yes + optional council + refinement notes) | council: only if >1 path AND hard-to-reverse |
 | 3 | write-artifact | `spec_authoring/SKILL.md` or build sub-workflow (with registration plan as inline sub-step) | select the exact artifact path |
 | 4 | validate | choose the review method by artifact and consumer | apply the method's roster, decision owner and success policy |
 | 5 | apply-artifact | direct / handoff to build / handoff to docs-rewrite / self-apply | fresh invocation evidence, agent-confirmed |
@@ -74,11 +74,12 @@ solution-space, evaluate + recommend. Result is a connected frame
 report in the state file.
 
 **2. refine** — three sub-steps:
-(a) **user dialog** — present frame report, discuss recommendation,
-sharpen direction (purely dialogic);
+(a) **user dialog** — settle what the user would notice later, one question
+per reply with a recommendation, then get their yes to what they get and what
+is left out; without it no artifact is written;
 (b) **council** — invoke ONLY if >1 path AND hard-to-reverse. Output
 under `docs/reviews/council/`. Record a one-line rationale otherwise.
-Both entries reach dialogue and notes independently of the Council decision;
+Both entries reach dialogue and notes independently of the Council decision, and the yes comes after it;
 (c) **refinement notes** — chosen approach, rationale, open points
 as a "Phase 2" section in the state file.
 

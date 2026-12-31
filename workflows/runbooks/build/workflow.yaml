@@ -8,7 +8,7 @@ derived_from: "WORKFLOW.md@2026-05-09"
 # is the human-prose SoT for narrative; this yaml is engine-readable for
 # state tracking + cross-session continuity.
 
-# Named gates (the user-decided steps): interview, spec-write, board,
+# Named gates (the user-decided steps): interview, clarify, spec-write, board,
 # test-design, brief-author, brief-signoff, mca-implementation, code-review-board,
 # spec-drift-check, close-bookkeeping, commit-deploy. Phase-status transitions
 # happen automatically when the engine advances between steps; they are NOT
@@ -16,10 +16,11 @@ derived_from: "WORKFLOW.md@2026-05-09"
 
 routes:
   standard:
-    # 11 named gates (incl. architect-lens conditional pre-call to brief-author);
+    # 12 named gates (incl. architect-lens conditional pre-call to brief-author);
     # phase-status updates are engine-internal.
     - phase-specify
     - interview
+    - clarify
     - spec-write
     - board
     - board-spec
@@ -42,6 +43,7 @@ routes:
     # No architect-lens — no MCA dispatch on this route, no brief authored.
     - phase-specify
     - interview
+    - clarify
     - spec-write
     - board
     - board-spec
@@ -54,6 +56,7 @@ routes:
     # foundation-spec L3 depth (currently identical to standard).
     - phase-specify
     - interview
+    - clarify
     - spec-write
     - board
     - board-spec
@@ -86,7 +89,7 @@ routes:
     - code-review-board
     - spec-drift-check
   standard-implementation-only:
-    # Skips Specify, BUT keeps phase-close + close-bookkeeping + commit-deploy
+    # Skips Specify except clarify, BUT keeps phase-close + close-bookkeeping + commit-deploy
     # because there is no active parent workflow to inherit closing from.
     # Chosen in one of two ways: without --route, the engine picks it for a
     # task that has no spec_ref (the task's acceptance is the contract); or
@@ -95,6 +98,7 @@ routes:
     # amendment is in scope. Proportionality release-valve at the
     # workflow-routing surface — avoids the SUB-BUILD semantic pollution
     # (skipped close-bookkeeping on an independent child task).
+    - clarify
     - phase-prepare
     - test-design
     - architect-lens
@@ -171,10 +175,60 @@ steps:
       type: manual
     on_fail: block
 
+  - id: clarify
+    name: "Settle the user's decisions and get their yes"
+    category: gate
+    instruction: >
+      Before a spec, brief or code is written, the user decides what is theirs
+      and confirms what they get. Theirs is what they would notice later: what
+      the result can do, what is left out, what it costs, what is hard to
+      undo. List these points from the request, the task, the interview and
+      the code. Look up every fact yourself, and strike a point the user's
+      words or a text they approved already decide. The technical way is
+      yours: you choose it and report it with the reason; where it has such a
+      consequence, ask about the consequence, not the technique.
+
+      (1) Ask one question per reply, first the one other answers hang on, in
+      everyday words: your recommendation, its reason, its drawback, worded so
+      that a yes accepts it. End the turn, wait, write the answer into the task
+      file, and list again what is still open.
+      (2) With nothing open, also when nothing was open from the start, state
+      in a few sentences what the user gets and what is left out, and wait for
+      their yes; a short yes is enough. An earlier yes counts only when the
+      user was shown this content, alone or as part of a larger whole, and it
+      has not changed since. The order to start the task, a "go on" given
+      before this summary and an acceptance the user was not shown are not
+      that yes.
+      (3) Bring the task's acceptance_criteria and out_of_scope to what was
+      confirmed, with the user's words quoted. Spec and brief are written from
+      them.
+
+      Where that yes is still missing and no user can answer (headless,
+      scheduled, or the user said they are away), prepare only: the reply
+      holds what you looked up, the summary of (2) and all open questions with
+      their recommendations. Then stop with this step open; do not answer for
+      the user.
+
+      For a point of the user's that turns up in a later step, first finish what
+      does not depend on it, then ask in the form of (1), at the top of the reply.
+
+      Complete with --evidence quoting the user's yes and its date.
+    evidence_required: true
+    # New runs always ask (phase-close is pending). A sub-build started before
+    # this step existed has phase-close outside its route: its parent asked.
+    guard:
+      type: step_status
+      step_id: phase-close
+      expected: pending
+    completion:
+      type: manual
+    on_fail: block
+
   - id: spec-write
     name: "Spec write (5 primitives) + source-spec-reduce"
     category: content
     instruction: >
+      Write the spec from what the user confirmed in clarify.
       6 required elements + schema SoT (spec-engineering.md §Spec). On external
       library API references: get_api_docs skill BEFORE AC formulation.
       Persisted-shape change: record the migration-needed check

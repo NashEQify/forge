@@ -31,9 +31,8 @@ The contract's own shape (fields, channels, signatures) stays in the spec's Inte
 (`framework/spec-engineering-implementation-specs.md`); the spine holds the decisions every unit on either side must
 follow, such as a delivery guarantee or a representation used across contracts.
 
-**Who decides.** Buddy proposes each decision in the spec interview with the realistic alternative it beats. Each
-proposed choice is an intent gap (`workflows/runbooks/build/lifecycle.md` §Sizing facts): `asked` when
-`framework/process-map.md` §Authorization names a reason to ask, otherwise settled; a settled choice that passes the
+**Who decides.** Buddy proposes each decision with the realistic alternative it beats. Each
+proposed choice is an intent gap, `asked` or settled as `workflows/runbooks/build/lifecycle.md` §Sizing facts says; a settled choice that passes the
 two tests of `skills/return_summary/SKILL.md` §Decisions I took for you goes on that list. A choice the user, an ADR or
 the existing code already made is `adopted`, not proposed again.
 

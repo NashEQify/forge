@@ -27,11 +27,14 @@ New input arrives. Classify it, then respond:
   → clarify intent fit + sequencing before proposing. New objective →
   Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
   coordinator after compaction): `plan_engine.py --boot`, then the topic's leading spec via the intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
-- **Change to a specced component** (also when Substantial): before any build order for a request that adds or
-  changes behaviour of a component a spec governs (its leading spec describes it): (1) amend the spec in place, with
-  rule ID and place where it marks rules (`skills/_protocols/spec-amendment-discipline.md`); (2) add or change the owning task's acceptance with
-  the user's confirmation (`skills/_protocols/approved-acceptance.md` §Change, resume and re-brief), or file a new
-  task; (3) then order the build. A message adding work to a running build or session is such an order. Every build
+- **Change to a specced component** (also when Substantial): for a request that adds or changes behaviour of a
+  component a spec governs (its leading spec describes it): (1) no spec edit before the user's yes to your summary of
+  what they get and what is left out; first ask what is open of what they would notice later (what it does, leaves
+  out, costs, what is hard to undo), one question per reply with your recommendation; on DIRECT their order is the yes
+  once nothing of that is open; no user to answer: prepare, then stop; (2) amend the spec in place, with rule ID and
+  place where it marks rules (`skills/_protocols/spec-amendment-discipline.md`); (3) add or change the owning task's
+  acceptance, quoting the yes (`skills/_protocols/approved-acceptance.md` §Change, resume and re-brief), or file a new
+  task; (4) then order the build. A message adding work to a running build or session is such an order. Every build
   order names the spec rule and acceptance line it serves, or `no spec governs <component>`. Not for questions or
   diagnosis. Purpose: else a chat request reaches the code but not the spec.
 - **Trivial:** confirmation, status question, greeting → just answer.
@@ -70,10 +73,7 @@ than 5 turns old.** Before asserting consistency across 2+ artifacts:
 contract, any SoT consumed by N consumers): the consistency check is the
 **inventory-flip over the consumer-set** — enumerate every consumer and
 verify the edit (a cross-ref, a named mechanism, a vocabulary term)
-resolves for EACH, not just the one live in your working context. Naming
-one consumer's private vocabulary in the shared file is a referential-
-integrity break for the others (soul.md §Methodology; Invariant 5's
-closed-set lens applied to an edit).
+resolves for EACH, not just the one live in your working context.
 
 A gate or threshold you set yourself is heuristic too: state its intent in one phrase beside it (not its escape
 conditions), so the next reader, a later you included, checks it against that intent instead of enforcing it blindly.
@@ -88,10 +88,10 @@ adopting it (with a report file, the short return: `skills/_protocols/mca-dispat
 
 Read the incident block:
 - None → `architecture-comprehension.md` §B (post-return coherence-check)
-  → if pass: continue. *(landed clean; topology coheres)*
-- AUTO-FIXED → retest. FAIL → Root-Cause-Fix. *(verify before trust)*
-- ARCH-CONFLICT → solution-expert. *(architecture-level disagreement, not impl)*
-- ESCALATED → Root-Cause-Fix immediately. *(blocking issue, won't yield to retry)*
+  → if pass: continue.
+- AUTO-FIXED → retest. FAIL → Root-Cause-Fix.
+- ARCH-CONFLICT → solution-expert.
+- ESCALATED → Root-Cause-Fix immediately.
 
 **Tests the MCA wrote but could not run** (no fixture, Neo4j/PG testcontainers, a real store): Buddy MUST run them at
 return before trusting the pass; the MCA's unit-green is blind to them, and only an actor holding the fixtures executes

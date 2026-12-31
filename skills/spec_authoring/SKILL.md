@@ -29,7 +29,7 @@ Authoring = product decision act, not documentation. What is in the
 spec gets built. When something surfaces during implementation that
 the spec doesn't cover: **back to the spec**, don't improvise in
 code. Theory (5 primitives, conventions):
-`framework/spec-engineering.md`. Detail mechanics (grilling mode,
+`framework/spec-engineering.md`. Detail mechanics (grilling,
 mediator audit, lessons-table): `REFERENCE.md`.
 
 ## When to call
@@ -54,31 +54,30 @@ unsure: code already exists? Yes → retroactive, no → authoring.
 
 ## Phase 1 — Interview
 
-Buddy interviews the user:
+Buddy settles with the user what they would notice later: what the result can do, what is left out, what it costs,
+what is hard to undo. One question per reply, each with a recommendation, its reason and its drawback; facts are
+looked up, never asked; the technical way is Buddy's to choose and report. Then Buddy states in a few sentences what
+the user gets and what is left out, and writes the spec only after their yes. In a Build and a Solve this happened
+in step `clarify` or `refine`: write from what was confirmed there, do not ask again.
 
-- Probe technical and difficult details; question edge cases.
-- Surface concerns and trade-offs.
-- No obvious questions — ask the hard ones.
-- Don't stop until the spec is self-contained.
+Buddy works out himself, before and while writing:
+
+- technical and difficult details, edge cases, concerns and trade-offs, until the spec is self-contained; one that
+  turns out to be the user's goes to them as a question.
 - **For NEW L1+ specs — bug-class elicitation:** for each draft AC,
-  ask "what defect class does this AC guard against? at which test
-  level?". Capture noun-phrase answers as `bug_class` rows in the
+  settle what defect class it guards against and at which test
+  level. Capture noun-phrase answers as `bug_class` rows in the
   §Test-Strategy catalog (Phase 2 checklist item 5). Dedup at
   elicitation; small variations within a bug class do not warrant a
   new row, and an edge case only per `testing/SKILL.md` §How many tests;
   the rest stands as a sentence in the spec. When in
   doubt, drop.
 
-Goal: **uncover gaps together that neither saw before**, not "query
-the user".
-
 In a build, before the interview settles scope: read and follow
 `workflows/runbooks/build/lifecycle.md` (which conditional stages, UX
 and architecture, the change needs, and their observable triggers).
 
-**Grilling mode** (one question at a time, recommended-answer-per-
-question, walk-the-tree systematic): for foundation / high-stakes /
-high-uncertainty / conflict-risk specs. Detail: REFERENCE.md.
+Order of the questions and terms that conflict with the project's own: REFERENCE.md §Grilling.
 
 ### Solution-space exploration (REQUIRED)
 

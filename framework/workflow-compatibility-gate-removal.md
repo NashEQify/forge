@@ -85,3 +85,13 @@ text demands the fix of every grade.
 A solve definition (`f6f0df1a…`) that made one light Council round the standard was never released and is replaced by the definition before it
 (`f65912d9…`). No run was started on it. Steps, order, routes, predicates, gates and variables are the same in both; a pending step
 takes the restored text, which asks for more, not less. Upgrade-only.
+
+## The user's yes before anything is written
+
+The build definition (`03e2dea2…` to `3a79f226…`) gains the step `clarify`: after `interview` on standard, authority-only and full, first on
+standard-implementation-only. It closes only with evidence quoting the user's yes to what they get and what is left out; `spec-write` writes
+from that. The solve definition (`f65912d9…` to `2f06a403…`) puts the same act into `refine`, which now requires evidence too. Other steps,
+their order, gates, predicates and variables are unchanged. A completed step keeps its evidence. A retained build meets `clarify` once at its
+next step: an earlier yes to the same content is quoted, otherwise the user is asked; a retained sub-build passes it by its guard. An
+unfinished solve still needs its creation-bound definition. Upgrade-only, also from each earlier generation that reached the previous
+definition directly: the earlier text lets a run go on without the user.

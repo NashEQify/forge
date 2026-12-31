@@ -4,36 +4,17 @@ Detail mechanics. Buddy loads SKILL.md for the contract and `writing.md` for the
 This file holds long-form detail moved out to keep SKILL attention
 on the rules.
 
-## Grilling mode (alternative interview shape)
+## Grilling
 
-For complex / controversial / high-stakes specs, an alternative
-interview mode "grilling":
+The form of every talk that settles the user's decisions, whatever the size of the spec. What is asked and when it
+ends: `SKILL.md` §Phase 1; in a Build the step `clarify`, in a Solve the step `refine`.
 
-- **One question at a time** (grilling mode).
-- **Recommended answer per question** (agent offers its own proposal,
-  not just asks).
-- **Walk down the decision tree systematically** — don't jump between
-  topics.
-- **Look up facts, ask decisions:** when a *fact* is answerable from
-  code, the agent greps / reads instead of asking; every *decision*
-  goes to the user, and the agent waits for the answer.
-- **Conflict surfacing:** when user uses a term / concept that
-  conflicts with existing CONTEXT.md / spec / ADR → flag immediately
-  ("the glossary defines X as Y, but you mean Z — which?").
+- **Walk down the decision tree:** every decision opens the ones that hang on it. Ask first the one others depend on,
+  finish its branch, then take the next; an answer can close or open questions.
+- **Conflict surfacing:** when the user uses a term that conflicts with the project's CONTEXT.md, spec or ADR, say so
+  at once ("the glossary defines X as Y, but you mean Z — which?").
 
-Triggers for grilling instead of standard:
-- Foundation spec (cascading constraints).
-- Spec with high user uncertainty.
-- Spec with existing-system conflict risk.
-- User request ("grill me", "stress-test the design").
-
-Standard vs grilling: standard is multi-aspect, high frequency.
-Grilling is single-aspect-deep, recommended-answer-first,
-walk-the-tree systematic.
-
-Cross-ref: `skills/improve_codebase_architecture/process.md` phase 3
-for the grilling loop on architecture refactor (same pattern,
-different domain).
+The same loop on an architecture refactor: `skills/improve_codebase_architecture/process.md` phase 3.
 
 ## Solution-space exploration (full sub-step detail)
 
@@ -105,4 +86,4 @@ rule.
 
 ## Source
 
-Source of the grilling mode: Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
+Source of the grilling: Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.

@@ -10,9 +10,9 @@ WORKFLOW §Named gates.
 
 | Stage | What it settles | Runs when | Carried by |
 |---|---|---|---|
-| Intent and sizing | Intent, task, acceptance, authorization, route | Every change | route decision (WORKFLOW §Path determination), with §Sizing facts |
-| UX | The look and the experience a person meets: a look contract and an experience contract (surfaces, states, journeys, voice) | The change adds or changes a screen, page, flow, or a CLI/TUI interaction a person operates. A documentation site counts only for a navigation or search mechanism the change builds in code; its pages, text and structure stay with the docs-rewrite workflow. A changed string, or an added option of an existing command, alone stays in the behaviour spec | `skills/ux_authoring/SKILL.md` in the interview (the contracts, the closure check); the board in UX mode |
-| Architecture | The decisions that keep separately built units consistent: an architecture spine, with what fails its inclusion test named Deferred | The change defines or alters a contract that a unit built or changed in a separate task or dispatch consumes, and that consumer is named. Within one unit, a state carrier keeps its own trigger (`framework/spec-engineering.md` §Convention: §Mechanism-Lifecycle). A spec that already links a spine the change leaves intact cites it and writes none | `skills/_protocols/architecture-spine.md` in the interview and spec-write; its form check; board; plan-time architect lens |
+| Intent and sizing | Intent, the user's decisions, task, acceptance, authorization, route | Every change | route decision (WORKFLOW §Path determination), with §Sizing facts; `clarify` |
+| UX | The look and the experience a person meets: a look contract and an experience contract (surfaces, states, journeys, voice) | The change adds or changes a screen, page, flow, or a CLI/TUI interaction a person operates. A documentation site counts only for a navigation or search mechanism the change builds in code; its pages, text and structure stay with the docs-rewrite workflow. A changed string, or an added option of an existing command, alone stays in the behaviour spec | `skills/ux_authoring/SKILL.md` after the yes of `clarify`, before the spec (the contracts, the closure check); the board in UX mode |
+| Architecture | The decisions that keep separately built units consistent: an architecture spine, with what fails its inclusion test named Deferred | The change defines or alters a contract that a unit built or changed in a separate task or dispatch consumes, and that consumer is named. Within one unit, a state carrier keeps its own trigger (`framework/spec-engineering.md` §Convention: §Mechanism-Lifecycle). A spec that already links a spine the change leaves intact cites it and writes none | `skills/_protocols/architecture-spine.md` in spec-write, after the yes of `clarify`; its form check; board; plan-time architect lens |
 | Behaviour spec with its test matrix | The behaviours the change promises, one matrix row each | The change promises behaviour. A refactoring promises none; an acceptance met by instruction text alone names its check instead (`skills/testing/SKILL.md` §Test design from the change) | spec-write, test-design |
 | Plan and execution | Brief, implementation, test-first per matrix row | The route has an Execute phase | brief-author, brief-signoff, mca-implementation |
 | Review | Risk-selected review of the diff | The route has a Verify phase | code-review-board, spec-drift-check |
@@ -41,13 +41,16 @@ footprint: <paths changed, estimated>; new: <what another unit will call, read o
 
 - **Intent gaps** are the points that pass the two tests of `skills/return_summary/SKILL.md` §Decisions I took for
   you, applied before the work. A request that conflicts with a standing rule leaves its point open. Mark a point
-  `asked` when `framework/process-map.md` §Authorization names a reason to ask; a `settled` point goes on the
-  decisions list.
+  `asked` when the user would notice it later (what the result can do, what is left out, what it costs, what is hard
+  to undo) or `framework/process-map.md` §Authorization names a reason to ask; a `settled` point goes on the
+  decisions list. On DIRECT ask an `asked` point before building; with none, build at once. The other routes ask in
+  `clarify`.
 - **Irreversibles** has two parts: the safety floors the change touches (`framework/direct-eligibility.md`), listed
   whatever their undo, and what the change's own undo cannot take back.
 
 The route follows from the lines and the floors:
-- what depends on an `asked` point waits for the answer; the rest runs on;
+- on DIRECT, what depends on an `asked` point waits for the answer and the rest runs on; on the other routes nothing
+  is written before the yes of `clarify`;
 - a safety floor in the line excludes DIRECT;
 - a new thing whose consumer is built in a separate task or dispatch fires the Architecture stage;
 - two or more deliverables: before the spec, read and follow `framework/spec-engineering-implementation-specs.md`

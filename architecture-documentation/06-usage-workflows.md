@@ -131,6 +131,9 @@ intent and sizing, the spec with its test matrix (a UX design drawn from your an
 an architecture spine of the decisions separately built parts must share, each on its trigger), a plan whose tasks are checked against each other, dispatches with a fixed
 contract, review, fixes and an evidenced close. What you see along the way:
 
+- **Before anything is written:** outside DIRECT, Buddy asks you what only you can decide (what the result can do, what
+  is left out, what it costs, what is hard to undo), one question at a time with a recommendation, then sums up what
+  you get and waits for your yes. It chooses the technical way itself and tells you the reason.
 - **Before code:** the acceptance criteria you approve travel word for word into
   every implementer's brief ([approved acceptance](../skills/_protocols/approved-acceptance.md)).
   When the acceptance admits two readings that would give you different results, and

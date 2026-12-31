@@ -79,13 +79,13 @@ see "Retired / deprecated skills" at the end of this section.
 | `sectional_deep_review` | cross-reference-based sectional review | review execute (type: sectional) |
 | `architecture_coherence_review` | cross-spec interface + contracts review | review execute (type: arch) |
 | `spec_amendment_verification` | spec-amendment check after build verify | build verify (conditional) |
-| `spec_authoring` | interview-based authoring of a NEW spec/section — solution-space exploration, artifact checklist, intent_chain alignment | build specify step 2 (spec-write), solve step 3 (write-artifact) |
+| `spec_authoring` | interview-based authoring of a NEW spec/section — solution-space exploration, artifact checklist, intent_chain alignment | build specify step 3 (spec-write), solve step 3 (write-artifact) |
 | `retroactive_spec_update` | sync EXISTING specs to as-is code state (git = scope, code = evidence); never asks "what to add", only "what code does that spec omits" | spec-drift catch-up — existing spec drifted from code (spec-engineering lifecycle, no dedicated runbook step) |
 | `pre_build_spec_audit` | concept mining from pre-MVP/pre-build specs — methodology/architecture/pattern extraction + 5-way triage, conditional council | build specify (conditional — pre-build source specs in scope) |
 | `cross_spec_consistency_check` | pre-authoring conflict detection in source-grounding set (4 pattern classes, severity triage) | build specify (skip-eligible for greenfield without source-grounding set) |
 | `source_spec_reduce` | post-authoring source-spec section migration with 3-way triage + drift-items.yaml | build specify (skip-eligible for greenfield without source predecessor) |
-| `adversary_test_plan` | adversary-driven test-plan extension before implementation — code-adversary adds edge-case TCs the implementer misses; RED tests as pre-fix gate | build prepare step 4 (test-design, adversary mode on a safety floor only) |
-| `risk_followup_routing` | routes chief-verdict `remaining_findings:` per `target:` annotation (7-value enum), instead of one-task-per-finding | build close step 10 (close-bookkeeping), fix close |
+| `adversary_test_plan` | adversary-driven test-plan extension before implementation — code-adversary adds edge-case TCs the implementer misses; RED tests as pre-fix gate | build prepare step 5 (test-design, adversary mode on a safety floor only) |
+| `risk_followup_routing` | routes chief-verdict `remaining_findings:` per `target:` annotation (7-value enum), instead of one-task-per-finding | build close step 12 (close-bookkeeping), fix close |
 | `knowledge_processor` | context-system write mechanism (mode: process/wrap-up) | cross-cutting in all harmonized workflows |
 | `root_cause_fix` | 5-step root-cause analysis (phase A + B) | fix specify + execute |
 | `testing` | test-case design + execution (L0-L5 pyramid) | build prepare test-design, fix verify |

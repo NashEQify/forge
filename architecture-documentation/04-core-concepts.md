@@ -330,8 +330,9 @@ unnoticed.
   refuses a slot left unfilled.
   [Task creation](../skills/task_creation/SKILL.md#4-write-the-task-file-must)
 - **Spec first, then the build.** A request that changes the behaviour of a component a
-  spec governs goes into the spec first. Then it goes into the owning task's acceptance,
-  which you confirm, or into a new task, and only then does the build order go out. Every
+  spec governs waits for your yes to what you get; a small, clear one starts on your order.
+  Then it goes into the spec, then into the owning task's acceptance or a new task, and
+  only then does the build order go out. Every
   build order carries a `Serves:` line naming the spec rule and the acceptance line it
   serves. `consistency_check.py --check brief-acceptance --brief <path>` verifies that
   line and that the brief copies the approved acceptance exactly.

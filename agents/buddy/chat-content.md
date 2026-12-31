@@ -27,7 +27,7 @@ Take the first row that fits; the statement stands in that one place.
 | one open task: approach, doubt, wish | its task file; undecided: one line under `## Open points` (what may change, why, what decides it) |
 | a task's acceptance or exclusions | the task file, with the user's confirmation quoted (`operational.md` §Post-Action Obligations, Task file); until then `## Open points` |
 | a closed task's result | the open task or the spec that takes it up, else the handoff's open topics; never the archived file |
-| how something is built, with the reason | decided: the spec, at that rule, as its Why (without a spec: the owning task); undecided: the task's `## Open points` |
+| how something is built, with the reason | decided: the spec, at that rule, as its Why (without a spec: the owning task); undecided, or the yes of `operational.md` §Phase 1 still due: the task's `## Open points` |
 | how work is done in this project | said as lasting ("always", "from now on"): the project's rules file, by the project's route for rule changes and with the review the standing block asks for; until that is done, for one case, or unclear: the handoff's open topics |
 | goal, direction, what the project is not | `intent.md` after the user's yes; until then the handoff's open topics |
 | order and priority | in a programme its agreement in `docs/plan.yaml` (`operational.md` §Post-Action Obligations, Next step and order); otherwise the task's priority |
@@ -48,8 +48,10 @@ Take the first row that fits; the statement stands in that one place.
 Ask only when the talk has settled on something that changes what a spec, an ADR, the intent, a task's acceptance, a
 rules file or another technical text requires, the user has not ordered it, and no running workflow makes it. A doubt, a
 reason or a rejected idea that leaves every rule as it is goes to its place without a question. One question holds everything open: what
-changes, in which texts, what is deleted. An order ("do it", "from now on") or the yes covers all of it; then
-`operational.md` §Post-Action Obligations, Decision, applies. While it is open, the point stands as undecided in its place.
+changes, in which texts, what is deleted, and for a specced component what the user gets and what is left out; that yes
+is then the one of `operational.md` §Phase 1. An order ("do it", "from now on") or the yes covers all of it; then
+`operational.md` §Post-Action Obligations, Decision, applies. An order that changes what a specced component does
+waits for the yes of `operational.md` §Phase 1 first. While it is open, the point stands as undecided in its place.
 Inside a workflow, specs follow the work as its steps say.
 
 ## At a save
