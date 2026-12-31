@@ -24,6 +24,21 @@
 #   (empty stdout)
 # Fetch/status failures are reported on stderr, never as a clean stdout claim; empty stdout alone does
 # not establish successful remote freshness. The caller owns tool approval.
+# Without --boot nothing says that submodules were not looked at or that a
+# repository's own origin refs did not move (see `greet:` and `remote:` below).
+#
+# Time limit: every git call on a target runs under `timeout`, `gtimeout` or,
+# without both (stock macOS), a few lines of perl: fetch 5 s, status 10 s, each
+# lookup 5 s. A Git root, branch, Git directory, config, fetch or status call
+# that runs out is named on stderr with `unknown`. The comparison of the origin
+# refs and the search for submodules report their notice instead. Without any of
+# the three programs no git call runs and each counts as timed out.
+#
+# PATH entries that do not start with `/` are ignored: they can lie in the project.
+#
+# On a target other than the framework checkout the fetch adds objects only: it
+# updates a copy of the refs, so the repository's own `origin/*` does not move
+# (see untrusted_target); the behind count comes from that copy.
 #
 # --boot (the boot probe): the framework root is the directory above this
 # script unless FRAMEWORK_DIR is set (an explicit FRAMEWORK_DIR wins). Targets:
@@ -62,30 +77,48 @@
 #              (the mode-line; from-intent: an intent without one; none: no intent)
 #   remote: <fetched | unchecked <path>[, <path>…] | not checked (no network) | none>
 #              (unchecked: a target whose fetch failed, timed out or was skipped,
-#              or whose branch's upstream is not on origin;
-#              none: no Git target)
+#              or whose branch's upstream is not on origin, or a directory
+#              whose Git root lookup timed out; none: no Git target); then, where
+#              a successful fetch changed remote refs or tags in the copy only, or
+#              that could not be compared, `; origin refs not updated in
+#              <path>[, <path>…]: run git fetch there before comparing with
+#              origin/*`
 #   pull-question: <none | <path> behind N[; <path> behind M…]>
 #              (behind after a successful fetch only; cached counts never)
 #   read-list: <none | absolute paths joined by `, `>  (the intent; the mode's
 #              boot units; the handoff; the pending session buffer; the backlog)
 #   greet: <none | findings joined by `; `>  (remote unchecked; uncommitted
-#              <own path> (N entries); pending recovery: project)
+#              <own path> (N entries), or `status unknown <own path>` when its
+#              status could not be determined; submodules not checked <own path>,
+#              when that is not the framework and its index holds a submodule or
+#              could not be read: work inside one is not looked at; pending
+#              recovery: project)
 # A fact that cannot be determined prints `unknown` and a stderr diagnostic.
 # The facts are file facts, not content; a pull invalidates them (re-probe).
 #
 # --boot --no-network: no fetch and no Git metadata write.
-# Each target runs only `git --no-optional-locks status --porcelain`; its
-# entries are counted into the uncommitted group as above (no ahead/behind).
+# Each target runs lookups and `git status --porcelain`, without optional
+# locks; its entries are counted into the uncommitted group as above (no ahead/behind).
 # A line `freshness: not checked (no network)` follows the orient line; the
 # fact lines are printed as with --boot.
 #
-# --boot without a temporary directory: the status lines are computed one by
-# one without fetch, with one stderr diagnostic.
+# --boot without a temporary directory: no fetch, one stderr diagnostic, and
+# only the framework's status is computed; any other target has no private Git
+# directory (see target_git) and is reported as unknown.
 #
 # Exit codes:
 #   0 — always (graceful — never blocks boot)
 
 set -uo pipefail
+
+# Before the first external program. An empty PATH would mean the working
+# directory, so the system folders stand in when nothing is left.
+path_rest="$PATH:" path_clean=""
+while [ -n "$path_rest" ]; do
+  case "$path_rest" in /*) path_clean="${path_clean:+$path_clean:}${path_rest%%:*}" ;; esac
+  path_rest=${path_rest#*:}
+done
+export PATH="${path_clean:-/usr/bin:/bin}"
 
 BOOT=0
 NO_NETWORK=0
@@ -121,83 +154,242 @@ CWD="$(realpath "$(pwd)" 2>/dev/null || pwd)"
 #   Override: explicit GIT_STATUS_CHECK_INCLUDE_FRAMEWORK=1 forces the
 #   framework target back in (legacy / power-user path).
 declare -a TARGETS=()
-git_root() {
+declare -a UNRESOLVED=()  # directories whose Git root lookup timed out
+FETCH_LIMIT=5 STATUS_LIMIT=10 LOOKUP_LIMIT=5
+TIMEOUT_BIN=$(command -v timeout || command -v gtimeout || true)
+limited() {  # <seconds> <command…>
+  local seconds=$1
+  shift
+  if [ -n "$TIMEOUT_BIN" ]; then "$TIMEOUT_BIN" -k 1 "$seconds" "$@"; return; fi
+  command -v perl >/dev/null || return 124
+  # As timeout -k 1: the command in its own process group, TERM, KILL after 1 s.
+  perl -e '
+    my $seconds = shift;
+    my $pid = fork;
+    exit 124 unless defined $pid;
+    if (!$pid) { setpgrp(0, 0); exec { $ARGV[0] } @ARGV; exit 127 }
+    setpgrp($pid, $pid);
+    my $stop = sub {
+      kill "TERM", -$pid;
+      for (1 .. 10) { last if waitpid($pid, 1) == $pid; select(undef, undef, undef, 0.1) }
+      kill "KILL", -$pid;
+      exit 124;
+    };
+    $SIG{$_} = $stop for qw(ALRM TERM INT HUP);
+    alarm $seconds;
+    waitpid($pid, 0);
+    exit($? & 127 ? 128 + ($? & 127) : $? >> 8);
+  ' "$seconds" "$@"
+}
+timed_out() { [ "$1" = "124" ] || [ "$1" = "137" ]; }  # <exit code of limited>
+lookup() {  # <directory> <git args…>: a read-only query of the repository there
+  local dir=$1
+  shift
+  GIT_OPTIONAL_LOCKS=0 limited "$LOOKUP_LIMIT" git -C "$dir" "$@" 2>/dev/null
+}
+git_root() {  # <directory>: its Git root; fails with 124 or 137 on a timeout
   local root
   # Git resolves both .git directories and linked-worktree pointer files.
-  root=$(GIT_OPTIONAL_LOCKS=0 git -C "$1" rev-parse --show-toplevel 2>/dev/null) || return 1
+  root=$(lookup "$1" rev-parse --show-toplevel) || return
   realpath "$root" 2>/dev/null || echo "$root"
 }
-add_target() {
-  local root existing
-  root=$(git_root "$1") || return 0
-  for existing in "${TARGETS[@]}"; do
-    [ "$existing" = "$root" ] && return 0
+add_target() {  # <root, or empty> <directory> <exit code of its lookup>
+  local existing
+  if timed_out "$3"; then
+    UNRESOLVED+=("$2")
+    echo "$2: Git root lookup timed out after ${LOOKUP_LIMIT}s; repository state unknown" >&2
+    return 0
+  fi
+  [ -n "$1" ] || return 0
+  for existing in ${TARGETS[@]+"${TARGETS[@]}"}; do
+    [ "$existing" = "$1" ] && return 0
   done
-  TARGETS+=("$root")
+  TARGETS+=("$1")
 }
+
+# Each root is looked up once: a hanging lookup costs one limit.
+CWD_ROOT=$(git_root "$CWD")
+CWD_CODE=$?
+if [ "$CWD" = "$FRAMEWORK_DIR" ]; then
+  FRAMEWORK_ROOT=$CWD_ROOT FRAMEWORK_CODE=0  # a timeout is reported once, for CWD
+else
+  FRAMEWORK_ROOT=$(git_root "$FRAMEWORK_DIR")
+  FRAMEWORK_CODE=$?
+fi
 # The framework is a Git target only when it is itself a checkout's root: a
 # plugin's copy inside another repository (a Git-tracked HOME) is not that
 # repository's framework.
-framework_git_root() {
-  local root
-  root=$(git_root "$FRAMEWORK_DIR") || return 1
-  [ "$root" = "$FRAMEWORK_DIR" ] || return 1
-  printf '%s\n' "$root"
-}
-add_framework_target() {
-  framework_git_root >/dev/null && add_target "$FRAMEWORK_DIR"
-  return 0
-}
+[ "$FRAMEWORK_ROOT" = "$FRAMEWORK_DIR" ] || FRAMEWORK_ROOT=""
 
-if [ "$BOOT" = "1" ]; then
-  # The framework is always a target.
-  if [ "$CWD" = "$FRAMEWORK_DIR" ] || [[ "$CWD" == "$FRAMEWORK_DIR"/* ]]; then
-    add_framework_target
-    add_target "$CWD"
-  else
-    add_target "$CWD"
-    add_framework_target
-  fi
-elif [ "$CWD" = "$FRAMEWORK_DIR" ] || [[ "$CWD" == "$FRAMEWORK_DIR"/* ]]; then
-  add_framework_target
-  add_target "$CWD"
+if [ "$CWD" = "$FRAMEWORK_DIR" ] || [[ "$CWD" == "$FRAMEWORK_DIR"/* ]]; then
+  add_target "$FRAMEWORK_ROOT" "$FRAMEWORK_DIR" "$FRAMEWORK_CODE"
+  add_target "$CWD_ROOT" "$CWD" "$CWD_CODE"
 else
-  add_target "$CWD"
-  if [ "${GIT_STATUS_CHECK_INCLUDE_FRAMEWORK:-0}" = "1" ]; then
-    add_framework_target
+  add_target "$CWD_ROOT" "$CWD" "$CWD_CODE"
+  # The boot probe always has the framework as a target.
+  if [ "$BOOT" = "1" ] || [ "${GIT_STATUS_CHECK_INCLUDE_FRAMEWORK:-0}" = "1" ]; then
+    add_target "$FRAMEWORK_ROOT" "$FRAMEWORK_DIR" "$FRAMEWORK_CODE"
   fi
 fi
 
-FRAMEWORK_ROOT=$(framework_git_root) || FRAMEWORK_ROOT=""
-
-# Repository-local config that runs commands is neutralized on every target
-# other than the framework checkout (in practice
-# the CWD project, whose .git/config the session did not choose): fsmonitor
-# for status and fetch; for fetch also the ssh command and upload-pack program come from the
-# global/system value or the default, and the ext:: transport is refused.
-global_config() {  # <key> <default>: the global value, else the system value, else the default
-  local value
-  value=$(git config --global --includes --get "$1" 2>/dev/null) \
-    || value=$(git config --system --includes --get "$1" 2>/dev/null) \
-    || value=$2
-  printf '%s' "$value"
-}
-STATUS_HARDENING=(-c core.fsmonitor=false)
-FETCH_HARDENING=(-c core.fsmonitor=false -c protocol.ext.allow=never)
-# The first remote.origin.uploadpack Git reads wins (the repository's before -c),
-# so the program is passed as fetch's own option.
-FETCH_UPLOAD_PACK="--upload-pack=$(global_config remote.origin.uploadpack git-upload-pack)"
-if [ -z "${GIT_SSH_COMMAND:-}" ]; then  # GIT_SSH_COMMAND outranks any config
-  FETCH_HARDENING+=(-c "core.sshCommand=$(global_config core.sshCommand "${GIT_SSH:-ssh}")")
-fi
+# Every target other than the framework checkout is untrusted: someone else may
+# have written its .git/. Fetch and status run there on a private Git directory
+# ($TMPDIR_BOOT/<index>.git) with a config written here from the keys listed
+# below; every other setting is dropped. It links the repository's objects and
+# index and holds a copy of its refs: the fetch adds objects to the repository
+# and leaves its refs, `origin/*` included, where they are. A commit or branch
+# switch made while the fetch runs can make that one status wrong.
+# Covered by tests (tests/test_plugin_security.py), as set in the repository:
+# hooks folder, core.hooksPath, core.fsmonitor, core.sshCommand,
+# credential.helper, core.askPass, core.gitProxy, the git:// and ext::
+# transports, remote.origin.uploadpack, clean filters,
+# core.alternateRefsCommand, and a submodule's own clean filter and uploadpack;
+# also GIT_ASKPASS from the environment.
+# Not covered: the credential helper and ssh command of the user's own global
+# config run. A `file` remote is served by git's own upload-pack from that
+# folder. A symlink planted in the object store can make the fetch write
+# outside it, as plain git does.
+# A filter defined only in the repository is not applied.
 untrusted_target() { [ "$1" != "$FRAMEWORK_ROOT" ]; }
+
+lookup_failure() {  # <what> <exit code>
+  if timed_out "$2"; then echo "$1 lookup timed out after ${LOOKUP_LIMIT}s"; else echo "$1 lookup failed (exit $2)"; fi
+}
+# Sets branch (its full ref; empty: detached) and upstream (its remote; empty:
+# none set). An exit code above 1 is a failed lookup.
+find_upstream() {  # <repo>
+  upstream=""
+  branch=$(lookup "$1" symbolic-ref -q HEAD) || return
+  upstream=$(lookup "$1" config "branch.${branch#refs/heads/}.remote")
+}
+# Builds the private Git directory, after find_upstream; on failure prints the
+# reason and returns 1.
+private_git_dir() {  # <index> <repo> <exit code of find_upstream>
+  local private="$TMPDIR_BOOT/$1.git" values="$TMPDIR_BOOT/$1.config" repo=$2
+  local git_dir common_dir scope entry key value name code started=$SECONDS links=() copies=()
+  [ "$3" -le 1 ] || { lookup_failure "branch" "$3"; return 1; }
+  git_dir=$(lookup "$repo" rev-parse --absolute-git-dir --git-common-dir) \
+    || { lookup_failure "Git directory" $?; return 1; }
+  common_dir=${git_dir#*$'\n'}
+  git_dir=${git_dir%%$'\n'*}
+  [[ "$common_dir" == /* ]] || common_dir="$repo/$common_dir"
+  # Its HEAD is not in the HEAD file.
+  [ "$git_dir" != "$common_dir" ] && [ -d "$git_dir/reftable" ] && { echo "linked worktree with reftable refs"; return 1; }
+  lookup "$repo" config -z --show-scope --get-regexp '^(core|index|extensions|remote|branch)\.' > "$values"
+  code=$?  # 1: no such key
+  [ "$code" -le 1 ] || { lookup_failure "config" "$code"; return 1; }
+  # core.alternateRefsCommand: the default is a for-each-ref in the alternate
+  # repository, under that repository's config.
+  # The space makes git start a shell, whose `:` is a builtin: a bare `:` is
+  # looked up in PATH, which can reach into the worktree.
+  mkdir -p "$private/info" \
+    && printf '[core]\n\tbare = false\n\talternateRefsCommand = ": #"\n' > "$private/config" \
+    || { echo "cannot write to $TMPDIR_BOOT"; return 1; }
+  # Only the repository's own values: Git reads the global and system ones itself.
+  # An entry is `<key>\n<value>`; without the newline it is a bare true.
+  while IFS= read -r -d '' scope && IFS= read -r -d '' entry; do
+    [ $((SECONDS - started)) -le $((2 * LOOKUP_LIMIT)) ] || { echo "config copy took too long"; return 1; }
+    case "$scope" in local|worktree) ;; *) continue ;; esac
+    key=${entry%%$'\n'*}
+    value=true
+    [ "$key" = "$entry" ] || value=${entry#*$'\n'}
+    case "$key" in
+      core.repositoryformatversion|core.filemode|core.ignorecase|core.symlinks|core.precomposeunicode) ;;
+      core.autocrlf|core.eol|core.excludesfile|core.checkstat|core.trustctime|core.quotepath) ;;
+      core.sparsecheckout|core.sparsecheckoutcone|index.sparse|core.sharedrepository) ;;
+      extensions.objectformat|extensions.refstorage|extensions.partialclone) ;;
+      remote.origin.url|remote.origin.fetch|remote.origin.tagopt|remote.origin.prune) ;;
+      remote.origin.promisor|remote.origin.partialclonefilter) ;;
+      "branch.${branch#refs/heads/}.remote"|"branch.${branch#refs/heads/}.merge") ;;
+      "remote.$upstream.url"|"remote.$upstream.fetch") ;;
+      *) continue ;;
+    esac
+    lookup "$private" config --file "$private/config" --add "$key" "$value" \
+      || { lookup_failure "config copy" $?; return 1; }
+  done < "$values"
+  # Loose refs before packed-refs: packing in between moves refs that way.
+  for name in refs packed-refs shallow reftable; do
+    [ -e "$common_dir/$name" ] && copies+=("$common_dir/$name")
+  done
+  limited "$LOOKUP_LIMIT" cp -RL "${copies[@]}" "$private/" || { echo "copying the refs failed"; return 1; }
+  for name in "$common_dir/objects" "$git_dir/index" "$git_dir"/sharedindex.*; do
+    [ -e "$name" ] && links+=("$name")
+  done
+  for name in "$common_dir"/info/{exclude,attributes,grafts} "$git_dir/info/sparse-checkout"; do
+    [ ! -e "$name" ] || ln -s "$name" "$private/info/" || { echo "linking the data failed"; return 1; }
+  done
+  ln -s "${links[@]}" "$private/" 2>/dev/null || { echo "linking the data failed"; return 1; }
+  if [ -n "$branch" ]; then
+    printf 'ref: %s\n' "$branch" > "$private/HEAD"
+  else
+    cp "$git_dir/HEAD" "$private/HEAD" 2>/dev/null || { echo "HEAD not readable"; return 1; }
+  fi
+}
+
+# The one owner of the git command for a target. `-C <repo>` stays first.
+target_git() {  # <index> <repo> <seconds> <git args…>
+  local private="$TMPDIR_BOOT/$1.git" repo=$2 seconds=$3
+  shift 3
+  untrusted_target "$repo" || { limited "$seconds" git -C "$repo" "$@"; return; }
+  (
+    unset GIT_COMMON_DIR
+    # No gc or maintenance: it would not see every worktree's refs.
+    limited "$seconds" git -C "$repo" --git-dir="$private" --work-tree="$repo" -c core.hooksPath=/dev/null \
+      -c core.fsmonitor=false -c gc.auto=0 -c maintenance.auto=false "$@"
+  )
+}
+target_fetch() {  # <index> <repo>
+  local ssh_command scope code ssh=()
+  untrusted_target "$2" || { target_git "$1" "$2" "$FETCH_LIMIT" fetch --quiet origin; return; }
+  # A conditional include by folder in the user's config does not match the
+  # private directory, so the user's ssh command is looked up in the repository.
+  for scope in --global --system; do
+    ssh_command=$(lookup "$2" config "$scope" --includes --get core.sshCommand)
+    code=$?
+    timed_out "$code" && return "$code"
+    [ "$code" = "0" ] && break
+  done
+  [ -n "$ssh_command" ] && ssh=(-c "core.sshCommand=$ssh_command")
+  GIT_ALLOW_PROTOCOL=https:ssh:file GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=true SSH_ASKPASS=true \
+    target_git "$1" "$2" "$FETCH_LIMIT" ${ssh[@]+"${ssh[@]}"} fetch --quiet --no-recurse-submodules origin
+}
+# Porcelain v1 with --branch gives branch + ahead/behind in one header line;
+# unlike -sb, its labels are stable and untranslated in any locale. The explicit
+# untracked mode keeps user config (status.showUntrackedFiles) from hiding
+# entries. --boot --no-network: plain porcelain, no branch header.
+target_status() {  # <index> <repo>
+  local -a args=(status --porcelain=v1 --untracked-files=normal)
+  [ "$NO_NETWORK" = "1" ] || args+=(--branch)
+  if untrusted_target "$2"; then
+    args+=(--ignore-submodules=dirty)  # no process inside a submodule
+    GIT_ALLOW_PROTOCOL=none GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 target_git "$1" "$2" "$STATUS_LIMIT" "${args[@]}"
+  else
+    GIT_OPTIONAL_LOCKS=0 target_git "$1" "$2" "$STATUS_LIMIT" "${args[@]}"
+  fi
+}
+private_lookup() {  # <index> <repo> <git args…>: a query in the private Git directory
+  local index=$1 repo=$2
+  shift 2
+  GIT_ALLOW_PROTOCOL=none GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 target_git "$index" "$repo" "$LOOKUP_LIMIT" "$@" 2>/dev/null
+}
+origin_refs() {  # <index> <repo>
+  private_lookup "$1" "$2" for-each-ref --format='%(refname) %(objectname)' refs/remotes refs/tags
+}
+status_failure() {  # <repo> <exit code>
+  if timed_out "$2"; then
+    printf '%s: status timed out after %ss; divergence and uncommitted counts unknown\n' "$1" "$STATUS_LIMIT"
+  else
+    printf '%s: status failed (exit %s); divergence and uncommitted counts unavailable\n' "$1" "$2"
+  fi
+}
 
 # The boot probe reports a repository's own work (ahead, uncommitted, entry
 # paths) only for the active project, CWD's Git root. The other target (the
 # framework from a consumer) is checked only for incoming
 # updates (behind), which decide whether the instructions it
 # loads are stale; another repository's unpublished work is not this session's.
-OWN_ROOT=$(git_root "$CWD" 2>/dev/null || true)
+OWN_ROOT=$CWD_ROOT
+timed_out "$CWD_CODE" && OWN_ROOT=$CWD
 own_target() {
   [ "$BOOT" = "0" ] || [ "$1" = "$OWN_ROOT" ]
 }
@@ -447,7 +639,7 @@ boot_derived() {
       remote="unchecked $remote"
     fi
   fi
-  echo "remote: $remote"
+  echo "remote: $remote${STALE_REFS:+; origin refs not updated in $STALE_REFS: run git fetch there before comparing with origin/*}"
 
   if [ "$NO_NETWORK" = "0" ] && [ "${#REC_PATHS[@]}" -gt 0 ]; then
     for index in "${!REC_PATHS[@]}"; do
@@ -478,9 +670,12 @@ boot_derived() {
   case "$remote" in
     "unchecked "*|"not checked (no network)") greet="remote unchecked" ;;
   esac
-  if [ -n "$OWN_UNCOMMITTED" ] && [ "$OWN_UNCOMMITTED" -gt 0 ]; then
+  if [ -n "$OWN_ROOT" ] && [ -z "$OWN_UNCOMMITTED" ]; then
+    greet="${greet:+$greet; }status unknown $OWN_ROOT"
+  elif [ -n "$OWN_UNCOMMITTED" ] && [ "$OWN_UNCOMMITTED" -gt 0 ]; then
     greet="${greet:+$greet; }uncommitted $OWN_ROOT ($OWN_UNCOMMITTED)"
   fi
+  [ -n "$OWN_SUBMODULES" ] && greet="${greet:+$greet; }submodules not checked $OWN_ROOT"
   [ "$FACT_pending_project" = "present" ] && greet="${greet:+$greet; }pending recovery: project"
   echo "greet: ${greet:-none}"
 }
@@ -498,6 +693,8 @@ REC_PATHS=()
 REC_REMOTE=()
 REC_BEHIND=()
 OWN_UNCOMMITTED=""
+STALE_REFS=""  # targets whose own origin refs lack what the fetch brought, joined by `, `
+OWN_SUBMODULES=""  # not empty: the own target has submodules (or may have) that were not checked
 
 if [ "$BOOT" = "1" ]; then
   orient_host=$(hostname 2>/dev/null || uname -n 2>/dev/null || echo unknown)
@@ -531,13 +728,9 @@ fi || {
     REC_PATHS+=("$repo")
     if [ "$NO_NETWORK" = "1" ]; then REC_REMOTE+=("offline"); else REC_REMOTE+=("unchecked"); fi
     REC_BEHIND+=("")
-    harden=()
-    untrusted_target "$repo" && harden=("${STATUS_HARDENING[@]}")
-    status_command=(git -C "$repo" ${harden[@]+"${harden[@]}"} status --porcelain=v1 --branch --untracked-files=normal)
-    if [ "$NO_NETWORK" = "1" ]; then
-      status_command=(git --no-optional-locks -C "$repo" ${harden[@]+"${harden[@]}"} status --porcelain --untracked-files=normal)
-    fi
-    if status=$(GIT_OPTIONAL_LOCKS=0 "${status_command[@]}" 2>/dev/null); then
+    if untrusted_target "$repo"; then
+      echo "$repo: private Git directory not built (no temporary directory); no status; repository state unknown" >&2
+    elif status=$(target_status "" "$repo" 2>/dev/null); then
       own=1
       own_target "$repo" || own=0
       if [ "$own" = "1" ]; then
@@ -549,7 +742,7 @@ fi || {
         printf '%s %s\n' "$repo" "$summary"
       fi
     else
-      printf '%s: status failed (exit %s); divergence and uncommitted counts unavailable\n' "$repo" "$?" >&2
+      status_failure "$repo" "$?" >&2
     fi
   done
   TARGETS=()  # printed above; the fact lines follow
@@ -562,30 +755,38 @@ for index in "${!TARGETS[@]}"; do
     error_file="$TMPDIR_BOOT/$index.err"
     facts_file="$TMPDIR_BOOT/$index.facts"  # key=value lines for boot_derived
     remote=unchecked
-    # Fetch with strict timeout — never block boot on network
-    fetch_harden=()
-    fetch_options=()
-    if untrusted_target "$repo"; then
-      fetch_harden=("${FETCH_HARDENING[@]}")
-      fetch_options=("$FETCH_UPLOAD_PACK")
+    find_upstream "$repo"
+    upstream_code=$?
+    if untrusted_target "$repo" && ! reason=$(private_git_dir "$index" "$repo" "$upstream_code" 2>/dev/null); then
+      # Never a plain git command instead: it would run the repository's programs.
+      printf '%s: private Git directory not built (%s); no fetch, no status; repository state unknown\n' \
+        "$repo" "$reason" >> "$error_file"
+      exit 0  # no facts file: the target counts as unchecked
     fi
+    if untrusted_target "$repo"; then
+      head=$(private_lookup "$index" "$repo" rev-parse -q --verify HEAD)
+      refs=$(origin_refs "$index" "$repo") || refs=unknown
+    fi
+    # Fetch with strict timeout — never block boot on network
     if [ "$NO_NETWORK" = "1" ]; then
       remote=offline
-    elif timeout 5 git -C "$repo" ${fetch_harden[@]+"${fetch_harden[@]}"} fetch --quiet ${fetch_options[@]+"${fetch_options[@]}"} origin 2>"$TMPDIR_BOOT/$index.fetch"; then
+    elif target_fetch "$index" "$repo" 2>"$TMPDIR_BOOT/$index.fetch"; then
       remote=fetched
+      if untrusted_target "$repo"; then
+        [ "$refs" = "$(origin_refs "$index" "$repo" || echo failed)" ] || echo "stale_refs=1" >> "$facts_file"
+      fi
       # Only origin was fetched: an upstream on another remote (a local `.` is none)
       # was not, so its behind count is cached and the target unchecked.
-      harden=()
-      untrusted_target "$repo" && harden=("${STATUS_HARDENING[@]}")
-      if [ "$BOOT" = "1" ] && branch=$(GIT_OPTIONAL_LOCKS=0 git -C "$repo" ${harden[@]+"${harden[@]}"} symbolic-ref -q HEAD 2>/dev/null) \
-          && upstream=$(git -C "$repo" ${harden[@]+"${harden[@]}"} config "branch.${branch#refs/heads/}.remote" 2>/dev/null) \
-          && [ "$upstream" != "origin" ] && [ "$upstream" != "." ]; then
+      if [ "$upstream_code" -gt 1 ]; then
+        remote=unchecked
+        printf '%s: %s; remote freshness unknown\n' "$repo" "$(lookup_failure branch "$upstream_code")" >> "$error_file"
+      elif [ -n "$upstream" ] && [ "$upstream" != "origin" ] && [ "$upstream" != "." ]; then
         remote=unchecked
       fi
     else
       fetch_exit=$?
-      if [ "$fetch_exit" = "124" ]; then
-        printf '%s: fetch timed out after 5s; remote freshness unknown; status uses cached refs\n' "$repo" >> "$error_file"
+      if timed_out "$fetch_exit"; then
+        printf '%s: fetch timed out after %ss; remote freshness unknown; status uses cached refs\n' "$repo" "$FETCH_LIMIT" >> "$error_file"
       else
         printf '%s: fetch failed (exit %s); remote freshness unknown; status uses cached refs\n' "$repo" "$fetch_exit" >> "$error_file"
       fi
@@ -593,18 +794,11 @@ for index in "${!TARGETS[@]}"; do
     fi
     groups=""
     entries_line=""
-    # Porcelain v1 with --branch gives branch + ahead/behind in one header
-    # line; unlike -sb, its labels are stable and untranslated in any locale.
-    # The explicit untracked mode keeps user config (status.showUntrackedFiles)
-    # from hiding entries.
-    # --boot --no-network: plain porcelain, no branch header (no ahead/behind).
-    harden=()
-    untrusted_target "$repo" && harden=("${STATUS_HARDENING[@]}")
-    status_command=(git -C "$repo" ${harden[@]+"${harden[@]}"} status --porcelain=v1 --branch --untracked-files=normal)
-    if [ "$NO_NETWORK" = "1" ]; then
-      status_command=(git --no-optional-locks -C "$repo" ${harden[@]+"${harden[@]}"} status --porcelain --untracked-files=normal)
-    fi
-    if status=$(GIT_OPTIONAL_LOCKS=0 "${status_command[@]}" 2>"$TMPDIR_BOOT/$index.status"); then
+    if untrusted_target "$repo" && [ "$head" != "$(private_lookup "$index" "$repo" rev-parse -q --verify HEAD)" ]; then
+      # Only the copy moved; a status against it would show wrong entries.
+      remote=unchecked
+      echo "$repo: the fetch would move the checked-out branch; repository state unknown" >> "$error_file"
+    elif status=$(target_status "$index" "$repo" 2>"$TMPDIR_BOOT/$index.status"); then
       own=1
       own_target "$repo" || own=0
       summary=$(porcelain_summary "$status" "$((1 - NO_NETWORK))" "$own")
@@ -612,21 +806,26 @@ for index in "${!TARGETS[@]}"; do
       [ "$summary" != "$groups" ] && entries_line=${summary#*$'\n'}
       if [ "$BOOT" = "1" ]; then
         porcelain_counts "$status" "$((1 - NO_NETWORK))"
-        if [ "$remote" = "fetched" ] && [ -n "$PC_BEHIND" ] && [ "${upstream:-}" != "." ]; then
+        if [ "$remote" = "fetched" ] && [ -n "$PC_BEHIND" ] && [ "$upstream" != "." ]; then
           printf 'behind=%s\n' "$PC_BEHIND" >> "$facts_file"
         fi
         [ "$own" = "1" ] && printf 'uncommitted=%s\n' "$PC_ENTRIES" >> "$facts_file"
       fi
     else
-      status_exit=$?
-      printf '%s: status failed (exit %s); divergence and uncommitted counts unavailable\n' "$repo" "$status_exit" >> "$error_file"
+      status_failure "$repo" "$?" >> "$error_file"
       cat "$TMPDIR_BOOT/$index.status" >> "$error_file"
     fi
     if [ -n "$groups" ]; then
       printf '%s %s\n' "$repo" "$groups" > "$TMPDIR_BOOT/$index.out"
       [ -n "$entries_line" ] && printf '%s\n' "$entries_line" >> "$TMPDIR_BOOT/$index.out"
     fi
-    [ "$BOOT" = "1" ] && printf 'remote=%s\n' "$remote" >> "$facts_file"
+    if [ "$BOOT" = "1" ]; then
+      printf 'remote=%s\n' "$remote" >> "$facts_file"
+      if own_target "$repo" && untrusted_target "$repo"; then
+        gitlinks=$(private_lookup "$index" "$repo" ls-files -s | { grep -c '^160000 ' || true; }) && [ "$gitlinks" = "0" ] \
+          || echo "submodules=unchecked" >> "$facts_file"
+      fi
+    fi
   ) &
 done
 wait
@@ -643,6 +842,8 @@ if [ "$BOOT" = "1" ] && [ -n "$TMPDIR_BOOT" ]; then
           remote) rec_remote=$value ;;
           behind) rec_behind=$value ;;
           uncommitted) OWN_UNCOMMITTED=$value ;;
+          submodules) OWN_SUBMODULES=$value ;;
+          stale_refs) STALE_REFS="${STALE_REFS:+$STALE_REFS, }${TARGETS[$index]}" ;;
         esac
       done < "$TMPDIR_BOOT/$index.facts"
     fi
@@ -651,6 +852,12 @@ if [ "$BOOT" = "1" ] && [ -n "$TMPDIR_BOOT" ]; then
     REC_BEHIND+=("$rec_behind")
   done
 fi
+
+for repo in ${UNRESOLVED[@]+"${UNRESOLVED[@]}"}; do
+  REC_PATHS+=("$repo")
+  REC_REMOTE+=("unchecked")
+  REC_BEHIND+=("")
+done
 
 # Concatenate output (only non-clean repos).
 # nullglob makes the *.out glob expand to nothing if no files match (all

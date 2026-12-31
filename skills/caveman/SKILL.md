@@ -1,11 +1,9 @@
 ---
 name: caveman
 description: >
-  Ultra-compressed communication mode. ~75% token reduction by
-  dropping filler / articles / pleasantries while keeping full
-  technical accuracy. Use when the user says "caveman mode",
-  "talk like caveman", "use caveman", "less tokens", "be brief",
-  or invokes /caveman.
+  Ultra-compressed replies: ~75% fewer tokens, full technical accuracy. Use
+  when the user says "caveman mode", "talk like caveman", "use caveman", "less
+  tokens", "be brief", or invokes /caveman.
 status: active
 invocation:
   primary: user-facing
@@ -57,12 +55,10 @@ What only this skill delivers:
 
 ## When to call
 
-- User triggers via "caveman mode" / "be brief" / "/caveman" /
-  "less tokens".
-- Long session, token cost noticeable.
-- Status updates / quick replies where pleasantries are
-  overhead.
-- Code-review findings list or other structured output form.
+- Only when the user triggers it: "caveman mode" / "talk like
+  caveman" / "use caveman" / "less tokens" / "be brief" /
+  "/caveman". A long session or a structured
+  output alone is no trigger.
 
 ### Do not call for
 

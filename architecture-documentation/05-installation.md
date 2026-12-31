@@ -12,7 +12,7 @@ each host it finds (Claude Code, Codex; OpenCode needs no plugin step) and runs
 rules and OpenCode's boot skill. Then it checks that a fresh session opens with Buddy's orientation line. Nobody
 edits a file by hand; the one exception is an older Forge boot entry someone wrote by hand, which the agent edits
 on your yes ([Earlier versions](#earlier-versions)). Once installed, the `forge:setup` skill switches Buddy on or off in a project or removes
-Forge, and the plugin's other skills offer it once when they run where Buddy is off.
+Forge, and most of the plugin's other skills offer it once when they run where Buddy is off.
 
 The rest of this page is the reference: what the agent runs, and how to do it by hand.
 
@@ -60,12 +60,12 @@ MB from the public marketplace, 165 MB from a local checkout of a large working 
 Codex's boot status line then names a few uncommitted entries of that copy beside your
 own.
 
-The plugin lists twelve stand-alone skills (`council`, `frame`, `bedrock-drill`,
+The plugin lists sixteen stand-alone skills (`council`, `frame`, `bedrock-drill`,
 `code-review-board`, `root-cause-fix`, `spec-board`, `testing`,
-`security-and-hardening`, `workflow-router`, `zoom-out`, `boot`, `setup`) and six read-only roles
+`security-and-hardening`, `instruction-authoring`, `frontend-ui-engineering`,
+`frontend-design-tty`, `caveman`, `workflow-router`, `zoom-out`, `boot`, `setup`) and six read-only roles
 whose tool limits the host enforces. Claude Code's own estimate of its always-on cost, in a
-clean home, is about 1,120 tokens for the skill descriptions and about 1,620 with the roles;
-the `setup` skill adds about 80 of them. Estimates for the same package have differed between
+clean home, is about 1,800 tokens. Estimates for the same package have differed between
 installs by a few hundred tokens. Every other skill and
 role is reached by path from the framework tree and runs as a general agent reading its
 role file.

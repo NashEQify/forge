@@ -79,3 +79,9 @@ does not change, its completion check could not pass, and the step is skipped wi
 predicates, gates and variables are otherwise unchanged. A completed step keeps its evidence; a pending one takes the
 current text. Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier
 text demands the fix of every grade.
+
+## Solve draft taken back
+
+A solve definition (`f6f0df1a…`) that made one light Council round the standard was never released and is replaced by the definition before it
+(`f65912d9…`). No run was started on it. Steps, order, routes, predicates, gates and variables are the same in both; a pending step
+takes the restored text, which asks for more, not less. Upgrade-only.

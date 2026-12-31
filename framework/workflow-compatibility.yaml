@@ -606,3 +606,10 @@ mappings:
   - upgrade
   review_status: accepted
   preserved_obligations: framework/workflow-compatibility-gate-removal.md
+- workflow: solve
+  prior: f6f0df1a512fdeb51e2604a638355c38c7d3071d0c7264f5d6df30eb42f206e3
+  current: f65912d9c4fc1cc04c480dfb8641653dcfdab4b95759f9d6da30df90a160788f
+  allowed_directions:
+  - upgrade
+  review_status: accepted
+  preserved_obligations: framework/workflow-compatibility-gate-removal.md

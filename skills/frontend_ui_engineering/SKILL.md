@@ -1,11 +1,9 @@
 ---
 name: frontend-ui-engineering
 description: >
-  Production-quality UI discipline. Component architecture, state decisions,
-  design-system adherence (no AI aesthetic), a11y (WCAG 2.1 AA), responsive,
-  meaningful empty/loading/error states. Code-side methodology paired with
-  spec_board mode=ux (spec side) and code_review_board (diff side).
-  Triggers when building or refactoring production UI code (build execute, frontend); NOT for UX spec review (use spec_board mode=ux) and NOT for TTY-style tokens (use frontend_design_tty).
+  Build UI code: components, state, responsive layout, accessibility (WCAG
+  2.1 AA), empty/loading/error states. Use when writing or refactoring UI
+  code; NOT for designing the look (use frontend-design, if installed).
 status: active
 invocation:
   primary: workflow-step
@@ -16,6 +14,7 @@ uses: []
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: frontend-ui-engineering
@@ -46,6 +45,8 @@ The skill is the running build instruction in between: what must be done **durin
 
 - UX spec review (reader-facing surface) -> `spec_board mode=ux`
 - Code review of a frontend diff -> `code_review_board` (with UX specialist personas)
+- Designing the look when neither a look contract nor the project's design system settles it -> Anthropic's external skill `frontend-design`, if installed; then build here
+- Tokens and patterns of the TTY style -> `frontend_design_tty`, when the user asks for that style or the project uses it
 - Backend API design -> `api_and_interface_design`
 - One-shot a11y audit -> `references/accessibility-checklist.md` + axe-core / pa11y / Lighthouse directly
 - Performance tuning of an existing app -> separate discipline (`references/performance-checklist.md` + profiler)

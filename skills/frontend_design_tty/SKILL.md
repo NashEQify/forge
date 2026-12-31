@@ -1,10 +1,10 @@
 ---
 name: frontend-design-tty
 description: >
-  Design system for dark, terminal-inspired web UIs (monospace, mint/sage on dark
-  blue-grey, box-drawing borders, no rounded corners) — concrete CSS tokens +
-  component patterns. Use when building or extending a web UI in TTY aesthetic, or
-  checking an element for TTY conformance.
+  Design system for dark, terminal-style web UIs: CSS tokens and component
+  patterns. Use when the user asks for the TTY/terminal style or the project
+  already uses it; NOT a default look (use
+  frontend-design, if installed).
 status: active
 invocation:
   primary: user-facing
@@ -25,6 +25,7 @@ uses: []
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: frontend_design_tty
@@ -48,12 +49,12 @@ operator UIs. Other projects can adopt it equally.
 
 ## When to invoke
 
-- Building a new web UI component / page / layout when the project
-  explicitly declares TTY aesthetic (e.g., `intent.md` or
-  an ADR names TTY style)
+- Building a new web UI component / page / layout when the user
+  explicitly asks for the TTY style, or the project declares or
+  already uses it (e.g., `intent.md` or an ADR names TTY style)
 - Checking existing UI for TTY conformance (drift check before merge)
-- Selecting design tokens (colours, spacing, type) — not from memory
-- Setting up a theme variant (e.g., Amber Console, alternative accent
+- Selecting design tokens (colours, spacing, type) for a TTY UI — not from memory
+- Setting up a TTY theme variant (e.g., Amber Console, alternative accent
   palette)
 
 ### Do not invoke for
@@ -212,8 +213,8 @@ poorly — for self-monitoring and code review:
   React/Vue/Svelte) that wants to adopt or already uses TTY aesthetic.
 - Optional: existing theme file to extend, or a component library to
   check for conformance.
-- Context: the project intent / decisions file should declare TTY
-  style explicitly as the default.
+- Context: the user asked for the TTY style, or the project declares
+  or already uses it.
 
 ### OUTPUT
 
@@ -248,5 +249,5 @@ poorly — for self-monitoring and code review:
   user: switch library, wrap library, or drop TTY aesthetic for this
   sub-app.
 - Abort: if the project explicitly declares a different aesthetic
-  (Material, Glassmorphism, etc.) — the TTY skill is wrong here, use
+  (Material, Glassmorphism, etc.) and the user did not ask for TTY — the TTY skill is wrong here, use
   another design discipline.
