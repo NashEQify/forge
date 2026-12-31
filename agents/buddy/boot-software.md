@@ -32,7 +32,8 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
        workflow names.
    - **intent-load** (project-specific):
      - Read project navigation first (owner: `boot-routing.md` §Project navigation at boot).
-     - Read the remaining files listed under "Boot" in the Context field.
+     - Read the remaining files listed under "Boot" in the Context field, and the project's `GLOSSARY.md` when the
+       probe's `read-list:` names it.
      - Local backlog: if ROUTE (step 4) found one → load it.
      - Context field missing in intent.md: derive from Vision +
        Non-Goals; ask if uncertain.

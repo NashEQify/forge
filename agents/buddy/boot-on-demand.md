@@ -22,7 +22,11 @@ already named the soul and the install profile; files it includes in full are lo
 4. **The project's rules:** its `CLAUDE.md`, else its `AGENTS.md` (Claude Code
    does not load `AGENTS.md` by itself), and `intent.md`. Read the project
    navigation first (owner: `boot-routing.md` §Project navigation at boot).
-   Then read the remaining named start files.
+   Then read the remaining named start files, and the project's `GLOSSARY.md`
+   when the probe's `read-list:` names it. A project word
+   that can mean two things where the result depends on it: ask. A term the
+   user settles, asked or not, goes into that file at once, by
+   `references/project-glossary.md`, named in half a sentence.
 5. **Default resume** when the project names no start files:
    - read the session handoff the probe found (`handoff:`; keep an existing
      `session-handover.md` name; never create a second one) completely, with a

@@ -84,6 +84,11 @@ Forge implements this with:
   existing violations that may only shrink, so a project can run it in its own gate.
   [Spec carriers](../framework/spec-engineering-implementation-specs.md#convention-spec-carriers) ·
   [Structure check](../skills/consistency_check/SKILL.md)
+- **One vocabulary per project.** When a word could mean two things and the result depends
+  on it, Forge asks. The settled meaning goes into `GLOSSARY.md` in the project's root, with
+  the words not used for it. Every start reads the file, and a different use of a settled
+  term is named and settled before work builds on it. A project without settled terms has
+  no such file. [Glossary](../references/project-glossary.md)
 - **Drift kept visible.** Amendments to a locked spec are checked against the code
   before they are written. A spec that fell behind the code is brought up to date
   from the code, never extended with wishes. When a fix decides an outcome no spec

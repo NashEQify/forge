@@ -79,14 +79,14 @@ A map at 3 layers above the detail:
 1. **Modules** in the area: what lives here (files / classes /
    functions).
 2. **Callers:** who calls what (import graph, one hop).
-3. **Domain vocabulary:** which terms (CONTEXT.md if present,
+3. **Domain vocabulary:** which terms (GLOSSARY.md if present,
    otherwise derived from code comments + spec refs).
 
 Format: short text + table OR ASCII tree, NOT long prose.
 
 ### Vocabulary discipline
 
-Use existing domain vocabulary (CONTEXT.md if present,
+Use existing domain vocabulary (GLOSSARY.md if present,
 otherwise project-specific spec terms). Prevent drift on
 "component / service / API" (cross-ref
 `improve_codebase_architecture` strict glossary when relevant).
@@ -115,7 +115,7 @@ context. Detail now rides on map vocabulary.
 |---|---|
 | "User asked a detail question" | The user used the trigger phrase. Map first, then detail. |
 | "Map is overhead" | A user-explicit trigger means the user wants the map. Otherwise it would not be invoked. |
-| "No CONTEXT.md, so no glossary possible" | Code comments / spec refs / framework principles provide vocabulary. |
+| "No GLOSSARY.md, so no glossary possible" | Code comments / spec refs / framework principles provide vocabulary. |
 
 ## Contract
 
@@ -123,7 +123,7 @@ context. Detail now rides on map vocabulary.
 - **Required:** user trigger (pattern list above) OR user
   detail question on an unfamiliar code area.
 - **Required:** read access to the codebase.
-- **Optional:** CONTEXT.md with domain glossary.
+- **Optional:** GLOSSARY.md with domain glossary.
 - **Context:** no cross-refs needed.
 
 ### OUTPUT

@@ -182,16 +182,19 @@ steps:
       Before a spec, brief or code is written, the user decides what is theirs
       and confirms what they get. Theirs is what they would notice later: what
       the result can do, what is left out, what it costs, what is hard to
-      undo. List these points from the request, the task, the interview and
+      undo; and what a word means that can mean two things, or is used
+      otherwise than in the project's GLOSSARY.md, where the result depends
+      on it. List these points from the request, the task, the interview and
       the code. Look up every fact yourself, and strike a point the user's
-      words or a text they approved already decide. The technical way is
-      yours: you choose it and report it with the reason; where it has such a
+      words or a text they approved already decide, unless these disagree.
+      The technical way is yours: you choose it and report it with the reason; where it has such a
       consequence, ask about the consequence, not the technique.
 
       (1) Ask one question per reply, first the one other answers hang on, in
       everyday words: your recommendation, its reason, its drawback, worded so
       that a yes accepts it. End the turn, wait, write the answer into the task
-      file, and list again what is still open.
+      file, a settled term also into GLOSSARY.md, by
+      references/project-glossary.md, and list again what is still open.
       (2) With nothing open, also when nothing was open from the start, state
       in a few sentences what the user gets and what is left out, and wait for
       their yes; a short yes is enough. An earlier yes counts only when the

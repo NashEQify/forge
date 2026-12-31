@@ -11,8 +11,9 @@ ends: `SKILL.md` §Phase 1; in a Build the step `clarify`, in a Solve the step `
 
 - **Walk down the decision tree:** every decision opens the ones that hang on it. Ask first the one others depend on,
   finish its branch, then take the next; an answer can close or open questions.
-- **Conflict surfacing:** when the user uses a term that conflicts with the project's CONTEXT.md, spec or ADR, say so
-  at once ("the glossary defines X as Y, but you mean Z — which?").
+- **Words:** ask when a word can mean two things and the result depends on it, or when the user uses a term otherwise than
+  the project's `GLOSSARY.md` (else an old root `CONTEXT.md` with terms), spec or ADR ("the glossary defines X as Y, but you mean Z: which?"). The settled meaning goes
+  into `GLOSSARY.md` at once, by `references/project-glossary.md`.
 
 The same loop on an architecture refactor: `skills/improve_codebase_architecture/process.md` phase 3.
 

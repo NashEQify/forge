@@ -75,7 +75,7 @@ What only this skill delivers:
   anti-YAGNI for abstractions.
 - 3-phase loop (explore organic → present numbered candidates
   → grilling loop with the user).
-- Inline side effects: update CONTEXT.md / offer an ADR on
+- Inline side effects: update GLOSSARY.md / offer an ADR on
   rejection.
 
 ## When to call
@@ -111,7 +111,7 @@ relationships; rejected framings).
 
 When starting the codebase walk: read and follow `skills/improve_codebase_architecture/process.md` (Phase 1 organic
 exploration with the deletion test; Phase 2 numbered candidates with files, problem, solution, benefits and ADR
-conflicts, then the user's pick; Phase 3 grilling loop with inline CONTEXT.md updates and the ADR offer on
+conflicts, then the user's pick; Phase 3 grilling loop with inline GLOSSARY.md updates and the ADR offer on
 rejection).
 
 ## Red flags
@@ -126,7 +126,7 @@ rejection).
   the module (that's symptom treatment, not deep-module).
 - Proposing a new seam with only one adapter ("diamond" risk
   — hypothetical seam).
-- A proposal that violates its own CONTEXT.md vocabulary
+- A proposal that violates its own GLOSSARY.md vocabulary
   (domain drift).
 - A refactor plan without checking whether tests still test
   the right thing.
@@ -151,7 +151,7 @@ rejection).
 - **Required:** clear trigger (user request for an
   architecture improvement, or a periodic
   every-few-days run).
-- **Optional:** CONTEXT.md with a domain glossary (the skill
+- **Optional:** GLOSSARY.md with a domain glossary (the skill
   uses it when present, lazy-creates when absent).
 - **Optional:** docs/decisions/ or docs/adr/ with ADRs.
 - **Context:** this skill (with the strict glossary),
@@ -166,7 +166,7 @@ rejection).
   / benefits) with strict-glossary vocabulary.
 - Phase 3 grilling conversation per picked candidate with a
   design-tree walk.
-- Inline side effects: CONTEXT.md updates / ADRs on rejection
+- Inline side effects: GLOSSARY.md updates / ADRs on rejection
   / cross-ref to api_and_interface_design when interface
   design is needed.
 
@@ -191,7 +191,7 @@ rejection).
   gate).
 - Grilling loop for picked candidates done with the
   design-tree walk (phase 3).
-- CONTEXT.md updates / ADRs / cross-refs done inline.
+- GLOSSARY.md updates / ADRs / cross-refs done inline.
 - Strict glossary used consistently (no "service" /
   "component" / "boundary" drift).
 

@@ -8,7 +8,7 @@ candidate). Use the strict glossary in `glossary.md` throughout.
 
 ### Phase 1: Explore
 
-Read the project's domain glossary (CONTEXT.md if it exists)
+Read the project's domain glossary (GLOSSARY.md if it exists)
 and any ADRs in the area you're touching first.
 
 Then dispatch a read-only sub-agent with a fresh context
@@ -46,8 +46,8 @@ candidate:
 - **Benefits** — explained in terms of **locality** +
   **leverage**, and how tests get better.
 
-**Use CONTEXT.md vocabulary for the domain, and the strict
-glossary for the architecture.** When `CONTEXT.md` (if
+**Use GLOSSARY.md vocabulary for the domain, and the strict
+glossary for the architecture.** When `GLOSSARY.md` (if
 present) defines "Order", talk about "the Order intake
 **module**" — not "the FooBarHandler", not "the Order
 **service**".
@@ -70,13 +70,9 @@ behind the seam / which tests survive.
 
 **Side effects happen inline as decisions crystallize:**
 
-- **Naming a deepened module after a concept that isn't in
-  `CONTEXT.md`?** Add the term to CONTEXT.md (lazy-create if
-  the file doesn't exist). Same discipline as the
-  `grill-with-docs` pattern.
-
-- **Sharpening a fuzzy term during the conversation?** Update
-  CONTEXT.md right there.
+- **A word turns out to mean two things and the design depends
+  on it?** Settle it with the user, then enter it into
+  GLOSSARY.md, by `references/project-glossary.md`.
 
 - **User rejected the candidate with a load-bearing reason?**
   Offer an ADR, framed as: *"Want me to record this as an ADR

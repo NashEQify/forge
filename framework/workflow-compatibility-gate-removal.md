@@ -95,3 +95,11 @@ their order, gates, predicates and variables are unchanged. A completed step kee
 next step: an earlier yes to the same content is quoted, otherwise the user is asked; a retained sub-build passes it by its guard. An
 unfinished solve still needs its creation-bound definition. Upgrade-only, also from each earlier generation that reached the previous
 definition directly: the earlier text lets a run go on without the user.
+
+## The project's own words in the clarifying talk
+
+The build definition (`3a79f226…` to `f77bdfd0…`) and the solve definition (`2f06a403…` to `36e9a35f…`) count one more thing among what the user
+decides in `clarify` and `refine`: what a word means that can mean two things, or is used otherwise than in the project's `GLOSSARY.md`, where the
+result depends on it; a settled term goes into that file. A point stays open where the user's words and a text they approved disagree. Steps, order, routes, gates, predicates and variables are unchanged. A completed step
+keeps its evidence; a pending one takes the current text. Upgrade-only, also from each earlier generation that reached the previous definition
+directly: the earlier text does not ask about words.

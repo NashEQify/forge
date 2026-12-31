@@ -23,6 +23,7 @@ Take the first row that fits; the statement stands in that one place.
 
 | The message is about | Place |
 |---|---|
+| what a word of the project means, settled with the user | `GLOSSARY.md` in the project's root, by `references/project-glossary.md`. Not settled and the result depends on it: ask first. What it changes in behaviour also takes its own row |
 | an idea the user rejected | the text from which it would be proposed again, in one line with the reason |
 | one open task: approach, doubt, wish | its task file; undecided: one line under `## Open points` (what may change, why, what decides it) |
 | a task's acceptance or exclusions | the task file, with the user's confirmation quoted (`operational.md` §Post-Action Obligations, Task file); until then `## Open points` |

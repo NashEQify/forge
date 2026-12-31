@@ -157,7 +157,7 @@ _REREAD_QUALIFIERS = {
 _REREAD_EXTRA = {
     "codex": ["framework/standing-block.md (the lines between its markers)"],
 }
-_REREAD_PROJECT = "the project rules, intent.md and the session handoff"
+_REREAD_PROJECT = "the project rules, intent.md, any GLOSSARY.md and the session handoff"
 _REREAD_STEP = (
     "; then, for any Forge step in progress (skill, protocol, framework or workflow step), "
     "its core and the unit its stub or engine step text names for that step"

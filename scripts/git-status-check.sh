@@ -86,7 +86,9 @@
 #   pull-question: <none | <path> behind N[; <path> behind M…]>
 #              (behind after a successful fetch only; cached counts never)
 #   read-list: <none | absolute paths joined by `, `>  (the intent; the mode's
-#              boot units; the handoff; the pending session buffer; the backlog)
+#              boot units; the GLOSSARY.md beside the intent, without an
+#              intent in <CWD>, when it exists; the handoff; the pending
+#              session buffer; the backlog)
 #   greet: <none | findings joined by `; `>  (remote unchecked; uncommitted
 #              <own path> (N entries), or `status unknown <own path>` when its
 #              status could not be determined; submodules not checked <own path>,
@@ -609,7 +611,8 @@ boot_facts() {
 }
 
 # The derived lines (--boot), after the fact lines: computed only from the
-# FACT_* values and the per-target record; no reads of their own.
+# FACT_* values, the per-target record and whether a GLOSSARY.md exists; no
+# reads of their own.
 boot_derived() {
   local mode remote="" pull="" reads="" greet="" index path
   local -a units=()
@@ -660,6 +663,12 @@ boot_derived() {
       reads="${reads:+$reads, }$FRAMEWORK_DIR/$path"
     done
   fi
+  # Beside the intent, so a start in a subfolder finds it too.
+  case "$FACT_intent" in
+    /*) path="${FACT_intent%/*}/GLOSSARY.md" ;;
+    *) path="$CWD/GLOSSARY.md" ;;
+  esac
+  [ -f "$path" ] && reads="${reads:+$reads, }$path"
   [ "$FACT_handoff" != "absent" ] && reads="${reads:+$reads, }$CWD/$FACT_handoff"
   case "$FACT_session_buffer" in
     "pending "*) reads="${reads:+$reads, }$CWD/docs/session-buffer.md" ;;
