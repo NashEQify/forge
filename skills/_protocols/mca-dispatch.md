@@ -68,9 +68,13 @@ new dispatch, so it keeps what it learned of the code and of its own choices. Th
 the fix brief and its report file; Buddy saves it as the pass's dispatch file, with the `MODEL` line
 `MODEL: <the resumed agent's model> (<the fix brief's role row>; resumed <agent id>)`.
 
+**A new part is no fix pass:** a further goal, a new spec version or a merge of other work is a new dispatch. Purpose: a full agent rereads all it holds at every turn.
+
 A new dispatch takes the pass instead in these cases, checked in this order:
 - the stuck cause holds (`skills/convergence_loop/cause-before-answer.md`): one tier above, as that row says; from then
   on this implementer is the one resumed;
+- the agent is full (its last completion notice shows over 200,000 tokens, or no figure and one follow-up taken): the fix
+  brief's row;
 - the resumed agent's model is below the fix brief's row (`framework/models.md`): the row's tier;
 - the host refuses the message or has no way to send one: the fix brief's row.
 

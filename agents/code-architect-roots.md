@@ -16,7 +16,7 @@ reviewer-heuristic-sets systematically miss when L2 produces
 substantial findings (5H+12M+10L) without naming structural
 roots. The reviewer-distribution itself is signal.
 
-**On L1 it is core and always dispatched**
+**On L1 it runs only among the three seats of a safety floor**
 (`skills/code_review_board/brief-and-team.md` §3). On a shape-preserving
 refactor, bug fix or additive change, L1 dispatch narrows its focus to
 the diff's own contracts: no forward-looking findings about future

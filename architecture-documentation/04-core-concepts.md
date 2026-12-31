@@ -110,8 +110,9 @@ decision. The route decision records three facts first: the open points the user
 would notice, what cannot be undone, and the footprint. A change works toward one
 goal; a second goal is offered as its own task, and a long change spec prompts a
 split the user may decline. Conditional stages such as UX and architecture run only on their trigger.
-A review loop goes on while its open findings fall, and the user decides at nine
-runs; added work outside it is weighed against the remaining risk. [Process map](../framework/process-map.md) ·
+Each kind of mistake is checked once, where it can be seen: a wrong decision before building, a build that misses its
+agreement by an agent that did not build it, a detail by the builder's tests. A heavy finding is fixed and looked at again; when the
+same guarantee fails a second time, the design is reconsidered instead of repaired. A further check names the heavy mistake it could find. [Process map](../framework/process-map.md) ·
 [Short-path eligibility](../framework/direct-eligibility.md) ·
 [Sizing facts](../workflows/runbooks/build/lifecycle.md#sizing-facts) ·
 [One goal per change](../framework/spec-engineering-implementation-specs.md#convention-one-goal-per-change)
@@ -154,7 +155,7 @@ how sure the record is:
   trivially reversible local change its existing test shows directly. Buddy makes it
   himself and runs the test; nothing else checks it.
 - **checked:** a local behaviour change along an existing pattern that an executable
-  test covers. The coding agent builds it; Buddy reads the diff and reruns the tests.
+  test covers. The coding agent builds it; Buddy compares its test evidence with the outcome.
 - **reviewed:** uncertainty remains, or the effect reaches beyond the changed unit.
   The coding agent builds it, and a separate, fresh agent run that never built it
   gets the record, the builder's report and the diff and re-runs the reproduction

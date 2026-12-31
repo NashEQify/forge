@@ -169,7 +169,7 @@ Workflows can invoke other workflows as sub-workflows:
 | Parent | Sub-workflow | Trigger | Return |
 |--------|-------------|---------|--------|
 | Solve (Frame) | Research | SOTA trigger in frame step 6 | findings -> frame report |
-| Solve (Refine) | Council | >1 path, hard to reverse | decision -> sharpened approach |
+| Solve (Refine) | Critic or Council | delicate decision (`skills/council/SKILL.md` §1.0) | decision -> sharpened approach |
 | Solve (Execute) | Build / docs-rewrite / fix | artifact type determines handoff target | next workflow starts |
 | Build (Specify) | Research | step 9: pattern check after board | findings -> spec context |
 | Build (Verify) | Fix | code-review FAIL -> fix required | fix committed -> re-review |

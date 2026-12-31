@@ -35,7 +35,7 @@ consumer-repo sessions.
 | `generate_skill_map.py` | regenerates AUTO block in `framework/skill-map.md` from SKILL frontmatter | manual + after skill changes | `$FRAMEWORK_DIR/scripts/generate_skill_map.py` |
 | `generate_navigation.py` | regenerates AUTO block in 8 navigation.md files | manual + after structure changes | `$FRAMEWORK_DIR/scripts/generate_navigation.py` |
 | `skill_fm_validate.py` | Skill frontmatter validation with supported working-tree CLI behavior and explicitly selected indexed hook evaluation; see `enforcement-registry.md` §Indexed standalone input contract. | git pre-commit hook | `$FRAMEWORK_DIR/scripts/skill_fm_validate.py` |
-| `board-depth.py` | board-pass depth-mode resolver (Quick vs Deep, 4 checks) | spec_board skill | `$FRAMEWORK_DIR/scripts/board-depth.py` |
+| `board-depth.py` | hints for the board depth (4 checks); `skills/spec_board/depth-and-team.md` §1.0 decides | spec_board skill | `$FRAMEWORK_DIR/scripts/board-depth.py` |
 
 ## Library
 

@@ -9,14 +9,12 @@ architecture decisions without spec authority.
 on Full / Standard.
 
 **Skeleton:** copy `skills/_protocols/mca-brief-skeleton.md` and fill its slots; keep its first line, which the
-brief-acceptance check reads. Purpose: carry what a freehand brief drops. It adds four: **Serves**, the spec rule and
+brief-acceptance check reads. Purpose: carry what a freehand brief drops. It adds three: **Serves**, the spec rule and
 acceptance line the order serves, or `no spec governs <component>` (owner: `agents/buddy/operational.md` §Phase 1:
 RECEIVE). **Size**, the goal in one
 sentence and the brief's bytes with the files it names; past a third of the implementer's window, split by goal, narrow the files to
-read or cut the goal into committed steps (owner: `framework/spec-engineering-implementation-specs.md` §Convention: one goal per change). **Effort budget**,
-the calls, test runs and added work expected for the task's value and what would justify more (owner:
-`agents/buddy/delegation.md` §Cumulative effort), with the section cut and review cadence derived from risk (owner:
-`agents/buddy/delegation.md` §Weight by what can break). **Tests**, the tests the implementer writes, these and no others;
+read or cut the goal into committed steps (owner: `framework/spec-engineering-implementation-specs.md` §Convention: one goal per change). The section cut and review cadence
+follow from risk (owner: `agents/buddy/delegation.md` §Weight by what can break). **Tests**, the tests the implementer writes, these and no others;
 an unchanged behaviour names its guard or `unguarded` (owner: `skills/_protocols/mca-brief-template-verification.md`
 §Tests the brief orders).
 
@@ -60,7 +58,7 @@ import-graph pre-lock checklist).
 
 ## Trigger (when the section is mandatory)
 
-Analogous to the `impl_plan_review` trigger:
+Any of:
 
 - the task has ≥ 3 acceptance criteria, **OR**
 - the task contains a schema change (DB / API / event schema), **OR**

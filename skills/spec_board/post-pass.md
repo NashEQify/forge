@@ -13,19 +13,20 @@ When the trigger below does not fire, Buddy performs the existing bounded fix
 verification in a captured slot with role `verification`, records actual checks,
 scope and limits with current identity/evidence, then writes an explicit current
 decision. Original independent reports remain history, not independent re-execution.
-When the trigger fires, retain the adversary+implementer team below. Reduced final
+When the trigger fires, the seat below re-checks. Reduced final
 teams remain unchanged; the final consuming attempt selects its applicable sources.
 
 
-After fix in standard mode: 2-agent re-check on delta scope only.
+After fix in standard mode: one seat re-checks the mechanism or rule the finding sat on, not only the changed lines.
 Trigger (any): ≥1 MAJOR or BLOCKER fixed; fix touches gate composition /
 severity / enforcement. A fix of MINOR / LOW findings only, a note, or text
 that carries out a decision the user already made does not fire it, whatever
 its line count: Buddy's bounded verification above covers it.
-Team: `board-adversary` + `board-implementer` (both deliver the `## Checked scope` section; no chief), on the
+Seat: `board-adversary` (delivers the `## Checked scope` section; no chief), on the
 standard tier unless the delta touches a safety floor (`framework/models.md`, Review by diff size and risk). Acceptance: 0 new BLOCKER + 0 new
-MAJOR. Buddy orders further review rounds himself while the open findings fall and none needs the user's decision.
-When they no longer fall, or at 9 rounds per spec subject within one change, stop and ESCALATE to the user with what is
+MAJOR. It finds one on another guarantee: fix and re-check. The same guarantee fails again after its repair: back to the
+design (`skills/convergence_loop/simplify-before-patch.md`). It fails once more after that, or 9 rounds are reached per spec
+subject within one change: stop and ESCALATE to the user with what is
 still open (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds). Count every dispatched
 review round (full pass, delta, own reviewer pairs) across the spec's versions; a new version is not a fresh count.
 Detail: REFERENCE.md.
@@ -35,7 +36,7 @@ Detail: REFERENCE.md.
 A probe a seat returns that should stay as a test goes to the authorized writer
 (owner: skills/testing/run-strategy.md §Review execution).
 
-- [ ] Chief consolidated has tracking table.
+- [ ] Consolidated file (standard: Buddy's; Deep: the chief's) has the tracking table.
 - [ ] Verification equation holds (Raw = Kept + Merged + Related + Removed).
 - [ ] Merge spot-check (up to 3 available MERGED findings — same root cause? No merges → not applicable).
 - [ ] Minority re-check (scan REMOVED + low-severity single-agent).
@@ -52,7 +53,7 @@ A probe a seat returns that should stay as a test goes to the authorized writer
 - [ ] Every finding verified above `low` fixed; lows listed, not fixed
   (`skills/_protocols/finding-verification.md` §What follows); `false` rejected on
   its refutation, `maybe-false` settled or routed.
-- [ ] Delta-Verify mini-board if §3a trigger fired — 0 new highs.
+- [ ] Delta-Verify if the §3a trigger fired — 0 new highs.
 - [ ] Current explicit decision adopted; `spec_success` passes before forward
   readiness or `spec_states` ready. Use `task_status_update` with the exact owner.
   PASS writes `APPROVED`; current NEEDS-WORK maps to `REJECTED` and permits repair

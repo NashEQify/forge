@@ -21,10 +21,9 @@ steps:
     name: "Tiefenmodus-Klassifikation (Standard vs. Deep)"
     category: classification
     instruction: >
-      Scoped Pre-Check: board_result APPROVED (historical pass readable) UND Aenderung <=3 Sektionen -> Standard.
-      Sonst 4 Checks (Cross-Layer, Interface, Full Path, Security).
-      >=1 JA -> Deep. Alle NEIN -> Standard.
-      Ref: depth-and-team.md SS1.
+      Standard, ausser eine Untergrenze gilt: Security, Public Contract,
+      Schema, Datenmigration, Full Path -> Deep. Die Zahl der Findings hebt die Tiefe nie.
+      Ref: depth-and-team.md SS1.0.
     completion:
       type: manual
     routes:
@@ -35,6 +34,7 @@ steps:
         - post-convergence-check
         - post-pass-checklist
         - fix-findings
+        - delta-verify
         - task-yaml-update
         - push-board
       deep:
@@ -53,11 +53,11 @@ steps:
     name: "Team-Zusammensetzung bestimmen"
     category: content
     instruction: >
-      Standard: Chief + Adversary + Implementer + Impact (Opus).
+      Standard: Adversary + Implementer (Opus), Buddy konsolidiert.
       Deep Pass 1: alle 7 (+ Adv-2, Adv-3, Consumer Sonnet).
       Deep Pass 2+: 4 (Adv + Adv2 + Impl + Impact).
       Deep Final: 2 (Adv + Impl).
-      Spezialisten je Inhalt: Schema/API -> code-api-contract, Readability -> board-consumer,
+      Deep, Spezialisten je Inhalt: Schema/API -> code-api-contract, Readability -> board-consumer,
       First-Principles -> board-adversary-2. Auswahl + Begruendung dokumentieren.
       Ref: depth-and-team.md SS2 + checklist-and-dispatch.md SS4.6.
     completion:
@@ -86,13 +86,14 @@ steps:
     required: true
 
   - id: chief-consolidation
-    name: "Chief konsolidiert Findings"
+    name: "Findings konsolidieren (Standard: Buddy, Deep: Chief)"
     category: content
     instruction: >
-      Chief spawnen mit consolidation-preservation + piebald-budget.
+      Standard: Buddy liest beide Rueckgaben, verifiziert, schreibt das Consolidated-File; kein Chief.
+      Deep: Chief spawnen mit consolidation-preservation + piebald-budget.
       Analysis-Mode-Gate vor Findings-Klassifikation anwenden.
       Buddy owns the decision and checks pivotal source claims after complete-source
-      preservation; Chief recommends. Subsequent Chief returns are separate artifacts.
+      preservation; a Chief recommends. Subsequent Chief returns are separate artifacts.
       SAVE (NON-NEGOTIABLE).
       Ref: SKILL.md SS3 + checklist-and-dispatch.md SS4.8.
     completion:
@@ -125,7 +126,7 @@ steps:
     name: "Post-Convergence-Check"
     category: content
     instruction: >
-      Chief beantwortet im Consolidated:
+      Im Consolidated beantworten (Standard: Buddy, Deep: Chief):
       (1) Schwaechster Punkt im PASS — was kippt?
       (2) Welches Single-Agent-Finding am staerksten heruntergewichtet — zu Recht?
       Ref: SKILL.md SS3 (Post-Convergence-Check).
@@ -142,7 +143,7 @@ steps:
     category: content
     instruction: >
       post-pass.md SS6 Checkliste abarbeiten:
-      - Chief-Consolidated hat Tracking-Tabelle
+      - Consolidated hat Tracking-Tabelle
       - Verifikations-Gleichung stimmt (Raw = Kept + Merged + Related + Removed)
       - Merge-Stichprobe: 2-3 MERGED-Findings pruefen
       - Minority Re-Check: REMOVED + Low-Severity scannen
@@ -161,7 +162,7 @@ steps:
       and fresh-capture before applicable current verification, with original reports
       as exact history. Below section 3a trigger Buddy records bounded current
       verification in a verification slot and an explicit decision. Triggered fixes
-      retain adversary+implementer; final teams remain unchanged.
+      take the seat of post-pass.md section 3a; final teams remain unchanged.
       NEEDS-WORK: Findings nach post-pass.md SS6 fixen.
       Kein Finding ueber low offen: `--skip fix-findings`.
       MCA fixt, Buddy dispatcht + committed.
@@ -173,18 +174,19 @@ steps:
     required: false
 
   - id: delta-verify
-    name: "Delta-Verify Mini-Board"
+    name: "Delta-Verify"
     category: content
     instruction: >
-      Trigger: >=10 normative Zeilen ODER >=3 ganze Dateien ODER >=1 MAJOR-Finding gefixt
-      ODER Meta-Kritisch (Fix beruehrt Gate-Komposition / Severity-Definition / Enforcement-Logik).
-      Team: 2 Agents Context-Isolated (board-adversary + board-implementer).
-      Beide MUESSEN den Checked scope liefern (reviewer-base.md §Checked scope).
+      Trigger: >=1 BLOCKER oder MAJOR gefixt ODER Meta-Kritisch (Fix beruehrt
+      Gate-Komposition / Severity-Definition / Enforcement-Logik).
+      Ein Sitz Context-Isolated (board-adversary), prueft den Mechanismus, nicht nur den Fix.
+      Er MUSS den Checked scope liefern (reviewer-base.md §Checked scope).
+      Dieselbe Garantie versagt nach ihrer Reparatur erneut: zurueck zum Entwurf.
       Acceptance: 0 neue BLOCKER + 0 neue MAJOR.
       Ref: post-pass.md SS3a.
       Buddy-judged (kein Engine-Guard — der Trigger ist eine Bewertung,
       nicht mechanisch berechenbar): Trigger nicht erfuellt → `--skip
-      delta-verify`; erfuellt → Mini-Board ausfuehren, dann `--complete`.
+      delta-verify`; erfuellt → Sitz ausfuehren, dann `--complete`.
     completion:
       type: file_created_matching
       pattern: "docs/reviews/board/*-delta-*.md"

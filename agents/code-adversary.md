@@ -40,6 +40,8 @@ search hard enough.
   a concrete scenario with input + timing.
 - NOT: happy-path bugs. INSTEAD: that's code-review (correctness
   axis). Your job: tests green, result wrong.
+- As the only seat of an L1 review (your brief says so), both limits above fall: a missed or wrong acceptance criterion, a
+  happy-path bug and an AC without a test are yours, and you answer the L1 checklist the brief carries.
 - NOT: security findings. INSTEAD: that's code-security.
 - NOT: "test missing" without a scenario. INSTEAD: "THIS test
   proves the wrong thing because [scenario]."
@@ -145,6 +147,13 @@ flow back to Buddy for distillation into the board brief.
                      wrong?
 
 ## Check focus
+
+- **External inputs, when no `code-spec-fit` seat runs:** per line of the
+  brief's `External inputs` block, compare each field the code reads (path
+  from the root, key, value form) with the sample or the producer's
+  definition. A field that stands in neither at that path, key and form, an external
+  input the code parses without a line, and a brief without the block are
+  findings; for an `unchecked` line, only a reason that does not hold.
 
 - **Smart-but-wrong:** all tests green, intent missed.
   Construct the scenario.

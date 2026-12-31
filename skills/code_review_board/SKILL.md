@@ -70,7 +70,7 @@ lost, resources spent, actions sent in someone's name, an account at risk);
 a live change a redeploy undoes takes the table like any other. Where it holds:
 check §1.0a; when that holds, `light`; else it is the L2 trigger of §1.1. No
 count cancels a floor; weigh actual impact, not LOC. §1.1 names which floor
-selects L2 (roster §3); other floors run L1 with their trigger lens.
+selects L2 (roster §3); other floors run L1 with three seats (§3) and their trigger lens.
 
 Below those floors, ALL DIRECT criteria in `framework/process-map.md` plus
 an executed regression/behavior check allow `light` (single independent
@@ -94,10 +94,10 @@ light:   (1) all DIRECT criteria + executed relevant tests (red→green),
          and the diff in its prompt and an inline return
          (`framework/direct-eligibility.md` §The DIRECT run); otherwise on
          the review package (§11). Also the re-verify after a fix pass (re-runs the
-         reproductions; plus a scoped code-adversary unless the fix is
+         reproductions; a scoped code-adversary does it unless the fix is
          line-local, §4).
-L1:      above light, no L2 trigger → core team + Buddy checklist +
-         trigger lenses (§3); consolidation per §1.3. DEFAULT for
+L1:      above light, no L2 trigger → one code-adversary with the
+         L1 checklist + trigger lenses (§3); consolidation per §1.3. DEFAULT for
          bounded engine / contract builds — file count, new module, new
          state vocabulary, error taxonomy, internal cross-component
          contract or effort alone do NOT escalate.
@@ -116,15 +116,14 @@ Unclear: whether an L2 trigger applies → resolve the fact; still
 
 - **Spec amendments:** bookkeeping = no trigger; public API / wire or a
   schema break with real migration doubt = L2 trigger; new state-vocab,
-  invariant or internal contract = L1 (architect-roots is in its core).
+  invariant or internal contract = L1.
 - **NEW MODULE vs NEW SUBSYSTEM:** file in existing dir = MODULE (L1);
   new top-level dir at subsystem depth = SUBSYSTEM (L2).
 - **`code-architect-roots` REQUIRED on L2** when `effort: L|XL OR
   pattern-replacement OR LD-count ≥ 6` AND change introduces new
   exported contract or replicable-downstream pattern. Shape-preserving
   extractions: idle on L2 (see `agents/code-architect-roots.md`). On L1
-  it is core and always dispatched; on shape-preserving work its focus
-  narrows to the diff's own contracts.
+  it runs only among the three seats of a safety floor (§3).
 
 Detail (incl. post-MCA-return trigger consequence): REFERENCE.md.
 

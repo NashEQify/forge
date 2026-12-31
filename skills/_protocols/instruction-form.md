@@ -101,7 +101,7 @@ This step applies when a change to standing instruction text is meant to stop a 
 
 1. **Scenario.** Write the observed case as a task the reader can act on: the situation, the request and the
    competing pull the live session had (the user's push, time, sunk cost), without the answer or the failure.
-2. **Reading of the current text.** A fresh-context reader without tools gets the scenario and the instruction units
+2. **Reading of the current text,** unless a recorded case already shows that the actor had the text and what it did. A fresh-context reader without tools gets the scenario and the instruction units
    the actor has loaded at that moment, whole, not extracted sentences. Build that set from the actor's load list:
    the start entry and start text, the units its role take-up and its after-compaction reread list name, and the
    skill bodies and step texts delivered on its way to the moment; not from the files the change touched. The
@@ -114,18 +114,14 @@ This step applies when a change to standing instruction text is meant to stop a 
      trigger, a unit that was not loaded) and place it (§Which text the actor has at the moment). When
      the current text prescribes the right action and the scenario lacked the live pull, add the pull and read again.
      A wording change still needs a reading that shows the failure.
-3. **Write the new text**, after stating what it must deliver, in the form its row prescribes: the smallest text whose readings pass step 4.
-4. **Readings of the new text.** At least two fresh-context readings, with the same scenario and the same loaded
-   context. Accept when both act as the rule intends. When they differ from each other, the wording does not bind:
-   change the form, not the length. When a review changes what the new text tells the reader to do, the readings run
-   again on the final text.
-5. **Record** the scenario, each reading verbatim, the classification and the result in the change's record.
+3. **Write the new text**, after stating what it must deliver, in the form its row prescribes: the smallest text whose reading passes step 4.
+4. **Reading of the new text,** once, on the final text, after the review: one fresh-context reading with the same scenario and
+   the same loaded context. Accept when it acts as the rule intends. When it does not, change the form, not the length, and
+   read the failed case once more.
+5. **Record** the scenario, the readings verbatim, the classification and the result in the change's record.
 
-The current-text reading, the first pair of the new text and a pair repeated after a review's change are prescribed;
-every further pair counts as effort under `agents/buddy/delegation.md` §Cumulative effort, and a gap past the budget is
-recorded as
-a watch item. Two readings catch a failure that shows in most sessions, not a rare one, and a reading shows how the
-text is understood, not how a live session behaves under pressure. A later live failure starts this step again.
+Any further reading needs what every added check needs (`agents/buddy/delegation.md` §Cumulative effort). A reading shows how
+the text is understood, not how a live session behaves under pressure. A later live failure starts this step again.
 
 ## Read-path record
 

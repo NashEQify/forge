@@ -17,7 +17,7 @@ steps:
     exit_criteria: The comparison explains what each option would cost and preserve.
   - id: decide
     title: Record the decision
-    description: Follow Solve validation for the artifact, including Council for architecture decisions.
+    description: Follow Solve validation for the artifact, including critic or Council for architecture decisions.
     exit_criteria: The authorized decision maker's choice and rationale are recorded.
   - id: document
     title: Update the affected documents

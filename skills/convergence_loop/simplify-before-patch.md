@@ -30,7 +30,7 @@ state file (spec-only review: consolidated file):
 - model: present|written-now|n/a — {spec § of the §Mechanism-Lifecycle section, or why no state carrier}
 - inventory: {path} — missing {n}, partial {n}, contradicts {n}, unrequested {n}
 - why: {one sentence: why the earlier passes did not converge, read from the inventory and the prior vs new findings}
-- same_class: yes|no — {mechanism or guiding rule}; prior {ids} vs new {ids}; cells: {matrix cells the findings sit on}
+- same_class: yes|no — {the guarantee}; prior {ids} vs new {ids}; cells: {matrix cells the findings sit on}
 - simpler_mechanism: yes|no — {named candidate + the cells / invariant locus it removes + the finding ids}
 - spec_is_problem: yes|no — {clause}; open readings: {n} ({RL ids})
 - not_yet: yes|no — {finding ids whose fix, earlier or planned, adds content the task's `Not yet` excludes}
@@ -45,15 +45,13 @@ carrier or no blocking finding on one. Answer against the whole matrix: locate f
 candidate removes, and for a patch list changed cells and confirm the rest intact. A change local to entry, exit or
 undo with other cells still route-based or unspecified is a patch.
 
-Compare new blocking findings (C/H, BLOCKER/MAJOR) with all earlier ones on this mechanism or guiding rule using
-finding IDs, cells and symbols or rules changed by the last fix. Findings on different cells of one lifecycle matrix or different rows of the
-derived-state columns (`skills/spec_board/checklist-and-dispatch.md` §4b) are the same class. A `no` names the different
-mechanism. Unsure counts as `yes` for `same_class` only. `simpler_mechanism: yes` needs a candidate, removed cells and
+Name for each new blocking finding (C/H, BLOCKER/MAJOR) the guarantee it breaks, and compare it with the guarantees earlier
+fixes on this mechanism repaired. `same_class: yes`: the same guarantee fails again after its repair, by whatever cell, route
+or side. Another guarantee on the same matrix is `no` and gets its own repair; a `no` names both guarantees. `simpler_mechanism: yes` needs a candidate, removed cells and
 finding IDs. `spec_is_problem: yes` needs the clause or ≥ 5 open readings (`cause-before-answer.md` §Ruling record).
 Without the evidence, the corresponding answer is `no`.
 
-Two verified failures of one guarantee across a repair are `same_class: yes` regardless of severity or review
-source; the class witness turns red on both.
+This holds regardless of severity or review source; the class witness turns red on both failures.
 
 **Decision rule.** Each open blocking finding or open recurrence trigger takes the answer of its
 cause (`cause-before-answer.md` §Cause before answer). For the findings whose cause is mechanism or
@@ -63,7 +61,7 @@ code, the table decides:
 |---|---|
 | `model: written-now` | Write the section first; re-read every new and prior finding against the matrix before answering the rows below. Cells the matrix shows empty or unspecified are findings of this pass, whether or not a reviewer reported them. |
 | `same_class: yes` AND (`simpler_mechanism: yes` OR `spec_is_problem: yes`) | **Stop route patching.** Propose the simplification to the caller (PMO / user) unprompted: a spec amendment and/or one structural invariant whose checks assert effects, not classifications, plus the applicable class witness below. The proposal names the cells it removes and shows the **whole updated matrix**, not the changed side. |
-| `same_class: yes`, both others `no` | Patch, but the effect-asserting invariant and applicable class witness must stand before the fix brief, the record names why no simpler mechanism exists, and the fix brief carries the `§Mechanism-cells` block (`_protocols/fix-brief-template.md`). |
+| `same_class: yes`, both others `no` | The design changes by one structural invariant: the effect-asserting invariant and applicable class witness must stand before the fix brief, the record names why no simpler mechanism exists, and the fix brief carries the `§Mechanism-cells` block (`_protocols/fix-brief-template.md`). |
 | `same_class: yes` in two consecutive checks | **Propose-simplification regardless** of the other answers: the invariant route already failed once. |
 | `same_class: no` | Patch normally (cells named). |
 | `not_yet: yes` (before any other row) | Withdraw that content from the fix: each such finding gets a gap owned by the task that builds the content, not a patch; the other rows decide the rest. |

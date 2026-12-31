@@ -41,16 +41,16 @@ L2 ✓ marks a roster candidate; the roster is sized per `brief-and-team.md` §3
 | code-review | Correctness + architecture + performance (3 axes) | trigger: hot path / latency-AC path without perf-budget test | ✓ |
 | code-adversary | Smart-but-wrong, race conditions | ✓ core | ✓ |
 | code-security | Auth, injection, validation | — (security → L2) | ✓ |
-| code-domain-logic | State machines, business rules | ✓ core | ✓ |
+| code-domain-logic | State machines, business rules | trigger: state carrier; safety floor below L2 | ✓ |
 | code-reliability | Observability, failure recovery | trigger: async / lock paths | ✓ |
 | code-data | Schema, queries, migrations | trigger: stored-shape change (settles migration check; doubt → L2) | ✓ |
 | code-api-contract | REST, schema pipeline, SSE | trigger: new in-repo exported interface | ✓ |
 | code-ai-llm | Prompt, model, token budget | — | ✓ |
 | code-docs-consumer | Code docs + spec readability | — | ✓ |
 | code-chief | Consolidation, discourse synthesis | 4+ reviewers per §1.3 | ✓ |
-| code-spec-fit | Spec conformance + test-coverage owner (L2 with spec_ref) | — (Buddy checklist, `brief-and-team.md` §3) | ✓ + spec_ref |
+| code-spec-fit | Spec conformance + test-coverage owner (L2 with spec_ref) | — (L1 checklist, `brief-and-team.md` §3) | ✓ + spec_ref |
 | code-spec-drift | Retroactive spec drift | — | ✓ + retroactive |
-| code-architect-roots | Pattern-purity (post-build) | ✓ core | ✓ (gated trigger, `SKILL.md` §1.2) |
+| code-architect-roots | Pattern-purity (post-build) | safety floor below L2 | ✓ (gated trigger, `SKILL.md` §1.2) |
 
 **Multi-axis persona:** code-quality + code-architecture +
 code-performance were absorbed into code-review as a 3-axis
@@ -220,7 +220,7 @@ slot: `verdict.md` §5 (verdict, triage, causes, value floor) and this file (sch
 # Verdict — task <id>, review pass <n>
 
 review: <light | L0 | L1 | L2>, seats: <names; a joined lens: its trigger; a substituted seat: asked → used> | waived because <reason>   # owner: agents/buddy/multi-perspective.md
-re_reviews: <n> on <mechanism>   # goes on while the open blocking findings fall, at most 9 runs (§Re-review limit)
+re_reviews: <n> on <mechanism>   # only after a heavy finding; same guarantee again: back to the design; at most 9 runs (§Re-review limit)
 verdict: <PASS | PASS_WITH_RISKS | FAIL | PARTIAL>   # 0C+0H | 0C+<=2H, carry-forward, no blocked live mechanism cell | >=1C, >2H or a blocked live cell | incomplete evidence
 unchecked_inputs: <per `unchecked` or `not supplied` line of the brief's External inputs block: input, accepted because <reason> | finding <id>> | none
 
@@ -300,13 +300,13 @@ user.
 
 ## Re-review limit
 
-Buddy orders each further re-review himself, without asking the user, while the open blocking findings fall from one
-re-review to the next (e.g. pass 1 FAIL 3C+16H → pass 2 FAIL 0C+4H → pass 3 FAIL 0C+1H → pass 4 PASS) and none needs
-the user's decision. The limit is reached, and `skills/convergence_loop/at-the-cap.md` §At the cap applies, when:
+Buddy orders a re-review himself, without asking the user, after a verified CRITICAL or HIGH (or a dangerously falsified
+invariant). It looks at the mechanism, not only at the fix. Nothing heavy: done. Something heavy on another guarantee: fix and
+look again. The same guarantee fails again after its repair: no further repair; the Simplify-before-patch gate
+(`checklist-and-dispatch.md` §4) takes it back to the design. The limit is reached, and
+`skills/convergence_loop/at-the-cap.md` §At the cap applies, when:
 
-- severity does NOT drop from pass N to pass N+1 (e.g. the same convergence cluster shows up again): run the
-  Simplify-before-patch gate (`checklist-and-dispatch.md` §4) and take its decision rule (simplify or invariant), or
-  ESCALATE, instead of continuing;
+- the guarantee fails once more after that change of design;
 - the mechanism reaches 9 runs: Buddy asks the user (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
 
 A mechanism with an owner-approved exit criterion (`skills/convergence_loop/at-the-cap.md` §Exit criterion) closes only when
@@ -333,18 +333,18 @@ the Phase-2 "addressed?" column until the installed surface is checked
 
 ## Re-review composition (full table)
 
-Default re-review on FAIL = the **re-verify table** (`checklist-and-dispatch.md` §4): one
-`code-verification` re-runs every fix-now reproduction, plus a scoped
-`code-adversary` unless the fix is line-local. A judgment
+Default re-review after a heavy finding = the **re-verify table** (`checklist-and-dispatch.md` §4): one mechanism-scoped
+`code-adversary`, which also re-runs every fix-now reproduction, or one
+`code-verification` when the fix is line-local. A judgment
 finding without a runnable reproduction goes to single-reviewer
 pass-1.5: the SAME reviewer that flagged the cluster reads the fix.
 Not full L1 / L2 redo.
 
 | Re-review type | Composition | When |
 |----------------|-------------|------|
-| None: small fix after a passing review | The tests that failed before the fix, run until green, plus L0 on the touched files; no reviewer, no broad run | Every seat of the last review passed, no finding left over is CRITICAL, HIGH or a dangerous invariant falsification, and the fix is line-local, changes no expected value or oracle and touches no safety floor (`review-package.md` §Small fix after a passing review) |
+| None: small fix after a passing review | The tests that failed before the fix, run until green, plus L0 on the touched files; no reviewer, no broad run | No verified finding of the last review is CRITICAL, HIGH or a dangerous invariant falsification, and the fix changes no expected value or oracle and touches no safety floor (`review-package.md` §Small fix after a passing review) |
 | Light re-verify | One `code-verification` re-running every fix-now reproduction (red→green) and the fix brief's class witness, if any | Line-local fix: only the finding's lines, no new guard / branch / rule on a mechanism that drew a HIGH, no oracle hunk |
-| Light + mechanism-scoped adversary (default otherwise) | The light re-verify plus `code-adversary` cold-start with the owning spec's `§Mechanism-Lifecycle` matrix and the fix diff, mandate "attack the mechanism, with the whole matrix as context, not the fix", returning a coverage table over the invariants and the matrix rows / columns the fix touches (cell · probe · result), two-phase | Any other fix pass (new guard / branch / rule on a HIGH mechanism, edits beyond the finding's lines, oracle hunks). A missing section follows the retro-model trigger (`_protocols/mechanism-model.md` §Trigger) |
+| Mechanism-scoped adversary (default otherwise) | One `code-adversary`, which also does the light re-verify's re-runs, cold-start with the owning spec's `§Mechanism-Lifecycle` matrix and the fix diff, mandate "attack the mechanism, with the whole matrix as context, not the fix", returning a coverage table over the invariants and the matrix rows / columns the fix touches (cell · probe · result), two-phase | Any other fix pass (new guard / branch / rule on a HIGH mechanism, edits beyond the finding's lines, oracle hunks). A missing section follows the retro-model trigger (`_protocols/mechanism-model.md` §Trigger) |
 | Fix verification (no reproduction) | Single reviewer per cluster, scope = the finding's `affected_scope`; a class witness, if any, is re-run | Judgment findings without a runnable reproduction |
 | Bundled fix verification | Convergence-axis grouping — ~3 reviewers covering the systemic patterns in the bundle (correctness/architecture via `code-review`; concurrency/state-machine via `code-domain-logic` or `code-adversary`; cross-spec amendment fitness via `code-spec-fit` if relevant). Buddy may add a 4th for an axis the brief's risk-assessment names dominant (e.g. `code-security` on an auth-fix-pass). | Judgment findings without reproductions in a fix-pass with >5 clusters OR >5 files OR cross-spec amendments touched |
 | Replaced-mechanism re-verify | Matrix updated first; `code-adversary` + `code-domain-logic` two-phase on the whole updated matrix (`code-architect-roots` if structure changed beyond it), plus the fix brief's class witness re-run, no chief | After a fix pass in which the Simplify-before-patch gate replaced a mechanism |

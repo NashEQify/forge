@@ -44,7 +44,7 @@ steps:
     on_fail: block
 
   - id: board-dispatch
-    name: "Board dispatch (per routing) → chief consolidates"
+    name: "Board dispatch (per routing) → consolidated"
     category: content
     instruction: >
       Before mandatory review dispatch, load skills/_protocols/evidence-pointer-schema.md
@@ -55,8 +55,8 @@ steps:
       review-derived task writes. Relevant fixes require retry and fresh applicable
       capture. For code, declare state/report/decision exclusions before capture.
       Dispatch the routed skill (spec_board / sectional_deep_review /
-      architecture_coherence_review). Chief consolidates findings into
-      the verdict artifact. Buddy owns the decision and checks decisive source
+      architecture_coherence_review). The skill's consolidator (standard spec board: Buddy, else the
+      chief) writes the verdict artifact. Buddy owns the decision and checks decisive source
       evidence per shared Invariant 1; complete inline reports are persisted
       verbatim before downstream consumption.
       Output paths:
@@ -96,7 +96,7 @@ steps:
     on_fail: block
 
   - id: convergence-loop
-    name: "Convergence loop on NEEDS-WORK (while findings fall, stop at 9)"
+    name: "Convergence loop on NEEDS-WORK (again only after a heavy finding, stop at 9)"
     category: content
     instruction: >
       Current NEEDS-WORK completes board-dispatch under evidence policy so repair

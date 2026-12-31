@@ -24,7 +24,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 ## Purpose
 
 MCA writes an implementation plan (module structure, key
-decisions, data flow). 2-3 code agents review this plan before
+decisions, data flow). For a delicate plan one `code-adversary` reviews it before
 coding starts. It catches misinterpretations of the spec,
 suboptimal architecture decisions, and forgotten constraints —
 BEFORE code exists.
@@ -39,17 +39,9 @@ BEFORE code exists.
   18).
 - Direct path: NOT (no plan on trivial scope).
 
-**Trigger check (Buddy):** does the task have a spec with ≥3 ACs
-OR a schema change OR cross-module impact? → impl_plan_review.
-Otherwise skip with rationale.
-
-**Bedrock (why this trigger):** facets per
-`agents/buddy/multi-perspective.md` —
-primarily **blind-spot compensation** (MCA's interpretation of spec
-degrees-of-freedom needs reviewer-diversity before code locks it)
-and **complexity mastery** (multi-decision plans exceed solo
-synthesis reliability). The count is the fallback when facets are
-unclear, not the gate. Facet-question first, count as net.
+**Trigger check (Buddy):** is the plan delicate, by the test of `skills/council/SKILL.md` §1.0 (a mistake in it would do
+real harm and stay unnoticed, is hard to take back, acts in many places, or has an uncertain effect no test shows)? → one
+reviewer. Otherwise skip with rationale: the review after the build sees the rest.
 
 ## Input
 
@@ -69,16 +61,11 @@ MCA writes an implementation plan first in full_plan step 1
 
 ## Agents (board pattern, code-review pool)
 
-- **code-review** (ALWAYS, architecture axis): module structure,
-  dependency graph, pattern fit. (Code-review absorbed
-  code-architecture.)
-- **code-adversary** (ALWAYS): edge cases, smart-but-wrong
-  interpretations.
-- **code-domain-logic** (conditional, on business logic):
-  state-machine correctness.
+- **code-adversary**, alone: does the plan build what the spec asks, does its structure fit
+  the existing modules, which case does it miss, where is it
+  smart but wrong?
 
-Min 2 agents, max 3. Dispatch via
-`_protocols/dispatch-template.md` (anti-bias).
+Dispatch via `_protocols/dispatch-template.md` (anti-bias).
 
 ## Flow
 
@@ -86,13 +73,12 @@ Min 2 agents, max 3. Dispatch via
 1. MCA writes the implementation plan (full_plan step 1).
 2. Assemble agent prompts:
    - read agents/_protocols/reviewer-base.md
-   - read the agent persona (e.g. agents/code-review.md for the architecture axis)
+   - read the agent persona (agents/code-adversary.md)
    - dispatch via _protocols/dispatch-template.md (anti-bias)
-3. Dispatch 2-3 agents in parallel (context-isolated).
+3. Dispatch the reviewer (context-isolated).
    Input: implementation plan + spec + delegation artifact.
-4. Buddy reads the reviews directly (no chief — analogous to code_review_board L1).
-5. [Optional] discourse on contradictory reviews.
-6. Gate decision.
+4. Buddy reads the review directly (no chief).
+5. Gate decision.
 ```
 
 ## Gate
@@ -108,7 +94,6 @@ REJECT:    ≥1 critical OR after 2 REVISE iterations → Buddy escalates to use
 ```
 docs/reviews/impl-plan/
   {task-id}-{role}.md         agent reviews
-  {task-id}-discourse-*.md    discourse (when run)
 ```
 
 ## Integration into full_plan
@@ -135,7 +120,7 @@ conditional when `spec_ref` is set) → step 3 implement (MCA codes).
 **DELIVERS:**
 - Gate decision: APPROVED (0C+0H) / REVISE (≥1H) / REJECT (≥1C
   or after 2 REVISE).
-- Agent reviews: 2-3 code-agent reviews under
+- Agent review: one `code-adversary` review under
   `docs/reviews/impl-plan/`.
 - Findings with severity, affected plan aspects, concrete
   revision hints.
@@ -156,7 +141,6 @@ conditional when `spec_ref` is set) → step 3 implement (MCA codes).
 ### DONE
 - Gate decision taken: APPROVED or REJECT.
 - Agent reviews persisted under `docs/reviews/impl-plan/`.
-- On discourse: discourse files persisted.
 
 ### FAIL
 - **Retry:** REVISE → MCA revises the plan → re-review (max 2
@@ -181,7 +165,7 @@ conditional when `spec_ref` is set) → step 3 implement (MCA codes).
 ## Anti-patterns
 
 - **NOT** trigger `impl_plan_review` on trivial scope. **INSTEAD**
-  trigger check (≥3 ACs OR schema change OR cross-module impact).
+  trigger check (a delicate plan, §When to call).
   Because: overhead without gain on simple tasks.
 - **NOT** review the plan without giving the spec as input.
   **INSTEAD** spec + plan + delegation artifact in parallel to

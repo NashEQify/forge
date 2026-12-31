@@ -46,11 +46,10 @@ Every agent checks all 5 dimensions, but with one primary perspective:
 | `board-consumer` | **IMPL** (readability-as-implementability for new readers) | COMP |
 | `board-chief` | Consolidates all 5, produces per-dim verdict | — |
 
-**Standard pass** (4 agents): Chief + Adversary + Implementer + Impact —
-covers all 5 dimensions primarily (COMP+CONS via Adv, IMPL+INTF via Impl,
-DEPS via Impact, Chief consolidates).
+**Standard pass** (2 agents): Adversary + Implementer, Buddy consolidates
+(COMP+CONS via Adv, IMPL+INTF via Impl; DEPS falls to both).
 
-**Deep pass** (7 agents): adds Adv-2, Adv-3, Consumer — redundant
+**Deep pass** (7 agents): adds Chief, Impact, Adv-2, Adv-3, Consumer — redundant
 coverage of the heavy dimensions (COMP, CONS, IMPL).
 
 ---
@@ -157,7 +156,7 @@ primary dimensions (see table above). `{ROLE_SHORT}` is replaced with
 
 ---
 
-## Chief consolidation (5-dim mode)
+## Chief consolidation (5-dim mode; in standard Buddy does it)
 
 The Chief receives, in addition to the standard consolidation prompt:
 
@@ -208,8 +207,6 @@ COMP, CONS, IMPL, INTF, DEPS.
 - **PASS**: 0 CRITICAL + 0 HIGH in **all** 5 dimensions
 - **NEEDS-WORK**: at least 1 CRITICAL **OR** 1 HIGH in **at least one**
   dimension
-- Standard -> Deep escalation: ≥1 CRITICAL **OR** ≥3 HIGH in a single
-  dimension (signals a systematic gap)
 
 ---
 

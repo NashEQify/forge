@@ -98,8 +98,8 @@ unchanged and each path is hash-checked, the broad suite is not run again: activ
 verifies the installation (entrypoints, fingerprint, closure, a fresh session), not the
 code. A selected-set run on the target is optional evidence about its environment.
 
-**Test runs are effort.** A budget names its test runs, and a run beyond the selected
-sets and a due broad run takes the same comparison as any added work
+**Test runs are effort.** A run beyond the selected
+sets and a due broad run needs the same reason as any added check
 (`agents/buddy/delegation.md` §Delegation hygiene, Cumulative effort).
 
 Failure attribution for the broad run: `skills/convergence_loop/SKILL.md` §Net-new failures from the full-suite sweep.

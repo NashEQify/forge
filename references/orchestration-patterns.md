@@ -72,7 +72,7 @@ user → /command ┼──→ persona-B → report-B ─┼→ main agent merge
 - **Spec board:** standard (adversary + implementer + impact + chief) or deep (+ adversary-2 + adversary-sonnet + consumer).
 - **Code review board L2:** core (code-review + code-adversary) + specialists (code-security / code-data / code-reliability / code-domain-logic / code-api-contract / code-ai-llm / code-docs-consumer) + code-chief consolidation.
 - **UX board:** board-ux-heuristic (primus + consolidator) + board-ux-ia + board-ux-interaction.
-- **Council:** 3–7 context-isolated council-members (+ adversary on standard and up) consolidated by `council-chief`; Buddy reads only the chief signal.
+- **Council** (a delicate decision without several ways gets one critic instead): 3–7 context-isolated council-members (+ adversary on standard and up) consolidated by `council-chief`; Buddy reads only the chief signal.
 
 **Validation checklist (before a new fan-out):**
 - [ ] Each persona contributes a **distinct** perspective (not paraphrases of each other).

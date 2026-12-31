@@ -2592,7 +2592,7 @@ def retry_step(
     elif iterations >= iteration_cap and step_def and step_def.get("skill_ref") == CODE_REVIEW_BOARD_SKILL:
         # Code board: an `at-the-cap` mention is checked as the ruling record
         # (also beside `override:`); without one, an `override:` carries the
-        # round while open findings fall (code_review_board/verdict.md §5).
+        # round after a heavy finding (code_review_board/verdict.md §5).
         if "at-the-cap" in reason.lower():
             at_the_cap, failed = _at_the_cap_record(reason)
             if at_the_cap is None:
@@ -2602,13 +2602,13 @@ def retry_step(
                     f"requires the ruling record of skills/convergence_loop/at-the-cap.md: "
                     f"--reason must contain 'at-the-cap: <project-relative verdict path>' "
                     f"naming a file with a non-empty remaining_findings list. Failed: {failed}. "
-                    f"While the open findings still fall, use 'override:' without naming at-the-cap."
+                    f"After a heavy finding below the loop's limit, use 'override:' without naming at-the-cap."
                 )
         elif not _is_override_reason(reason):
             return False, (
                 f"Step '{step_id}' has iterated {iterations}/{iteration_cap} "
                 f"times (cap reached). On the code board step, --reason MUST contain "
-                f"'override: <how the open findings fell>' while they fall, or "
+                f"'override: <the heavy finding of the last look>', or "
                 f"'at-the-cap: <project-relative verdict path>' (ruling record of "
                 f"skills/convergence_loop/at-the-cap.md, non-empty remaining_findings) "
                 f"when the loop has reached its limit."

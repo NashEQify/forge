@@ -43,37 +43,27 @@ When the delegate writes review or decision artifacts that a checker parses,
 the brief points to their format contract
 (`skills/_protocols/evidence-pointer-schema.md`) instead of restating it.
 
-**Cumulative effort.** When a task, repair or extension starts, its owner
-states in the existing brief or first decision record the expected effort for
-the task's value (calls, test runs and added work) and what would justify more. A fix pass or re-review of an open
-review loop, and a seat its level or rule prescribes, is not measured against it: the loop goes on while its open
-findings fall and the user decides at 9 runs (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review
-rounds). Before commissioning added work — a review or review owner nothing prescribes, a sub-fix outside an open
-loop's findings, an extension or re-prepare, a test run beyond the selected sets and a due broad run
-(`skills/testing/run-strategy.md` §Test selection) —
-compare the task's actual cumulative effort across all owners, and the
-remaining risk, with that statement. Within it, proceed. Any round, a review loop's included, after the date the brief
-or spec gives for its first running output, while that output is missing, is beyond it. Beyond it, record one
-choice in that decision before commissioning: **close** with the remaining
-risk recorded as a known limit (the default when the risk is pre-existing,
-latent or has a known fallback), **narrow** (remove scope or machinery so the
-next step is smaller than the last), or **escalate** to the user, through the
-commissioning coordinator, with cumulative cost and remaining risk. A new
-owner, workflow, iteration counter or defect name does not reset the
-cumulative effort. The coordinating Buddy applies the same check before
-recommending or approving an extension or a new review owner nothing prescribes (one taking over an open loop
-continues its run count); acceptance
-completeness alone does not justify one. Both name the state carrier the next
-round touches: work on a carrier that already drew unresolved blocking
-findings, in this task or an earlier one, continues that mechanism's count and Simplify-before-patch gate
-(`skills/convergence_loop/simplify-before-patch.md`), whatever it is now called. Required
-review floors, change-introduced regressions, blocking defects in retained
-required behavior and blocking defects in behavior this change introduces to
-meet an acceptance criterion are never closed as limits; narrow or escalate them.
+**Cumulative effort.** No effort is estimated before the start; each further check has to earn its place. The review a
+level prescribes and the look after a heavy finding run without this question (owner:
+`framework/workflow-engine-cookbook.md` §Iteration cap and review rounds). Before anything beyond them — a review,
+reading or test run that a Council, Chief, reviewer or you ask for, a run beyond the selected sets and a due broad run
+(`skills/testing/run-strategy.md` §Test selection) — name three things: the heavy mistake it could find (what goes wrong,
+for whom, and why it would stay unnoticed or be hard to take back), why present evidence leaves it open, and the decision
+its result would change. With all three, run the smallest check that answers it. Otherwise record the gap as a known limit
+and go on. A wish in a return is no order. Purpose: every single request looks sensible; their sum is what costs.
+
+A sub-fix outside an open loop's findings, an extension or a re-prepare runs when the agreed outcome needs it; otherwise it
+is offered to the user, not commissioned. When the first running output named in the brief or spec is past its date and
+missing, no further round starts, a review loop's included, before one choice is recorded: **close** with the remaining risk
+as a known limit, **narrow** (the next step is smaller than the last), or **escalate** to the user through the
+commissioning coordinator. A new owner, workflow, iteration counter or defect name resets nothing: work on a carrier that
+already drew unresolved blocking findings, in this task or an earlier one, continues that mechanism's count and
+Simplify-before-patch gate (`skills/convergence_loop/simplify-before-patch.md`), and the commission names that carrier.
+Required review floors, change-introduced regressions, blocking defects in retained required behavior and blocking defects in
+behavior this change introduces to meet an acceptance criterion are never closed as limits; narrow or escalate them.
 
 **Weight by what can break.** Outside the safety floors the default per task
-is one review, a re-review only after a CRITICAL or HIGH finding (instruction text: also
-`framework/agent-autonomy.md` §Review of instruction text, item 3), and one gate
+is one review, a re-review only after a CRITICAL or HIGH finding, and one gate
 run and one deploy per bundle, a programme's full run once on its final state (`skills/testing/lean-suite.md`
 §Change-scoped runs and the full gate). A follow-up round inside a task joins the open
 pieces into one package unless the user names a reason for one to go live

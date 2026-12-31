@@ -122,9 +122,10 @@ steps:
           For a point of the user's that turns up in a later step, first finish
           what does not depend on it, then ask in the same form, at the top of
           the reply.
-      (b) council — for either entry, invoke when the Council decision
-          criteria apply to multiple viable paths and a hard-to-reverse
-          choice (owner: skills/council/SKILL.md §1). Retain the result under
+      (b) critic or council — for either entry, apply
+          skills/council/SKILL.md §1.0: a delicate decision gets one fresh
+          critic; a Council runs only for several viable ways that are hard to
+          take back and touch several components, or on its floors. Retain the result under
           docs/reviews/council/. Otherwise record a one-line rationale.
       (c) refinement notes — record the chosen approach, rationale and
           open points in the existing "Phase 2" section. Cite the applicable
@@ -183,7 +184,7 @@ steps:
       plan or evidence due now, or unresolved authority (owner: REFERENCE.md §Planning and plan maintenance).
 
       For instruction text that is to stop an observed behaviour, take the
-      current-text reading before writing (owner:
+      current-text reading before writing, unless a recorded case shows it (owner:
       skills/_protocols/instruction-form.md §Reproduce before rewriting).
 
       Create the artefact based on the sharpened frame + chosen approach.
@@ -264,19 +265,19 @@ steps:
       captured run and your list of the statements and actors the change
       affects, each by path and section. Code or a spec in the same change also
       gets its own review, as further slots of the same capture; the selected
-      artifact sets the class. (4) A HIGH or CRITICAL finding, or a statement or
-      actor your list lacks, adds one code-adversary scoped to the changed rule,
-      once, on the fixed text; a later fix of a HIGH or CRITICAL finding goes to
-      one code-verification seat scoped to it. Every fix retries Validate and
-      captures again before the next seat. (5) Where the change is meant to stop
-      an observed behaviour, the new-text readings of
-      skills/_protocols/instruction-form.md §Reproduce before rewriting pass on
-      the final text, and the verdict names them; readings never replace the
+      artifact sets the class. (4) After a HIGH or CRITICAL
+      finding one code-verification seat looks at the changed rule again; the
+      same rule failing again is written anew. Every fix retries
+      Validate and captures again before the next seat. (5) Where the change is meant to stop
+      an observed behaviour, the one new-text reading of
+      skills/_protocols/instruction-form.md §Reproduce before rewriting passes on
+      the final text, and the verdict names it; readings never replace the
       review. (6) Adopt, then complete.
 
-      For architecture-decision use Council to review this artifact.
+      For architecture-decision apply skills/council/SKILL.md §1.0 to this
+      artifact (critic or Council); one that Refine ran on this decision counts.
       Retain the actual authorized decision maker's ACCEPTED disposition
-      after Council, separately from any Refine recommendation. Hold when
+      after it, separately from any Refine recommendation. Hold when
       that decision remains open.
 
       For impl-plan, locate the actual commissioned MCA plan, that

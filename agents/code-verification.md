@@ -235,8 +235,9 @@ Functional tests confirm the happy path. Also try to break it:
 - **Idempotency**: same mutating request twice — duplicate
   created? error? correct no-op?
 - **Orphan operations**: delete/reference IDs that don't exist
-- **External inputs** (required on a board review when neither
-  `code-spec-fit` nor `code-domain-logic` runs): compare each field the
+- **External inputs** (required at the light level; on DIRECT work that
+  closes in its turn and on a re-verify compare with the real input or its
+  producer, a missing block or line is no finding): compare each field the
   code reads (path from the root, key, value form) with the sample or the
   producer's definition named in the brief's `External inputs` block. A
   field that stands in neither at that path, key and form, an external

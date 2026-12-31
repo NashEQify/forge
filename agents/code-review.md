@@ -30,7 +30,7 @@ specialists):
 - Prompt + model + LLM patterns → `code-ai-llm`.
 - Code docs + spec readability → `code-docs-consumer`.
 - Implementation vs spec → `code-spec-fit` (conditional).
-- Test coverage (AC × TC mapping, missing tests, coverage gaps) → `code-spec-fit` (sole owner on L2 with a spec_ref, otherwise the `code_review_board/brief-and-team.md` §3 L2 coverage owner; L1: Buddy's AC-coverage checklist item, `code_review_board/brief-and-team.md` §3; see Anti-patterns below).
+- Test coverage (AC × TC mapping, missing tests, coverage gaps) → `code-spec-fit` (sole owner on L2 with a spec_ref, otherwise the `code_review_board/brief-and-team.md` §3 L2 coverage owner; L1: the L1 checklist's AC-coverage item, `code_review_board/brief-and-team.md` §3; see Anti-patterns below).
 - Retroactive spec drift → `code-spec-drift` (conditional).
 
 This persona covers the **three generic quality axes**. Domain

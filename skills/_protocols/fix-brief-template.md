@@ -187,8 +187,8 @@ implementer deletes them in this pass, and the re-verify confirms it.
 
 ### Section 6: Round (every fix brief)
 
-The pass's number and whether the open blocking findings fell. While they fall: another pass. No longer: close with the
-limit recorded, narrow or escalate. At 9 runs: the user decides. Never closed as a limit: a required review
+The pass's number and the open blocking findings. Heavy on another guarantee: another pass. The same again: back to
+the design. Once more: close with the limit recorded, narrow or escalate. At 9 runs: the user decides. Never closed as a limit: a required review
 floor, a regression this change caused, a blocking defect in retained or acceptance-required behaviour, a blocking
 live mechanism cell. Findings mainly about machinery this solution added: reassess its need first. A
 further task only with its operational impact, never solely because a finding exists. Purpose: each pass is a

@@ -18,7 +18,7 @@ when running the L2 pre-board frame check, and before a fix pass or re-verify. S
    brief-author rationale.
 5. Dispatch.
    - **L1:** core + trigger lenses, parallel, context-isolated,
-     cold-start. Buddy works the §3 L1 checklist alongside.
+     cold-start. The core seat answers the §3 L1 checklist.
    - **L2 with three or fewer reviewers:** parallel cold-start like L1;
      Buddy consolidates (§1.3).
    - **L2 with four or more:** pre-board frame check + board dispatch per §4a — Buddy
@@ -52,23 +52,20 @@ adds: no public surface and no guard for undemonstrated state without one
 (`_protocols/mca-brief-template.md` §Complexity-Tracking). The fix pass and its re-verify run the selected set for the fix's
 changes and L0 on touched files; only the full gate's runner is told to run the whole suite
 (`skills/testing/run-strategy.md` §Test selection).
-**Re-verify** — three
-cases, decided from the fix diff (the fix-range package, §11):
+**Re-verify** — one seat per look,
+decided from the review and the fix diff (the fix-range package, §11):
 
-| Fix diff | Re-verify |
+| Case | Re-verify |
 |---|---|
+| **Nothing heavy found** (no verified CRITICAL or HIGH, no dangerously falsified invariant), and the fix touches no safety floor, expected value or oracle | none: what the agreement requires is fixed, its tests and L0 run (`review-package.md` §Small fix after a passing review) |
 | **Line-local:** touches only the finding's lines AND adds no guard, branch or rule to a mechanism that drew a HIGH | **light:** one `code-verification` re-runs every fix-now reproduction (red→green) |
-| **Otherwise** (new guard / branch / rule on a HIGH mechanism, or edits beyond the finding's lines, or oracle hunks present) | **light + mechanism-scoped `code-adversary`:** cold-start with the owning spec's `§Mechanism-Lifecycle` matrix and the fix diff; mandate "attack the **mechanism**, with the whole matrix as context, not the fix"; returns a coverage table over the invariants and the matrix rows / columns the fix touches (cell · probe · result); two-phase per §5a |
+| **Otherwise** (new guard / branch / rule on a HIGH mechanism, or edits beyond the finding's lines, or oracle hunks present) | **one mechanism-scoped `code-adversary`**, which also re-runs every fix-now reproduction: cold-start with the owning spec's `§Mechanism-Lifecycle` matrix and the fix diff; mandate "attack the **mechanism**, with the whole matrix as context, not the fix"; returns a coverage table over the invariants and the matrix rows / columns the fix touches (cell · probe · result); two-phase per §5a |
 | **Mechanism replaced** by the Simplify-before-patch gate | matrix updated first; then `code-adversary` + `code-domain-logic` on the **whole updated matrix** (`code-architect-roots` only if structure changed beyond it), two-phase per §5a |
 
 No chief in any case; each re-runs the fix brief's class witness, if
-any. Reproductions alone prove only that the reported routes are closed;
-a re-verify scoped to the fix diff finds only the next side of the same
-mechanism (observed three times in a row). The adversary's unit is
-therefore the mechanism: it reads the whole matrix, probes the
-invariants and the rows / columns the fix touches, and reports which it
-reached, which held and which failed — that table is the evidence the
-Simplify-before-patch gate reads. A missing section follows the
+any. A look scoped to the fix diff finds only the next side of the same
+mechanism; the adversary's unit is therefore the mechanism, and its table is
+the evidence the Simplify-before-patch gate reads. A missing section follows the
 retro-model trigger (`_protocols/mechanism-model.md` §Trigger). Detail:
 REFERENCE.md.
 

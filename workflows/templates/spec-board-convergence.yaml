@@ -16,7 +16,7 @@
 #
 # Abgrenzung zu convergence_loop/SKILL.md:
 #   convergence_loop/SKILL.md definiert das generische Intra-Gate-Protokoll
-#   (Default: weiter solange Findings fallen, Stopp bei 9; BLOCKER/MAJOR/MINOR).
+#   (Default: weiterer Pass nur nach blockierendem Finding, Stopp bei 9; BLOCKER/MAJOR/MINOR).
 #   spec-board.yaml definiert den Board-spezifischen Konvergenz-Mechanismus
 #   der die generischen Defaults UEBERSCHREIBT:
 #     - critical/high/medium/low statt BLOCKER/MAJOR/MINOR
@@ -55,8 +55,7 @@ convergence_loop:
          c2. Fix-Scope: skills/spec_board/post-pass.md SS6 (alles ueber low; low nur auflisten).
          d. Divergence-Check (pass > 1):
             new_count >= prev_new_count UND > 0 → WARNING. Loop laeuft weiter.
-            Ausnahme pass 2 + escalated_from quick: ausgesetzt.
-         e. Loop laeuft bis 0C+0H, solange die offenen high+ fallen; nach 9 Passes fragt Buddy den User.
+         e. Loop laeuft bis 0C+0H, nach jedem schweren Finding; dieselbe Garantie erneut: zurueck zum Entwurf; nach 9 Passes fragt Buddy den User.
          f. Stagnation-Check (pass 3-4): new_count > 0 → WARNING.
          g. Schreibt Findings-Briefing for synthesize (Input for Step 4a).
          h. Schreibt consolidated-passN.md + Signal-Zeile for Buddy.
@@ -165,7 +164,7 @@ process:
     title: Unabhaengige Reviews
     description: >
       Buddy spawnt Reviewer PARALLEL via Agent tool.
-      Anzahl je nach Modus: Standard 3-4, Deep Pass 1: 7, Deep Pass 2+: 4.
+      Anzahl je nach Modus: Standard 2, Deep Pass 1: 7, Deep Pass 2+: 4.
       Jeder Sub-Agent hat eigenes Context Window (CC Sub-Agent-Isolation).
       Jeder bekommt: Spec-Pfad + Output-Pfad (identisch in jedem Pass, KEINE vorherigen Findings).
       Buddy setzt den model-Parameter beim Spawn je nach Modus/Phase.
@@ -175,7 +174,7 @@ process:
 
       Foundation-Flag: Wenn gesetzt, Chief bekommt DR-Scorecard-Instruktion.
 
-      Tier 1: Buddy spawnt Agents parallel (Standard: 3-4, Deep: 7/4/2).
+      Tier 1: Buddy spawnt Agents parallel (Standard: 2, Deep: 7/4/2).
       Tier 2: Harness dispatcht entsprechende Anzahl CC-Instanzen parallel.
 
     output_format: >
@@ -209,8 +208,6 @@ process:
         resolved_count, still_present_count, new_count
       Dann Convergence-Check, Divergence-Check, Stagnation-Check (siehe Loop).
 
-      Eskalation Standard→Deep pruefen (wenn Modus = standard and >= 1 critical or >= 3 high in konsolidierten Findings).
-
       Chief schreibt Signal-Zeile am Ende des konsolidierten Files:
         CONVERGED | NEEDS-WORK {N} high+ | DIVERGED | STAGNATION
       Bei NEEDS-WORK: Chief schreibt Findings-Briefing for synthesize.
@@ -235,11 +232,11 @@ process:
     fail_paths:
       divergence:
         action: escalate_to_human
-        reason: "Spec divergiert — die offenen high+ fallen von Pass zu Pass nicht"
+        reason: "Spec divergiert — dieselbe Garantie versagt nach der Aenderung des Entwurfs erneut"
         recommendation: "Council statt weiterer Passes"
       stagnation:
         action: buddy_decision
-        reason: "Pass >= 3, weiterhin neue high-Findings: Buddy laeuft selbst weiter, solange die offenen high+ fallen; fallen sie nicht, gilt divergence"
+        reason: "Pass >= 3, weiterhin neue high-Findings: Buddy laeuft selbst weiter; versagt dieselbe Garantie erneut, zurueck zum Entwurf"
       safety_valve:
         action: escalate_to_human
         reason: "9 Passes, nicht konvergiert"
@@ -264,8 +261,8 @@ process:
       ZURUECK-Handling: Buddy dispatcht synthesize-Run mit Arbiter-Feedback
       als Findings-Briefing. Chief aggregiert and baut neue Spec-Version
       (spec_version++). Danach Board re-run von Pass 1 mit frischen Reviewern.
-      Weitere volle Board-Reruns, solange die offenen Findings fallen; fallen sie nicht
-      oder nach 9 Zyklen: User-Eskalation (skills/convergence_loop/REFERENCE.md §Outer-loop bound).
+      Weitere volle Board-Reruns nur nach schweren Findings; versagt dieselbe Garantie nach der
+      Aenderung des Entwurfs erneut oder nach 9 Zyklen: User-Eskalation (skills/convergence_loop/REFERENCE.md §Outer-loop bound).
     output: "docs/reviews/board/{spec-name}-final.md"
     gate_update: "spec_review.status: pass | pass_with_risks | fail"
 
@@ -314,7 +311,7 @@ failure_modes:
 
   fm_5_escalation_loop:
     description: "Quick eskaliert zu Deep, Deep divergiert, User eskaliert erneut"
-    detection: "ZURUECK, und die offenen Findings fallen von Zyklus zu Zyklus nicht, oder 9 Zyklen"
+    detection: "ZURUECK, und dieselbe Garantie versagt nach der Aenderung des Entwurfs erneut, oder 9 Zyklen"
     mitigation: >
       User-Eskalation (skills/convergence_loop/REFERENCE.md §Outer-loop bound) mit Empfehlung
       Council or fundamentale Spec-Ueberarbeitung.
@@ -399,15 +396,13 @@ tier_behavior:
       Buddy persists inline artifacts, reads Chief consolidation, verifies
       pivotal claims and owns the decision per shared Invariant 1.
     execution: >
-      Standard (3-4 Agents, alle Opus):
+      Standard (2 Agents, Opus):
         board-adversary "Spec: {path}. Output: {output_path}."
         board-implementer "Spec: {path}. Output: {output_path}."
-        board-impact "Spec: {path}. SPEC-MAP: {spec_map_path}. Output: {output_path}."
-        [board-chief nur bei Variante B] "Spec: {path}. Output: {output_path}."
-      Wartet auf alle. Dispatcht Chief for Konsolidierung.
+      Wartet auf beide. Buddy konsolidiert.
 
       Deep Pass 1 (7 Agents, 5 Opus + 2 Sonnet):
-        Wie Standard + board-chief + board-adversary-2 + board-adversary (sonnet, prefix F-A3-) + board-consumer (sonnet).
+        Wie Standard + board-impact "Spec: {path}. SPEC-MAP: {spec_map_path}. Output: {output_path}." + board-chief + board-adversary-2 + board-adversary (sonnet, prefix F-A3-) + board-consumer (sonnet).
       Deep Pass 2+ (4 Agents, alle Opus):
         board-adversary + board-adversary-2 + board-implementer + board-impact.
       Wartet auf alle. Dispatcht Chief for Konsolidierung/Aggregation.

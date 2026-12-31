@@ -103,7 +103,7 @@ test list follows the count rule: the reproduction of the test-plan step,
 one test per further behaviour the fix promises, none for unchanged
 behaviour (`skills/_protocols/mca-brief-template-verification.md` §Tests
 the brief orders). The brief is written from `skills/_protocols/fix-brief-skeleton.md`; its Round
-block names the round and whether findings fall. DIRECT path: Buddy authors inline. **On external library API
+block names round and open blocking findings. DIRECT path: Buddy authors inline. **On external library API
 references in the fix scope: invoke `get_api_docs` BEFORE writing
 the fix plan**.
 
@@ -168,7 +168,7 @@ task status).
 |------|-----|--------------|
 | root-cause | 3 drill rounds | escalate to user (root cause unclear) |
 | fix-execute | 3 recorded attempts to make test green | stop and question the mechanism (`root_cause_fix/SKILL.md` Step 4) |
-| code-review | while the open findings fall, at most 9 runs | no longer falling: rule per `skills/convergence_loop/at-the-cap.md`; at 9: ask the user (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds) |
+| code-review | after a heavy finding, at most 9 runs | same guarantee again: redesign, then per `skills/convergence_loop/at-the-cap.md`; at 9: ask the user (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds) |
 
 ## References
 

@@ -9,7 +9,7 @@ are skill-wide: §0, §3, §5 and §7–§10 in `SKILL.md`, §1–§2 in `depth-
 
 1. Spec path + output paths.
 2. Operating mode (review or synthesize).
-3. Depth mode: §1.0 first (MANDATORY), then §1.1.
+3. Depth mode: §1.0 (MANDATORY).
 4. Foundation flag check (→ chief receives DR scorecard).
 5. **Engine context** (conditional): spec references workflow engine
    → agents receive `$FRAMEWORK_DIR/scripts/workflow_engine.py`,
@@ -20,7 +20,7 @@ are skill-wide: §0, §3, §5 and §7–§10 in `SKILL.md`, §1–§2 in `depth-
    spec-reviewer-protocol + persona; follow
    dispatch-template. Chief additionally: consolidation-preservation
    + piebald-budget.
-9. Dispatch parallel (context-isolated) → spawn chief, each seat and the chief
+9. Dispatch parallel (context-isolated) → Deep: spawn chief; each seat and the chief
    called as `skills/_protocols/role-dispatch.md` says → read signal
    → verify each kept finding at its cited location
    (`skills/_protocols/finding-verification.md`)

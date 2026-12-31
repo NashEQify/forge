@@ -2,7 +2,7 @@
 name: council
 description: >
   Independent perspectives on an unresolved decision, with Chief consolidation.
-  Use when the Council gate fires. Invoke it yourself before asking the user
+  Use when the Council gate fires; for most delicate decisions it sends one critic. Invoke it yourself before asking the user
   to choose or proceeding with an approved on-demand Apply with unresolved risk.
   Check hard security or sovereignty constraints across components, viable paths,
   reversibility, impact and uncertainty. Not for routine reversible work.
@@ -38,33 +38,35 @@ Buddy checklist (§4 in `run.md`) + operational detail.
 
 ## 0. Plan + review (required without a frame)
 
-Direct council dispatch without prior `frame`: plan block (scope / tool / alternatives) + self-review + (non-trivial) `plan-adversary` dispatch. With existing frame report: reference, don't re-run. Templates + triggers: `_protocols/plan-review.md`.
+Direct council dispatch without prior `frame`: plan block (scope / tool / alternatives) + self-review + (non-trivial) `plan-adversary` dispatch. With existing frame report: reference, don't re-run. Templates + triggers: `_protocols/plan-review.md`. A single critic (§1.0) needs none of this.
 
 ## 1. Mode determination
 
 ### 1.0 Proportionality gate (MANDATORY — runs before §1.1)
 
-Default = escalate. Answer 4:
+On the override floor below: Council (§1.1), whatever the evidence seems to settle. Otherwise look up the facts, then take the
+first that holds:
 
-1. >1 genuinely viable path AND hard to reverse?
-2. >1 layer / component affected by the decision?
-3. Substantial impact on security / sovereignty / simplicity / experience / compatibility / scale?
-4. Buddy genuinely uncertain (not "looking for confirmation")?
+1. **Decide directly** when the evidence settles the decision, or it is not delicate. **Delicate** is a decision that meets
+   at least one: a mistake would do real harm and stay unnoticed; it is hard to take back; it acts in many places (a
+   shared interface, a rule many units follow); its effect is uncertain and no test shows it. Document the skip:
+   *"Council not needed: <rationale>"*.
+2. **Council** (§1.1) when more than one viable way remains, the choice is hard to take back and it touches several
+   components.
+3. **One critic** for every other delicate decision: one fresh `council-adversary` attacks the written decision before it
+   takes effect (briefing per `run.md` §3, call per `skills/_protocols/role-dispatch.md`). No members, no Chief, no second
+   round. Buddy checks the claim it rests on at its source and decides.
 
-**Answer pattern:**
-- **≥3 yes** → council (proceed to §1.1).
-- **≤2 yes** → no council. Document skip: *"Council not needed: <rationale>"*. Decide directly.
+Tests or readings a member, Chief or critic asks for are added work (`agents/buddy/delegation.md` §Cumulative effort).
 
 **One Council per decision.** A step that carries out an adopted Council decision or a user decision, and a
 sub-choice inside its scope, does not run the gate again: decide it directly and name the decision it serves. Run
 the gate again only when evidence contradicts that decision or the choice leaves its scope (intent: a Council
 settles a decision, not each step of its execution).
 
-**Override floor (forces standard or full regardless of count):** security / sovereignty hard constraint AND multi-component · new state-vocabulary or new public-API contract · new normative cross-spec rule · foundational pattern replacement.
+**Override floor (forces standard or full):** security / sovereignty hard constraint AND multi-component · new public-API contract · foundational pattern replacement.
 
-**Anti-pattern (cross-scope vs current-scope):** if the question presents as "spec corpus has multiple representations of X" but current-scope path is internally consistent (producer + consumer + adjacent uses all aligned) and contradictions live in different scopes → **NO council**. Preserve current path; file normalisation as follow-up task. Council on cross-scope when current is decidable wastes a cycle + introduces re-framing risk (Council recommendation adopted autonomously becomes a frame user has to unwind).
-
-Walk-through: (1) Is CURRENT-SCOPE path internally consistent? Check producer + consumer + adjacent uses. All same representation → path IS decidable. (2) Contradictions in DIFFERENT scopes (legacy / future / cross-cutting infra)? (3) Way to preserve current path + file normalisation as follow-up? All three yes → NO council.
+**Anti-pattern (cross-scope vs current-scope):** the current path is consistent (producer, consumer and adjacent uses agree) and contradictions sit only in other scopes → **NO council**: keep the current path and file the normalisation as a follow-up.
 
 ### 1.1 Mode choice (after gate passes)
 
@@ -73,15 +75,15 @@ is an optional development integration, not a runtime dependency):
 
 | Mode | Members | Adversary | Chief | Frame-check | Coherence-check (Buddy-side) | Discourse | Development ADR |
 |------|---------|-----------|-------|-------------|------------------------------|-----------|-----|
-| **light** (default) | 3 | — | yes (all modes — Inv 1) | — | required | — | optional |
-| **standard** | 3 | yes | yes | yes (`plan-adversary`) | required | — | yes |
+| **light** | 3 | — | yes (all modes — Inv 1) | — | required | — | optional |
+| **standard** (default) | 3 | yes | yes | yes (`plan-adversary`) | required | — | yes |
 | **full** | 4-6 | yes | yes | yes | required | on dissent | yes |
 | **interactive** | dialog-perspectives | conceptual | — | — | required | per-round | optional |
 
 Trigger short-form:
-- **light** — default on §1.0 pass.
-- **standard** — ≥1 of §1.0 override-floor items, OR ≥2 of {hard-to-reverse, multi-component, security/sovereignty}.
-- **full** — >2 dimensions OR foundational pattern OR ≥2 hard constraints.
+- **standard** — default: every Council §1.0 sends.
+- **light** — only when the user asks for it.
+- **full** — foundational pattern OR ≥2 hard constraints.
 - **interactive** — user explicit ask only (Buddy moderates a dialog — see §10).
 
 **Chief is required for all independent-member council modes (light/standard/full)**. Interactive is explicitly moderated dialogue, not a claim of independent-agent execution. Chief consolidates member
@@ -96,7 +98,7 @@ authorized models; the `model:` keys in a council template's `member_config`
 do not set it. Do not invent unavailable models or claim model diversity
 from different role names.
 
-Default = light (proportional release valve). **Mode escalation** (light → standard → full) is criterion-driven, not Buddy-uncertain — picking standard/full just because Buddy feels uncertain is mode inflation. If §1.0 warrants Council and the alternative is escalating an unresolved decision to the user, use Council first within existing authorization. Escalate only unresolved dissent, consequential user-owned decisions or scope changes. Selected development callers additionally follow their operational contract.
+Default = standard: a Council is rare now, and what reaches it needs its adversary. **full** is criterion-driven, not Buddy-uncertain. If §1.0 warrants Council and the alternative is escalating an unresolved decision to the user, use Council first within existing authorization. Escalate only unresolved dissent, consequential user-owned decisions or scope changes. Selected development callers additionally follow their operational contract.
 
 ## 2–4, 9–10. Running the council (frame check, briefing, dispatch, perspectives, interactive)
 
@@ -113,7 +115,6 @@ briefing format with the required `intent_chain` anchoring, §4 Buddy dispatch c
 - **NOT** skip pre-council frame check on standard/full → frame-check IS how you find brief contamination.
 - **NOT** adopt a Chief recommendation without checking pivotal claims and fit to supplied constraints. A present file is not evidence its interpretation is correct. Falsified or consequential ungroundable claims require reframing or a stated decision limit. Development-specific C-VERIFY obligations remain with that caller.
 - **NOT** `code-adversary` for council adversary → `council-adversary` (architecture-decision-tuned).
-- **NOT** light mode on hard-to-reverse → standard or full.
 
 ## 6. Contract
 

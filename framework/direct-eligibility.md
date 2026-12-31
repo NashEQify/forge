@@ -37,8 +37,8 @@ record is that it does what it should. Choose one path per change:
   it is a trivially reversible local change whose existing test shows its
   effect directly. A defect would show at once and cost little to undo.
 - **checked:** the change alters local behaviour along an observed pattern,
-  and an executable test covers that behaviour. The test carries the risk;
-  Buddy's own reading of the diff and rerun of the test is enough second look.
+  and an executable test covers that behaviour (it fails without the change). The test carries the risk;
+  nobody reads the code again. Buddy compares the returned evidence with the outcome.
 - **reviewed:** uncertainty remains (the cause, the pattern or the test's
   reach is not established), or the effect reaches beyond the changed unit. A
   defect could pass the builder's tests unseen, so someone who did not build
@@ -47,11 +47,8 @@ record is that it does what it should. Choose one path per change:
 A still-eligible fix that changes what an existing boundary passes to a downstream
 decision or action takes **reviewed**. Its effect must be tested at the consumer.
 
-In doubt between two paths, ask in one sentence that names both and the
-reason, so a word answers it ("Checked or reviewed? The test covers the
-parser, not the two callers that read its output."). Where the user said to
-run the work through without stopping, take the heavier of the two instead and
-name it with the reason in the result. The user's word sets the path in either
+In doubt between two paths, ask what a defect would do: it would do real harm and stay unnoticed, or be hard to take back:
+**reviewed**; otherwise the lighter one. Name the path with its reason in the result. The user's word sets the path in either
 direction for the change it names ("quick", "reviewed"), and so does a standing
 preference in the user profile the session supplies; neither lifts a safety floor or eligibility:
 work outside them gets one sentence saying why, and the path it takes instead.
@@ -91,7 +88,7 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    runs the applicable set or qualifies its original receipt under
    `skills/testing/run-strategy.md` §Run strategy. The seat returns inline.
    A typo- or format-only change gets a diff check. On checked,
-   Buddy reads the diff and reruns the tests himself. On quick, nothing checks
+   Buddy sees in the return that the named test failed before the change and passes after it. On quick, nothing checks
    beyond the builder's own test.
 4. **Report:** Buddy reads the returns and checks the claim the result rests on. Before claiming completion,
    check the conditions for the same-turn exception below. The final reply, after any boot status the first answer opens with

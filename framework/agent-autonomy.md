@@ -107,8 +107,8 @@ for reference only.
 |---|---|---|---|
 | **Orchestrator-text** (`agents/`, `framework/`, `skills/`, `workflows/`, `references/`, `context/`, `docs/`; in any project, text an agent follows) | Buddy directly | text an agent follows: §Review of instruction text; other text: spec_board on substantive changes; none on wording/typo | run `plan_engine --validate`; on disagreement, escalate to user |
 | **Consumer code** (`src/`, `scripts/` consumer-side, `tests/`) | main-code-agent (NOT Buddy, except the quick path of Invariant 4) | code_review_board post-write; on DIRECT, the check its path names | MCA iterates; spec change ⇒ escalate to Buddy |
-| **Spec** (`docs/specs/*.md`) | Buddy in Specify, or at a decision | spec_board pre-write (Standard or Deep); a decision taken is written at once, reviewed at its next review | convergence_loop (while findings fall, stop at 9) → user escalation |
-| **ADR** (`docs/decisions/` or the project's ADR path) | Buddy | council on architecture decisions; none on small docs | council decision binds |
+| **Spec** (`docs/specs/*.md`) | Buddy in Specify, or at a decision | spec_board pre-write (Standard or Deep); a decision taken is written at once, reviewed at its next review | convergence_loop (again only after a heavy finding, stop at 9) → user escalation |
+| **ADR** (`docs/decisions/` or the project's ADR path) | Buddy | critic or council on architecture decisions (`skills/council/SKILL.md` §1.0); none on small docs | council decision binds |
 | **Config / hooks** (`pyproject.toml`, `package.json`, `orchestrators/**/hooks/`, `scripts/hooks/`) | Buddy or main-code-agent depending on scope | code_review_board on semantic change | revert; reopen with explicit user gate |
 | **Generated / AUTO blocks** (`framework/skill-map.md` AUTO, `framework/agent-skill-map.md`, `*/navigation.md` AUTO) | regenerator scripts only | `consistency_check` + `--check` modes of the generators | rerun the generator; manual edits revert on next run |
 
@@ -145,18 +145,14 @@ its own row; a task file, a brief for one dispatch, the session handoff and a co
    (e) with readings, whether their load set is what the actor has at that moment, (f) for a new `SKILL.md` or a change
    to its boundary or anti-patterns, the matrix of `skills/_protocols/skill-guardrails.md`. A gap the change did not
    cause is noted, not graded. In Solve and on DIRECT the dispatch also gives the author's list of affected statements
-   and actors, each by path and section, and the seat returns each one that list lacks; a dispatch without the list
-   counts as lacking one.
-3. **Second seat** (Solve and DIRECT): when the first seat returns a HIGH or CRITICAL finding, or a statement or actor
-   the author's list lacks, one `code-adversary` scoped to the changed rule reads the fixed text, once. Purpose: one
-   seat misses part of what several find. Every later fix of a HIGH or CRITICAL finding goes to one
-   `code-verification` seat scoped to that fix; this goes on while the open findings fall, then each
-   is ruled per `skills/convergence_loop/at-the-cap.md`, and the user decides at 9 runs (`framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
-4. **Readings last.** Where the change is meant to stop an observed behaviour, the current-text reading of
-   `skills/_protocols/instruction-form.md` §Reproduce before rewriting comes before the writing, and the new-text
-   readings run on the final text, after the review's fixes: a fix can break the wording. A reading that forces a
-   change sends that change to one `code-verification` seat scoped to it, and the readings run again. Readings never
-   replace the review.
+   and actors, each by path and section, and the seat returns each one that list lacks; the author mends them.
+3. **After the seat** (Solve and DIRECT): the author fixes what is above `low`. After a HIGH or CRITICAL finding one
+   `code-verification` seat looks at the changed rule again, with every place it stands. Nothing heavy: done. The same rule fails
+   again after its repair: write it anew from its purpose instead of repairing it. At the limit each finding is
+   ruled per `skills/convergence_loop/at-the-cap.md` (`framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
+4. **One reading last.** Where the change is meant to stop an observed behaviour, one reading runs on the final text, after the
+   review's fixes (`skills/_protocols/instruction-form.md` §Reproduce before rewriting). A reading that forces a change is
+   repeated once for the case it failed. Readings never replace the review.
 
 ### Path precedence
 

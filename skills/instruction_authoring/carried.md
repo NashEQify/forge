@@ -80,9 +80,8 @@ Owner: `skills/_protocols/instruction-form.md`, the sections named.
   - When it does not show the failure, check what the live session had loaded at the decision moment and place it;
     when the current text prescribes the right action and the scenario lacked the live pull, add the pull and read
     again.
-  - When a review changes what the new text tells the reader to do, the readings run again on the final text.
-  - Two readings catch a failure that shows in most sessions, not a rare one; a later live failure starts the step
-    again.
+  - One reading runs on the final text, after the review; a case it fails is read once more after the change. A later live
+    failure starts the step again.
 - **Step 8, the read path** (§Read-path record). When the changed sentence is not in the text the named reader has
   at the named moment, say `on-demand` or move the sentence to a carrier.
 

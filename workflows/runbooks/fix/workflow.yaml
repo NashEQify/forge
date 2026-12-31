@@ -108,8 +108,8 @@ steps:
       for unchanged behaviour
       (skills/_protocols/mca-brief-template-verification.md §Tests the brief
       orders). The brief is written from skills/_protocols/fix-brief-skeleton.md: its
-      `## Round` block names the round and whether
-      the open blocking findings fell, and its `Verdict:` line the verdict file it
+      `## Round` block names the round and
+      the open blocking findings, and its `Verdict:` line the verdict file it
       answers. DIRECT eligibility is defined by framework/direct-eligibility.md; verified
       known fixes meeting all criteria use an inline delegation.
 
@@ -201,8 +201,10 @@ steps:
       their own; which of them is fixed now, which is carried, and what is
       not such a finding (evidence a rule requires, wrong product behaviour,
       an owner-approved exit criterion):
-      skills/code_review_board/test-findings.md. Further re-reviews run
-      while the open blocking findings fall, at most 9 runs per mechanism,
+      skills/code_review_board/test-findings.md. A re-review runs only
+      after a heavy finding, or when the fix touches a safety floor, an
+      expected value or an oracle; the same guarantee failing again after its repair
+      goes back to the design; at most 9 runs per mechanism,
       counted across review owners, workflows and tasks, then
       skills/convergence_loop/at-the-cap.md (owner: skills/code_review_board/verdict.md
       §Re-review); where the
@@ -222,12 +224,12 @@ steps:
       pass with its re-review is `--retry code-review --reason "<what changed>"`,
       counted against the engine cap of 3 runs; a corrected capture before any
       reviewer ran is `--reason "capture-correction: <what>"`, not counted; past the
-      cap the reason is `override: <how the open findings fell>` while they fall, and
+      cap the reason is `override: <the heavy finding of the last look>`, and
       once the loop's limit is ruled on `at-the-cap: <verdict path>`, naming a verdict
       whose remaining_findings list is not empty; after 9 runs ask the user and quote
       the answer: `user-approved: "<the user's words>"`. The fix brief of a pass is written from
       skills/_protocols/fix-brief-skeleton.md; its `## Round` block names the round
-      and whether the open blocking findings fell.
+      and the open blocking findings.
 
       On post-board FAIL with `target: spec_text` entries: Buddy
       dispatches MCA fix-execute + spec-text-drift-batch agent in

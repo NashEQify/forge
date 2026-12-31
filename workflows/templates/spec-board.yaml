@@ -23,7 +23,6 @@
 #   - Standard: Opus-only. Deep: 5 Opus + 2 Sonnet in Pass 1, 4 Opus ab Pass 2
 #   - Implementer-Modell-Upgrade: Sonnet → Opus (Sonnet Implementer empirisch unzureichend)
 #   - Deep Discovery: Pass 1 only (nicht Pass 1-2). Narrowing ab Pass 2
-#   - Minimum-Viable-Review = 3 Agents
 # Breaking Changes v4.0 → v5.0 (kumulativ): 5→7 Reviewer, Adversary 2+3 neu
 # Breaking Changes v3.0 → v4.0 (kumulativ): 3→5 Reviewer
 
@@ -65,40 +64,15 @@ version: "6.0"
 
 mode_selection:
   description: >
-    Zwei Schritte, kein Ermessen:
-
-    Schritt 0 — Scoped Pre-Check:
-      "Spec hat board_result: pass/pass_with_risks UND change betrifft <= 3 Sektionen?"
-        → Ja: STANDARD mit 3 Reviewern (Adversary + Implementer + Impact, kein Chief Discovery)
-        → Nein: Schritt 1
-
-    Schritt 1 — Tiefenauswahl:
-      "Neues Verhalten, neues Interface, >1 Schicht, or Security-relevant?"
-        → Ja: DEEP
-        → Nein: STANDARD mit 4 Reviewern (Chief + Adversary + Implementer + Impact)
+    STANDARD mit 2 Reviewern (Adversary + Implementer, Buddy konsolidiert), ausser eine
+    Untergrenze gilt: Security, Public Contract, Schema, Datenmigration, Full Path → DEEP.
+    Owner: skills/spec_board/depth-and-team.md §1.0.
 
     Development Process Full Path: IMMER deep (mit DR-Scorecard).
     Modus wird in gates.yaml notiert: spec_review.mode: standard|deep
 
-  escalation:
-    description: >
-      Standard kann waehrend des Reviews zu Deep eskalieren.
-      Eskalation ist ONE-WAY (nie zurueck zu Standard).
-    trigger: >
-      Konsolidierte Findings (nach phase_2_aggregation) enthalten >= 1 Finding
-      mit severity critical ODER >= 3 Findings mit severity high.
-    action: >
-      Switch zu Deep.
-      Deep startet bei Pass 2 (nicht Pass 1). Die Standard-Pass-1-Findings werden
-      als "Pass 1" in den Deep-Loop uebernommen.
-      prev_new_count wird mit der Anzahl Standard-Pass-1 high+ Findings initialisiert.
-      WICHTIG — Divergenz-Check im ersten Deep-Pass nach Eskalation:
-      Deep hat mehr Agents als Standard. Der Divergence-Check (Step 5)
-      wird for pass == 2 UND escalated_from == standard AUSGESETZT.
-      Ab pass == 3 gelten die normalen Divergenz-Regeln.
-      pass-Zaehler: Standard-Pass-1 = pass 1 (global). Deep startet bei pass = 2.
-      Stagnation-Check (pass >= 3) and Safety Valve (pass >= 9) zaehlen global.
-      gates.yaml update: spec_review.mode: deep, spec_review.escalated_from: standard.
+  # Keine Eskalation nach Zahl der Findings: nach einem schweren Finding prueft ein Sitz den
+  # Mechanismus erneut (skills/spec_board/post-pass.md §3a).
 
 # ============================================================
 # Betriebsmodi: review vs. synthesize
@@ -189,7 +163,7 @@ operation_modes:
 # Tiefenmodi: Standard / Deep
 # ============================================================
 #
-# Standard: 3-4 Reviewer (Opus), 1 Pass. Default for alle Reviews.
+# Standard: 2 Reviewer (Opus), 1 Pass. Default for alle Reviews.
 # Deep: 7→4→2 Reviewer, Convergence-Loop. Fuer Foundation, Security, Multi-Layer.
 #
 # Empirische Basis (v6.0):
@@ -202,51 +176,21 @@ modes:
 
   standard:
     description: >
-      Default-Modus. 3-4 Reviewer, alle Opus, 1 Pass.
-      Wenn sauber: Final Arbiter → done.
-      Wenn >= 1 critical or >= 3 high: auto-escalate zu Deep.
-
-      Variante A (reviewed Spec, <= 3 Sektionen geaendert):
-        3 Reviewer — kein Chief Discovery (Spec war bereits reviewed).
-        Chief nur for Consolidation.
-
-      Variante B (neue Spec or breite change):
-        4 Reviewer — Chief macht Discovery + Consolidation.
+      Default-Modus. 2 Reviewer (Opus), 1 Pass, Buddy konsolidiert.
+      Schweres Finding: Fix, dann skills/spec_board/post-pass.md §3a.
     reviewer_config:
-      variant_a_reviewed:
-        reviewers: 3
-        agents:
-          - role: adversary
-            model: opus
-            sub_agent: board-adversary
-          - role: implementer
-            model: opus
-            sub_agent: board-implementer
-          - role: impact
-            model: opus
-            sub_agent: board-impact
-        chief: consolidation_only
-      variant_b_new:
-        reviewers: 4
-        agents:
-          - role: chief
-            model: opus
-            sub_agent: board-chief
-          - role: adversary
-            model: opus
-            sub_agent: board-adversary
-          - role: implementer
-            model: opus
-            sub_agent: board-implementer
-          - role: impact
-            model: opus
-            sub_agent: board-impact
+      reviewers: 2
+      agents:
+        - role: adversary
+          model: opus
+          sub_agent: board-adversary
+        - role: implementer
+          model: opus
+          sub_agent: board-implementer
+      chief: none
     checkpoint: combined
     convergence: "0 critical, 0 high in konsolidierten Findings"
-    final_arbiter: opus
-    expected_cc_calls:
-      variant_a: { per_pass: 3, consolidation: 1, final_arbiter: 1, total: 5 }
-      variant_b: { per_pass: 4, final_arbiter: 1, total: 5 }
+    expected_cc_calls: { per_pass: 2, total: 2 }
 
   deep:
     description: >
@@ -447,7 +391,7 @@ reviewer_roles:
 constraints:
 
   must:
-    - "Standard: 3-4 Reviewer (Opus). Deep: 7 in Pass 1, 4 ab Pass 2, 2 in Verification"
+    - "Standard: 2 Reviewer (Opus). Deep: 7 in Pass 1, 4 ab Pass 2, 2 in Verification"
     - "Context-Isolation: Kein Reviewer sieht den Output eines anderen Reviewers"
     - "Konvergenz-Kriterium: 0 critical + 0 high in konsolidierten Findings"
     - "Finding-Tracking ab Pass 2: jedes vorherige Finding als RESOLVED or STILL_PRESENT"

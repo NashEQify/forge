@@ -102,7 +102,6 @@ Contents of a first or further session brief. Before writing, read and follow
 - **Task file.** Its path, the agreement the session resumes from; a further brief names the task-file change it
   carries, and the session updates the task file when its work changes plan, steps or `Not yet`.
 - **Model.** Name the session's model (`framework/models.md` §A persistent session's model).
-- **Effort budget.** Label the coordinator's estimate (Cumulative effort).
 - **Checkout.** Name the shared checkout or the assigned worktree and branch (`agents/buddy/concurrent-writers.md`).
 - **Division of work.** The session runs its task's whole workflow from the recorded step (or selects one) with its
   own implementer and reviewers, never as main-code-agent. Name ownership under this section and, for programme tasks,
@@ -133,7 +132,7 @@ item: its task or incident files, artifacts, manifest paths and its own close
 (Forge tasks: `task_status_update` with persist gate and sweep). The commissioning
 Buddy owns integration, the handoff, plan or programme agreements and other
 items, including the shared save. After compaction or resume the session rereads
-its brief and its own build record (the decision file holds its budget, design
+its brief and its own build record (the decision file holds its design
 and dispositions) before continuing, and works from the brief's
 approved-acceptance block as written. Keep workflow review floors. Send the host notification where available. Include the decisions list and adoption line
 (`skills/return_summary/SKILL.md`), which the coordinator checks and carries to the user. The coordinator verifies

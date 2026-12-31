@@ -44,11 +44,11 @@ corpus evidence, OR
 (b) the decision crosses an ADR-mandate floor (Pocock-triple:
 hard-to-reverse + surprising-without-context + real-trade-off), OR
 (c) the user named a scope boundary that the decision crosses, OR
-(d) the §1.0 gate does NOT fire (≤2 yes) — it's not council-worthy;
-Buddy decides directly per §1.0 anti-pattern note or asks user inline.
+(d) §1.0 sends no Council and the decision is the user's; a delicate one
+has had its critic first. Every other one Buddy decides directly.
 
-**Buddy-uncertain alone is NOT council-trigger** — uncertainty is
-ONE of 4 §1.0 criteria, not the single trigger. This rule operates on
+**Buddy-uncertain alone is NOT council-trigger** — an
+uncertain effect calls for one critic (§1.0). This rule operates on
 the council-vs-user axis (which seat the next decision goes to); the
 mode-escalation axis (light → standard → full) stays criterion-driven
 per SKILL.md §1.1.
@@ -97,7 +97,7 @@ Chief consolidation, and Buddy's decision/claim verification are distinct.
   post-council re-apply of `architecture-comprehension.md` §B (unconditional).
 - **Code-Review-Board** (code diff; instruction text, with the seats and their task per
   `framework/agent-autonomy.md` §Review of instruction text): `skills/code_review_board/SKILL.md`
-  (light / L1 default / L2 on named triggers; fix-pass re-verify per its
+  (light / L1 default with one seat / L2 on named triggers; re-verify per its
   §4 table). The check of DIRECT work that closes in its turn is step 3 of
   `framework/direct-eligibility.md` §The DIRECT run; it needs no board skill.
   Outside the quick and checked paths of that run, **a code change to
@@ -108,7 +108,7 @@ Chief consolidation, and Buddy's decision/claim verification are distinct.
   and dispatch. Author self-test does not substitute — neither MCA's
   self-test nor Buddy's own dry-run: cancellation-path bugs, double
   timeouts, PII leaks, data-loss edges, and state-machine / route-skip
-  edges surface only through reviewer diversity. The author is the worst
+  edges surface only to someone who did not build it. The author is the worst
   checker of their own mechanical code — same principle ADR-008 applies to
   code-claims in authored artifacts.
 - **Pre-LD-lock self-challenge** (before MCA-dispatch on pattern-
@@ -118,12 +118,10 @@ Chief consolidation, and Buddy's decision/claim verification are distinct.
   `n/a` requires stated reason.
 
 **Board-skip discipline (pre-invocation).** The decision to SKIP a board
-gate is taken BEFORE the board runs — so the board's own proportionality
-test (`spec_board/depth-and-team.md` §1.0) cannot vet it; that test only runs once
-the board is invoked. Close the gap at the decision point: a board-skip
+gate is taken BEFORE the board runs, so nothing in the board can vet it. A board-skip
 MUST carry an inline written rationale (silent skip is not allowed — same
 posture as the council's skip-template, `skills/council/SKILL.md` §14)
-that answers, in plain language, the contract-surface question §1.0 asks:
+that answers, in plain language, the contract-surface question:
 *does the change only document something that already landed in code
 (clarification / rewording), or does it introduce a new rule, new
 state-vocabulary, a new public-API contract, a new SSE event, or a new

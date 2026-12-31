@@ -89,10 +89,8 @@ Each group = its own board run. Fixed individually.
 1. Agents receive: relevant sections + reference brief +
    dispatch template (GAP-03).
 2. Board mode:
-   - LOAD-BEARING / ARCH-marked → Deep.
-   - \>500 lines → Deep.
-   - Known cross-spec risks → Deep.
-   - Otherwise → Standard (escalates on ≥1C / ≥3H).
+   - A floor of `skills/spec_board/depth-and-team.md` §1.0 → Deep.
+   - Otherwise → Standard.
 3. Board run per `spec_board/SKILL.md` (team selection,
    assembly, dispatch).
 4. Chief consolidates. Deep: + discourse → Chief-2.
@@ -176,7 +174,7 @@ Final: 2 agents (Adv + Impl). 0C + 0H → `board_result = APPROVED` after curren
 ### FAIL
 - **Retry:** NEEDS-WORK → fix within the group → `spec_version`
   bump → next pass (convergence_loop).
-- **Escalate:** Deep Convergence stops (findings not falling, or 9 passes) without 0C+0H →
+- **Escalate:** Deep Convergence stops (the same guarantee fails again after its change of design, or 9 passes) without 0C+0H →
   escalate to the user.
 - **Abort:** not foreseen — escalate to the user instead of
   aborting.

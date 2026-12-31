@@ -117,7 +117,7 @@ checks; the change is built; it is checked; the reply reports what changed, the 
 with their results, the path and who checked. Buddy chooses the path per change:
 quick (a change that alters no behaviour, or a trivially reversible one its test
 shows: Buddy makes it and runs the test), checked (a tested local change: the coding
-agent builds, Buddy reads the diff and reruns the tests) or reviewed (remaining
+agent builds, Buddy compares its test evidence with the outcome) or reviewed (remaining
 uncertainty or a wider effect: the coding agent builds and a separate agent run
 checks and re-runs the tests). Your word sets the path either way. Existing approved
 specifications can support implementation without repeating the specification

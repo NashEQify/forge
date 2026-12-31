@@ -1,8 +1,8 @@
 # Convergence loop — at the cap
 
 Step-loaded unit of `skills/convergence_loop/SKILL.md`. Read it when a re-review leaves verified findings open and the
-code board's re-review limit (`skills/code_review_board/verdict.md` §5: open findings no longer falling, or 9 runs,
-counted per mechanism) allows no further one. On the code board that limit decides when the loop ends; the further
+code board's re-review limit (`skills/code_review_board/verdict.md` §5: the same guarantee failed
+once more after its change of design, or 9 runs, counted per mechanism) allows no further one. On the code board that limit decides when the loop ends; the further
 passes of `SKILL.md` §Pass-3 termination add no round there. The
 checks and answers it reuses are in `skills/convergence_loop/cause-before-answer.md`.
 

@@ -20,7 +20,7 @@ at the next step, which is why it is mechanically checkable.
 ## Sub-workflow override
 
 A sub-workflow may define its own convergence parameters that
-override the SKILL defaults (passes while blocking findings fall, stop at 9; BLOCKER / MAJOR / MINOR) —
+override the SKILL defaults (a further pass only after a blocking finding, stop at 9; BLOCKER / MAJOR / MINOR) —
 pass limits, severity labels, or scope-narrowing rules. When it
 does, the sub-workflow values apply; without an override the SKILL
 defaults apply mechanically.
@@ -89,11 +89,11 @@ unbounded by default and can spiral (each cycle introduces new
 findings via fix side effects, workflows churn for hours with no
 convergence in sight).
 
-**Bound:** Buddy starts a further outer cycle himself while the unresolved findings fall from cycle to cycle;
-he stops when they do not fall, or at 9 cycles per gate owner.
+**Bound:** Buddy starts a further outer cycle himself after a cycle that brought a heavy finding;
+he stops when the same guarantee fails once more after its change of design, or at 9 cycles per gate owner.
 
-**At bound hit** (inner CONVERGED, result NOT RELEASED, outer findings
-not falling, or 9 cycles): STOP, escalate to the user with the outer-cycle spec-edit
+**At bound hit** (inner CONVERGED, result NOT RELEASED, the same guarantee
+failing again after its change of design, or 9 cycles): STOP, escalate to the user with the outer-cycle spec-edit
 diff trail, the per-cycle unresolved findings, and a recommendation
 (rethink the spec, trigger a council, reduce scope).
 

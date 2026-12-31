@@ -2,8 +2,8 @@
 """
 board-depth.py — Mechanischer Tiefenmodus-Check für Spec Board Reviews.
 
-Bestimmt ob eine Spec Quick oder Deep reviewed werden muss.
-4 Checks — mindestens 1 JA → Deep.
+Findet Hinweise auf Deep; es entscheidet skills/spec_board/depth-and-team.md §1.0 (Untergrenzen).
+Ein Cross-Layer-Konsument oder ein internes Interface allein ist keine Untergrenze.
 
 Usage:
   python3 scripts/board-depth.py my-spec
@@ -211,6 +211,7 @@ def main():
 
     mode = "DEEP" if deep else "QUICK"
     print(f"\n  Result: {mode}")
+    print("  Hint only: skills/spec_board/depth-and-team.md §1.0 decides (safety floors)")
     sys.exit(1 if deep else 0)
 
 

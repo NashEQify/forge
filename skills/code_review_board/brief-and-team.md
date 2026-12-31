@@ -27,16 +27,13 @@ taken, or `absorbed` / `still open`.
    silently counts as "tests green"). Tripwire: a new
    `*Consumer`/`*Worker`/producer symbol with no instantiation outside
    `tests/` (grep the durable/consumer registry + app factory → no
-   hit) = the wire is absent regardless of unit-green. This is the
-   BOARD-stage catch; running the same grep tripwire earlier at the
-   build Verify gate (before the board) is a noted follow-up — until
-   then the board is the earliest net, not the cheapest one.
+   hit) = the wire is absent regardless of unit-green.
    **Faithfulness-evidence (the green suite must exercise the real
    surface, not a fabricated one):**
    - **Producer-faithfulness** — every brief carries the block `External inputs: <the plan's lines, or written here> |
      none parsed: <the search that shows it>` (owner: `skills/testing/test-design.md` §Execution-faithfulness).
      `code-spec-fit` compares each field the code reads, by its path from the root, key and value form, with the
-     line's sample or the producer's definition; without that seat `code-domain-logic`, at light
+     line's sample or the producer's definition; without that seat `code-adversary`, at light
      `code-verification`. A field in neither at that path, key and form, and an input without a line, are
      findings; for an `unchecked` line only a reason that does not hold. The verdict
      rules on every `unchecked` and `not supplied` line. For each AC's GREEN test, name the producer of every
@@ -99,37 +96,34 @@ taken, or `absorbed` / `still open`.
 
 ## 3. Team composition
 
-**L1 core:** `code-adversary` + `code-domain-logic` +
-`code-architect-roots`, one parallel cold-start dispatch (brief per §2,
-cold-start rules per §4a; no separate frame check). **With a spec_ref**
-the `code-domain-logic` brief names two extra focus points that
-`code-spec-fit` covers on L2: AC conformance (every AC implemented;
-types, bounds and error paths match the spec) and test vacuity (does
-the guarding test of each HIGH-risk AC go red on a one-line mutant of
-the guarded branch; record the mutant; a survivor is a finding about
-that test, closed by strengthening it:
-`agents/_protocols/reviewer-base.md` §Findings about tests).
+**L1 core:** one `code-adversary`, cold-start (brief per §2, cold-start rules per §4a; no frame check). Its brief
+puts two questions first: does the change do what was agreed (every AC implemented; types, bounds and error paths match
+the spec; nothing added that nobody asked for), and is it fundamentally broken? It also answers the L1 checklist
+below and checks test vacuity (the guarding test of each HIGH-risk AC goes red on a one-line mutant of the guarded
+branch, mutant recorded; a survivor is a finding about that test: `agents/_protocols/reviewer-base.md` §Findings about
+tests). **Safety floor below L2** (`SKILL.md` §1.0): three seats,
+`code-adversary` + `code-domain-logic` + `code-architect-roots`, plus the floor's lens.
 
 **L1 trigger lenses** (join only on the named trigger, logged on the
 verdict's `review:` line, REFERENCE.md §Verdict file skeleton):
 
 | Lens | Trigger |
 |---|---|
+| `code-domain-logic` | the diff touches a state carrier (`skills/_protocols/mechanism-model.md`): one reader misses part of such a mechanism |
 | `code-review` | the diff touches a hot path, or a path with a latency / throughput AC, that has no measurable perf-budget test |
 | `code-data` | stored shape changes: it settles the migration-needed check (`skills/deprecation_and_migration/SKILL.md`); if its return leaves doubt, re-level to L2 |
 | `code-reliability` | async / lock / worker / event-loop paths |
 | `code-api-contract` | new exported interface consumed by other in-repo components (external API / wire → L2) |
 | `code-security` | any auth / input / secrets touch found after level choice → re-level to L2 |
 
-**L1 Buddy checklist (replaces `code-spec-fit` on L1; written into the
-verdict):** (1) hand-offs — every cross-task / producer→consumer seam
+**L1 checklist (replaces `code-spec-fit` on L1; the `code-adversary` answers it in its return, Buddy copies the answers
+into the verdict):** (1) hand-offs — every cross-task / producer→consumer seam
 the ACs name is wired or owned by a named task; (2) spec drift — does
 the diff change spec-defined behavior (→ spec-drift-check gate);
 (3) AC coverage — each AC maps to a green test, with the §2 step 4
 faithfulness rules, and each added test passes §2's added-tests check; a latency AC on a growing log or store has its N
 and 4N slope leg (`skills/testing/test-design.md` §Oracle discipline). On L1
-this item owns test coverage; conformance and test vacuity sit with
-`code-domain-logic` (above). (4) mechanism cells — when a
+this item owns test coverage. (4) mechanism cells — when a
 `§Mechanism-Lifecycle` matrix is in scope, every in-scope cell has a
 guard or a test (or a generator that spans it), every placed cell has
 only refusal tests and its owning task is `blocked_by`-wired, and the matrix was edited in the same
@@ -139,13 +133,13 @@ finding.
 
 **L2 roster (fixed base + open questions).** Always, cold-start:
 `code-adversary`; one coverage owner (`code-spec-fit` with a spec_ref, else
-`code-domain-logic` with the §3 Buddy checklist); and each fired trigger's
+`code-domain-logic` with the L1 checklist); and each fired trigger's
 perspective, with executed probes against that surface: security →
 `code-security`;
 public API / wire → `code-api-contract`; real migration doubt →
 `code-data`; live infrastructure → `code-reliability`; new subsystem →
 `code-review` + `code-architect-roots`. `code-architect-roots` also follows
-the §1.2 gate. Candidates beyond that base (the rest of L1 core,
+the §1.2 gate. Candidates beyond that base (`code-domain-logic`, `code-architect-roots`,
 `code-review`, the risk specialists below) run when the
 brief names an open question in its area that current independent evidence
 for these bytes cannot answer and whose answer could change acceptance
@@ -153,21 +147,21 @@ for these bytes cannot answer and whose answer could change acceptance
 independent returns count as evidence (`skills/testing/run-strategy.md` §Run
 strategy). Still unclear whether such a question exists → run it. With four
 or more reviewers a Chief consolidates and §4a applies; with three or fewer
-Buddy consolidates per §1.3. The base never has fewer cold-start reviewers
-than the L1 core. A fresh or broad change with open questions in many areas
+Buddy consolidates per §1.3. The base never has fewer than three cold-start
+reviewers. A fresh or broad change with open questions in many areas
 keeps the full roster. Sizing never removes a floor, weakens
 cold-start independence or changes severity and verdict thresholds.
 
 | Risk area | Agent |
 |---|---|
 | Auth / input / secrets | code-security |
-| State machine / business logic | code-domain-logic (core) |
+| State machine / business logic | code-domain-logic |
 | Infra / worker / message broker (e.g. NATS) / DB | code-reliability |
 | Schema / queries / migrations | code-data |
 | API contracts (e.g. REST / SSE) | code-api-contract |
 | LLM / prompt / token budget | code-ai-llm |
 | Code docs + spec readability | code-docs-consumer |
-| Pattern-purity / structural roots | code-architect-roots (core) |
+| Pattern-purity / structural roots | code-architect-roots |
 | Spec exists (spec_ref) | code-spec-fit (conditional; **sole test-coverage owner on L2**) |
 | Retroactive spec drift | code-spec-drift (conditional) |
 

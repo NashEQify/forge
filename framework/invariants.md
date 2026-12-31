@@ -45,12 +45,16 @@ cannot verify, say so instead of claiming it.
 <!-- Numbers 7/8 remain in intent.md; retain stable 9/10 references. -->
 
 ### 9. Proportionality of effort
-Effort matches consequences, reversibility and uncertainty. Safety floors (security/auth/secrets, data migration,
-public contracts, live infrastructure where a failure outlasts a rollback) come before any shortcut. A gate, step or
-check outside them stays only while it catches defects in product code or consumer outcomes; adding one names that
-catch. A review loop goes on while its open findings fall; the user decides at 9 runs. Before added work outside it,
-weigh the total effort against the remaining risk, and before any round a first running output past its date
-(`agents/buddy/delegation.md` §Cumulative effort).
+Effort matches consequences, reversibility and uncertainty. Each kind of mistake is checked once, where it can be seen
+and is still cheap: a wrong decision before building, a build that misses its agreement or is fundamentally broken by an
+agent that did not build it, a detail by the builder's tests. What is found decides what follows. Nothing heavy: done.
+Heavy (CRITICAL or HIGH: real harm that stays unnoticed or is hard to take back): fix it and look at that mechanism again.
+The same guarantee fails again after its repair: back to the design. Any further check, also one a Council, Chief or
+reviewer asks for, names a heavy mistake that present evidence leaves open and the decision its result would change;
+without both, record the gap and go on (`agents/buddy/delegation.md` §Cumulative effort). Safety floors
+(security/auth/secrets, data migration, public contracts, live infrastructure where a failure outlasts a rollback) come
+before any shortcut and keep their checks. Outside them a gate, step or check stays only while it catches defects in product
+code or consumer outcomes; adding one names that catch.
 
 ### 10. Verify mechanical claims
 Check file existence, counts, versions, code behaviour and command results against the files or a run before

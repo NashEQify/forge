@@ -116,14 +116,12 @@ findings under verification and the fix package's diff; Buddy sorts what the sea
 
 ### Small fix after a passing review
 
-Decide this before the §4 re-verify table. When every seat of the last review returned PASS or PASS_WITH_RISKS and
-none of the findings left over is CRITICAL, HIGH or a dangerous invariant falsification
+Decide this before the §4 re-verify table. When none of the last review's verified findings is CRITICAL, HIGH or a dangerous invariant falsification
 (`skills/_protocols/finding-verification.md` step 4), a fix of the `fix-now` ones (a low is not fixed: `skills/_protocols/finding-verification.md` §What follows) is evidenced by
 the tests that failed before it, run until they are green, plus L0 on the touched files. It gets no re-verify, no new
 review round and no broad run. Where no test failed before it (a wording, comment or log fix), the L0 checks are its
 evidence; no test is written only to record it. Record the run (command, red before, green after) in the review decision under `## After the review`. The §4
-re-verify table applies instead when the fix is not line-local (the §4 table's line-local row), changes a test's expected
-value or an oracle, or touches a safety floor (§1).
+re-verify table's other rows apply instead when the fix changes a test's expected value or an oracle, or touches a safety floor (§1).
 
 ### Persisting a seat's return
 

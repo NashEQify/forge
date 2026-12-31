@@ -7,38 +7,16 @@ Section numbers are skill-wide: §0, §3, §5 and §7–§10 in `SKILL.md`, §1�
 
 ## 1. Depth mode
 
-### 1.0 Proportionality gate (MANDATORY — runs before §1.1)
+### 1.0 Depth and pre-gates (MANDATORY)
 
-Default = escalate. Bookkeeping spec edits (amendment-log rows,
-Step-alt examples, lessons-table rows, version bumps) systematically
-fire the cross-layer / interface checks and burn a Deep pass. Gate
-cuts theater. Answer 4:
+Default = standard. **Deep** only on one of these floors:
+- **security** (auth / consent / crypto);
+- **public contract, schema or data migration**;
+- **full-path** (`dev_path: full`).
 
-1. Substantive edit ≤~30 net lines AND ≤2 sections (single change
-   site, not a sweep)?
-2. Mirrors visible sibling pattern in same spec (new amendment-log
-   row alongside existing, new Step-alt alongside existing alts)?
-3. Descriptive, not prescriptive — documents what already landed in
-   code OR clarification / rewording, NOT a new rule / state / contract?
-4. No new state-vocabulary, no new public-API contract, no new SSE
-   event, no new schema field, no new normative rule (cross-spec-impact
-   lens — if neighbour specs need to learn the change, it's contract)?
-
-**3-of-4 yes → standard mode** regardless of §1.1 signals. spec_board
-has no `light` tier; gate authorizes *staying-in-standard*, not
-skipping the board.
-
-**Skip-decision pointer:** the decision to SKIP the board entirely (a
-pre-invocation call, distinct from this gate's standard-vs-Deep depth
-choice) routes through these same Q3/Q4 contract-surface questions,
-authored inline at the decision point per `agents/buddy/multi-perspective.md`
-(board-skip discipline) — a new contract
-surface there is a hard stop on the skip, regardless of an ADR-lock or a
-passed amendment-verification.
-
-**Override floor (hard escalation regardless of gate):**
-- YES on **security** check (auth / consent / crypto) → ALWAYS Deep.
-- YES on **full-path** (`dev_path: full`) → ALWAYS Deep.
+The number of findings never raises the depth: what a heavy finding brings is `post-pass.md` §3a.
+Skipping the board is decided before it is invoked, by the contract-surface question of
+`agents/buddy/multi-perspective.md` (board-skip discipline).
 
 **Pre-gate FAIL (new L1+ specs only) — two required sections:** new
 L1+ spec submitted without either section → **FAIL before §1.0 runs:
@@ -83,22 +61,11 @@ duplicate / orphan = findings (severity per impact).
 
 Legacy specs **silent-skip** both — touch-it-fix-it via
 `_protocols/spec-amendment-discipline-reconcile.md` categories (d) and (e).
-Cross-layer / interface triggers yield to gate on bookkeeping;
-standard→Deep on ≥1C or ≥3H still applies.
-
-### 1.1 Scoped pre-check + 4 checks
-
-- **Scoped pre-check:** `board_result APPROVED` (or historical `pass`) AND change ≤3 sections
-  → standard (3 agents, no chief discovery). Otherwise → step 1.
-- **Step 1 — 4 checks (≥1 YES → Deep):** cross-layer (consumers
-  in another layer), interface (API / Pydantic / schema), full path
-  (`dev_path: full`), security (auth / consent / crypto).
-- All NO → standard. Standard escalates Deep on ≥1C or ≥3H.
 
 ## 2. Team composition
 
-- **Standard:** chief + adversary + implementer + impact +
-  **architect-roots** (CONDITIONAL on §2a).
+- **Standard:** `board-adversary` + `board-implementer`; Buddy
+  consolidates (no chief). `board-architect-roots` joins only on §2a.
 - **Deep pass 1:** all 7 (+ Adv-2, Adv-3 Sonnet, Consumer Sonnet)
   + **architect-roots** (ALWAYS in pass 1).
 - **Deep pass 2+:** 4 (Adv + Adv2 + Impl + Impact).
@@ -109,9 +76,8 @@ readability → `board-consumer`; first principles → `board-adversary-2`.
 
 ### 2a. Architect-roots trigger
 
-Include `board-architect-roots` when ANY of: spec has ≥6 LDs;
-spec touches a state machine; diff replaces a previously-flagged
-structural pattern; spec links an architecture spine the change
+Include `board-architect-roots` on Deep pass 1, and in standard only when
+the spec links an architecture spine the change
 writes or amends (`skills/_protocols/architecture-spine.md`).
 
 ### 2b. Implementer trigger (producer check)

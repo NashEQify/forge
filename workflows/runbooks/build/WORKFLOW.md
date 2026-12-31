@@ -102,7 +102,7 @@ detail + conditions = the step `instruction:` in `workflow.yaml`.
 | 6 | architect-lens | Prepare | `agents/code-architect-lens.md` (preventive plan-time module lens; idle below scope-threshold) |
 | 7 | brief-author | Prepare | `agents/brief-architect.md` (single or multi-mode; inline only if DIRECT-eligible) |
 | 8 | brief-signoff | Prepare | Check the bound brief's declared structure, then record authorization coverage; ask only for a new decision (DIRECT skips) |
-| 9 | mca-implementation | Execute | `main-code-agent` (Plan → impl_plan_review cond. → Implement → L0) |
+| 9 | mca-implementation | Execute | `main-code-agent` (Plan → impl_plan_review for a delicate plan → Implement → L0) |
 | 10 | code-review-board | Verify | `code_review_board/SKILL.md` (light / L1 / L2 per §1) |
 | 11 | spec-drift-check | Verify | `spec_amendment_verification/SKILL.md` (when diff changes spec-defined behaviour) |
 | 12 | close-bookkeeping | Close | **distill** `close_retro` (FULL / new-pattern-STANDARD; skip-eligible) → **emit** `documentation_and_adrs` + `task_creation` + `knowledge_processor` + `risk_followup_routing` (consume the retro; each skip-eligible) |
@@ -135,7 +135,7 @@ mechanical and lives in the parent gate's `instruction:`:
 **Coverage rule (post-build):** reviewers verify the pre-build test plan was
 honored (every planned TC in `tests/` and green); they do NOT re-design
 coverage. Test-coverage findings are `code-spec-fit`'s sole lens on L2 (L1:
-Buddy's AC-coverage checklist item, `code_review_board/brief-and-team.md` §3); imagined
+the L1 checklist's AC-coverage item, `code_review_board/brief-and-team.md` §3); imagined
 edge-case TCs without an AC or known bug-class are out-of-scope.
 
 ## Conditional evaluations the user actually faces

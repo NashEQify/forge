@@ -2,7 +2,7 @@
 name: convergence-loop
 description: >
   Intra-gate iteration protocol. Bounded convergence with a rising
-  severity threshold and narrowing scope. Passes continue while blocking findings fall; stop at 9.
+  severity threshold and narrowing scope. A further pass needs a blocking finding; the same guarantee failing again goes back to the design; stop at 9.
   Triggers when a fix-then-review cycle needs bounded iteration with a rising severity threshold (review verify, spec_board internal); NOT for one-shot reviews.
 status: active
 relevant_for: ["main-code-agent", "tester"]
@@ -22,7 +22,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 ## Purpose
 
 Intra-gate iteration protocol: how a gate step iterates internally
-instead of running single-pass. Bounded convergence — further passes while blocking findings fall, stop at 9,
+instead of running single-pass. Bounded convergence — a further pass only after a blocking finding, stop at 9,
 with a rising severity threshold and narrowing scope. Not a new
 gate; a mechanic inside existing gates (cascade:
 `workflows/runbooks/build/WORKFLOW.md` phase Specify / Verify,
@@ -65,7 +65,7 @@ narrowing lens itself is the load-bearing mechanism.
 | 1 | Full artifact scope | All (BLOCKER + MAJOR + MINOR) | Broad analysis, varied patterns — what's there at full scope |
 | 2 | `affected_scope` from pass 1 + direct dependencies | BLOCKER + MAJOR | Second-order effects from pass-1 fixes; the narrower scope + tighter threshold can also surface things the broad lens missed at depth |
 | 3 | `affected_scope` from pass 2 | BLOCKER only | Verification of pass-2 fix side-effects AND deeper findings the focused BLOCKER-only lens surfaces that pass 1/2 couldn't see |
-| 4–9 | the open BLOCKERs of the previous pass | BLOCKER only | Verification of the last fix; runs only while the open BLOCKERs fall (§Pass-3 termination) |
+| 4–9 | the open BLOCKERs of the previous pass | BLOCKER only | Verification of the last fix; runs only after a new or open BLOCKER (§Pass-3 termination) |
 
 Pass 3 surfaces NEW BLOCKERs from multiple legitimate sources:
 (a) caused by pass-2 fix side-effects; (b) deeper findings only the
@@ -85,12 +85,12 @@ terminating:
 |---------------|----------|
 | 0 BLOCKERs | **CONVERGED** (MINORs carried as annex) |
 | BLOCKERs are architectural / cross-cutting / require human decision | **ESCALATE immediately** — not iteration territory |
-| BLOCKERs are scoped + clearly fixable within current scope without architecture change | **Next pass**, started by Buddy himself, while the open BLOCKERs fall from pass to pass; when they do not fall, the Simplify-before-patch decision rule decides |
+| BLOCKERs are scoped + clearly fixable within current scope without architecture change | **Next pass**, started by Buddy himself; when the same guarantee fails again after its repair, no further repair: the Simplify-before-patch gate takes it back to the design |
 
 **Passes after 3:**
 - Scope = the open BLOCKER(s) of the previous pass only; threshold = BLOCKER only
-- Buddy fixes between passes per normal fix scope and starts the next pass himself, without asking the user, while
-  the open BLOCKERs fall and none needs the user's decision
+- Buddy fixes between passes per normal fix scope and starts the next pass himself, without asking the user, unless
+  one needs the user's decision
 - 0 BLOCKERs → CONVERGED
 
 **Hard stop at pass 9:** Buddy asks the user, with the pass trail (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
@@ -203,7 +203,7 @@ The gate skill = **lens** (what is being checked). The convergence
 loop = **iteration** (how often, which scope, when to stop).
 Agents load it in addition to their gate skill: step 0 → pass 1
 with varied patterns → fixes → pass 2 `affected_scope` → fixes →
-further passes while open findings fall → CONVERGED / ESCALATE. Varied patterns per gate type +
+further passes only after a blocking finding → CONVERGED / ESCALATE. Varied patterns per gate type +
 fix responsibility: `REFERENCE.md`.
 
 ## Boundary
@@ -229,6 +229,6 @@ fix responsibility: `REFERENCE.md`.
   is mechanically checkable.
 - **NOT** force CONVERGED at pass 3 to avoid ESCALATE or a further
   pass. **INSTEAD** classify pass-3 BLOCKERs honestly:
-  architectural → ESCALATE; scoped + fixable → next pass while they fall;
+  architectural → ESCALATE; scoped + fixable → next pass, the same guarantee again → the design;
   none → CONVERGED. Because: deadline framing produces premature
   CONVERGED + severity-downgrade.

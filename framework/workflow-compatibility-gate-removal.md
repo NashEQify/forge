@@ -103,3 +103,16 @@ decides in `clarify` and `refine`: what a word means that can mean two things, o
 result depends on it; a settled term goes into that file. A point stays open where the user's words and a text they approved disagree. Steps, order, routes, gates, predicates and variables are unchanged. A completed step
 keeps its evidence; a pending one takes the current text. Upgrade-only, also from each earlier generation that reached the previous definition
 directly: the earlier text does not ask about words.
+
+## Effort follows what is found
+
+The definitions build (`f77bdfd0…`), fix (`33dc4102…`), review (`1c3af35a…`), spec_board (`fa074fda…`) and solve (`36e9a35f…`) change texts only
+(their successors are the entries of `workflow-compatibility.yaml` that name this section's file last). A re-review runs after a heavy finding, not while
+findings fall; the same guarantee failing again after its repair goes back to the design; the stop at 9 runs stays. L1 and the standard spec
+board name smaller teams, a delicate decision gets one critic, instruction text one reading. The safety floors, with the L2 and Deep teams, are unchanged, and
+public contract, schema and data migration still reach Deep. The spec_board route `standard` gains the existing optional step
+`delta-verify`, the look after a heavy finding; a run past its depth choice keeps the route it chose and does that look in `fix-findings`. Other steps,
+order, routes, predicates, gates and variables are unchanged. A completed step
+keeps its evidence; a review already dispatched is finished with its team; a pending step takes the current text. An unfinished solve
+still needs its creation-bound definition. Upgrade-only, also from each earlier generation that reached the previous definition directly: the
+earlier text orders checks the current one no longer asks for.

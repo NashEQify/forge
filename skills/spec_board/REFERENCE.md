@@ -78,7 +78,7 @@ Preserve the exact caller owner through every delta/discourse handoff. Retry and
 fresh-capture after relevant fixes; the final applicable team supplies current
 slots, with earlier reports as exact attributed history. Below the §3a trigger,
 Buddy records bounded current verification in a verification slot and an explicit
-current decision; triggering fixes retain the existing two reviewers. Check
+current decision; triggering fixes take the §3a seat. Check
 `spec_success` before forward writes; historical `pass` remains readable and new
 PASS writes use `APPROVED`.
 
@@ -108,11 +108,11 @@ gate composition has cascading effects.
 
 ### Checked-scope enforcement without a chief
 
-Buddy (the dispatcher) checks two things after the return of the 2
-Delta-Verify reviewers:
+Buddy (the dispatcher) checks two things after the return of the
+Delta-Verify seat:
 
 1. **Section existence:** `grep -l "## Checked scope"` to confirm
-   both review files contain the section.
+   the review file contains the section.
 2. **Bind rule:** apply `agents/_protocols/reviewer-base.md` §Checked scope.
    Check the substantive connection of findings to a path checked or the
    assumption tested or, when none exist, the evidenced conclusion and
@@ -197,13 +197,9 @@ the actual engine API).
 - **NOT** dispatch agents without context isolation. INSTEAD every
   agent gets ONLY the spec. **Because:** anchoring bias from prior
   findings reduces independent signal.
-- **NOT** run §1.1's 4 checks before answering §1.0's proportionality
-  gate. INSTEAD §1.0 first; 3-of-4 yes → standard regardless of
-  cross-layer / interface triggers. **Because:** any YES → Deep is
-  risky-by-default; bookkeeping edits (amendment-log row, Step-alt
-  example, clarification) systematically fire cross-layer / interface
-  checks without justifying a Deep board.
-  Security and full-path remain hard overrides.
+- **NOT** Deep because a spec is large or drew findings. INSTEAD Deep
+  only on a floor of `depth-and-team.md` §1.0. **Because:** adversary and
+  implementer together met a heavy finding in every one of 40 first rounds counted.
 - **NOT** skip the §Module-Decomposition OR §Test-Strategy pre-gate
   check on a NEW L1+ spec by assuming legacy. INSTEAD verify
   creation-date or section-history before silent-skipping. **Because:**

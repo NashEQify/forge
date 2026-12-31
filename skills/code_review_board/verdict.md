@@ -29,7 +29,7 @@ adopt.
 PASS:            0C + 0H
 PASS_WITH_RISKS: 0C + ≤2H (carry-forward MANDATORY), no open finding the Mechanism-cell floor blocks
 FAIL:            ≥1C or >2H, or an open finding the Mechanism-cell floor below blocks
-                 → triage → MCA fixes fix-now → re-review (while findings fall; stop at 9)
+                 → triage → MCA fixes fix-now → look at the mechanism again (§Re-review)
 ```
 
 **Risk carry-forward** (on PASS_WITH_RISKS / FAIL non-fix-now /
@@ -143,12 +143,14 @@ findings row (owner: `skills/code_review_board/test-findings.md` §What follows)
 = closed); self-introduced narrower than original → `accept`; Buddy
 MUST NOT offer paths A/B/C.
 
-**Re-review:** Buddy orders each further re-review himself while the open blocking findings fall and none needs the
-user's decision; the limit is reached when they do not fall, or at 9 runs (user's call there) (owner: `framework/workflow-engine-cookbook.md` §Iteration cap and review rounds). Counted per mechanism across review
-owners, workflows and tasks (`skills/convergence_loop/simplify-before-patch.md`
-§Simplify-before-patch gate, Counting), then
-`skills/convergence_loop/at-the-cap.md` §At the cap. Default: §4 re-verify
-(light if line-local, else light + scoped adversary).
+**Re-review:** only after a verified CRITICAL or HIGH (or a dangerously falsified invariant), or when a fix touches a safety
+floor, an expected value or an oracle: Buddy has the mechanism looked at
+again (§4 re-verify table) without asking the user. It finds nothing heavy: done. It finds something heavy on another
+guarantee: fix and look again. The same guarantee fails again after its repair: back to the design
+(`skills/convergence_loop/simplify-before-patch.md`, counted per mechanism across review owners, workflows and tasks). The
+limit is reached when it fails once more after that, or at 9 runs, where the user decides (owner:
+`framework/workflow-engine-cookbook.md` §Iteration cap and review rounds); then
+`skills/convergence_loop/at-the-cap.md` §At the cap.
 Without a reproduction: single-reviewer
 pass-1.5 (scope = `affected_scope`); bundled (>5 clusters/files),
 replaced mechanism, other multi-reviewer → §5a.

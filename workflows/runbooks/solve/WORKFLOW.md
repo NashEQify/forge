@@ -41,7 +41,7 @@ are engine-internal.
 | # | Gate | Skill | Conditional |
 |---|------|-------|-------------|
 | 1 | frame-report | `frame/SKILL.md` (8 sub-steps) | depth: quick / focused / deep |
-| 2 | refine | — (the user's decisions and yes + optional council + refinement notes) | council: only if >1 path AND hard-to-reverse |
+| 2 | refine | — (the user's decisions and yes + optional critic or council + refinement notes) | per `skills/council/SKILL.md` §1.0 |
 | 3 | write-artifact | `spec_authoring/SKILL.md` or build sub-workflow (with registration plan as inline sub-step) | select the exact artifact path |
 | 4 | validate | choose the review method by artifact and consumer | apply the method's roster, decision owner and success policy |
 | 5 | apply-artifact | direct / handoff to build / handoff to docs-rewrite / self-apply | fresh invocation evidence, agent-confirmed |
@@ -77,7 +77,8 @@ report in the state file.
 (a) **user dialog** — settle what the user would notice later, one question
 per reply with a recommendation, then get their yes to what they get and what
 is left out; without it no artifact is written;
-(b) **council** — invoke ONLY if >1 path AND hard-to-reverse. Output
+(b) **critic or council** — per `skills/council/SKILL.md` §1.0: one critic for a delicate decision, a Council only for
+several viable ways that are hard to take back and touch several components, or on its floors. Output
 under `docs/reviews/council/`. Record a one-line rationale otherwise.
 Both entries reach dialogue and notes independently of the Council decision, and the yes comes after it;
 (c) **refinement notes** — chosen approach, rationale, open points
@@ -99,8 +100,8 @@ lands in process-map / STRUCTURE.md / handoff fields.
   adopt its current decision.
 - For instruction text (standing text an agent follows) use class `code`, reviewed per
   `framework/agent-autonomy.md` §Review of instruction text: a separate seat
-  always, readings on the final text where an observed behaviour is to stop.
-- For an architecture decision, run Council on the selected artifact and
+  always, one reading of the final text where an observed behaviour is to stop.
+- For an architecture decision, run critic or Council per `skills/council/SKILL.md` §1.0 (one Refine ran on it counts) and
   record the authorized decision maker's disposition. For an implementation
   plan, apply `impl_plan_review` after delegation and before coding when the
   actual plan, implementation task's spec and delegation exist and its trigger

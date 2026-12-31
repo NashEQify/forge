@@ -35,7 +35,7 @@ not over workflow variants.
 |---|------|-------|-------------|
 | 1 | routing | classification | route: standard / sectional / architecture |
 | 2 | board-dispatch | `spec_board/SKILL.md` (or sectional / architecture per route) | Chief recommends; Buddy owns the decision and checks pivotal source claims |
-| 3 | convergence-loop | `convergence_loop/SKILL.md` | only on NEEDS-WORK; while findings fall, stop at 9 |
+| 3 | convergence-loop | `convergence_loop/SKILL.md` | only on NEEDS-WORK; again only after a heavy finding, stop at 9 |
 | 4 | close-bookkeeping | `task_creation/SKILL.md` | risk follow-up: only when verdict has non-empty `remaining_findings:` |
 | 5 | commit | git pre-commit hooks | — |
 
@@ -72,7 +72,7 @@ decision and verifies pivotal source claims after reading the relevant sources;
 Chief consolidation is a recommendation.
 
 **3. convergence-loop** — on NEEDS-WORK: fix-loop via `convergence_loop`,
-further passes while findings fall (stop at 9), rising severity threshold. PASS at 0C+0H. Skip-eligible
+a further pass only after a heavy finding (stop at 9), rising severity threshold. PASS at 0C+0H. Skip-eligible
 when the first pass was already PASS. Relevant fixes explicitly retry
 `board-dispatch`, fresh-capture the changed subject before applicable verification,
 adopt the new decision and return through existing steps. A skipped optional

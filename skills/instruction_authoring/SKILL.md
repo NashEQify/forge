@@ -100,9 +100,9 @@ have Forge's units.
    units its actor has loaded at that moment, built from its load list (start text, take-up and after-compaction
    reread units, delivered skill bodies and step texts), not from the files the change touched, and no key, name or
    path the text is meant to supply; it should show the failure. Write the smallest new text in the form of step 5,
-   then run at least two fresh readings of it; accept when both act as intended, change the form when they differ.
-   Record the scenario, each reading verbatim and the result. Purpose: two readings catch a failure that shows in most
-   sessions; a reading shows how a text is understood, not how a live session behaves under pressure (owner:
+   have it reviewed, then run one fresh reading of the final text; when it fails, change the form.
+   A recorded case that shows it replaces the first reading.
+   Record the scenario, each reading verbatim and the result. Purpose: a reading shows how a text is understood, not how a live session behaves under pressure (owner:
    `skills/_protocols/instruction-form.md` §Reproduce before rewriting).
 8. **Read path.** For each rule you changed, answer who reads it, at which decision, what that reader has open
    then and what carries the rule there (a letter of step 3, or `on-demand`), walking the reader's path from its
@@ -125,7 +125,7 @@ have Forge's units.
 | "It's in CLAUDE.md, so the agent has it." | Loaded at start is not in front of the agent at a later moment; in the one session measured, the rate fell with its age until the host re-delivered the text (E2). Put the act in the text that arrives with the moment (step 3). |
 | "The detail is in the sub-unit; the skill points there." | A read trigger is a hop; the named unit was in context at 12 of 207 moments when nothing else named it (E1, E4). |
 | "Stronger wording will make it stick." | Persuasion also makes readers apply the rule beyond its case; use it only where a reproduction shows rule-skipping (step 5). |
-| "The readings are overhead for a small rule." | Two readings are the check that the form binds (E9); they are due when the change is meant to stop an observed behaviour (step 7). |
+| "The reading is overhead for a small rule." | One reading of the final text is the check that the form binds (E9); it is due when the change is meant to stop an observed behaviour (step 7). |
 
 ## Contract
 

@@ -67,24 +67,24 @@ a separately tracked child retains its existing explicit parent identity.
 
 1. Decide scope + depth (incl. foundation flag).
 2. Assemble role-based team.
-3. Dispatch context-isolated reviews; consolidate via chief.
+3. Dispatch context-isolated reviews; consolidate (standard: Buddy; Deep: chief).
 4. Close NEEDS-WORK via fix-loop until 0C+0H.
 5. Post-pass checks + task / commit / deploy cleanly closed.
 
 ## 1.–2. Depth mode and team composition
 
 When deciding scope and depth mode and assembling the team, before dispatching the board and before each later
-pass's team: read and follow `skills/spec_board/depth-and-team.md` (§1 depth mode: §1.0 proportionality gate with
-the override floor and the pre-gate FAILs, §1.1 scoped pre-check and 4 checks; §2 team composition with the
+pass's team: read and follow `skills/spec_board/depth-and-team.md` (§1 depth mode: §1.0 the floors that need
+Deep and the pre-gate FAILs; §2 team composition with the
 architect-roots and implementer triggers and the cold seat after a mechanism redesign).
 
 ## 3. Flow
 
-**Standard:** dispatch → chief (+ optional discourse) → chief synth
-→ post-convergence check → SAVE → 0C+0H DONE; else escalate Deep.
+**Standard:** dispatch → Buddy reads both returns, verifies and
+consolidates → SAVE → 0C+0H DONE; else fix and §3a.
 
-**Post-convergence check (required after chief synth):** chief
-answers in consolidated: (1) "Weakest point in PASS — what tips it?"
+**Post-convergence check (required after consolidation):** the
+consolidator answers in consolidated: (1) "Weakest point in PASS — what tips it?"
 (2) "Which single-agent finding was downweighted the most — rightly so?"
 
 **Deep:** pass 1 (7) → chief → DISCOURSE → chief → SAVE; pass 2+
@@ -98,7 +98,7 @@ Chief consolidation: analysis-mode gate
 ### 3a. Delta-verify (standard mode, post-fix re-check)
 
 After every relevant fix in standard mode, before re-checking: read and follow `skills/spec_board/post-pass.md` (§3a
-delta-verify: exact-owner retry and fresh capture, the 2-agent delta re-check trigger, team and acceptance).
+delta-verify: exact-owner retry and fresh capture, the delta re-check after a heavy finding, its seat and acceptance).
 
 ## Process — mode deep
 
@@ -185,8 +185,8 @@ follow `framework/process-map.md` §Authorization; retain any authorized
 missing publication as an unresolved obligation. Local completion grants
 no publication authority.
 
-**FAIL handling:** NEEDS-WORK → fix → next pass via `convergence_loop`, while findings fall, stop at 9.
-Standard → Deep on ≥1C or ≥3H. At the stop → ESCALATE.
+**FAIL handling:** NEEDS-WORK → fix → look again via `convergence_loop`; the same guarantee failing again after its
+repair goes back to the design; stop at 9. At the stop → ESCALATE.
 
 ## 9. Boundary
 
@@ -197,7 +197,7 @@ Standard → Deep on ≥1C or ≥3H. At the stop → ESCALATE.
 
 ## 10. Anti-patterns
 
-- **NOT** pass findings on without chief consolidation. INSTEAD
+- **NOT** pass Deep findings on without chief consolidation. INSTEAD
   check chief signal + tracking table (silent-loss prevention).
 - **NOT** close standard without discourse when findings diverge.
   INSTEAD trigger discourse.
@@ -205,8 +205,8 @@ Standard → Deep on ≥1C or ≥3H. At the stop → ESCALATE.
   + delta review (pass inflation = wasted tokens).
 - **NOT** dispatch agents without context isolation. INSTEAD every
   agent gets ONLY the spec (anchoring bias).
-- **NOT** run §1.1's 4 checks before §1.0's proportionality gate.
-  INSTEAD §1.0 first; security + full-path remain hard overrides.
+- **NOT** Deep because a spec is large or drew findings. INSTEAD Deep
+  only on a floor of §1.0.
 - **NOT** skip the §Module-Decomposition OR §Test-Strategy pre-gate
   on a NEW L1+ spec by assuming legacy. INSTEAD verify creation-date
   or section-history before silent-skipping.
