@@ -128,8 +128,8 @@ threshold:
   Any code-touching brief outside `framework/process-map.md` DIRECT
   eligibility → dispatch `brief-architect` (fresh context,
   greps `src/`), with the dispatch package of spec 306 §3.1 ONLY (the
-  drill's goal first, each AC with whose words it is) — never a
-  Buddy-authored draft/spec-summary. DIRECT may include clear local new
+  drill's goal first, with what it rests on or its record's path, or the reason why there is none; each AC with
+  whose words it is) — never a Buddy-authored draft/spec-summary. The goal comes first in the order to any agent that designs. DIRECT may include clear local new
   behavior after reading the actual code; existing spec context alone is
   insufficient grounding. Resolve missing facts before classifying; unresolved
   consequential decisions remain outside DIRECT.

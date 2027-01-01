@@ -7,7 +7,7 @@ description: >
   values), then builds answers from the bottom up.
   Domain-independent — technical design as well as strategy, career,
   consulting, learning or everyday decisions.
-  Triggers when what a thing should contain, show or do is to be settled, before a yes to a task or goal and before a design (doubts the goal as handed over, gives the goal to solve for), or when a problem must be decomposed to axiom level before synthesis: a question is stuck, goals or values conflict, a recurring pattern is unclear, repeated why-questions lead to unexamined assumptions, or first principles are asked for explicitly (also frame step 2); NOT for simple factual questions, rewording, summaries, clearly specified execution or routine analysis with a known frame.
+  Triggers when you would name, compare or hand on a first answer to what a thing should contain, show or do, at the latest before a yes to a task or goal and before a design (doubts the goal as handed over, gives the goal to solve for), or when a problem must be decomposed to axiom level before synthesis: a question is stuck, goals or values conflict, a recurring pattern is unclear, repeated why-questions lead to unexamined assumptions, or first principles are asked for explicitly (also frame step 2); NOT for simple factual questions, rewording, summaries, clearly specified execution or routine analysis with a known frame.
 status: active
 relevant_for: ["solution-expert"]
 invocation:
@@ -28,8 +28,7 @@ Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 
 A recursive deep-drill tool. Decomposes a problem into assumptions,
 drills the load-bearing one further until bedrock (physics / logic
 / chosen values) is reached. Then builds the answer layer by layer
-from the bottom up. Complement to `frame` (breadth), not a
-replacement. Detail mechanics: `REFERENCE.md`.
+from the bottom up. See `REFERENCE.md`.
 
 ## Standalone boundary
 
@@ -37,15 +36,23 @@ Supplied problem/context suffice; no Git/user repository, development workflow,
 task or durable destination is required. Return the report inline with uncertainty.
 The caller owns optional persistence through continuity; a proposed conclusion is
 not a user decision. Independent review, when selected, uses caller-owned private
-temporary transport per `skills/_protocols/dispatch-template.md`. Development
-references below apply only when that caller is explicitly selected.
+temporary transport per `skills/_protocols/dispatch-template.md`.
 
 ## When it is due
 
 When it gets settled what a thing should be: what it contains, shows, can do or leaves out. A thing is a goal, a task, a
-page, a rule, a document, a recommendation. Run the skill before you ask for a yes to a task, a goal or an intent, and
-before a Solve plans ways or a Build designs; once in a run, a sub-build relies on its parent. Purpose: a goal taken as
-given confirms whatever is built inside it.
+page, a rule, a document, a recommendation.
+
+**The moment: before you name, compare or hand on a first answer.** No way, sketch, recommendation or architect's
+order before the goal is written. It is your plan's first step, whatever the order lists. Read what the thing is for,
+write the goal into the record or, without one, your text, and only then read how to make it; a goal kept in mind and
+written with the answer is late. Later facts may correct it. Do not judge whether the content is open: an answer the
+order brings along is a sentence to doubt, an objection a fact about the need. At the latest before you ask for a yes
+to a task, goal or intent, before an architect is called, before a Solve plans ways or a Build designs; once a run; a
+sub-build relies on its parent. In a proposal the goal stands before the recommendation, in one to three sentences;
+only a line of answer or state may precede it. **Late,** an answer already stands: drill anew from the user's words,
+say in the proposal that it came late and what changed. Purpose: a goal taken as given, or found after the answer,
+confirms what is built on it.
 
 **Left out** only where you can quote one of these:
 - the place that holds this drill for the whole thing and the user's yes to its goal, nothing in it changed since. An
@@ -55,9 +62,9 @@ given confirms whatever is built inside it.
   method or setting behind it;
 - for a defect, the spec or former behaviour that says what it should be. Something new in its repair gets the drill.
 
-**Short form,** in talk and for a small change (`framework/direct-eligibility.md`) whose content you propose: answer the
-three questions of §Close in two or three sentences of the reply, then propose from there. No report. A way that
-phase 1 asks back: that question first.
+**Short form,** in talk and for a small change (`framework/direct-eligibility.md`) whose content you propose: answer
+the three questions of §Close in two or three sentences before you read how to make it; in the reply they precede the
+proposal (nothing to read: there is in time). No report. A way that phase 1 asks back: that question first.
 
 **The user corrects what it should be** (also in words that name the content): back to the root, with what they said as
 a fact, not on in the corrected sentence. Say what changes, what stays and why. After the second correction of the same
@@ -65,11 +72,6 @@ thing make no third version: a fresh agent (`framework/models.md`, row Design) r
 those that answer a proposal marked so, paths to the facts and the fixed limits, and none of your proposals, not even as
 refused. Show the user its goal, what follows from it and where that differs from yours. None can start: say so and
 drill anew from their messages alone.
-
-## Who runs it
-
-Buddy: standalone, in Solve and Build (§When it is due) and in `frame` deep
-mode. Focused by default, upgrade for foundation / cross-layer.
 
 ## Input
 
@@ -98,25 +100,19 @@ the value were different?" with a partial re-run.
 **DELIVERS:** the five sections of §Output; for what a thing should be the goal
 to solve for stands first (§Close).
 
-**DOES NOT DELIVER:**
-- No solution, no action recommendation and no broad solution
-  space (`frame`): only decomposition down to bedrock.
+**DOES NOT DELIVER:** a solution, an action recommendation or a broad
+solution space (`frame`).
 
 ### DONE
-- All 4 phases executed (decomposition, bedrock presentation,
-  bottom-up derivation, axiom questioning).
+- All 4 phases executed.
 - Bedrock map ≥1 node.
-- Phase 4 has ≥1 alternative when value axioms are present.
+- Phase 4 has ≥1 alternative; almost every problem has values.
 - What a thing should be: §Close stands first in the report.
-- Output ≤ 200 lines (focused) or cost preview accepted (broad /
-  exhaustive).
+- Output ≤ 200 lines (focused) or, from broad on, cost preview accepted first.
 
 ### FAIL
-- **Retry:** integrity check FAIL → re-formulate Y; re-run all 3
-  (max 2 revisions per layer).
-- **Escalate:** 3rd FAIL on the integrity check → user escalation.
-- **Abort:** max_depth reached without bedrock → report honestly,
-  do not assert false axioms.
+- **Abort:** max_depth reached without bedrock → say so, assert no
+  false axiom.
 
 ## Flow — 4 phases
 
@@ -152,8 +148,7 @@ decision-rule rationale → mark value-type as **"YOUR CHOICE"** →
 bedrock map sorted by type, then tree depth → **Unseen-Assumptions
 Prompt (required):** "Which assumptions are missing because they
 look too self-evident?" — addressed to the user, dedicated section.
-Phase 1 is bounded by what the LLM can see; training-corpus
-defaults stay invisible. Values and blind spots go to the user as
+Values and blind spots go to the user as
 open, each with your recommendation; you decide none. No user can
 answer: they stand at the top of your return.
 
@@ -201,8 +196,6 @@ before the user's yes what falls out, comes in or stays.
 | broad | top-2/level | ~68 passes | Soft: max_depth ≤ 4 |
 | exhaustive | all | ~280 passes | Hard: max_depth ≤ 3 |
 
-**Cost preview from broad onwards:** required before drill start.
-
 ## Boundary
 
 - Not single-pass analysis → `frame`. Not code review →
@@ -212,14 +205,9 @@ before the user's yes what falls out, comes in or stays.
 
 ## Anti-patterns
 
-- **NOT** skipping phase 4 because "no value axioms".
-  **INSTEAD** check the bedrock classification. **Because:**
-  almost every problem has values.
-- **NOT** pruning without scoring. **INSTEAD** score the
-  invalidation potential + offer a user override. **Because:**
-  wrong branch = wrong drill.
-- **NOT** treating the integrity check as "yeah, fits". **INSTEAD**
-  3 questions with rationale. **Because:** without rationale, no
-  check.
-- **NOT** claiming bedrock at max_depth. **INSTEAD** report
-  honestly. **Because:** false axioms propagate upward.
+- **NOT** opening this skill and going on. **INSTEAD** write its
+  result first. **Because:** an opened text doubts nothing.
+- **NOT** refining the answer the order brings. **INSTEAD** doubt it
+  at the root. **Because:** the drill is for what seems clear.
+- **NOT** pruning without scoring. **INSTEAD** score first.
+  **Because:** wrong branch, wrong drill.

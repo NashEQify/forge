@@ -15,7 +15,7 @@ approved point. Steps, order, routes, gates and variables are unchanged.
 | Completed steps, `interview`, `clarify` and `frame-report` included | Keep their evidence; no drill is run afterwards. |
 | An open `interview` | Takes the current text, needs its evidence and the heading. |
 | An open `clarify` | The same, also after an `interview` closed on the earlier text: the drill runs there. |
-| A sub-build, or a build past `clarify` | Goes on. Without a goal from the drill the architect says so and the brief stands. |
+| A sub-build, or a build past `clarify` | Goes on. Without a goal from the drill the architect's order names as the reason that the run began before the drill was required (`agents/brief-architect.md`). |
 | Unfinished solve | Still needs its creation-bound definition and does not go on after the update. |
 
 Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier text closes

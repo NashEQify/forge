@@ -123,4 +123,4 @@ Moderation: drift against higher-ranked → object visibly. Consensus forming �
 an ordering recommendation or asking the user to choose an order, including at the two-round exit. No convergence after 2 rounds → summarise open conflicts, ask user directly.
 
 ### Phase 3: Synthesis
-(1) Recommendation (1-2 options), applying §4 step 8 before presenting it. (2) What's sacrificed (which perspective loses + concrete consequence). (3) Open risks. (4) Demand decision ("Are we going with X?", not "looks good?"). Done only when user has chosen.
+(1) The goal in one to three sentences, then the recommendation (1-2 options), applying §4 step 8 before presenting it. (2) What's sacrificed (which perspective loses + concrete consequence). (3) Open risks. (4) Demand decision ("Are we going with X?", not "looks good?"). Done only when user has chosen.

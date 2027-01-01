@@ -80,7 +80,8 @@ The size of the work plays no part. The cases cover the whole task, its other ru
 6. **Write down what is left** under `## Proposals <run ID>` in the state file: one to three numbered entries, each with
    its `Moment:`, or `none: <reason>`. Then complete the step; the run closes without waiting for the user.
 7. **Bring them to the user** in the final message of the chat that talks with them, after the result. Each proposal
-   is two sentences in everyday words, what would change and what they gain, then the question whether to do it; name
+   is two sentences in everyday words, what would change and what they gain, then the question whether to do it (the user
+   confirmed this form: the gain is the goal, and it need not stand first as `skills/bedrock_drill/SKILL.md` asks); name
    a price only if they would notice it. A change that belongs in Forge: say so, and ask for what the yes does, a task
    there or a report they can send. More than one proposal: number them and ask once at the end which to do. Leave out
    the detour, its cause, the four questions and the retrospective: they decide on a change, and the history hides

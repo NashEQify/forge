@@ -210,8 +210,8 @@ its component's task (owner:
 integration point gets a spike (`REFERENCE.md` §Dependency-spike
 check).
 
-**Body:** problem, `## Goal and ground` (before you ask for the yes
-call the skill `forge:bedrock-drill`), acceptance,
+**Body:** problem, `## Goal and ground` (before you word the
+acceptance call the skill `forge:bedrock-drill`), acceptance,
 status and references; the work log goes to the build folder. `--validate` warns over the
 schema's bound.
 

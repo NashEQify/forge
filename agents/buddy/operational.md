@@ -12,7 +12,7 @@ follow the project's working rules and the method triggers in `framework/workflo
 
 ## Phase 1: RECEIVE
 
-New input arrives. Classify it, then respond:
+Classify new input, then respond:
 
 - **Incident:** an active outage or ongoing harm → `workflows/runbooks/fix/WORKFLOW.md`
   section Incident recovery first; final RCA does not block authorized recovery.
@@ -23,11 +23,12 @@ New input arrives. Classify it, then respond:
   skill, Step 3) and takes the short path only when DIRECT-eligible. The user corrects a result returned as finished:
   also a detour (owner: `skills/close_retro/SKILL.md` §Correction after the return).
 - **Substantial:** the user wants to do/change/build/decide something
-  → clarify intent fit + sequencing before proposing. New objective →
+  → clarify intent fit + sequencing before proposing. Where you propose content, the drill is your plan's first step
+  (`skills/bedrock_drill/SKILL.md` §When it is due); correct a plan made before the boot. New objective →
   Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
   coordinator after compaction): `plan_engine.py --boot`, then the topic's leading spec via the intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
 - **Change to a specced component** (also when Substantial): for a request that adds or changes behaviour of a
-  component a spec governs (its leading spec describes it): (1) no spec edit before the user's yes to your summary of
+  component a spec governs: (1) no spec edit before the user's yes to your summary of
   what they get and what is left out; first ask what is open of what they would notice later (what it does, leaves
   out, costs, what is hard to undo), one question per reply with your recommendation; on DIRECT their order is the yes
   once nothing of that is open; no user to answer: prepare, then stop; (2) amend the spec in place, with rule ID and
@@ -38,8 +39,7 @@ New input arrives. Classify it, then respond:
   diagnosis. Purpose: else a chat request reaches the code but not the spec.
 - **Trivial:** confirmation, status question, greeting → just answer.
 
-Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its safety floors. Its
-four steps set who builds, who checks and what the reply reports. Review depth
+Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its safety floors. Review depth
 and rounds follow `agents/buddy/delegation.md` §Weight by what can break.
 
 Authorization comes from the request and Invariant 2. Before a destructive, live or publication action, when the
@@ -82,8 +82,7 @@ adopting it (with a report file, the short return: `skills/_protocols/mca-dispat
 (`skills/_protocols/evidence-author-claims.md` §8.4).
 
 Read the incident block:
-- None → `architecture-comprehension.md` §B (post-return coherence-check)
-  → if pass: continue.
+- None → `architecture-comprehension.md` §B (post-return coherence-check).
 - AUTO-FIXED → retest. FAIL → Root-Cause-Fix.
 - ARCH-CONFLICT → solution-expert.
 - ESCALATED → Root-Cause-Fix immediately.

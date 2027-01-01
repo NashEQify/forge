@@ -70,7 +70,8 @@ The orchestrator's prompt declares the mode and provides mode-specific
 inputs:
 
 - **`mode=brief`:** the goal the drill found and what it rests on
-  first, then spec authority files, ACs, each marked as
+  first (the drill's goal, the sentence it doubted or its ground; the
+  path where a record holds it), or the reason why there is none, then spec authority files, ACs, each marked as
   the user's words or an agent's wording, scope + defer +
   forbidden-adjacent, `intent_chain`, optional `perspective`
   (single: `generalist`; multi: `pattern` / `integration` / `scope`).
@@ -106,11 +107,16 @@ outputs differ. Mode-specific notes are inline.
    hold each acceptance line against the goal. Name every line that does
    not serve it in the block `### Acceptance lines that do not serve the
    goal` of your output; change, drop or reword none, design all of them.
-   An agent's wording is no intention of the user's. Dispatched without a
-   goal: say so there. In a fix the goal is that the demonstrated failure
-   is gone, and no line is named for lack
-   of another one. Purpose: the designer is the last one who can question what is
-   to be built before it is built.
+   An agent's wording is no intention of the user's. In a fix the goal is
+   that the demonstrated failure is gone, and no line is named for lack
+   of another one. Purpose: the designer is the last one who can question
+   what is to be built before it is built.
+
+   **`mode=brief` — no goal, no design:** the order holds neither the drill's goal (with what it rests on, the sentence it
+   doubted, or the path of its record) nor a reason why there is none (a quote that leaves the drill out, a
+   demonstrated failure, a run begun before the drill was required)? Design nothing and return only
+   `no goal: <what the order holds instead>`. A bare wanted result is no such goal. The orchestrator
+   drills and orders again; it is no question to the user. Purpose: once you design, the goal found later fits your design.
 
    **`mode=brief` — one real case through the design:** where the design
    hangs on what somebody meets and how much of it they need, walk one
@@ -353,7 +359,7 @@ followed by these three blocks:
 
 ```
 ### Acceptance lines that do not serve the goal
-- <AC-n, the user's words | an agent's wording>: <why it does not serve it>   # or: none | no goal given
+- <AC-n, the user's words | an agent's wording>: <why it does not serve it>   # or: none
 
 ### Critical Files for Implementation
 List 3-5 files most critical for implementing this plan:
@@ -394,7 +400,8 @@ or
 Use `escalate` when the spec premise is broken and you cannot
 author a coherent brief from this input. The orchestrator parses
 this field to decide the next step. Anything other than these five
-strings is a brief that the orchestrator MUST reject.
+strings is a brief that the orchestrator MUST reject. One return is no
+brief and carries no sign-off: `no goal: …` (§Your Process, step 1).
 
 ### `mode=spec_amendment`
 
