@@ -143,8 +143,10 @@ its own row; a task file, a brief for one dispatch, the session handoff and a co
 2. **The reviewer's questions,** answered by its own search: (a) other statements of the same rule, (b) every actor
    and upkeep path the rule reaches, (c) cases outside the author's scenario, (d) obligations the old text carried,
    (e) with readings, whether their load set is what the actor has at that moment, (f) for a new `SKILL.md` or a change
-   to its boundary or anti-patterns, the matrix of `skills/_protocols/skill-guardrails.md`. A gap the change did not
-   cause is noted, not graded. In Solve and on DIRECT the dispatch also gives the author's list of affected statements
+   to its boundary or anti-patterns, the matrix of `skills/_protocols/skill-guardrails.md`,
+   (g) where the change departs from what the user approved, in their words as the dispatch or the work's record quotes
+   them: a departure they do not cover is a finding, also one the author names; no such words found: say so. A gap the change did not
+   cause is noted, not graded. In Solve and on DIRECT the dispatch also gives the user's approving words and the author's list of affected statements
    and actors, each by path and section, and the seat returns each one that list lacks; the author mends them.
 3. **After the seat** (Solve and DIRECT): the author fixes what is above `low`. After a HIGH or CRITICAL finding one
    `code-verification` seat looks at the changed rule again, with every place it stands. Nothing heavy: done. The same rule fails

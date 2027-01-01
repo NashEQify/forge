@@ -89,7 +89,7 @@ have Forge's units.
    and explanation beyond it leave; each rule keeps its purpose in one phrase. Before cutting a sentence, ask: does
    deleting it change what an actor does at a moment? Then it stays, also when it is negative. A sentence that sends
    the reader to the unit that does apply ("not for X: use Y") routes and stays. A unit read whole stays within 12,000
-   bytes (Forge's cap). A Forge skill keeps its seven required sections in order (frontmatter, Purpose, When to call /
+   bytes (Forge's cap); over it, cut more: no new file only to gain room. A Forge skill keeps its seven required sections in order (frontmatter, Purpose, When to call /
    When not to call, Process, Red Flags, Common Rationalizations with at least two rows, Contract), and its
    description names what it does, when to trigger and when not. Purpose: text that serves another moment takes the
    room of what is read now (E11) (owner:
@@ -149,6 +149,5 @@ failure sends you to what the live session had loaded at that moment (step 7), n
 
 Against the inflation guard (`framework/skill-anatomy.md` §Inflation guard): the methodology (placing each rule by its actor's
 moment, choosing its form from the failure, recording the read path) is no mode of an existing skill:
-`documentation_and_adrs` writes text for people, `spec_authoring` writes specs; its outputs, the per-rule carrier
-line and the read path, are no other skill's; the writing rules are a protocol a Forge author meets at
+`documentation_and_adrs` writes text for people, `spec_authoring` writes specs; the writing rules are a protocol a Forge author meets at
 the commit; the skill listing alone reaches other projects' authors.

@@ -20,7 +20,8 @@ the project's standing authorization. The full save runs on the user's command.
 open decisions, under one heading of their own) opens with a list `Learned through failure`: each entry a constraint this programme learned when
 something it tried failed, written as what was tried, why it failed and what to do instead, in the turn the failure is
 understood. Only a failure that happened enters, not a warning or a guess. A chat that takes the role and a compacted
-coordinator read this list before acting on the rest of the handoff. An entry is rewritten in place when the lesson
+coordinator read this list before acting on the rest of the handoff. A chat that takes the role while sessions run sends
+each of them its address, so that their results reach it. An entry is rewritten in place when the lesson
 changes, and leaves when the programme ends or when a framework or project rule carries it.
 
 **Bound.** The running part stays within 6,000 bytes (`wc -c` over its heading's section, the list included; intent: a
@@ -39,7 +40,8 @@ After a finished task is integrated and before the next one's session starts, th
   reports no size: no replacement on Buddy's own initiative;
 - no question to the user is open and the user's last message is answered; an unanswered offer to archive a finished
   session is no such question, it goes into the handoff;
-- no session it started and no own agent or command is running: their reports come to this chat.
+- no session it started is running or still owes its result, also one that waits for the user's answer (a parked one that reported it owes none), and no own agent
+  or command is running: their reports come to this chat.
 
 In this order:
 1. Bring plan and handoff to the state a new chat can act on, by the rules above. Test: the successor asks the user for

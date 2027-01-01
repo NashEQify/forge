@@ -20,7 +20,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 
 # Skill: return-summary
 
-Format and rules for the return summary. Load this skill before
+Format and rules for the return summary. Load it before
 step 8 (return).
 
 ---
@@ -206,8 +206,8 @@ Tester: SIGNED OFF (N tests, M new) | NOT SIGNED OFF — <reason>
 
 ## Adoption line
 
-Every return, inline or in a file, and every session report ends with these lines, before the closing line
-where it has one:
+Every return, inline or in a file, and every session report (not the result message) ends with these lines, before any
+closing line:
 `Adopt after checking: <the claim to verify at its source, with path or command>`
 `Not verified: <what you did not check, or none>` · `Held back: <an open obligation, or none>`
 Purpose: the adopter meets what to check in the text that arrives.

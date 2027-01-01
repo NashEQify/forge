@@ -17,7 +17,8 @@ abilities: `architecture-documentation/07-tool-integrations.md` §Delegation
 vehicles):
 1. a completion notice the host sends to this actor when the work ends, with
    the work checked as running at that moment (the host's state of the agent,
-   command or session, or the process itself);
+   command or session, or the process itself); for a session it started, that session's result message counts as the
+   notice, because the host may hold its own back (`agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy);
 2. a scheduled check the host offers (a wake-up or a monitor), set before the
    turn ends; when it fires and the work still runs, the next one is set the
    same way;
@@ -26,7 +27,8 @@ vehicles):
    repeated in that turn until the work ends counts as one wait). Work that
    cannot be waited for that way is named in the final message with the event
    at which the actor looks again (its next turn, begun by the user or, for a
-   session, by its coordinator), so the reader sees that it stands until then.
+   session, by its coordinator), so the reader sees that it stands until then;
+   a session that only its coordinator can wake sends it the result message (same section).
 The turn-end note names the work, how it was checked as running at this turn
 end, and where its output lands; that is a verified wait. A delegate (an isolated agent) has no later turn: it does not
 return while its own background work runs; it waits for it in the foreground

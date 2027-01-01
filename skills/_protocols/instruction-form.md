@@ -80,8 +80,10 @@ agent reads best, not what a person reads; each rule keeps its purpose in one ph
 does deleting it change what an actor does at a moment? Then it is a rule and stays, also when it is negative ("no
 task solely because a finding exists"). A sentence that sends the reader on to the unit that does apply ("not for X:
 use Y", in a skill description or a unit's head) routes, and stays. A unit read whole stays within its byte cap
-(`python3 scripts/consistency_check.py --check instruction-units`); over it, cut by this rule first, then split at a
-step boundary and give the moved part a carrier at that step (§Which text the actor has at the moment). The cap
+(`python3 scripts/consistency_check.py --check instruction-units`); over it, cut: first wording
+and repetition, then rules that no longer change what anyone does.
+Make no new file only to gain room: a part moves out only when it serves another moment and has a carrier there (§Which
+text the actor has at the moment). Purpose: a file split for its size costs the reader the same text and one more hop. The cap
 bounds one read; it does not prove that a batch of reads arrived whole (`framework/work-principle.md`).
 
 ## Persuasion wording

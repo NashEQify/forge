@@ -200,8 +200,8 @@ When multiple agents run in parallel:
 - **Checkout check.** A dispatch that gives the agent a checkout and branch to
   commit in carries the check of `agents/buddy/concurrent-writers.md`
   §Writer's checkout check.
-- **Persistent sessions** return through a return artifact (plus the
-  host's notification where it has one), not a tool result. Don't peek applies to their transcripts too;
+- **Persistent sessions** return through a return artifact and the
+  result message they send themselves, not a tool result. Don't peek applies to their transcripts too;
   ownership: `agents/buddy/coordinating-sessions.md`; integration: `agents/buddy/concurrent-writers.md`.
 
 SoT: spec 306 §7.2.

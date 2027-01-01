@@ -69,8 +69,8 @@ Owner: `skills/_protocols/instruction-form.md`, the sections named.
   nuance clause; an exception that depends on the reader's reading of that purpose is. When an exempt set is defined
   as "every other case", an item that fits both falls to the rule.
 - **Step 6, the writing rule** (§Writing rule). Form follows what an agent reads best, not what a person reads. Over
-  the cap: cut by the writing rule first, then split at a step boundary and give the moved part a carrier at that
-  step. The cap bounds one read; it does not prove that a batch of reads arrived whole.
+  the cap: cut wording and repetition, then rules that no longer change what anyone does. Make no
+  new file only to gain room: a part moves out only when it serves another moment and has a carrier there. The cap bounds one read; it does not prove that a batch of reads arrived whole.
 - **Step 7, reproduce before rewriting** (§Reproduce before rewriting).
   - The attached units come from the actor's load list at the moment, not from the change set: a unit the change did
     not touch can still contradict it. A key or name handed to the reader hides a text that fails to supply it.

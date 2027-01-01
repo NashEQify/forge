@@ -21,8 +21,8 @@ needed to choose the action visible before entering conditional detail.
 **Host load limit.** Separate from the review signals below: a unit a step reads whole stays within the byte
 budget that `scripts/consistency_check.py --check instruction-units` enforces, and a reference read for one entry
 (a check, a row, a pattern) within its read ceiling. Both come from measured host behaviour (a whole file restored
-after compaction; tool output cut at the first read), not from line counts. When the check fires, cut and
-split as `skills/_protocols/instruction-form.md` §Writing rule says.
+after compaction; tool output cut at the first read), not from line counts. When the check fires, cut as
+`skills/_protocols/instruction-form.md` §Writing rule says; no new file only to gain room.
 
 This authoring check does not prove runtime delivery. Apply the instruction-loading
 contract in `framework/work-principle.md`: account for the sum of returned outputs

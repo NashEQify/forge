@@ -107,7 +107,9 @@ session's model follows `framework/models.md` §A persistent session's model.
 Host boundaries there: on the Claude desktop app the start call takes a model at
 or below the starting chat's (per its start tool's description; not verified by
 a run); it reports a session's turn end to the starting chat, quoting the start
-of its last message (seen in use), reports the end of a chat's own background
+of its last message (seen in use), but after a turn the user began in that session it holds the report back until the
+user writes to the starting chat, while a message the session sends itself arrives at once (both seen in use on
+1 January 2027; what a session therefore sends: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy), reports the end of a chat's own background
 agent or background command to that chat (seen in use), and per its tool
 descriptions, not verified by a run, can archive a session and offers a
 scheduled wake-up or a monitor in some modes. How a wait on such work ends a
@@ -118,10 +120,10 @@ coordinating chat's own background agent began: the start tool answered with a
 refusal that asked for a proposal instead, so no turn of such a chain started
 the next session; starts in turns begun by the user's message or by a session's
 turn end succeeded (the latter not while the user works over Remote Control, the
-fourth limit below). Second, every session turn end begins a turn of the
+fourth limit below). Second, every session turn end it reports begins a turn of the
 coordinating chat that expects a reply, also when the session brought neither a
 return nor a question. The order of calls and the one-line reply that answer
-them: `agents/buddy/coordinating-sessions.md` §Coordinator, §One reading place.
+them: `agents/buddy/coordinating-sessions.md` §Coordinator, §One reading place, §Session end.
 A third limit of the Claude desktop app was seen in use, not tested by a run:
 after 20 messages from one session to other sessions since the user last typed
 in it, the host delivers no further message from it until the user writes there

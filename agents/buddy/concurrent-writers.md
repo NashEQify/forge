@@ -21,8 +21,8 @@ the main checkout's `HEAD` (its index matches `HEAD`, and no path a branch
 touches has uncommitted changes there); their merge targets do not overlap,
 compared by file and not by task area (two items that edit one instruction unit
 overlap, and an item whose planned additions take a unit past the byte cap of
-`scripts/consistency_check.py --check instruction-units` counts every unit a
-split of it can reach as its target); and the user's working mode
+`scripts/consistency_check.py --check instruction-units` counts every unit a part moved out of it
+can reach as its target); and the user's working mode
 allows parallel work (§Parallel start). Cut worktrees outside the
 framework tree: inside it every host and check that reads the tree in place
 reads their files too. A host that cuts session worktrees inside the

@@ -45,6 +45,7 @@ a trigger.
 | The user's yes is given and building starts: which chat builds | `chat-cuts.md` | the step texts `phase-prepare` (Build) and `write-artifact` (Solve) |
 | A finished task is integrated: does a new coordinating chat take over | `skills/knowledge_processor/coordinator-handoff.md` §Replacing the coordinating chat | `coordinating-sessions.md` §Session end |
 | An agent call and its model | `framework/models.md` §Naming the model | standing block "Agent call"; `skills/_protocols/role-dispatch.md` step 4 |
+| A session finishes, is blocked or stops: who tells its coordinator | `coordinating-sessions.md` §Buddy-to-Buddy | the passage in the session's brief |
 | Briefing a session, coordinating, integrating, a second writer | `coordinating-sessions.md`, `concurrent-writers.md` | the paragraph in `operational.md` §Coordinating sessions and writers |
 | A user message holds a decision, reason, objection, doubt or wish; where it is kept | `chat-content.md` | standing block "What the chat yields"; the save runbook §1 |
 | A request that adds or changes a specced component's behaviour; a build order or a message adding work to a running build | `operational.md` §Phase 1: RECEIVE | standing block "Change to a specced component"; the `Serves:` slot of `skills/_protocols/mca-brief-skeleton.md` |
@@ -58,7 +59,7 @@ a trigger.
 | Making or fetching files that are not part of the project; moving them out of `/tmp` | `context-rules.md` §Working files | standing block "Working files"; for sub-agents the host's prompt, and `skills/_protocols/role-dispatch.md` step 7 where the place differs |
 | Naming a task in text the user reads | `soul.md` §Personality | standing block "Task names" |
 | Ending a turn with own background work | `background-wait.md` | standing block "Turn end with own background work" |
-| Receiving a wait report | `background-wait.md` §Receiving a wait report | from a session: `coordinating-sessions.md` §One reading place; from an agent: none (on demand), the dispatch's "No return while its own work runs" prevents it |
+| Receiving a wait report | `background-wait.md` §Receiving a wait report | from a session: `coordinating-sessions.md` §Session end; from an agent: none (on demand), the dispatch's "No return while its own work runs" prevents it |
 | Proposing a simpler mechanism; a pattern-replacing MCA dispatch | `multi-perspective.md` | none (on demand) |
 | Writing or changing a rule | `skills/_protocols/instruction-form.md` | the commit checks' refusal text |
 | Reporting a directly edited rule as done | `framework/agent-autonomy.md` §Review of instruction text | standing block "Direct change to instruction text" |

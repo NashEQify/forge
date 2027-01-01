@@ -34,8 +34,8 @@ The talk chat does this in order, without asking the user:
    `## Detours <run ID>` in the run's state file `- user-corrected: yes: "<their words>" (<date>)`, all places on that one
    line: the building chat cannot see the correction (owner: `skills/close_retro/SKILL.md` §Process).
 2. **Write the brief** into the task's records, by `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy. Where
-   that section's passage says “the coordinator”, write “the chat that started you”: questions and the return come to the
-   talk chat. For a building chat the brief also holds:
+   that section's passage says “the coordinator”, write “the chat that started you” and give the talk chat's address: questions, the result message and the return
+   come to the talk chat. For a building chat the brief also holds:
    - the checkout's path, its branch and the workflow run's ID; the first act is `git rev-parse --show-toplevel`,
      `git branch --show-current` and `workflow_engine.py --next --id <run>` there. Something else printed or no run found:
      report it, commit nothing, start no second run. The ID selects the run; the building chat writes no binding into the

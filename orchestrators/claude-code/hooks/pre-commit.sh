@@ -639,7 +639,7 @@ if [ "$FORGE_CHECKOUT" -eq 1 ] && [ "$PORTABLE" -eq 0 ]; then
     elif [ "$SIZE_RET" -eq 1 ] && grep -qE ': [0-9]+ bytes > [0-9]+ \(' <<< "$SIZE_OUT"; then
       echo "pre-commit: INSTRUCTION-UNIT-SIZE BLOCK — staged instruction text over its byte cap:"
       indent_head 50 "$SIZE_OUT"
-      echo "  Split at a step boundary and give the moved part a carrier at that step: skills/_protocols/instruction-form.md §Writing rule."
+      echo "  Cut wording and repetition, then rules that steer nothing; make no new file only to gain room: skills/_protocols/instruction-form.md §Writing rule."
       BLOCK=1
     elif [ "$SIZE_RET" -eq 1 ] && grep -qE ': (an instruction unit is a symlink|standing block not delivered: )' <<< "$SIZE_OUT"; then
       echo "pre-commit: INSTRUCTION-UNIT-SIZE BLOCK — staged instruction text refused:"

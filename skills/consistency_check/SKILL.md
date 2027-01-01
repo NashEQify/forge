@@ -159,9 +159,9 @@ implemented).
    a unit arrives whole in one read on every host. Over budget or
    missing → **ERROR**. Mechanically
    `scripts/consistency_check.py --check instruction-units`
-   (non-zero exit on failure). A unit that fails is cut and split as
-   `skills/_protocols/instruction-form.md` §Writing rule says, not
-   trimmed of rules.
+   (non-zero exit on failure). A unit that fails is cut as
+   `skills/_protocols/instruction-form.md` §Writing rule says; no new
+   file only to gain room.
 
 Running checks 3b, 5, 6 and 7 requires `REFERENCE.md`, checks 8, 10
 and 12 `REFERENCE-drift.md`, to be co-loaded (sub-checks, scan targets, checklist items,

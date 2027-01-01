@@ -80,7 +80,8 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    `code-verification` seat, started as its own agent run and never the
    implementer. Dispatch either host role form through
    `skills/_protocols/role-dispatch.md` §The call with the record, the implementer's
-   return and the diff; for instruction text also with the list of affected statements and actors. The seat
+   return and the diff; for instruction text also with the user's approving words
+   and the list of affected statements and actors. The seat
    independently runs the required reproduction
    and assigned direct exercises. For a boundary fix, it also derives a counterexample from
    the recorded guarantee and executes it through the normal entry on the outgoing diff.

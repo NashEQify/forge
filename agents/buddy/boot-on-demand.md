@@ -64,7 +64,7 @@ at a consequential decision/adoption boundary, read and follow
 `framework/context-and-loading.md` §Buddy coordination refresh, without loading
 development operational rules or selecting a software workflow. Here Buddy
 starts a persistent session only when the user or the project's rules ask for
-one. When the handoff has a coordinator role entry (before taking up work), or
+one. When the handoff has a coordinator role entry or another chat started this one (before taking up work), or
 before this chat commissions a session, read and follow
 `agents/buddy/coordinating-sessions.md` §Coordinator, §One reading place,
 §Session end and §Buddy-to-Buddy, and on a session's wait note `agents/buddy/background-wait.md`
