@@ -90,8 +90,12 @@ change as the split:
 The same applies when a council or verdict rules a split: the ruling
 names the gate half, its producers / consumers and the fail-closed edge.
 
-**Lifecycle symmetry:** closure of the `blocked_by` graph is
-`task_status_update` Step 4 (`REFERENCE.md` §1b).
+### 1.4. Open decision map (MUST)
+
+An open map in `docs/maps/` covers the task → its row decides: free → file
+it, number into the row; waiting → no task. No map, but several tasks hang on
+one open decision → `skills/decision_map/SKILL.md` §1 first. Purpose: no task
+looks ready while its decision is open.
 
 ### 1.5. Value floor (MUST)
 
@@ -104,8 +108,6 @@ What operational impact does NOT doing this have?
   to have" docs → `accept`.
 - **Real impact** — defect, blocker, contract gap, user-visible
   bug, measurable downstream cost → continue to step 2.
-
-Applies regardless of trigger.
 
 **User-override:** if trigger=user AND the floor says `accept`,
 surface the outcome before proceeding —
@@ -253,12 +255,9 @@ Validate: plan_engine --validate PASS
 
 ## Anti-patterns
 
-- **NOT** skip the duplicate check ("my task is certainly new"):
-  duplicates hide behind other wording.
 - **NOT** set `blocked_by: []` without running step 1b
   substantively — parallel tasks with implicit dependency produce
   rework (B documents while A changes the state, B redoes).
-- **NOT** skip triage: 5-minute tasks bloat the backlog.
 - **NOT** fill required fields with "see above" / "current
   conversation" — tasks are picked up later without session
   context.

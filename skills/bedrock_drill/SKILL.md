@@ -192,7 +192,7 @@ preview accepted (broad / exhaustive).
 
 - Not single-pass analysis → `frame`. Not code review →
   `spec_board`.
-- Not a known solution space → `scoping`. Not a knowledge gap →
+- Not open decisions several parts hang on → `decision_map`. Not a knowledge gap →
   `research`.
 - **Trigger:** the surface options are compromises; "Why?" can be
   asked more than once.

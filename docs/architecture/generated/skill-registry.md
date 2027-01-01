@@ -9,18 +9,19 @@
 | architecture-coherence-review | Cross-spec coherence review for specs that share contracts or interfaces. | active |
 | bedrock-drill | Recursive first-principles drill with bottom-up synthesis. | active |
 | boot | Start Buddy, Forge's orchestrator, in a session that loads Forge as a plugin. | active |
-| caveman | Ultra-compressed communication mode. | active |
+| caveman | Ultra-compressed replies: ~75% fewer tokens, full technical accuracy. | active |
 | close-retro | Close-phase distill — a dedicated read-only agent reads a work-unit's artifacts (brief, review verdict, spec-drift, ACs, optional friction-log) into a retro 1-pager (§Stale-Decisions T0×T1 + §Patterns-Emerged + §Framework-Feed) that the close emit-steps consume (distill→emit). | active |
 | code-review-board | Multi-perspective code review. | active |
 | consistency-check | Checks the structural integrity of the repo. | active |
 | convergence-loop | Intra-gate iteration protocol. | active |
-| council | Structured architectural / strategic decision-making — context-isolated members + a chief consolidation, you decide (light / standard / full / interactive modes). | active |
+| council | Independent perspectives on an unresolved decision, with Chief consolidation. | active |
 | cross-spec-consistency-check | Pre-authoring conflict detection across the specs in a build's source-grounding set — API naming drift, double authority, schema drift, authority overlap. | active |
+| decision-map | Keep the open decisions of a large unclear undertaking in one file, settle them one at a time and build a part only when nothing it hangs on is open. | active |
 | deprecation-and-migration | Deprecation and migration discipline (code-as-liability; strangler / adapter / feature-flag patterns; churn + zombie-code handling). | active |
 | documentation-and-adrs | Capture decisions + documentation for people with the why, alternatives, and trade-offs — ADRs, README / changelog, API docs. | active |
 | frame | Board-style problem-analysis discipline. | active |
-| frontend-design-tty | Design system for dark, terminal-inspired web UIs (monospace, mint/sage on dark blue-grey, box-drawing borders, no rounded corners) — concrete CSS tokens + component patterns. | active |
-| frontend-ui-engineering | Production-quality UI discipline. | active |
+| frontend-design-tty | Design system for dark, terminal-style web UIs: CSS tokens and component patterns. | active |
+| frontend-ui-engineering | Build UI code: components, state, responsive layout, accessibility (WCAG 2.1 AA), empty/loading/error states. | active |
 | get-api-docs | Fetch current API documentation for external libraries before coding against them. | active |
 | impl-plan-review | Multi-perspective review of an implementation plan BEFORE coding — validate the implementer's reading of the spec before code is written. | active |
 | improve-codebase-architecture | Codebase-wide architecture improvement via the deep-modules pattern (Ousterhout / Feathers) — find tightly-coupled modules worth consolidating and deepening. | active |
@@ -33,16 +34,15 @@
 | return-summary | Format for preparing or adopting a sub-agent or session return. | active |
 | risk-followup-routing | Route a chief verdict's `remaining_findings:` entries by their `target:` annotation (instead of one task per finding). | active |
 | root-cause-fix | Evidence-driven diagnosis and permanent defect repair. | active |
-| scoping | Translate a high-level intent into an approved spec hierarchy (L0-L3). | active |
 | sectional-deep-review | Deep review for a large foundation spec (>1000 lines, many subsections) by splitting it into pattern groups + a final full-spec composition pass. | active |
 | security-and-hardening | Security-first development discipline. | active |
 | session-diagnosis | Read a session's transcript and its subagent transcripts in place, check first whether Forge loaded, then report per dimension what happened, with a path:line for every finding and the question whether the problem occurs without Forge. | active |
-| setup | Set Forge up after its plugin is installed: switch Buddy on for one project or for every session, change that scope, name or create the personal-context folder, or remove Forge's settings. | active |
+| setup | Set Forge up after its plugin is installed: switch Buddy on or off in a project, check the setup, or remove Forge's settings. | active |
 | shipping-and-launch | Production-launch discipline with pre-launch checklist + feature-flag strategy + staged rollout + rollback plan + monitoring. | active |
 | show-open-tasks | Fast terminal overview of the OPEN tasks in a docs/tasks/ tree, grouped by priority, newest first. | active |
 | source-spec-reduce | Post-authoring source-spec reduction — cut each absorbed section, leave a pointer stub, archive the source when fully dissolved. | active |
 | spec-amendment-verification | Read-only cross-spec verification after spec amendments. | active |
-| spec-authoring | Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain / intent alignment. | active |
+| spec-authoring | Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain + the path by which it pays into the intent. | active |
 | spec-board | Multi-perspective review of whether an EXISTING spec is rebuild-ready — could an implementer rebuild it 1:1 from the spec alone? Use when a spec needs a quality check after writing and before build (completeness / consistency / contract / dependency gaps); reach for it instead of eyeballing a spec yourself. | active |
 | spec-update | DEPRECATED. | deprecated |
 | task-creation | Create a new, self-contained task (acceptance criteria + duplicate / dependency check). | active |
@@ -55,4 +55,4 @@
 
 Active: 46 | Other: 2
 
-*Status: 2026-11-21*
+*Status: 2027-01-01*

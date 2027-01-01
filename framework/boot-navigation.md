@@ -90,7 +90,7 @@ see "Retired / deprecated skills" at the end of this section.
 | `root_cause_fix` | 5-step root-cause analysis (phase A + B) | fix specify + execute |
 | `testing` | test-case design + execution (L0-L5 pyramid) | build prepare test-design, fix verify |
 | `bedrock_drill` | recursive first-principles drill | frame step 2 (solve override) |
-| `scoping` (draft) | split high-level intent into L0-L3 spec hierarchy (conditional, rarely triggered) | solve scoping mode (runbook trigger NOT-for) |
+| `decision_map` | one file with the open decisions several parts hang on, settled one at a time | before build/solve, when such a decision is open |
 | `improve_codebase_architecture` | codebase-wide friction map + deepening opportunities | manual, periodic / build specify when refactor |
 | `security_and_hardening` | security-first development discipline: 3-level boundary, OWASP top-10 prevention, input-validation patterns, audit triage. Methodology-layer complement to `agents/security` (pentest) + `agents/code-security` (static review). | build verify (security sub-agent), shipping_and_launch pre-production review |
 | `frontend_ui_engineering` | production-quality UI discipline: component architecture, state decisions, design-system adherence (no AI aesthetic), A11y (WCAG 2.1 AA), 4 states. Code-side complement to `spec_board mode=ux` (spec side) + `code_review_board` (diff side). | build execute for frontend code, code_review_board UX specialists |

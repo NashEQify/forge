@@ -26,6 +26,7 @@ list decides the rest.
 | `docs/decisions/ADR-<NNN>.md` | ADRs | Status, context, decision, alternatives, consequences | no |
 | `docs/decisions/YYYY-MM-DD-<slug>.md` | Records below the ADR triple | Never lead | no |
 | `docs/architecture/` | Architecture notes | Hand-written architecture reflections | yes |
+| `docs/maps/<slug>.md` | Decision maps, one per undertaking | Goal, open and settled decisions, parts; leads while open, a record once closed (`skills/decision_map/SKILL.md`) | no |
 | `docs/tasks/<NNN>.{md,yaml}` | Active tasks | Goal, acceptance, work state, links | no |
 | `docs/tasks/archive/<NNN>.{md,yaml}` | Done tasks | Auto-moved by `task_status_update` step 5. WORM (frozen zone). | no |
 | `docs/tasks/.gitkeep` | Convention marker | keeps the dir + convention visible | yes |

@@ -43,6 +43,9 @@ The talk chat does this in order, without asking the user:
      file the answer should have stood in. Write the answer into that file before you go on; a path held by an open review
      capture gets it after the adoption. List every gap in your return, also one you closed by looking it up
      (owner: `agents/buddy/chat-cuts.md` §The building chat).”
+   - this passage: “A question turns up that an open map in `docs/maps/` holds, or that other parts hang on as well: stop
+     what hangs on it, go on with the rest, and report the question to the chat that started you. Write nothing into the
+     map (owner: `skills/decision_map/SKILL.md` §6).”
 3. **Commit** files and brief where the project's rules allow a commit. Leave the workflow step open; the building chat
    completes it.
 4. **Start one visible building chat** for the task, with a fresh context (no copy of this chat), in this checkout (Claude
@@ -51,8 +54,10 @@ The talk chat does this in order, without asking the user:
    itself a session starts it too. Refused: say in one line that the user's next message here starts it, and start it then.
 
 While the building chat runs, the talk chat writes nothing in that checkout, except plan and handoff where it is the
-coordinator. It ends its turn on a named wait (`agents/buddy/background-wait.md`): the building chat, its state as the host
-shows it, the return's path.
+coordinator, and what an answer on an open map requires (`skills/decision_map/SKILL.md` §3, §5): the map, new tasks, tasks
+that do not run, and the spine. It commits these by path; where the parts have branches of their own, on the branch they
+are cut from. What concerns the running task goes to the building chat as a message. The talk chat ends its turn on a named wait (`agents/buddy/background-wait.md`): the
+building chat, its state as the host shows it, the return's path.
 
 ## The building chat
 

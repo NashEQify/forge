@@ -76,7 +76,7 @@ Canonical for `consistency_check` §Skill-Map; sub-sections derived from `invoca
 
 ### Direct-Invokable Capabilities (`invocation.primary: user-facing`)
 
-`api_and_interface_design`, `boot`, `caveman`, `deprecation_and_migration`, `frontend_design_tty`, `improve_codebase_architecture`, `scoping`, `session_diagnosis`, `setup`, `shipping_and_launch`, `show_open_tasks`, `task_creation`, `workflow_router`, `youtube_subtitles`, `zoom_out`
+`api_and_interface_design`, `boot`, `caveman`, `decision_map`, `deprecation_and_migration`, `frontend_design_tty`, `improve_codebase_architecture`, `session_diagnosis`, `setup`, `shipping_and_launch`, `show_open_tasks`, `task_creation`, `workflow_router`, `youtube_subtitles`, `zoom_out`
 
 ### Workflow-Step / Sub-skill (`workflow-step` | `sub-skill`)
 
@@ -114,7 +114,7 @@ architecture_coherence_review
 
 **Capabilities:**
 spec_board, code_review_board, impl_plan_review, council, testing,
-spec_amendment_verification, frame, bedrock_drill, scoping,
+spec_amendment_verification, frame, bedrock_drill, decision_map,
 security_and_hardening, frontend_ui_engineering
 
 **Protocols:**

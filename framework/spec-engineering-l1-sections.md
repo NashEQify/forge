@@ -4,10 +4,16 @@ Step-loaded unit of `framework/spec-engineering.md`. Read it when authoring a ne
 legacy L1+ spec touches module-boundary topics or AC scope, at the spec-board pre-gate, when test design derives
 cases from the bug-class catalog, and at code-spec-fit review.
 
+### Spec levels
+
+L0 intent: why, for whom, constraints, done criterion, non-goals. L1 architecture or capability: components, data flow,
+technical decisions, risks. L2 feature: behaviour, edge cases, acceptance criteria. L3 implementation: one component's
+interfaces, state, error handling, contracts. "L1+" means L1 to L3. A level names what a spec holds; no work has to
+write all four.
+
 ### Convention: §Module-Decomposition for L1+ specs
 
-Every **new L1+ spec** (per `skills/scoping/SKILL.md` §Spec hierarchy)
-declares a `§Module-Decomposition` section. The section is the
+Every **new L1+ spec** (§Spec levels) declares a `§Module-Decomposition` section. The section is the
 design-time anchor for the implementation shape: which modules
 realize the contract, what each module is responsible for, what its
 interface hides, how it relates to siblings inside the same spec.

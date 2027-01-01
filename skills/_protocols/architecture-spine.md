@@ -1,7 +1,8 @@
 # Protocol: Architecture spine
 
 Read it when the Architecture stage of the build lifecycle runs (`workflows/runbooks/build/lifecycle.md`, its
-trigger), when a spec, plan or brief touches a unit a spine binds, and when a board or lens reviews a spine. A spine is
+trigger), when a settled answer on a decision map binds several parts (`skills/decision_map/SKILL.md` §5; a part named in
+the map counts as a named consumer, also before it has a task), when a spec, plan or brief touches a unit a spine binds, and when a board or lens reviews a spine. A spine is
 a short file of the decisions that keep separately built units consistent. Its consumers are the authors, implementers
 and reviewers of those units and the specs below it; the cost it prevents is two units built on incompatible choices,
 found only when they meet.
@@ -83,7 +84,7 @@ Parent: <path to the parent spine> | none
 
 | Altitude | Governs | Typical home |
 |---|---|---|
-| initiative | the features of one system or milestone | beside the L1 architecture spec (`skills/scoping/SKILL.md`) |
+| initiative | the features of one system or milestone | beside the L1 architecture spec; without one, in the project's spec directory |
 | feature | the units of one feature, built in separate tasks or dispatches | beside the feature's durable spec |
 | unit | parts of one unit built in separate dispatches | beside the unit's spec |
 

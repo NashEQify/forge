@@ -104,8 +104,8 @@ discoveries against active specs AND milestone topology
 ### Workflow triggers
 
 Mechanical, not a per-turn gate:
-- **Scoping:** high-level intent without a spec → `scoping/SKILL.md`.
-  No delegation until L2 is approved.
+- **Open decision several parts hang on, or an open map:** first
+  `decision_map/SKILL.md`, also on DIRECT.
 - **Spec Engineering:** new spec / new spec section / feature add
   (code does not exist yet) → `spec_authoring/SKILL.md` (Phase 1
   source grounding + interview + solution-space exploration is

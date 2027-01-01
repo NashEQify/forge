@@ -148,7 +148,7 @@ One mode axis per skill (do not mix axes):
 | Depth | `quick/standard/deep` | frame, spec_board |
 | Topic | action words | knowledge_processor modes |
 | Phase | lifecycle stage | testing design/eval/execution |
-| Level | staged levels | scoping L0-L3, code_review_board L1/L2 |
+| Level | staged levels | code_review_board L1/L2 |
 | Breadth | effort scope | focused/broad/exhaustive |
 
 Default when unsure: depth axis.

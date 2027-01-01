@@ -30,7 +30,7 @@ the Authorization section applies to both modes.
 | I want to... | Workflow | Runbook |
 |-------------|---------|---------|
 | “Forge my idea” — work out what would solve an open problem | **Solve** | `workflows/runbooks/solve/WORKFLOW.md` |
-| Break down an objective into a spec hierarchy | **Solve** (scoping mode) | `skills/scoping/SKILL.md` |
+| Clear up a large undertaking whose shared decisions are still open | **Decision map**, then Build per part | `skills/decision_map/SKILL.md` |
 | Implement a feature/task | **Build** | `workflows/runbooks/build/WORKFLOW.md` |
 | Write/design a spec | **Build** (Specify) | `workflows/runbooks/build/WORKFLOW.md` |
 | Review/validate spec(s) | **Review** | `workflows/runbooks/review/WORKFLOW.md` |
@@ -66,7 +66,7 @@ permission and gate per artifact type.
 - **Fix**: a defect needs investigation; capacity and hygiene problems are defects. A known cause and defined fix may use Build-DIRECT only if all DIRECT criteria below hold. A fix on any path, DIRECT included, covers the cause class (`skills/root_cause_fix/SKILL.md` Step 3). An active outage or ongoing harm takes Incident recovery first, even when final RCA is incomplete.
 - **Review**: artifact exists and needs validation.
 - **Research**: knowledge gap, answer needs to be found.
-- **Solve (scoping mode)**: large objective to split into spec hierarchy. Done criterion foreseeable, solution shape = spec hierarchy. Uses `skills/scoping/SKILL.md` as capability.
+- **Decision map** (a skill, no engine run): a question is open on which several parts of an undertaking hang, whose answer could make built work worthless, and which the talk cannot settle at once. Build and Solve check for it.
 
 If unclear: derive routing from intent (what is the desired result?).
 Hybrid tasks: choose one primary workflow and apply the relevant existing

@@ -179,6 +179,18 @@ steps:
     name: "Settle the user's decisions and get their yes"
     category: gate
     instruction: >
+      First settle whether this work may be built now. An open map in
+      docs/maps/ that covers it (on a branch of the part's own: as it stands
+      on the branch that one was cut from) decides: a part that waits there for a question
+      or a vague point is neither specified nor built; say which one holds it,
+      leave this step open and go on with the map. Without such a map, ask: is
+      a question open on which several parts hang, whose answer could make
+      built work worthless, and which cannot be settled at once in this talk?
+      Yes: the undertaking gets a map first; a task for the whole is narrowed
+      to one part with the user's yes to the map, and this step stays open
+      until that part is free. No: say so in one sentence and go on. Purpose: nothing is
+      built on an open decision (owner: skills/decision_map/SKILL.md §Process).
+
       Before a spec, brief or code is written, the user decides what is theirs
       and confirms what they get. Theirs is what they would notice later: what
       the result can do, what is left out, what it costs, what is hard to
@@ -193,7 +205,7 @@ steps:
       (1) Ask one question per reply, first the one other answers hang on, in
       everyday words: your recommendation, its reason, its drawback, worded so
       that a yes accepts it. End the turn, wait, write the answer into the task
-      file, a settled term also into GLOSSARY.md, by
+      file (an answer a map holds is linked there, not copied), a settled term also into GLOSSARY.md, by
       references/project-glossary.md, and list again what is still open.
       (2) With nothing open, also when nothing was open from the start, state
       in a few sentences what the user gets and what is left out, and wait for

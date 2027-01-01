@@ -88,6 +88,21 @@ steps:
     name: "Refine (user's decisions and yes + optional council + refinement notes)"
     category: content
     instruction: >
+      First settle whether the work hangs on an open decision. An open map in
+      docs/maps/ that covers it (on a branch of the part's own: as it stands
+      on the branch that one was cut from) decides: what waits there for a question or a
+      vague point gets no artifact; say which one holds it and go on with the
+      map. Without such a map, ask: is a question open on which several parts
+      hang, whose answer could make built work worthless, and which cannot be
+      settled at once in this talk? Yes: make the map. No: say so in one
+      sentence and go on. With a new map, this step completes on the user's yes
+      to its goal, the map and the first free part, to which this run and its
+      task are narrowed; a run ordered for one part carries that part;
+      the questions still open count as the named uncertainties of (c), and
+      every other part gets its own run when it is free. While no part is free,
+      the step stays open. Purpose: nothing is built on an open decision
+      (owner: skills/decision_map/SKILL.md §Process).
+
       Three sub-steps:
       (a) user-dialog — before the artifact is written, the user decides
           what is theirs and confirms what they get. Theirs is what they
@@ -104,7 +119,8 @@ steps:
           Ask one question per reply, first the one other answers hang on, in
           everyday words: your recommendation, its reason, its drawback,
           worded so that a yes accepts it. End the turn, wait, write the
-          answer into "Phase 2", a settled term also into GLOSSARY.md, by
+          answer into "Phase 2" (an answer a map holds is linked there, not
+          copied), a settled term also into GLOSSARY.md, by
           references/project-glossary.md, and list again what is
           still open.
           With nothing open, also when nothing was open from the start, and

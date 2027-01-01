@@ -25,9 +25,9 @@ Specs do not exist in a vacuum. They derive from the intent tree (see
 A spec without a traceable derivation chain has no intent and should
 not be written.
 
-**Scoping mode:** for high-level intent (objective, not task), scoping
-mode (`skills/scoping/SKILL.md`) runs before the development process.
-This file describes authoring one spec — scoping mode orchestrates L0-L3.
+This file describes authoring one spec. Decisions that several parts of a
+large undertaking hang on are settled first, on a map
+(`skills/decision_map/SKILL.md`); each part then gets its own spec.
 
 ## Why spec engineering
 

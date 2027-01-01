@@ -17,7 +17,8 @@ Size does not cancel a safety floor.
 Otherwise DIRECT requires ALL of:
 - A clear authorized outcome and concrete success criteria.
 - A locally bounded, reversible change following an observed existing pattern.
-- No unresolved consequential design decision or new subsystem.
+- No unresolved consequential design decision or new subsystem; no open map in `docs/maps/` that holds
+  this part back (`skills/decision_map/SKILL.md` §1).
 - Relevant implementation/spec context read and an executable verification
   appropriate to the changed behavior; a defect's claimed cause is checked.
 

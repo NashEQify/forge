@@ -23,6 +23,9 @@ backlog task has clear scope.
 
 ## Path determination
 
+First: does an open map in `docs/maps/` hold this part back, or is a decision open that several parts hang on? Then the
+map comes first (`skills/decision_map/SKILL.md` §1; the step `clarify` asks it again).
+
 ```
 Nested in a parent build (locked spec, parent has remaining ACs)?            → SUB-BUILD
 Spec at spec_ref locked from ANY source (parent closed, predecessor, manual,

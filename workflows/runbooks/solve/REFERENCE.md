@@ -74,8 +74,7 @@ same state file**. The body then contains multiple Phase-1 sub-blocks:
 {operates on the combined understanding of all sub-problems}
 ```
 
-**No scoping handoff** — scoping is for objectives with a known done,
-not for unframed problem decomposition. See
+Sub-problems that hang on one open decision: `skills/decision_map/SKILL.md`. See also
 `skills/frame/REFERENCE.md` §Edge Cases.
 
 **Iteration-bound mechanics:** "Frame max 1" refers to one frame
@@ -86,7 +85,7 @@ Phase 2 Refine, not a new frame.
 ## Planning and plan maintenance
 
 For an agreed outcome spanning separately commissioned work, record this plan
-in Solve Phase 2 or in the existing Scoping handoff for approved outcomes:
+in Solve Phase 2; what an open map holds (goal, open questions, parts) is linked there:
 
 1. The original agreement and authority for scope and order.
 2. Each promised outcome, its covering work and observable acceptance.
@@ -98,7 +97,7 @@ in Solve Phase 2 or in the existing Scoping handoff for approved outcomes:
    the evidence that will establish each required result.
 
 Check coverage before completing Refine. Recheck before dependent artifact
-work or commission, Validate, Apply or Scoping handoff.
+work or commission, Validate and Apply.
 Trace every outcome to work and evidence, including any promised result after
 restart or retry. Check readiness and authority for the next slice. If a
 plan or evidence due now is missing, unreachable or incomplete, hold the step

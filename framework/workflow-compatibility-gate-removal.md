@@ -125,3 +125,12 @@ run (`agents/buddy/chat-cuts.md`). Steps, order, routes, gates, predicates and v
 build that is past `phase-prepare` goes on in its chat, one before it takes the current text. An unfinished solve still needs its creation-bound
 definition. Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier text keeps building in the chat
 of the talk.
+
+## A map of the open decisions comes first
+
+The build definition (`20c09d2b…` to `61c8f7a6…`) changes the text of `clarify`, the solve definition (`59279e6d…` to `7c40604b…`) the text of `refine`:
+each first checks whether an open decision map holds the work back, or whether a decision is open that several parts hang on
+(`skills/decision_map/SKILL.md`); an answer a map holds is linked, not copied. With a new map, `refine` completes on the user's yes to its goal, the map and the
+first free part. Steps, order, routes, gates, predicates and variables are unchanged. A completed step keeps its evidence; a retained run that is past the
+step does not go back to it, one before it takes the current text. An unfinished solve still needs its creation-bound definition. Upgrade-only, also from
+each earlier generation that reached the previous definition directly: the earlier text does not ask for the open decision.

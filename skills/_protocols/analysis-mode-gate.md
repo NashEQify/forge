@@ -64,7 +64,7 @@ bookkeeping, capture, mechanical status updates.
 | Chief agent | consolidated file before the tracking table |
 | frame in solve | state-file phase 1 body |
 | frame in build/fix | inline in the frame report |
-| frame in scoping/council | inline in the elicitation/briefing |
+| frame in council | inline in the elicitation/briefing |
 | knowledge_processor | inline in the process output |
 
 The output path is part of gate fulfilment — the proof must appear

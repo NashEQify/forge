@@ -31,8 +31,7 @@ studies, edge cases): `REFERENCE.md`.
 ## Who runs it
 
 Buddy (primary). Used as a building block in: solve workflow
-(phase 1, main call), build workflow (specify interview), scoping
-skill (L0 elicitation when problem framing is unclear), council
+(phase 1, main call), build workflow (specify interview), council
 preparation (solution-candidate input).
 
 ## Input
@@ -42,7 +41,7 @@ preparation (solution-candidate input).
 | problem | yes | The user's raw problem description |
 | context | no | Additional context (task, spec, existing artifacts) |
 | depth | no | quick \| standard \| deep. Default: standard |
-| caller | no | solve \| build \| scoping \| standalone. Default: standalone. **Drives the step-2 drill trigger:** solve → full drill always (solve override). Others → per the mode table. MUST be set explicitly by the calling workflow. |
+| caller | no | solve \| build \| standalone. Default: standalone. **Drives the step-2 drill trigger:** solve → full drill always (solve override). Others → per the mode table. MUST be set explicitly by the calling workflow. |
 
 ## Standalone boundary
 
@@ -65,7 +64,7 @@ when the caller explicitly selects that development workflow.
   Before the build interview settles scope, read and follow
   `workflows/runbooks/build/lifecycle.md` (conditional stages, UX
   and architecture, with their triggers).
-- **Outside solve and build** (scoping, council, standalone): the
+- **Outside solve and build** (council, standalone): the
   frame report is inline in the chat.
 
 **Scope of the method.** In mixed work, apply this flow to the unresolved
@@ -91,7 +90,7 @@ and variation lenses; 8 evaluate + recommend; present all approaches fairly befo
   artifacts).
 - **Optional:** depth — quick | standard | deep (default:
   standard).
-- **Optional:** caller — solve | build | scoping | standalone
+- **Optional:** caller — solve | build | standalone
   (default: standalone). Drives the step-2 drill trigger.
 - **Context:** solve context → state file (`docs/solve/*.md`).
   Outside solve → no state file required.
@@ -193,8 +192,8 @@ check, small, reversible. User override wins.
 - No bug fix (reproduction path clear) → fix workflow.
 - No spec review (artifact exists) → spec_board / review workflow.
 - No knowledge question (answer to be found) → research workflow.
-- No objective with spec hierarchy (done state clear) → scoping
-  skill.
+- No undertaking with open decisions that several parts hang on →
+  `decision_map` skill.
 
 ## Anti-patterns (short)
 

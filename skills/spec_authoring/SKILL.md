@@ -38,7 +38,7 @@ mediator audit, lessons-table): `REFERENCE.md`.
 - **NEW section in existing spec** when the section describes a
   feature that doesn't exist yet (interview for user intent required).
 - User intent exists, no structured spec yet.
-- Scoping mode (high-level intent → L0-L3) identified the need.
+- A part that a decision map released needs its spec.
 - Specify phase in build workflow.
 
 **Feature additions to existing specs** = `spec_authoring`, not
@@ -159,7 +159,7 @@ anchoring is caught by the independent `spec_board`. Substantial amendments to l
 
 **INPUT:** user intent, no existing spec file for this scope,
 access to `framework/spec-engineering.md` + `docs/specs/Spec header.md`.
-Optional: scoping output, frame report.
+Optional: decision map, frame report.
 
 **OUTPUT:** new spec under `docs/specs/`, SPEC-MAP entry,
 failure-modes section, implementation-surface estimate.
@@ -172,7 +172,7 @@ implementation surface + contribution path; SPEC-MAP bidirectional; 5
 primitives applied.
 
 **FAIL handling:** interview gaps → more rounds. User cannot answer
-fundamental intent questions → ESCALATE back to scoping or intent.md
+fundamental intent questions → ESCALATE back to `decision_map` or intent.md
 sharpening.
 
 ## Boundary

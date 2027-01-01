@@ -17,13 +17,11 @@ workflow allocation, meta-problems (new processes, structural
 questions, methodology decisions).
 
 **NOT for:** clear features → build, clear bugs → fix, spec
-validation → review, knowledge questions → research, objective with a
-foreseeable L0–L3 hierarchy → scoping.
+validation → review, knowledge questions → research.
 
-**solve vs. scoping:** solve = solution form still open (spec?
-runbook? code? process?). scoping = done criterion stands; only the
-spec hierarchy is missing. On uncertainty: run frame mode quick first
-and then route.
+**solve and the decision map:** solve = one problem whose solution form is still
+open (spec? runbook? code? process?). A large undertaking with an open decision
+that several parts hang on → `skills/decision_map/SKILL.md`; `refine` checks for it.
 
 ## Path determination
 
@@ -73,7 +71,7 @@ plan + review, first-principles, repo-check, constraints, SOTA,
 solution-space, evaluate + recommend. Result is a connected frame
 report in the state file.
 
-**2. refine** — three sub-steps:
+**2. refine** — first the check for an open decision that several parts hang on (`skills/decision_map/SKILL.md`), then three sub-steps:
 (a) **user dialog** — settle what the user would notice later, one question
 per reply with a recommendation, then get their yes to what they get and what
 is left out; without it no artifact is written;

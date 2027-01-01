@@ -43,8 +43,8 @@ Distinct from:
   lookup, not a refactor.
 - `skills/frame/SKILL.md` — problem analysis with 8 sub-steps.
   `zoom_out` is context lookup, not problem framing.
-- `skills/scoping/SKILL.md` — L0-L3 decomposition. `zoom_out`
-  is a read-only map, not a decomposition.
+- `skills/decision_map/SKILL.md` — a file of open decisions.
+  `zoom_out` maps existing code and writes nothing.
 
 What only this skill delivers:
 - Quick "how does X fit into the picture" map without process
@@ -68,7 +68,7 @@ What only this skill delivers:
 - A detail-coding question with clear scope → answer directly.
 - Architecture refactor → `improve_codebase_architecture`.
 - Problem analysis with a solution space → `frame`.
-- Spec hierarchy decomposition → `scoping`.
+- What is still undecided in an undertaking → `decision_map`.
 
 ## Process
 

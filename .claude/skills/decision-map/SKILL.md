@@ -1,9 +1,9 @@
 ---
-name: scoping
-description: Translate a high-level intent into an approved spec hierarchy (L0-L3). Buddy guides the user progressively through every level. Triggers when a high-level intent has no spec and must be split into an L0-L3 hierarchy; NOT when a spec already exists (use spec_authoring / spec_board).
+name: decision-map
+description: Keep the open decisions of a large unclear undertaking in one file, settle them one at a time and build a part only when nothing it hangs on is open. Use when a question is open on which several parts hang, whose answer could make built work worthless and which the talk cannot settle at once; when an open map in docs/maps/ covers the work; or when the user asks what is still undecided. NOT for a question one task hangs on (settled in that task's Build), one problem whose solution is open (use solve) or writing one spec (use spec_authoring).
 ---
 
-# Skill: scoping (Wrapper)
+# Skill: decision-map (Wrapper)
 
 <!-- generated-by: scripts/generate_skill_wrappers.py (do not hand-edit) -->
 
@@ -14,7 +14,7 @@ This is the Claude-Code-discoverable wrapper. The full
 orchestrator-neutral protocol — methodology, contract, modes,
 red flags — lives in the SoT:
 
-**SoT:** `skills/scoping/SKILL.md`
+**SoT:** `skills/decision_map/SKILL.md`
 
 Read the SoT and follow it. This wrapper is a generated derived
 artifact (`scripts/generate_skill_wrappers.py`); it exists only so

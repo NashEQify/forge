@@ -27,7 +27,7 @@ RPC.
 ## Direct-Invokable skills (`invocation.primary: user-facing`)
 
 These can be invoked directly by user:
-- `task_creation`, `scoping`, `frame`, `improve_codebase_architecture`,
+- `task_creation`, `decision_map`, `frame`, `improve_codebase_architecture`,
   `shipping_and_launch`, `deprecation_and_migration`,
   `api_and_interface_design`, `caveman`, `zoom_out`,
   `youtube_subtitles`
