@@ -12,17 +12,17 @@ Prerequisite: the `task_status_update` skill supports the workflow_phase paramet
 
 ## State file (PROPORTIONAL)
 
-**When:** the fix requires non-trivial analysis (>3 files OR root cause not
+**With phase sections:** the fix requires non-trivial analysis (>3 files OR root cause not
 obvious OR estimated duration >15 min). Decision is made in Specify Step 0.
 
-**When not:** trivial fixes (≤3 files, clear root cause, <15 min). Only
-workflow_phase.
+**Otherwise** (trivial fix: ≤3 files, clear root cause, <15 min): frontmatter and the four answers of `detour-check`,
+no phase sections. SUB-FIX needs none.
 
 **Path:** `docs/fix/YYYY-MM-DD-<slug>.md` (`<slug>` = kebab-case of the error topic,
 max 40 characters).
 
-**Upgrade path:** if the trivial assessment in Specify turns out wrong -> create the
-state file retroactively in Specify Step 6 UPGRADE-CHECK. Prior analysis results
+**Upgrade path:** if the trivial assessment in Specify turns out wrong -> add the phase
+sections retroactively in Specify Step 6 UPGRADE-CHECK. Prior analysis results
 get added to `## Root Cause Analysis`.
 
 ### Frontmatter schema
@@ -47,6 +47,7 @@ artefacts: []
 | **Prepare** | `## Fix Plan` | Order of changes, affected files, risks | Low for simple fixes, medium for complex ones |
 | **Execute** | `## Fix Details` | What was changed, regression insights | Medium — knowledge_processor exists, state file complements |
 | **Verify** | `## Verify Result` | Review findings, retest result, any rework rounds (a rework round is appended when its retest fails, before the restart or the stop: root_cause_fix "Retest fails?") | Medium — closes the persistence gap |
+| **Close** | `## Detours <run ID>`, after a yes `## Proposals <run ID>` | The four answers and the proposals (`skills/close_retro/SKILL.md` §Process) | Required: the run does not close without them |
 | **Close** | `## Lessons Learned` | Pattern, signal-check follow-up tasks | Low — kp takes over |
 
 ### Commit rhythm

@@ -211,11 +211,11 @@ where it has one:
 `Adopt after checking: <the claim to verify at its source, with path or command>`
 `Not verified: <what you did not check, or none>` · `Held back: <an open obligation, or none>`
 Purpose: the adopter meets what to check in the text that arrives.
+If proposals wait, above them: `Open proposals: <each: change, gain>`.
 
 ## Incident block (MUST always be present — even when no incident)
 
-Buddy can't read along during execution. Incidents
-have to be visible structurally in the return.
+Buddy cannot read along; the return makes incidents visible.
 
 No incident:
 

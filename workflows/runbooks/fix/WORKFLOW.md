@@ -60,7 +60,7 @@ FULL = reserved for future-extension (L2 board on schema-impact fixes).
 ```
 
 `workflow_engine.py --start fix --task <id> --route <path>`. SUB-FIX
-mechanically excludes `close-bookkeeping` and `commit-deploy` — the
+mechanically excludes `detour-check`, `close-bookkeeping` and `commit-deploy` — the
 parent owns task-level status.
 
 Opening a SUB-FIX or a new fix for a task whose repair or review is still open
@@ -69,7 +69,7 @@ is added work on that task unless it answers an open loop's findings: apply `age
 
 ## Named gates
 
-The fix workflow has **9 named gates**. Phase-status transitions
+The fix workflow has **10 named gates**. Phase-status transitions
 are engine-internal.
 
 | # | Gate | Skill | Conditional |
@@ -81,8 +81,9 @@ are engine-internal.
 | 5 | fix-execute | `root_cause_fix/SKILL.md` (Phase B); MCA inline OR Buddy direct per architect-authored fix-brief | retest as inline sub-step (selected set green) |
 | 6 | code-review | `code_review_board/SKILL.md` | risk-first selection per §1; consolidation per §1.3 |
 | 7 | spec-drift-check | `spec_amendment_verification/SKILL.md` | when fix changes spec-defined behaviour OR authority log exists with new spec edits |
-| 8 | close-bookkeeping | **distill** `close_retro` (skip-eligible) → **emit** `knowledge_processor/SKILL.md` + `task_creation/SKILL.md` + `risk_followup_routing/SKILL.md` (consume the retro; each skip-eligible) |
-| 9 | commit-deploy | **`task_status_update` (status=done, not a raw YAML edit)** + git pre-commit hooks | sub-fix route skips this gate |
+| 8 | detour-check | `close_retro/SKILL.md` | sub-fix route skips (parent answers) |
+| 9 | close-bookkeeping | `knowledge_processor/SKILL.md` + `risk_followup_routing/SKILL.md` | each skip-eligible |
+| 10 | commit-deploy | **`task_status_update` (status=done, not a raw YAML edit)** + git pre-commit hooks | sub-fix route skips this gate |
 
 ## Detail per gate
 
@@ -126,32 +127,27 @@ is written only for behaviour the fix brief lists (`skills/testing/SKILL.md`
 §Test design from the change). Run the tests that exercise the fix's
 changes (`skills/testing/run-strategy.md` §Test selection).
 
-**4. code-review** — `code_review_board/SKILL.md` §1 selects the level
+**6. code-review** — `code_review_board/SKILL.md` §1 selects the level
 with safety floors first; §1.3 determines consolidation from reviewer count.
 This narrative defines no independent size-based shortcut. The verdict is written from the
 skeleton in `code_review_board/REFERENCE.md`; completion reads its skeleton line, level or waiver, re-review count and
 disposition lines (the step text names them and the retry forms).
 
-**5. spec-drift-check** — spec-body drift: did the fix change behaviour
+**7. spec-drift-check** — spec-body drift: did the fix change behaviour
 defined in a spec? Yes → spec patch in the SAME block-commit. No
 spec-defined behaviour touched: skip with rationale.
 
-**6. close-bookkeeping** — distill → emit. **Distill:** `close_retro`
-(skill `skills/close_retro/SKILL.md`, spec 374) fires on FULL / a
-decision-heavy fix (else skip the common small fix with a one-liner) →
-read-only `close-retro` agent on the RCA + verdict + ACs → retro 1-pager at
-`docs/fix/<slug>-retro.md`; fix has no ADR sub-step → §Stale-Decisions stays
-noted in the retro. **Emit** (consume the retro when present, else current
-behaviour):
-(a) lessons-learned via `knowledge_processor` ← §Patterns-Emerged (root
-cause + pattern lesson into context);
-(b) risk follow-up — route each non-empty `remaining_findings:` entry
-by its `target:` via `risk_followup_routing` (orthogonal to close_retro —
-routes review findings, not lessons);
-(c) §Framework-Feed — forge-feed entries (replaces the old workflow-retro
-safety net; on skip, reverts to capture-now of missed entries).
+**8. detour-check** — four questions answered in the state file; the run does not close without them. After a yes the
+`close-retro` agent looks for the cause, and the user gets at most three proposals (`skills/close_retro/SKILL.md`).
 
-**7. commit-deploy** — first make sure the tests that exercise the fix ran
+**Abort:** before you abort a run in which building had begun, answer the questions of `detour-check` in its record
+(owner: `skills/close_retro/SKILL.md` §Abort).
+
+**9. close-bookkeeping** — from the run's own records: (a) lessons learned via `knowledge_processor` (root cause +
+pattern lesson into context); (b) risk follow-up: route each non-empty `remaining_findings:` entry by its `target:` via
+`risk_followup_routing`; (c) forge-feed entries noticed and not yet written.
+
+**10. commit-deploy** — first make sure the tests that exercise the fix ran
 after the last code change (`skills/testing/run-strategy.md` §Test
 selection); run them now if not. A due broad run is the full gate's
 runner's: run it here only when you are that runner and it has not

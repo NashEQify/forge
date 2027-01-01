@@ -70,7 +70,7 @@ see "Retired / deprecated skills" at the end of this section.
 | Skill | Purpose | Called where |
 |---|---|---|
 | `frame` | 8-step problem analysis with first principles | solve phase 1, build specify interview |
-| `spec_board` | spec review (2 agents, 7 on a safety floor) | build specify, review execute |
+| `spec_board` | spec review (new spec 2 agents, changed spec 1, safety floor 7) | build specify, review execute |
 | `code_review_board` | code review (L1/L2) with checked-scope enforcement | build verify |
 | `spec_board` (`mode=ux`) | UX review as spec_board mode (3 UX personas) | build verify (conditional) |
 | `convergence_loop` | fix->review loop, again after a heavy finding, stop at 9 | review verify, spec_board internal |
@@ -78,14 +78,14 @@ see "Retired / deprecated skills" at the end of this section.
 | `impl_plan_review` | MCA implementation plan review | build execute (conditional) |
 | `sectional_deep_review` | cross-reference-based sectional review | review execute (type: sectional) |
 | `architecture_coherence_review` | cross-spec interface + contracts review | review execute (type: arch) |
-| `spec_amendment_verification` | spec-amendment check after build verify | build verify (conditional) |
+| `spec_amendment_verification` | spec-change check where no board runs | build verify (conditional) |
 | `spec_authoring` | interview-based authoring of a NEW spec/section — solution-space exploration, artifact checklist, intent_chain alignment | build specify step 3 (spec-write), solve step 3 (write-artifact) |
 | `retroactive_spec_update` | sync EXISTING specs to as-is code state (git = scope, code = evidence); never asks "what to add", only "what code does that spec omits" | spec-drift catch-up — existing spec drifted from code (spec-engineering lifecycle, no dedicated runbook step) |
 | `pre_build_spec_audit` | concept mining from pre-MVP/pre-build specs — methodology/architecture/pattern extraction + 5-way triage, conditional council | build specify (conditional — pre-build source specs in scope) |
 | `cross_spec_consistency_check` | pre-authoring conflict detection in source-grounding set (4 pattern classes, severity triage) | build specify (skip-eligible for greenfield without source-grounding set) |
 | `source_spec_reduce` | post-authoring source-spec section migration with 3-way triage + drift-items.yaml | build specify (skip-eligible for greenfield without source predecessor) |
 | `adversary_test_plan` | adversary-driven test-plan extension before implementation — code-adversary adds edge-case TCs the implementer misses; RED tests as pre-fix gate | build prepare step 5 (test-design, adversary mode on a safety floor only) |
-| `risk_followup_routing` | routes chief-verdict `remaining_findings:` per `target:` annotation (7-value enum), instead of one-task-per-finding | build close step 12 (close-bookkeeping), fix close |
+| `risk_followup_routing` | routes chief-verdict `remaining_findings:` per `target:` annotation (7-value enum), instead of one-task-per-finding | build close step 13 (close-bookkeeping), fix close |
 | `knowledge_processor` | context-system write mechanism (mode: process/wrap-up) | cross-cutting in all harmonized workflows |
 | `root_cause_fix` | 5-step root-cause analysis (phase A + B) | fix specify + execute |
 | `testing` | test-case design + execution (L0-L5 pyramid) | build prepare test-design, fix verify |
@@ -95,7 +95,7 @@ see "Retired / deprecated skills" at the end of this section.
 | `security_and_hardening` | security-first development discipline: 3-level boundary, OWASP top-10 prevention, input-validation patterns, audit triage. Methodology-layer complement to `agents/security` (pentest) + `agents/code-security` (static review). | build verify (security sub-agent), shipping_and_launch pre-production review |
 | `frontend_ui_engineering` | production-quality UI discipline: component architecture, state decisions, design-system adherence (no AI aesthetic), A11y (WCAG 2.1 AA), 4 states. Code-side complement to `spec_board mode=ux` (spec side) + `code_review_board` (diff side). | build execute for frontend code, code_review_board UX specialists |
 | `frontend_design_tty` | design system for dark, terminal-inspired web UIs (monospace, mint/sage on dark blue-grey, box-drawing borders, hex labels, no rounded corners). Provides concrete CSS custom properties + component patterns + anti-patterns. Complements `frontend_ui_engineering` (methodology side). Used by consumer apps that declare TTY aesthetic. | user asks for TTY style or project uses it; sub-skill of `frontend_ui_engineering` |
-| `close_retro` | close-phase distill→emit: read a work-unit's artifacts (brief / verdict / drift / ACs) → retro 1-pager (stale-decisions T0×T1 + patterns + framework-feed) the close emit-steps consume; dedicated read-only `close-retro` agent executes | build close-bookkeeping (distill); solve/fix fast-follow |
+| `close_retro` | after work with a detour: four questions before the close, then at most three proposals so the mistake does not return; read-only `close-retro` agent finds the cause | build/fix/solve `detour-check`; a correction after the return |
 | `ux_authoring` | draws out and writes the UX of a change a person operates: a look contract (tokens, components) and an experience contract (surfaces, states, named-protagonist journeys, voice) with a surface-closure check; reviewed by `spec_board mode=ux`, built from by `frontend_ui_engineering` | build specify (lifecycle UX stage), user-facing |
 
 ### Utilities (directly callable by orchestrator)

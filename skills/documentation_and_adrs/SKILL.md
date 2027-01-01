@@ -110,12 +110,10 @@ the why and the decision's `Settled:` line names the ADR.
 - Build hosting / infra with high switching cost.
 - Any decision that is expensive to undo.
 
-#### Close-phase: consume the close_retro retro (build / solve)
+#### Close-phase (build / solve)
 
-At a build or solve close where `close_retro` fired, run the triple over its
-**§Stale-Decisions** rows (a T0 decision and its T1 invalidator) instead of raw
-artifacts; a qualifying row whose decision has no ADR yet gets one. No retro or
-no such row → one-line skip (spec 374 §6).
+At a build or solve close, run the triple over the decisions in the run's records; a qualifying decision that has no ADR
+yet gets one. None → one-line skip.
 
 ### ADR template and lifecycle
 

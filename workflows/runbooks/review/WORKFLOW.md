@@ -19,6 +19,7 @@ Review or validate spec(s). No code — only spec quality.
 ## Review routing
 
 ```
+change to existing spec(s), any size     → spec_board (check: skills/spec_board/depth-and-team.md §2)
 1 spec, standard size                    → spec_board (standard or deep)
 1 spec, >1000 lines, foundation          → sectional_deep_review
 2+ specs, shared contracts               → architecture_coherence_review

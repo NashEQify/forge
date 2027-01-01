@@ -75,7 +75,7 @@ DONE: admitted deltas reconciled at authorized owners, routes/current views cohe
 pending operation clear, and actual outcome verified. No-change PRESENT is success.
 FAIL: report unavailable scope, evidence, coherent snapshot or pending recovery;
 retain recoverable work in its scope, never claim completion on partial persistence.
-Close-phase retros supply their Patterns-Emerged as process input; do not re-extract
+At a workflow's close the run's records are the process input; do not re-extract
 raw sessions. Selected development closeout audit obligations remain domain-owned.
 
 Incident handling: collect observations and locate/assess impact; defer transient

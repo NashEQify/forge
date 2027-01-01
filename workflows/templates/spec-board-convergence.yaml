@@ -164,7 +164,7 @@ process:
     title: Unabhaengige Reviews
     description: >
       Buddy spawnt Reviewer PARALLEL via Agent tool.
-      Anzahl je nach Modus: Standard 2, Deep Pass 1: 7, Deep Pass 2+: 4.
+      Anzahl je nach Modus: Standard 2 (Aenderung einer bestehenden Spec: 1), Deep Pass 1: 7, Deep Pass 2+: 4.
       Jeder Sub-Agent hat eigenes Context Window (CC Sub-Agent-Isolation).
       Jeder bekommt: Spec-Pfad + Output-Pfad (identisch in jedem Pass, KEINE vorherigen Findings).
       Buddy setzt den model-Parameter beim Spawn je nach Modus/Phase.
@@ -174,7 +174,7 @@ process:
 
       Foundation-Flag: Wenn gesetzt, Chief bekommt DR-Scorecard-Instruktion.
 
-      Tier 1: Buddy spawnt Agents parallel (Standard: 2, Deep: 7/4/2).
+      Tier 1: Buddy spawnt Agents parallel (Standard: 2 oder 1, Deep: 7/4/2).
       Tier 2: Harness dispatcht entsprechende Anzahl CC-Instanzen parallel.
 
     output_format: >
@@ -398,8 +398,8 @@ tier_behavior:
     execution: >
       Standard (2 Agents, Opus):
         board-adversary "Spec: {path}. Output: {output_path}."
-        board-implementer "Spec: {path}. Output: {output_path}."
-      Wartet auf beide. Buddy konsolidiert.
+        board-implementer "Spec: {path}. Output: {output_path}." (nicht bei einem Reviewer, depth-and-team.md §2)
+      Wartet auf alle. Buddy konsolidiert.
 
       Deep Pass 1 (7 Agents, 5 Opus + 2 Sonnet):
         Wie Standard + board-impact "Spec: {path}. SPEC-MAP: {spec_map_path}. Output: {output_path}." + board-chief + board-adversary-2 + board-adversary (sonnet, prefix F-A3-) + board-consumer (sonnet).

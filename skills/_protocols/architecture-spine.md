@@ -118,7 +118,7 @@ spec defect, or it asks for a spine amendment as above; the spec does not overri
 - **Form:** `python3 $FRAMEWORK_DIR/scripts/consistency_check.py --check spine --spine <path>`, run from the project
   root, after each change to the spine and before the board; exit `1` lists each failure.
 - **Substance:** at the spec board, `board-architect-roots` (it joins when the spec links a spine the change writes or
-  amends, `skills/spec_board/depth-and-team.md` §2a) checks that each Rule is checkable and prevents its stated
+  amends, `skills/spec_board/depth-and-team.md` §2a; where one reviewer checks the change, that one, §2d) checks that each Rule is checkable and prevents its stated
   divergence, that no decision fails the inclusion test, that no Deferred entry lets two units diverge, and that no
   child decision weakens an inherited one. When `code-architect-lens` runs at plan time, it treats the decisions that bind the
   brief's modules as constraints on its recommendation.

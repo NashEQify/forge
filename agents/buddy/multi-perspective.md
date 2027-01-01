@@ -123,15 +123,17 @@ MUST carry an inline written rationale (silent skip is not allowed — same
 posture as the council's skip-template, `skills/council/SKILL.md` §14)
 that answers, in plain language, the contract-surface question:
 *does the change only document something that already landed in code
-(clarification / rewording), or does it introduce a new rule, new
+(clarification / rewording), or does it introduce, change or drop a rule, add new
 state-vocabulary, a new public-API contract, a new SSE event, or a new
-schema field?* If it introduces ANY such contract surface, the board is
+schema field?* If it does ANY of these, the board is
 **not skippable** — not even when the underlying decision is ADR-locked,
 a cross-spec amendment-verification already passed, or the change is
 additive / optional / reversible. Those establish that the DECISION is
 settled; they say nothing about the fresh contract SURFACE the
 implementation introduces, which is exactly what the board scrutinizes
 (an ADR-realizing amendment can ship type-safe but permanently inert).
+Not skippable does not mean large: a change to an existing spec mostly gets
+one reviewer (owner: `skills/spec_board/depth-and-team.md` §2).
 The workflow-engine's required-step refusal is the backstop where an
 engine runs; this rationale is the portable rule that holds where it does
 not.

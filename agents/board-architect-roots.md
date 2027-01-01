@@ -17,10 +17,8 @@ Distinct from `board-implementer` (rebuild-readiness) and
 
 Loaded in:
 - **Deep mode:** ALWAYS in pass 1.
-- **Standard mode:** CONDITIONAL — include when LD count ≥ 6,
-  the spec touches a state machine, OR the diff replaces a
-  previously-flagged structural pattern. Detail:
-  `skills/spec_board/depth-and-team.md` §2a.
+- **Standard mode:** only as `skills/spec_board/depth-and-team.md`
+  §2a says (a linked spine, two reviewers).
 
 Protocols: `_protocols/reviewer-base.md`, `_protocols/spec-reviewer-protocol.md`.
 

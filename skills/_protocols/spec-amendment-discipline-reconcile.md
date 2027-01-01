@@ -93,7 +93,7 @@ before the implementing dispatch.
 the amended clause), run on the implemented code, is red with the old reference (`red at {reference rev}`) and green
 with the new one. The implementer runs both and reports them; the code review checks them as a requirement of the
 brief. A red run with the new reference is triaged under `skills/testing/test-design.md` §Oracle discipline.
-`spec_amendment_verification` checks that the entries exist and are complete (its CHECK row `Independent references`).
+The amendment's check verifies that the entries exist and are complete (row `Independent references`, `spec_amendment_verification` §3).
 
 ### Same-commit reconciliation rule
 
@@ -102,8 +102,7 @@ divergence below), the divergence MUST be reconciled in the SAME
 amendment commit (`framework/invariants.md` §Stale cleanup) — adding a
 "spec-drift-fix" strand to the amendment cluster, not deferring to a
 separate task. Cross-doc stale references to the same artifact are
-swept by `spec_amendment_verification` post-amendment per `spec-amendment-discipline.md` §Dispatch
-shape.
+swept by the amendment's check (`spec-amendment-discipline.md` §Dispatch shape).
 
 The same single-commit absorption applies to category (d)
 module-boundary topics on L1+ specs via the §module-decomposition-add

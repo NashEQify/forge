@@ -9,7 +9,8 @@ steps:
     category: content
     instruction: >
       Bei direktem Board-Dispatch ohne vorheriges frame:
-      Plan-Block (Scope/Tool/Alternativen) + Self-Review + Dispatch an plan-adversary.
+      Plan-Block (Scope/Tool/Alternativen) + Self-Review + Dispatch an plan-adversary
+      (nicht bei einem einzigen Pruefer, depth-and-team.md SS2d).
       Bei bestehendem Frame-Report: Referenz statt Re-Run.
       Ref: SKILL.md SS0, _protocols/plan-review.md.
     completion:
@@ -53,7 +54,10 @@ steps:
     name: "Team-Zusammensetzung bestimmen"
     category: content
     instruction: >
-      Standard: Adversary + Implementer (Opus), Buddy konsolidiert.
+      Standard, Buddy konsolidiert: neue Spec oder neuer Abschnitt mit eigenem Ablauf und
+      eigenen Zustaenden -> Adversary + Implementer (Opus); jede andere Aenderung einer
+      bestehenden Spec -> ein Pruefer, board-adversary (Opus), vergleicht auch mit den anderen
+      Specs (SS2d), kein weiterer Sitz.
       Deep Pass 1: alle 7 (+ Adv-2, Adv-3, Consumer Sonnet).
       Deep Pass 2+: 4 (Adv + Adv2 + Impl + Impact).
       Deep Final: 2 (Adv + Impl).
@@ -89,7 +93,7 @@ steps:
     name: "Findings konsolidieren (Standard: Buddy, Deep: Chief)"
     category: content
     instruction: >
-      Standard: Buddy liest beide Rueckgaben, verifiziert, schreibt das Consolidated-File; kein Chief.
+      Standard: Buddy liest jede Rueckgabe, verifiziert, schreibt das Consolidated-File; kein Chief.
       Deep: Chief spawnen mit consolidation-preservation + piebald-budget.
       Analysis-Mode-Gate vor Findings-Klassifikation anwenden.
       Buddy owns the decision and checks pivotal source claims after complete-source
@@ -178,7 +182,8 @@ steps:
     category: content
     instruction: >
       Trigger: >=1 BLOCKER oder MAJOR gefixt ODER Meta-Kritisch (Fix beruehrt
-      Gate-Komposition / Severity-Definition / Enforcement-Logik).
+      Gate-Komposition / Severity-Definition / Enforcement-Logik). Bei einem einzigen
+      Pruefer (depth-and-team.md SS2) zaehlt nur der erste: ohne schweres Finding kein Blick mehr.
       Ein Sitz Context-Isolated (board-adversary), prueft den Mechanismus, nicht nur den Fix.
       Er MUSS den Checked scope liefern (reviewer-base.md §Checked scope).
       Dieselbe Garantie versagt nach ihrer Reparatur erneut: zurueck zum Entwurf.

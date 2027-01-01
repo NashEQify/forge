@@ -18,8 +18,9 @@ teams remain unchanged; the final consuming attempt selects its applicable sourc
 
 
 After fix in standard mode: one seat re-checks the mechanism or rule the finding sat on, not only the changed lines.
-Trigger (any): ≥1 MAJOR or BLOCKER fixed; fix touches gate composition /
-severity / enforcement. A fix of MINOR / LOW findings only, a note, or text
+Trigger (any): ≥1 MAJOR or BLOCKER fixed (high or critical); fix touches gate composition /
+severity / enforcement. On a change with one reviewer (`depth-and-team.md` §2 line 4) only the first counts: without a
+heavy finding nobody looks again, and Buddy's bounded verification is a record, not a reviewer. A fix of MINOR findings only (medium, low), a note, or text
 that carries out a decision the user already made does not fire it, whatever
 its line count: Buddy's bounded verification above covers it.
 Seat: `board-adversary` (delivers the `## Checked scope` section; no chief), on the

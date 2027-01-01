@@ -131,7 +131,7 @@ Corollaries:
 - **spec_board:** pre-gate FAIL when the trigger fires and the section is
   missing (specs above L0); reviewers check cells and placements; no PASS
   with an empty cell; a blocking finding on a `now` cell cannot be `residual`;
-  `board-implementer` joins the pass that adds or changes a cell whose
+  `board-implementer` (a single reviewer: itself) takes the pass that adds or changes a cell whose
   producer is `unbuilt` or whose placement is `task-N` / `beyond-MVP`.
 - **test-design:** the property generator's axes are the matrix axes, and a
   generator whose axes span a cell **is** that cell's coverage; explicit TCs

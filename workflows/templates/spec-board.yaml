@@ -64,9 +64,10 @@ version: "6.0"
 
 mode_selection:
   description: >
-    STANDARD mit 2 Reviewern (Adversary + Implementer, Buddy konsolidiert), ausser eine
+    STANDARD mit 2 Reviewern (Adversary + Implementer, Buddy konsolidiert), bei der Aenderung einer
+    bestehenden Spec ohne neuen Ablauf mit eigenen Zustaenden 1 Reviewer (Adversary), ausser eine
     Untergrenze gilt: Security, Public Contract, Schema, Datenmigration, Full Path → DEEP.
-    Owner: skills/spec_board/depth-and-team.md §1.0.
+    Owner: skills/spec_board/depth-and-team.md §1.0, §2.
 
     Development Process Full Path: IMMER deep (mit DR-Scorecard).
     Modus wird in gates.yaml notiert: spec_review.mode: standard|deep
@@ -163,7 +164,7 @@ operation_modes:
 # Tiefenmodi: Standard / Deep
 # ============================================================
 #
-# Standard: 2 Reviewer (Opus), 1 Pass. Default for alle Reviews.
+# Standard: 2 Reviewer (Opus), 1 Pass; Aenderung einer bestehenden Spec: 1 (depth-and-team.md §2).
 # Deep: 7→4→2 Reviewer, Convergence-Loop. Fuer Foundation, Security, Multi-Layer.
 #
 # Empirische Basis (v6.0):
@@ -176,7 +177,8 @@ modes:
 
   standard:
     description: >
-      Default-Modus. 2 Reviewer (Opus), 1 Pass, Buddy konsolidiert.
+      Default-Modus. 2 Reviewer (Opus), 1 Pass, Buddy konsolidiert. Aenderung einer
+      bestehenden Spec: nur der Adversary (skills/spec_board/depth-and-team.md §2, §2d).
       Schweres Finding: Fix, dann skills/spec_board/post-pass.md §3a.
     reviewer_config:
       reviewers: 2
@@ -391,7 +393,7 @@ reviewer_roles:
 constraints:
 
   must:
-    - "Standard: 2 Reviewer (Opus). Deep: 7 in Pass 1, 4 ab Pass 2, 2 in Verification"
+    - "Standard: 2 Reviewer (Opus), Aenderung einer bestehenden Spec 1 (depth-and-team.md §2). Deep: 7 in Pass 1, 4 ab Pass 2, 2 in Verification"
     - "Context-Isolation: Kein Reviewer sieht den Output eines anderen Reviewers"
     - "Konvergenz-Kriterium: 0 critical + 0 high in konsolidierten Findings"
     - "Finding-Tracking ab Pass 2: jedes vorherige Finding als RESOLVED or STILL_PRESENT"

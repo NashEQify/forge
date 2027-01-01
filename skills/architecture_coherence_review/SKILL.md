@@ -208,8 +208,9 @@ docs/reviews/coherence/
 - No single-spec review → `spec_board` (coherence checks
   interfaces BETWEEN specs; the board checks spec quality).
 - No code analysis → `code_review_board` (spec level only).
-- No single-interface change → `spec_amendment_verification`
-  (when amendment-character).
+- No change to existing specs → `spec_board` before a build
+  (`skills/spec_board/depth-and-team.md` §2), else
+  `spec_amendment_verification`.
 - Max 4-5 specs per review — split by subsystem on a larger
   corpus.
 

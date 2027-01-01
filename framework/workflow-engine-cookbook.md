@@ -31,7 +31,7 @@ done
 python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --status            # all active workflows
 python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --recover           # after a crash
 python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --pause / --resume
-python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --abort <wf-id> --reason "..."
+python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --abort <wf-id> --reason "..."  # first: close_retro §Abort
 python3 $FRAMEWORK_DIR/scripts/workflow_engine.py --reap [--max-age-hours N] [--dry-run]
 #   --reap archives long-idle stale workflows (default > 168h / 7d; paused never reaped)
 ```

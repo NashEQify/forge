@@ -314,7 +314,8 @@ outputs differ. Mode-specific notes are inline.
    - **`mode=spec_amendment`:** the inline-returned amendment block
      (per Required Output below) IS the plan — there is no
      downstream MCA dispatch. The orchestrator integrates the prose
-     and runs `spec_amendment_verification` for cross-spec coherence.
+     and has it checked per `skills/_protocols/spec-amendment-discipline.md`
+     §Dispatch shape.
    - **`mode=retro_spec_update`:** the inline-returned per-section
      findings list IS the plan. The orchestrator integrates findings,
      bumps `spec_version`, and dispatches `spec_amendment_verification`.

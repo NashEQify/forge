@@ -4,7 +4,7 @@ description: >
   Read-only cross-spec verification after spec amendments.
   Checks whether the changes are consistent with the referenced
   specs.
-  Triggers when a spec amendment lands and cross-spec consistency must be checked read-only (build verify, conditional); NOT for full spec quality review (use spec_board).
+  Triggers when a spec changed where no spec board checks it (during a build, in a fix, synced to code); NOT before a build or for full spec quality review (use spec_board).
 status: active
 verification_tier: 1
 evidence_layout: per_finding
@@ -23,7 +23,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 # Skill: spec-amendment-verification
 
 Read-only verification of spec amendments for cross-spec
-consistency. Lightweight alternative to a board review. No fixes,
+consistency where no spec board runs. No fixes,
 only findings.
 
 ---
@@ -34,10 +34,10 @@ Buddy dispatches this skill on one of the existing caller paths:
 
 1. MCA return contains `SPEC_VERIFICATION: NEEDED` (original
    trigger — code-side amendment).
-2. Architect-amendment integration completes per
-   `_protocols/spec-amendment-discipline.md` §Dispatch shape (Buddy
-   has just integrated `mode=spec_amendment` prose into the target
-   spec(s) and bumped `spec_version`).
+2. An amendment after building began or in a fix is integrated
+   (`_protocols/spec-amendment-discipline.md` §Dispatch shape). Before a
+   build the spec board's reviewer takes the rows of §3 instead
+   (`skills/spec_board/depth-and-team.md` §2).
 3. `retroactive_spec_update/verify-and-commit.md` Phase 4 reaches cross-spec
    verification after integration.
 
@@ -206,8 +206,7 @@ re-brief). A done task is never rewritten: Buddy reopens it
 
 ## Boundary
 
-- No spec review → `spec_board` (amendment-verification is
-  POST-amendment, not pre).
+- No spec review, and no check before a build → `spec_board`.
 - No code review → `code_review_board`.
 - No pre-amendment cross-spec coherence →
   `architecture_coherence_review`.
@@ -220,8 +219,7 @@ re-brief). A done task is never rewritten: Buddy reopens it
   for amendment markers. Because: missed amendments =
   unverified changes.
 - **NOT** push cross-spec consistency off as "the board's job".
-  INSTEAD check it here, that's the main purpose. Because: the
-  board checks single-spec quality, not cross-spec effects of
-  amendments.
+  INSTEAD check it here, that's the main purpose. Because: where
+  this skill runs, no board follows.
 
 Source: BMAD-METHOD (MIT License, © 2025 BMad Code, LLC); Forge's register of adopted methods.

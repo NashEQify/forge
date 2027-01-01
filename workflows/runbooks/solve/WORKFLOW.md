@@ -25,7 +25,7 @@ that several parts hang on → `skills/decision_map/SKILL.md`; `refine` checks f
 
 ## Path determination
 
-The standard and full routes share one path through all 7 named gates. Depth scales
+The standard and full routes share one path through all 8 named gates. Depth scales
 over the frame modes (quick / focused / deep) inside the
 `frame-report` gate. For "directed" runs where the user already has
 the problem + direction defined, Buddy can short-circuit through
@@ -33,7 +33,7 @@ the problem + direction defined, Buddy can short-circuit through
 
 ## Named gates
 
-The solve workflow has **7 named gates**. Phase-status transitions
+The solve workflow has **8 named gates**. Phase-status transitions
 are engine-internal.
 
 | # | Gate | Skill | Conditional |
@@ -43,8 +43,9 @@ are engine-internal.
 | 3 | write-artifact | `spec_authoring/SKILL.md` or build sub-workflow (with registration plan as inline sub-step) | select the exact artifact path |
 | 4 | validate | choose the review method by artifact and consumer | apply the method's roster, decision owner and success policy |
 | 5 | apply-artifact | direct / handoff to build / handoff to docs-rewrite / self-apply | fresh invocation evidence, agent-confirmed |
-| 6 | close-bookkeeping | **distill** `close_retro` (skip-eligible) → **emit** `documentation_and_adrs/SKILL.md` + `knowledge_processor/SKILL.md` (consume the retro; each skip-eligible) |
-| 7 | commit-deploy | git pre-commit hooks | — |
+| 6 | detour-check | `close_retro/SKILL.md` | four questions; after a yes at most three proposals |
+| 7 | close-bookkeeping | `documentation_and_adrs/SKILL.md` + `knowledge_processor/SKILL.md` | ADR skip-eligible, history entry required |
+| 8 | commit-deploy | git pre-commit hooks | — |
 
 ## State file
 
@@ -124,21 +125,18 @@ authorized action. For direct execution, record the observed outcome. The
 manual completion is agent-confirmed. Task-dependent execution starts once
 an applicable real task exists.
 
-**6. close-bookkeeping** — distill → emit. **Distill:** `close_retro`
-(skill `skills/close_retro/SKILL.md`, spec 374) fires on a decision-heavy /
-new-pattern solve (else skip with a one-liner) → read-only `close-retro`
-agent on the frame report + verdict + ACs → retro 1-pager at
-`docs/solve/<slug>-retro.md`. **Emit** (consume the retro when present, else
-current behaviour):
-(a) ADR-discipline triple ← §Stale-Decisions — solve hits this trigger more
-often than build (open-solution shape → real trade-off decisions);
-(b) `knowledge_processor` wrap-up ← §Patterns-Emerged — history entry with
-frame-report-ref + IMPACT CHAIN under `context/history/` (this is the gate's
-completion artifact; the retro does not satisfy it);
-(c) §Framework-Feed — forge-feed entries (replaces the old workflow-retro
-safety net; on skip, reverts to capture-now of missed entries).
+**6. detour-check** — four questions answered in the state file; the run does not close without them. After a yes the
+`close-retro` agent looks for the cause, and the user gets at most three proposals (`skills/close_retro/SKILL.md`).
 
-**7. commit-deploy** — apply `framework/process-map.md` section Authorization:
+**Abort:** before you abort a run in which building had begun, answer the questions of `detour-check` in its record
+(owner: `skills/close_retro/SKILL.md` §Abort).
+
+**7. close-bookkeeping** — from the run's own records: (a) ADR-discipline triple: solve hits this trigger more often
+than build (open-solution shape → real trade-off decisions); (b) `knowledge_processor` wrap-up: history entry with
+frame-report-ref + IMPACT CHAIN under `context/history/` (the gate's completion artifact); (c) forge-feed entries
+noticed and not yet written.
+
+**8. commit-deploy** — apply `framework/process-map.md` section Authorization:
 commit, push and dashboard deploy only when the respective action is authorized.
 Close the state file checked in Frame with `phase: done` and `status: done`.
 For a bound run, close its actual task via `task_status_update`. Complete

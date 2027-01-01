@@ -191,7 +191,7 @@ spec_authoring              (NEW spec or new section, interview-based)
      ?
 retroactive_spec_update     (EXISTING spec, catch up to as-is code state)
      ?
-spec_amendment_verification (cross-spec consistency check)
+spec_amendment_verification (cross-spec consistency check where no spec_board runs)
      ?
 spec_board                  (rebuild-readiness quality review)
 ```

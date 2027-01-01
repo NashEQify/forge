@@ -74,6 +74,7 @@ from scripts.lib.yaml_loader import (  # noqa: E402
 )
 
 
+from scripts.lib import detours  # noqa: E402
 from scripts.lib.evidence_pointers import _FENCE_RE  # noqa: E402
 from _plan_engine.core import spec_ref_text  # noqa: E402
 from scripts.lib.review_adoption import (  # noqa: E402
@@ -1617,7 +1618,7 @@ def _evaluate_leaf(comp, state, step_state, details, check_path):
         return False, f"pattern unexpectedly found in {target_path}"
 
     if ctype == "named_predicate":
-        return _named_predicate(comp, state, observed=details)
+        return _named_predicate(comp, state, observed=details, step_id=check_path.split(":")[0])
 
     if ctype == "pointer_check":
         result = _check_pointer(comp, state, step_state, details)
@@ -1963,6 +1964,26 @@ def create_state(
     return state
 
 
+def _add_missing_steps(state: dict[str, Any], workflow_def: dict[str, Any]) -> bool:
+    """Add steps the definition grew after this run started; True when any was added.
+
+    Route-skipped when the run's route does not list the step while another route does.
+    """
+    steps = state.setdefault("steps", {})
+    routes = workflow_def.get("routes") or {}
+    selected = state.get("selected_route")
+    added = False
+    for sid in _ordered_step_ids(workflow_def):
+        if sid in steps:
+            continue
+        skip = (bool(selected) and sid not in routes.get(selected, [])
+                and any(sid in listed for listed in routes.values()))
+        steps[sid] = ({"status": STATUS_ROUTE_SKIPPED, "completed_at": _utcnow()} if skip
+                      else {"status": STATUS_PENDING})
+        added = True
+    return added
+
+
 def find_next_step(state: dict[str, Any], workflow_def: dict[str, Any]) -> str | None:
     """Find the next actionable step. Returns step_id or None if all done/paused."""
     if _progress_refusal(state):
@@ -1971,17 +1992,12 @@ def find_next_step(state: dict[str, Any], workflow_def: dict[str, Any]) -> str |
     new_solve = _solve_validation_enabled(workflow_def)
 
     step_ids = _ordered_step_ids(workflow_def)
-    steps = state.get("steps", {})
-    variables = state.get("variables", {})
 
     # FW-001 (drift-tolerance): workflow.yaml may have grown step-additions
-    # AFTER state-file creation (spec evolved between sessions). Merge any
-    # missing step_ids from workflow_def into state["steps"] as PENDING so
-    # later activation does not KeyError on `steps[sid]["status"] = ...`.
-    for sid in step_ids:
-        if sid not in steps:
-            steps[sid] = {"status": STATUS_PENDING}
-    state["steps"] = steps
+    # AFTER state-file creation (spec evolved between sessions); without them
+    # later activation would KeyError on `steps[sid]["status"] = ...`.
+    added = _add_missing_steps(state, workflow_def)
+    steps = state["steps"]
 
     # lazy state_file re-discovery + lazy
     # spec_name lookup. Konsolidiert in `_ensure_state_variables_resolved`
@@ -2047,7 +2063,7 @@ def find_next_step(state: dict[str, Any], workflow_def: dict[str, Any]) -> str |
 
         # Active steps (including the first step) still need a valid guard.
         if status == STATUS_IN_PROGRESS:
-            if _ensure_state_variables_resolved(state):
+            if _ensure_state_variables_resolved(state) or added:
                 save_state(state)
             return sid
 
@@ -2151,7 +2167,8 @@ def complete_step(
         _require_invocation_evidence(_get_step_def(workflow_def, step_id), evidence)
     except (CompletionEvaluationError, GuardEvaluationError) as exc:
         return False, f"Completion evaluation error: {exc}"
-    steps = state.get("steps", {})
+    _add_missing_steps(state, workflow_def)
+    steps = state["steps"]
     if step_id not in steps:
         return False, f"Step '{step_id}' not found in workflow"
 
@@ -2184,6 +2201,8 @@ def complete_step(
         return False, f"Solve {step_id} refuses force; complete ordinarily with the required input"
     if force and _contains_brief_check(comp):
         return False, "brief_check refuses force; resolve required input and complete ordinarily"
+    if force and comp.get("name") == detours.PREDICATE:
+        return False, f"{detours.PREDICATE} refuses force; answer in the record and complete ordinarily"
 
     # Force guardrails: soft warning threshold + hard stop.
     if force:
@@ -2403,7 +2422,8 @@ def skip_step(
     if refusal := _progress_refusal(state):
         return False, refusal
     _preflight_workflow(state, workflow_def)
-    steps = state.get("steps", {})
+    _add_missing_steps(state, workflow_def)
+    steps = state["steps"]
     if step_id not in steps:
         return False, f"Step '{step_id}' not found"
 
@@ -2700,6 +2720,25 @@ def retry_step(
                           "receipt"):
                     child.pop(f, None)
 
+    # A detour answer does not outlive what it answers: a counted retry of an
+    # earlier step asks again before the run closes.
+    detour_id = _detour_step_id(workflow_def)
+    order = _ordered_step_ids(workflow_def)
+    if (counted and detour_id and step_id in order and order.index(step_id) < order.index(detour_id)
+            and steps.get(detour_id, {}).get("status") in (STATUS_COMPLETE, STATUS_IN_PROGRESS)):
+        detour = steps[detour_id]
+        detour_status = detour["status"]
+        receipt = detour.pop("receipt", None)
+        detour.setdefault("retry_history", []).append({
+            **({"receipt": receipt} if receipt is not None else {}),
+            "from_status": detour_status, "reason": reason, "when": _utcnow(),
+            "iteration_before": detour.get("iterations", 1), "counted": False,
+        })
+        detour["status"] = STATUS_PENDING
+        for field in ("completed_at", "started_at", "evidence", "warn_reason", "skipped_reason",
+                      "force_completed", "selected_route", "completion_method"):
+            detour.pop(field, None)
+
     # Update current_step pointer
     state["current_step"] = step_id
 
@@ -2720,6 +2759,7 @@ def recover_workflow(state: dict[str, Any], workflow_def: dict[str, Any]) -> lis
     if _progress_refusal(state):
         return []
     _preflight_workflow(state, workflow_def)
+    _add_missing_steps(state, workflow_def)
     new_solve = _solve_validation_enabled(workflow_def)
     selected = []
     for sid, ss in state.get('steps', {}).items():
@@ -2879,6 +2919,42 @@ def _scope_lines(state: dict[str, Any], siblings: list[dict[str, Any]]) -> list[
     ]
 
 
+def _one_line(text: Any) -> str:
+    line = " ".join(str(text).split())
+    return line if len(line) <= 160 else line[:157] + "..."
+
+
+def _detour_lines(state: dict[str, Any], step_id: str) -> list[str]:
+    """What Buddy reads before answering the detour questions."""
+    run_id = state.get("workflow_id", "")
+    path, label = _detour_record(state)
+    subs, others = detours.split_runs(state, _run_states())
+
+    def outcome(run: dict[str, Any]) -> str:
+        if run.get("aborted"):
+            return "aborted: " + _one_line(run.get("abort_reason", "no reason"))
+        return "closed" if run.get("completed") else "open"
+
+    def run_line(run: dict[str, Any], note: str) -> str:
+        review = detours.REVIEW_STEPS.get(run.get("workflow"))
+        line = f"  {run.get('workflow_id')} ({note}): {detours.step_rounds(run, review)} [{review}]"
+        reasons = detours.retry_reasons(run, review)
+        return line + ("; retries: " + " | ".join(map(_one_line, reasons)) if reasons else "")
+
+    lines = [f"RECORD: {label}" + ("" if path else f"; {_record_way_out(state, step_id)}"),
+             f"HEADINGS: ## Detours {run_id} | ## Proposals {run_id}",
+             "ROUNDS (this run and its sub-runs):",
+             run_line(state, "this run")]
+    lines += [run_line(run, f"sub-run, {outcome(run)}") for run in subs]
+    if state.get("workflow") == "build":
+        lines.append(f"  spec review board-spec: {detours.step_rounds(state, 'board-spec')} (asks nothing)")
+    if others:
+        lines.append(f"OTHER RUNS of task {state.get('task_id')}:")
+        lines += [run_line(run, outcome(run)) for run in others]
+    lines.append("Only runs of this checkout are known.")
+    return lines
+
+
 def fmt_next(state: dict[str, Any], workflow_def: dict[str, Any], brief: bool = False) -> str:
     """Format the --next output."""
     _preflight_workflow(state, workflow_def)
@@ -2950,6 +3026,8 @@ def fmt_next(state: dict[str, Any], workflow_def: dict[str, Any], brief: bool = 
     # Completion expectation
     if isinstance(comp, dict):
         lines.append(f"COMPLETION: {_format_completion(comp, variables)}")
+        if comp.get("name") == detours.PREDICATE:
+            lines.extend(_detour_lines(state, step_id))
 
     # C1: instance scope — own files + sibling NOT-YOURS, so a dispatched agent
     # never reconstructs "which files are mine" by browsing shared dirs.
@@ -3476,6 +3554,8 @@ def _preflight_completion(comp: Any, workflow_name: str | None = None) -> None:
         checks = comp.get("checks")
         if not isinstance(checks, list) or not checks:
             raise CompletionEvaluationError("compound requires nonempty checks")
+        if any(isinstance(sub, dict) and sub.get("name") == detours.PREDICATE for sub in checks):
+            raise CompletionEvaluationError(f"{detours.PREDICATE} must be the step's own completion")
         for sub in checks:
             _preflight_completion(sub, workflow_name)
     if ctype in {"file_modified_after", "file_content_check", "brief_check"}:
@@ -3503,6 +3583,10 @@ def _preflight_completion(comp: Any, workflow_name: str | None = None) -> None:
         if fallback is not None and (not isinstance(fallback, str) or not fallback.strip()):
             raise CompletionEvaluationError("Pointer source_file_fallback requires a nonempty string")
     if ctype == "named_predicate":
+        if comp.get("name") == detours.PREDICATE:
+            if workflow_name not in (None, *detours.WORKFLOWS) or set(comp) != {"type", "name"}:
+                raise CompletionEvaluationError(f"{detours.PREDICATE} requires Build, Fix or Solve and accepts no arguments")
+            return
         if comp.get("name") in {"solve-closed", "solve-validated"}:
             if workflow_name not in (None, "solve") or "task_id" in comp:
                 raise CompletionEvaluationError(f"{comp['name']} requires Solve and accepts no task_id")
@@ -3514,9 +3598,70 @@ def _preflight_completion(comp: Any, workflow_name: str | None = None) -> None:
             raise CompletionEvaluationError("Malformed named_predicate")
 
 
-def _named_predicate(node: dict[str, Any], state: dict[str, Any], *, guard: bool = False, observed=None) -> tuple[bool, str]:
+def _run_states() -> list[dict[str, Any]]:
+    """Every readable run of this checkout, active and archived; unreadable ones are passed over."""
+    states = []
+    for directory in (STATE_DIR, ARCHIVE_DIR):
+        for path in sorted(directory.glob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(data, dict):
+                states.append(data)
+    return states
+
+
+def _detour_record(state: dict[str, Any]) -> tuple[Path | None, str]:
+    """(project file, what a message names); no file when none is set or it leaves the project."""
+    value = state.get("variables", {}).get("state_file")
+    if not isinstance(value, str) or not value.strip():
+        return None, "none is set"
+    try:
+        path = (PROJECT_ROOT / value).resolve()
+        if Path(value).is_absolute():
+            raise ValueError
+        path.relative_to(PROJECT_ROOT)
+    except (ValueError, RuntimeError, OSError):
+        return None, f"{value} (not a project-relative path inside the project)"
+    return path, value
+
+
+def _record_way_out(state: dict[str, Any], step_id: str) -> str:
+    return (f"create docs/{state.get('workflow')}/<date>-<slug>.md with task_ref in its frontmatter, "
+            f"or --complete {step_id} --set state_file <path>")
+
+
+def _detours_answered(state: dict[str, Any], observed: dict[str, Any], step_id: str) -> tuple[bool, str]:
+    path, label = _detour_record(state)
+    gaps = ["no record to read"] if path is None else []
+    if path is not None:
+        try:
+            text = _capture_check_view(path, observed)
+        except (OSError, ValueError):
+            gaps = ["the record cannot be read"]
+        else:
+            gaps = detours.check_record(text, state.get("workflow_id", ""),
+                                        detours.highest_rounds(state, _run_states()))
+    if not gaps:
+        return True, f"detours answered in {label}"
+    return False, (f"detours not answered: {'; '.join(gaps)}. Record: {label}. "
+                   f"Way out: {_record_way_out(state, step_id)}")
+
+
+def _detour_step_id(workflow_def: dict[str, Any]) -> str | None:
+    """The step that carries the detour check, found by its completion name."""
+    return next((s["id"] for s in workflow_def.get("steps", []) if isinstance(s, dict)
+                 and isinstance(s.get("completion"), dict)
+                 and s["completion"].get("name") == detours.PREDICATE), None)
+
+
+def _named_predicate(node: dict[str, Any], state: dict[str, Any], *, guard: bool = False, observed=None,
+                     step_id: str = "") -> tuple[bool, str]:
     resolved = _resolve_completion_vars(node, state.get("variables", {}))
     name = resolved.get("name")
+    if name == detours.PREDICATE and not guard:
+        return _detours_answered(state, observed if observed is not None else {}, step_id)
     if name == "solve-closed" and not guard:
         return _solve_closed(state, observed if observed is not None else {})
     if name == "solve-validated" and not guard:

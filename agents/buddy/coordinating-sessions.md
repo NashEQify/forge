@@ -17,7 +17,7 @@ handover. Record a handover on the user's word or at this chat's replacement (§
 The chat the role entry names is the coordinator, whoever started it.
 The next commissioner may take the free role if the handoff lists no running session or remaining programme item.
 Leave an occupied programme, its entries and sessions to its owner. Do your own request inline, with isolated
-agents or in its building chat; that start takes no role entry there or in a session. After compaction reread the named units. Write briefs and decide on returns (§Buddy-to-Buddy), record state and integrate.
+agents or in its building chat; that start takes no role entry there or in a session. After compaction reread the named units.
 
 Run prerequisites in the foreground, including verification and integration of the preceding return and checks
 on the integrated base for sequential work (`agents/buddy/concurrent-writers.md`). Log long checks to a file and
@@ -106,7 +106,7 @@ Contents of a first or further session brief. Before writing, read and follow
 - **Open approval boundaries.** Before dispatch, compare the order with the handoff, the programme agreement, earlier returns and this chat's user turns. Quote every open boundary that concerns the brief's subject with its source, or state that none is open; mark a constraint you set yourself as yours.
 - **Date source.** In brief and task prose, cite the user's words for each delivery date and mark other timing as the writer's estimate. A hard domain limit goes into the plan as a sourced fact; a brief names it as context, never as a deadline.
 - **Commit duties and session tests.** State both. When authorizing local commits, copy the exact wording from `agents/buddy/concurrent-writers.md` §Commit, push and transfer.
-- **Return and record place.** Name versioned paths and require keeping results there; host-local or scratch storage is temporary and never the only copy.
+- **Return and record place.** Name versioned paths and require keeping results there, never only in host-local or scratch storage.
   Mark poll-only or clipping-prone routes in the brief.
   Include in the brief: “Keep the coordinator's chat for actionable reports. Label interim entries in your return
   file. End autonomous turns only on a return, blocking question or named wait under `agents/buddy/background-wait.md`.
@@ -131,6 +131,7 @@ Buddy owns integration, the handoff, plan or programme agreements and other
 items, including the shared save. After compaction or resume the session rereads
 its brief and its own build record, decision file included, before continuing, and works from the brief's
 approved-acceptance block as written. Keep workflow review floors. Send the host notification where available. Include the decisions list and adoption line
-(`skills/return_summary/SKILL.md`), which the coordinator checks and carries to the user. The coordinator verifies
+(`skills/return_summary/SKILL.md`), which the coordinator checks and carries to the user. The handoff's owner enters a
+return's `Open proposals:` into the open topics before the session is archived. The coordinator verifies
 load-bearing claims at source before integrating and leaves the live transcript alone. Send at most one blocking
 question at a time.

@@ -29,7 +29,7 @@ map comes first (`skills/decision_map/SKILL.md` §1; the step `clarify` asks it 
 ```
 Nested in a parent build (locked spec, parent has remaining ACs)?            → SUB-BUILD
 Spec at spec_ref locked from ANY source (parent closed, predecessor, manual,
-  external) AND no spec amendment in scope AND implementation-only?           → STANDARD-IMPLEMENTATION-ONLY
+  external) AND no spec rule changes in scope AND implementation-only?        → STANDARD-IMPLEMENTATION-ONLY
 Authority-only task (spec / ADR / plan, no code output)?                      → AUTHORITY-ONLY
 All DIRECT criteria in framework/process-map.md satisfied?                   → DIRECT
 Consequential uncertainty, interacting failure effects or
@@ -51,21 +51,17 @@ otherwise fall through to FULL/STANDARD and hit a Specify gate the engine
 can't skip. Proportionality release-valve at the routing surface (`framework/invariants.md`
 Inv 9).
 
-**"No spec amendment in scope":** a locked authority (ADR, predecessor spec)
-can mandate small directed spec-patches with no interview substance — these are
-**sub-threshold** amendments (`_protocols/spec-amendment-discipline.md`: no
-cross-ref cascade ≥3, no cross-spec coupling, no semantic change, single
-edit-round). Buddy applies them direct (running the pre-edit grounding gate)
-*before* the build, so the build sees a locked-and-amended spec and routes
-STANDARD-IMPLEMENTATION-ONLY cleanly. Any **substantial** amendment (a
-threshold clause fires) needs the Specify phase → route STANDARD. The
-amendment threshold, not the presence of an edit, decides.
+**"No spec rule changes in scope":** the change of meaning decides, not the size of the edit or who writes it. A
+rewording that changes no meaning Buddy applies *before* the build (pre-edit grounding gate of
+`_protocols/spec-amendment-discipline.md`), then routes STANDARD-IMPLEMENTATION-ONLY. An edit that adds, changes or
+drops a rule routes STANDARD, also when a decision already taken or a locked authority mandates it: its reviewer sits
+in `board-spec` (`skills/spec_board/depth-and-team.md` §2).
 
 DIRECT is engine-skipped (Buddy inline). The other four routes are
 eager-activated via `workflow_engine.py --start build --task <id> --route
 <path>`. **Route step-sequences live in `workflow.yaml` `routes:` (runtime
 SoT)** — not re-listed here. What each route skips:
-- **SUB-BUILD** — skips Specify (parent owns spec and the user's yes) + Close (parent owns task status).
+- **SUB-BUILD** — skips Specify (parent owns spec and the user's yes) + Close (parent owns task status and `detour-check`).
 - **STANDARD-IMPLEMENTATION-ONLY** — starts with `clarify`, skips the rest of Specify; KEEPS Close (no active parent
   to inherit closing from). The engine's default for a task without `spec_ref` (the
   task's acceptance is the contract; `--route standard` authors a spec), or chosen
@@ -92,7 +88,7 @@ selected non-DIRECT path, skip an eligible gate via
 
 ## Named gates (standard route)
 
-13 named gates. Phase-status transitions are engine-internal. Per-gate operative
+14 named gates. Phase-status transitions are engine-internal. Per-gate operative
 detail + conditions = the step `instruction:` in `workflow.yaml`.
 
 | # | Gate | Phase | Skill |
@@ -108,14 +104,16 @@ detail + conditions = the step `instruction:` in `workflow.yaml`.
 | 9 | mca-implementation | Execute | `main-code-agent` (Plan → impl_plan_review for a delicate plan → Implement → L0) |
 | 10 | code-review-board | Verify | `code_review_board/SKILL.md` (light / L1 / L2 per §1) |
 | 11 | spec-drift-check | Verify | `spec_amendment_verification/SKILL.md` (when diff changes spec-defined behaviour) |
-| 12 | close-bookkeeping | Close | **distill** `close_retro` (FULL / new-pattern-STANDARD; skip-eligible) → **emit** `documentation_and_adrs` + `task_creation` + `knowledge_processor` + `risk_followup_routing` (consume the retro; each skip-eligible) |
-| 13 | commit-deploy | Close | **task status=done via `task_status_update`** (not a raw YAML edit); commit/push/deploy under `framework/process-map.md` §Authorization, with installed checks |
+| 12 | detour-check | Close | `close_retro/SKILL.md`: four questions; after a yes at most three proposals |
+| 13 | close-bookkeeping | Close | `documentation_and_adrs` + `risk_followup_routing` + `knowledge_processor` (each skip-eligible) |
+| 14 | commit-deploy | Close | **task status=done via `task_status_update`** (not a raw YAML edit); commit/push/deploy under `framework/process-map.md` §Authorization, with installed checks |
 
 `board` is a mid-flow classification: `--complete board --route
 spec|council` (selecting `board-spec` or `board-council`, respectively). The amendment path (mid-build mechanism shift,
 class rename, contract retraction on an EXISTING spec): if the substantial
 threshold fires, Buddy dispatches `brief-architect mode=spec_amendment` rather
-than authoring inline; sub-threshold edits stay Buddy-direct.
+than authoring inline; sub-threshold edits stay Buddy-direct. Either way the check depends on the time: before building
+begins `board-spec`, retried when it already completed; afterwards `spec_amendment_verification`.
 
 ## Phase intent (one line each)
 
@@ -124,7 +122,7 @@ than authoring inline; sub-threshold edits stay Buddy-direct.
   its own building chat, started from the files by the chat that holds the talk (`agents/buddy/chat-cuts.md`).
 - **Execute** — implement the change (MCA writes code, runs L0).
 - **Verify** — does the code do what the spec said (review → spec-drift)?
-- **Close** — distill→emit bookkeeping (`close_retro` → ADR + risk + knowledge); commit/push/deploy only under existing authorization in `framework/process-map.md` §Authorization. Local completion does not prove publication.
+- **Close** — detour check, then bookkeeping (ADR + risk + knowledge); commit/push/deploy only under existing authorization in `framework/process-map.md` §Authorization. Local completion does not prove publication.
 
 ## Conditional sub-flows folded into named gates
 
@@ -133,7 +131,6 @@ mechanical and lives in the parent gate's `instruction:`:
 - **cross-spec-consistency-check** → interview (frame step 4 source-grounding).
 - **source-spec-reduce** → final sub-step of spec-write.
 - **adversary-test-plan + test-skeleton-write** → adversary mode of test-design, on a safety floor only (`adversary_test_plan/SKILL.md` §When to call).
-- **close_retro distill + adr-check + risk-followup-routing + knowledge-process** → close-bookkeeping (distill→emit).
 - **spec-amendment-verify + spec-co-evolve-check** → one spec-drift-check.
 
 **Coverage rule (post-build):** reviewers verify the pre-build test plan was
@@ -160,7 +157,7 @@ edge-case TCs without an AC or known bug-class are out-of-scope.
 | Test design | `skills/testing/SKILL.md`, `skills/adversary_test_plan/SKILL.md` |
 | MCA brief / execute | `skills/_protocols/mca-brief-template.md`, `agents/main-code-agent.md` |
 | Code review | `skills/code_review_board/SKILL.md` |
-| Close | `skills/documentation_and_adrs/SKILL.md`, `skills/knowledge_processor/SKILL.md` |
+| Close | `skills/close_retro/SKILL.md`, `skills/documentation_and_adrs/SKILL.md`, `skills/knowledge_processor/SKILL.md` |
 | Engine CLI + routing + skip-list | `framework/workflow-engine-cookbook.md` |
 
 ## Workflow-engine integration
@@ -174,6 +171,9 @@ generic `--start / --next / --complete / --skip / --retry` cycle, path routing,
 `on_fail` policy, extension API, and multi-machine constraint are identical
 across runbooks and live in `framework/workflow-engine-cookbook.md`. Operational
 invariant: `agents/buddy/operational.md` §Workflow engine.
+
+**Abort:** before you abort a run in which building had begun, answer the questions of `detour-check` in its record
+(owner: `skills/close_retro/SKILL.md` §Abort).
 
 Pending old signoff adopts the current explicit brief contract; terminal evidence
 remains historical. See `framework/workflow-engine-review-and-brief.md` section Build

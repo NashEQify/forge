@@ -69,7 +69,7 @@ user → /command ┼──→ persona-B → report-B ─┼→ main agent merge
 - The merge logic is straightforward (severity ranking, dedup, conflict resolution)
 
 **Examples in forge:**
-- **Spec board:** standard (adversary + implementer + impact + chief) or deep (+ adversary-2 + adversary-sonnet + consumer).
+- **Spec board:** standard for a new spec (adversary + implementer, Buddy consolidates) or deep (7 seats + chief). A change to an existing spec mostly gets one reviewer, no fan-out (`skills/spec_board/depth-and-team.md` §2).
 - **Code review board L2:** core (code-review + code-adversary) + specialists (code-security / code-data / code-reliability / code-domain-logic / code-api-contract / code-ai-llm / code-docs-consumer) + code-chief consolidation.
 - **UX board:** board-ux-heuristic (primus + consolidator) + board-ux-ia + board-ux-interaction.
 - **Council** (a delicate decision without several ways gets one critic instead): 3–7 context-isolated council-members (+ adversary on standard and up) consolidated by `council-chief`; Buddy reads only the chief signal.

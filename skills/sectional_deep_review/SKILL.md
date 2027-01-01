@@ -28,7 +28,7 @@ foundation specs. Board runs themselves follow `spec_board/SKILL.md`.
 
 - Spec > 1000 lines with > 5 subsections.
 - Foundation character (consumed by many others).
-- Never reviewed OR significantly changed.
+- Never reviewed; a change to an existing spec goes to `spec_board` (`depth-and-team.md` §2).
 - Cross-spec interfaces as the primary risk.
 - A single board pass would spread reviewers thin.
 

@@ -104,7 +104,8 @@ between multiple gates at the same slot. "Severity definition"
 "Enforcement logic" = rule for how / where / who triggers the
 gate. If a fix touches such places, Delta-Verify is required
 **regardless of finding severity** — even on a 1-line change, because
-gate composition has cascading effects.
+gate composition has cascading effects. Not on a change with one
+reviewer: there only a heavy finding brings the look (`post-pass.md` §3a).
 
 ### Checked-scope enforcement without a chief
 
@@ -195,11 +196,13 @@ the actual engine API).
   pre-check + delta review. **Because:** pass inflation wastes tokens
   on unaffected scope.
 - **NOT** dispatch agents without context isolation. INSTEAD every
-  agent gets ONLY the spec. **Because:** anchoring bias from prior
+  agent gets ONLY the spec; a single reviewer also what
+  `depth-and-team.md` §2d names. **Because:** anchoring bias from prior
   findings reduces independent signal.
 - **NOT** Deep because a spec is large or drew findings. INSTEAD Deep
   only on a floor of `depth-and-team.md` §1.0. **Because:** adversary and
-  implementer together met a heavy finding in every one of 40 first rounds counted.
+  implementer together met a heavy finding in every one of 40 first rounds counted,
+  the adversary alone in 37.
 - **NOT** skip the §Module-Decomposition OR §Test-Strategy pre-gate
   check on a NEW L1+ spec by assuming legacy. INSTEAD verify
   creation-date or section-history before silent-skipping. **Because:**

@@ -100,8 +100,8 @@ or names a different run or subject, refuses adoption, whether or not the rest o
 missing subject digest or slot is a diagnostic; a slot echo that names another slot refuses. `code-verification` keeps its command/output observations and terminal `VERDICT: PASS|FAIL|PARTIAL`.
 
 The current reports are those of the final applicable review under the existing method: all producers of an
-initial full review; the reproduction verifier and any reviewers code-board §4 adds for a scoped fix; the
-adversary and implementer delta returns when spec-board §3a triggers; below that trigger, Buddy's bounded
+initial full review, which may be a single one; the reproduction verifier and any reviewers code-board §4 adds for a scoped fix; the
+delta seat's return when spec-board §3a triggers; below that trigger, Buddy's bounded
 fix-verification report in a slot with role `verification` (fresh scoped capture with the fix obligations in
 `focus` and the original reports in `history`); complete-spec final returns after sectional fixes; the existing
 verification of a coherence review. Earlier reports are history, never current, and their approval is not

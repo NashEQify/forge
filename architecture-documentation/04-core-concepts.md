@@ -56,7 +56,9 @@ Forge implements this with:
   [Complexity tracking](../framework/spec-engineering-implementation-specs.md#convention-complexity-tracking-for-specs-and-briefs)
 - **Specs written by interview and reviewed for rebuild-readiness.** New specs come
   from an interview that explores the solution space; a spec board asks whether an
-  implementer could rebuild the behaviour from the spec alone.
+  implementer could rebuild the behaviour from the spec alone. Two reviewers read a
+  new spec, one reads a changed rule in an existing spec and compares it with the other
+  specs; security, public contracts and migrations get the large review.
   [Spec authoring](../skills/spec_authoring/SKILL.md) · [Spec board](../skills/spec_board/SKILL.md)
 - **A UX drawn out, not imposed.** When a change adds or changes a screen, page, flow or terminal
   interaction a person operates, two contracts are written from that person's answers and the

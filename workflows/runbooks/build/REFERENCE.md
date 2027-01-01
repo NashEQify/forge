@@ -5,10 +5,10 @@ Detail mechanics for state tracking in the build workflow. The Buddy-facing
 frontmatter schemas, body sections and the relationship between the three state artefacts
 (gates.yaml, state file, workflow_phase).
 
-## State file (Standard/Full only)
+## State file (every route but SUB-BUILD)
 
 **Path:** `docs/build/<date>-task-<id>-<slug>.md`
-**Created in:** Specify Step 0
+**Created in:** `phase-specify`; on a route without it, at the latest at `detour-check`, which reads its answers there
 **Form:** Append-only body, commit per phase when authorized under `framework/process-map.md` §Authorization
 **DIRECT:** No state file — only `workflow_phase` in the task YAML
 
@@ -53,6 +53,9 @@ artefacts: []
 - Spec amendment: {no | yes, reason}
 - ADR check: {ADR-NNN written | skipped: <which-triple-condition-missing>}
 
+## Detours <run ID>
+{the four answers, skills/close_retro/SKILL.md §Process; after a yes also `## Proposals <run ID>`}
+
 ## Close
 - Status: done
 - Deploy: {yes|no|n/a}
@@ -60,7 +63,7 @@ artefacts: []
 
 ## ADR check
 
-Sub-step (a) of `close-bookkeeping`, fed by close-retro's §Stale-Decisions. Triggers
+Sub-step (a) of `close-bookkeeping`, from the run's records. Triggers
 `skills/documentation_and_adrs/SKILL.md` when the ADR-discipline triple is satisfied:
 
 - **Hard-to-reverse** — meaningful cost to switch later

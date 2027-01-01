@@ -10,7 +10,7 @@
 | bedrock-drill | Recursive first-principles drill with bottom-up synthesis. | active |
 | boot | Start Buddy, Forge's orchestrator, in a session that loads Forge as a plugin. | active |
 | caveman | Ultra-compressed replies: ~75% fewer tokens, full technical accuracy. | active |
-| close-retro | Close-phase distill — a dedicated read-only agent reads a work-unit's artifacts (brief, review verdict, spec-drift, ACs, optional friction-log) into a retro 1-pager (§Stale-Decisions T0×T1 + §Patterns-Emerged + §Framework-Feed) that the close emit-steps consume (distill→emit). | active |
+| close-retro | After work with a detour, at most three founded proposals for what the project, or Forge, can change so the mistake does not return. | active |
 | code-review-board | Multi-perspective code review. | active |
 | consistency-check | Checks the structural integrity of the repo. | active |
 | convergence-loop | Intra-gate iteration protocol. | active |

@@ -12,7 +12,7 @@ except ImportError:
     print("ERROR: PyYAML required. pip install pyyaml", file=sys.stderr)
     sys.exit(1)
 
-from scripts.lib import FRAMEWORK_ROOT
+from scripts.lib import FRAMEWORK_ROOT, detours
 from scripts.lib.review_adoption import validate_adoption_options
 
 # ---------------------------------------------------------------------------
@@ -109,7 +109,11 @@ def _validate_completion(comp: dict[str, Any], step_id: str, workflow_name: str 
         if not comp.get("pattern"):
             errors.append(f"step '{step_id}': file_content_check requires 'pattern'")
     elif ctype == "named_predicate":
-        if comp.get("name") == "solve-closed":
+        if comp.get("name") == detours.PREDICATE:
+            if workflow_name not in detours.WORKFLOWS or "." in step_id or set(comp) != {"type", "name"}:
+                errors.append(f"step '{step_id}': {detours.PREDICATE} must be the own completion of a "
+                              "Build, Fix or Solve step and accepts no arguments")
+        elif comp.get("name") == "solve-closed":
             if workflow_name != "solve" or "task_id" in comp:
                 errors.append(f"step '{step_id}': solve-closed requires Solve and accepts no task_id")
         elif comp.get("name") == "solve-validated":
@@ -266,6 +270,11 @@ def validate_workflow_schema(data: dict[str, Any]) -> list[str]:
             if (comp.get("name") == "solve-validated"
                     and (step.get("evidence_required") is not True or step.get("on_fail", "block") != "block")):
                 errors.append(f"step '{sid}': solve-validated requires evidence_required: true and on_fail: block")
+
+        if (isinstance(comp, dict) and comp.get("name") == detours.PREDICATE
+                and (step.get("required", True) is False or "guard" in step
+                     or step.get("on_fail", "block") != "block")):
+            errors.append(f"step '{sid}': {detours.PREDICATE} requires a required step without guard and on_fail: block")
 
         # Guard
         guard = step.get("guard")

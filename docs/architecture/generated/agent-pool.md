@@ -49,7 +49,7 @@
 | brief-architect | name: brief-architect description: > Software architect and planning specialist. | agents/brief-architect.md |
 | buddy | name: buddy description: Primary orchestrator and user-facing agent of the forge framework. | agents/buddy.md |
 | buddy-thinking | name: buddy-thinking description: "Buddy with maximum thinking depth — for deep spec interviews, strategic life questions, complex open conversations that don't need a council. | agents/buddy-thinking.md |
-| close-retro | name: close-retro description: > Read-only fresh-context distiller for a workflow's close phase. | agents/close-retro.md |
+| close-retro | name: close-retro description: > Read-only reader with fresh context for work that took a detour. | agents/close-retro.md |
 | council-adversary | name: council-adversary description: Council adversary — smart-but-wrong DECISION challenges (framing-trap, reversibility-trap, missing-stakeholder, default-bypass). | agents/council-adversary.md |
 | council-chief | name: council-chief description: Chief reviewer in the Architectural Council — consolidator-tool. | agents/council-chief.md |
 | council-member | name: council-member description: Council member for the Architecture Council or the Life-Domain Council — analyses a question from a SINGLE perspective. | agents/council-member.md |
@@ -63,4 +63,4 @@
 | test-skeleton-writer | name: test-skeleton-writer description: TDD red phase — writes test skeletons from a test plan. | agents/test-skeleton-writer.md |
 | tester | name: tester description: "Spec-driven test engineer with three working modes (design, eval, execution). | agents/tester.md |
 
-*Status: 2026-11-21*
+*Status: 2027-01-01*

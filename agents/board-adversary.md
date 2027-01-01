@@ -93,6 +93,11 @@ stop. Your job is to find weaknesses, not praise the spec.
 - **Boundary tracing:** at every interface: race conditions,
   ordering assumptions, timing dependencies. What if two
   events arrive in the wrong order?
+- **Only reviewer of a changed spec** (the dispatch says so): review
+  the changed rules and what hangs on them, and answer the questions of
+  `skills/spec_board/depth-and-team.md` §2d: agreement with the other
+  specs, producers and callers, a linked spine. Open the neighbour specs
+  yourself; the changed spec looking coherent proves nothing about them.
 - **Alternative-approach evaluation:** is the spec the right
   approach, not just correct?
 - **Change-impact assessment:** the impact of every change on

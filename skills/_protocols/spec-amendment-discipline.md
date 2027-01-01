@@ -117,7 +117,7 @@ gate applies to the symbols it names; zero-hit grep is expected.
 
 Without re-reading the code the author leans on the spec text even where it drifted; handoff and spec can both be stale,
 and **code is the tiebreaker**. Grounding first also finds drift in adjacent sections and pulls its cleanup into the
-same commit. `spec_amendment_verification` checks cross-spec coherence after integration (§Dispatch shape); the
+same commit. The check of §Dispatch shape covers cross-spec coherence after integration; the
 §-prose ↔ code-symbol gate itself is human-only (`consistency_check` covers path drift, not §-prose drift).
 
 ### Section cross-references (commit-time WARN)
@@ -171,15 +171,16 @@ The architect returns amendment prose + cross-ref edit-list +
 Write target — orchestrator writes per spec 306 §14.4). Buddy integrates
 the prose and version/changelog changes; in a spec that marks its rules he
 runs `spec_coverage.py --rev <before>..`, completes the fates and writes
-each one not carried out on its task; then he dispatches
-`spec_amendment_verification`
-(`skills/spec_amendment_verification/SKILL.md`).
+each one not carried out on its task.
+
+**Check, whoever wrote the amendment:** before a build the spec board, mostly one reviewer who also compares the other
+specs (owner: `skills/spec_board/depth-and-team.md` §2); where no board runs (after building began, in a fix),
+`skills/spec_amendment_verification/SKILL.md`.
 
 Author, integrator and verifier perform their applicable responsibilities
 under `spec-amendment-discipline-reconcile.md` §Bounded amendment sweep, carrying its context in the existing
 edit-list and application observations. Buddy-direct amendments use the
-same discipline where relevant; this does not add a verification trigger
-for a local correction.
+same discipline where relevant.
 
 ## What stays in `spec_authoring` skill
 

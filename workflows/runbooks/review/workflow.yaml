@@ -25,7 +25,8 @@ steps:
       sectional: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
       architecture: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
     instruction: >
-      Pick the review skill based on the spec set:
+      Pick the review skill based on the spec set, first line that fits:
+      - change to existing spec(s), any size            → spec_board, route standard (check: skills/spec_board/depth-and-team.md §2)
       - 1 spec, standard / deep                         → spec_board (Standard or Deep)
       - 1 spec >1000 lines, foundation                  → sectional_deep_review
       - 2+ specs sharing contracts (API / NATS / models) → architecture_coherence_review

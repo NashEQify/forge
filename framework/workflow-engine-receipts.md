@@ -147,6 +147,9 @@ the explicit council marker and active task-YAML existence meanings. Completion-
 malformed, conflicting or unavailable data is an error. Predicates never execute
 subprocesses or take ownership of task-status writes.
 
+The completion `detours-answered` (Build, Fix, Solve; top level of its step) reads the run's state file fresh and only the
+sections that carry the run's ID. It refuses force; a counted retry of an earlier step reopens it (spec 374 §3).
+
 The Solve-only completion `solve-closed` checks the state file observed
 during Frame for leading terminal Solve frontmatter and a matching task
 reference. A bound run also requires the attached task's done record. A

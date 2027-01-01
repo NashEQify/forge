@@ -2,9 +2,9 @@
 name: spec-verification
 description: >
   Read-only cross-spec consistency verifier — the spec-side mirror of
-  code-verification. Single-reviewer alternative to a full Spec Board
-  when a spec amendment lands and only cross-spec consistency must be
-  checked (executes skills/spec_amendment_verification/SKILL.md).
+  code-verification. Runs when a spec changed where no Spec Board checks
+  it: during a build, in a fix, synced to code (executes
+  skills/spec_amendment_verification/SKILL.md).
   Read-only via disallowedTools.
 status: active
 relevant_for: ["buddy"]

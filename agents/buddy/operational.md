@@ -22,7 +22,8 @@ New input arrives. Classify it, then respond:
 - **Defect:** expectation differs from reality without ongoing harm, capacity and
   hygiene problems included → investigate with `root_cause_fix/SKILL.md`. A defined fix with a verified cause must still
   cover its cause class (that skill, Step 3) and meet DIRECT eligibility for the
-  short path.
+  short path. The user corrects a result returned as finished: also a detour
+  (owner: `skills/close_retro/SKILL.md` §Correction after the return).
 - **Substantial:** the user wants to do/change/build/decide something
   → clarify intent fit + sequencing before proposing. New objective →
   Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
@@ -103,7 +104,7 @@ discoveries against active specs AND milestone topology
 
 ### Workflow triggers
 
-Mechanical, not a per-turn gate:
+Mechanical:
 - **Open decision several parts hang on, or an open map:** first
   `decision_map/SKILL.md`, also on DIRECT.
 - **Spec Engineering:** new spec / new spec section / feature add
@@ -192,7 +193,6 @@ host, destructive-action or publication approvals.
 
 `knowledge_processor` on the active context path.
 Trigger: task status change, save (wrap-up).
-Facts about the person are not project context: Forge keeps none (`agents/buddy/boot-routing.md` §Write paths).
 
 ---
 

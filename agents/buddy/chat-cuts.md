@@ -30,7 +30,9 @@ The talk chat does this in order, without asking the user:
 
 1. **Complete the files.** Go through the user's messages (`agents/buddy/chat-content.md` §At a save). Write what is
    settled, its reason and each rejected way with its reason into the task file or the spec. Test: someone who has only
-   these files could build it without asking.
+   these files could build it without asking. Where the user corrected the course or a result, write under
+   `## Detours <run ID>` in the run's state file `- user-corrected: yes: "<their words>" (<date>)`, all places on that one
+   line: the building chat cannot see the correction (owner: `skills/close_retro/SKILL.md` §Process).
 2. **Write the brief** into the task's records, by `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy. Where
    that section's passage says “the coordinator”, write “the chat that started you”: questions and the return come to the
    talk chat. For a building chat the brief also holds:
@@ -56,12 +58,13 @@ The talk chat does this in order, without asking the user:
 While the building chat runs, the talk chat writes nothing in that checkout, except plan and handoff where it is the
 coordinator, and what an answer on an open map requires (`skills/decision_map/SKILL.md` §3, §5): the map, new tasks, tasks
 that do not run, and the spine. It commits these by path; where the parts have branches of their own, on the branch they
-are cut from. What concerns the running task goes to the building chat as a message. The talk chat ends its turn on a named wait (`agents/buddy/background-wait.md`): the
+are cut from. What concerns the running task goes to the building chat as a message, a correction by the user with their words quoted. The talk chat ends its turn on a named wait (`agents/buddy/background-wait.md`): the
 building chat, its state as the host shows it, the return's path.
 
 ## The building chat
 
-- It runs the remaining steps to the close, with its own implementer and reviewers. They get files: never a copy of this
+- It runs the remaining steps to the close, with its own implementer and reviewers. At `detour-check` it adds to the
+  `user-corrected` line it finds and removes nothing; proposals go into its return. They get files: never a copy of this
   chat, never a retelling of it. It starts no session.
 - A gap in the files goes to the talk chat as the brief's passage says. The talk chat answers with the text and its place,
   and asks the user only for what is the user's to decide.
@@ -73,6 +76,12 @@ The talk chat commissioned the building chat: it answers its questions and check
 return; integration, plan and handoff stay with the coordinator. Where another chat holds the role but did not commission
 this one, the talk chat integrates this task and sends the role's holder one message that it did; plan and handoff stay with
 the holder. Where no chat holds the role, all three are the talk chat's. The building chat is archived with the talk chat.
+
+The talk chat brings the user the proposals the return carries, by `skills/close_retro/SKILL.md` §Process steps 5 and 7:
+only what it recommends itself, two sentences each, no account of the detour. Those still unanswered go into the line
+`Open proposals:` of its own return, or without a coordinator into the handoff's open topics; it is not archived before
+they stand there. When the user corrects the returned result, it runs `skills/close_retro/SKILL.md` §Correction after
+the return, also when the repair is small.
 
 Replacing the coordinating chat after a finished task: `skills/knowledge_processor/coordinator-handoff.md` §Replacing the
 coordinating chat.

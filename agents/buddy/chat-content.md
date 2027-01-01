@@ -24,7 +24,7 @@ Take the first row that fits; the statement stands in that one place.
 | The message is about | Place |
 |---|---|
 | what a word of the project means, settled with the user | `GLOSSARY.md` in the project's root, by `references/project-glossary.md`. Not settled and the result depends on it: ask first. What it changes in behaviour also takes its own row |
-| an idea the user rejected | the text from which it would be proposed again, in one line with the reason |
+| an idea the user rejected, also a declined proposal of a retrospective | the text from which it would be proposed again, in one line with the reason |
 | a decision several parts of an undertaking hang on | the open map in `docs/maps/`, at its question, by `skills/decision_map/SKILL.md`; no map: by its check in §1 |
 | one open task: approach, doubt, wish | its task file; undecided: one line under `## Open points` (what may change, why, what decides it) |
 | a task's acceptance or exclusions | the task file, with the user's confirmation quoted (`operational.md` §Post-Action Obligations, Task file); until then `## Open points` |
@@ -42,6 +42,8 @@ Take the first row that fits; the statement stands in that one place.
 - A line waiting in the handoff stays while its point is open. The save moves it once a row above or a new task takes it;
   it leaves when the user settles or withdraws it. A first objection to a standing rule stays as a
   watch item, resolved when the objection comes again or the user settles it.
+- A correction of the course or of a result is also a detour of its task: it goes, quoted, to the `user-corrected` line of
+  the run's state file (owner: `skills/close_retro/SKILL.md` §Process).
 - History, research, review and Council records may tell the course of it; they are never the only place.
 - An objection against a standing rule that comes a second time goes to the user with a proposal to change that rule.
 

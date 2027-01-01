@@ -34,6 +34,7 @@ checked path cannot be established.
 - Phase 3: artefact refs + registration plan
 - Phase 4: board result (consolidated with tracking table)
 - Phase 5: execute result (applied actions, deploy, handoff)
+- `## Detours <run ID>`, after a yes `## Proposals <run ID>` (`detour-check`)
 
 **After every phase:** extend the body, update frontmatter `phase`, and persist
 the result. Phase and final commits follow `framework/process-map.md` section
@@ -207,7 +208,7 @@ observes file identity and records the method as agent-confirmed.
 
 ## ADR check (close-bookkeeping)
 
-Sub-step (a) of `close-bookkeeping`, fed by close-retro's §Stale-Decisions.
+Sub-step (a) of `close-bookkeeping`, from the run's records.
 Triggers `skills/documentation_and_adrs/SKILL.md` when the ADR-discipline triple
 is satisfied:
 

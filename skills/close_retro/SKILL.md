@@ -1,13 +1,10 @@
 ---
 name: close-retro
 description: >
-  Close-phase distill — a dedicated read-only agent reads a work-unit's
-  artifacts (brief, review verdict, spec-drift, ACs, optional friction-log)
-  into a retro 1-pager (§Stale-Decisions T0×T1 + §Patterns-Emerged +
-  §Framework-Feed) that the close emit-steps consume (distill→emit). Triggers
-  when a workflow's close-bookkeeping fires on FULL, or STANDARD with a
-  new-pattern signal; NOT on DIRECT / routine-STANDARD / sub-fix (skip). SoT:
-  docs/specs/374-close-retro.md.
+  After work with a detour, at most three founded proposals for what the project, or Forge, can change so the mistake
+  does not return. Triggers when a Build, Fix or Solve run stands at its step detour-check, before such a run is
+  aborted after building began, and when the user corrects a result that was returned as finished; NOT for smooth work
+  and NOT for routing review findings (use risk-followup-routing). SoT: docs/specs/374-close-retro.md.
 status: active
 relevant_for: ["buddy"]
 invocation:
@@ -20,119 +17,129 @@ uses: []
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
 
-
 # Skill: close-retro
 
-Upgrades the `workflow retro` close sub-step from a missed-entry backstop
-into a **systematic distill**. The dedicated read-only `close-retro` agent
-(`agents/close-retro.md`) executes it in fresh context; Buddy dispatches at
-close-bookkeeping and writes the returned retro 1-pager, which the other
-close emit-steps then consume.
+## Purpose
 
-SoT for the contract: `docs/specs/374-close-retro.md`. This skill is the
-operational checklist.
+A mistake that is only mended returns. After work that took a detour, a reader who was not part of it asks what in the
+project, or in Forge, let the mistake happen, and the user gets a few proposals without asking. Smooth work costs the
+user nothing. Governing spec: `docs/specs/374-close-retro.md`.
 
-## When it fires (conditional, skip-eligible)
+## When to call
 
-- **FULL path** → fires.
-- **STANDARD path** → fires when the brief surfaced a new-pattern LD
-  (pattern-class `new-class-*`, `agents/brief-architect.md` §3) OR the
-  work-unit is decision-heavy (orchestrator judgment).
-- **DIRECT / AUTHORITY-ONLY / sub-fix**, and any STANDARD build without a
-  new-pattern signal → **skip** with a one-line rationale (the replaced
-  `workflow retro` sub-step is already skip-eligible).
+- At the step `detour-check` of a Build, Fix or Solve run; the run does not close before it passes.
+- Before you abort a run in which building had begun (§Abort).
+- When the user corrects a result that was returned as finished, also when the repair is small (§Correction
+  after the return).
 
-A mandated every-close fire is a rote ritual whose why thins and which frays.
-Fire on signal-bearing work-units only.
+### When not to call
 
-## Inputs (all present at close as a natural consequence of the workflow)
+A sub-build or sub-fix (its parent answers), other DIRECT work, and work that is already closed.
 
-| Input | Source | Required |
+## The four cases
+
+| Key | It is a detour when | Not |
 |---|---|---|
-| Brief (build) / RCA root-cause (fix) / frame report (solve) | gate artifact | yes |
-| RETURN-SUMMARY | MCA (build/fix) | when present |
-| Review verdict (incl. `remaining_findings:`) | code-review-board chief | yes (may be empty) |
-| Spec-drift diff | spec-drift-check | yes (may be empty) |
-| Task ACs | `docs/tasks/<id>.{md,yaml}` | yes |
-| Friction-log `docs/<workflow>/<slug>-observations.md` | opportunistic | optional — read if present |
+| `repair-returned` | a mistake came back after its repair: the same guarantee failed again | a mistake the first check finds and one repair settles; a further round with a different finding |
+| `work-discarded` | finished work was thrown away or replaced, or a decision was taken back | an attempt dropped inside one step before anything was handed on |
+| `found-after-done` | the mistake came to light after the work that made it was closed; the place names that close (task, commit or return) | a mistake in code for which no such close can be named |
+| `user-corrected` | the user had to correct the course or the result | a new wish; an answer to a question you asked |
 
-## 4 stages
+The size of the work plays no part. The cases cover the whole task, its other runs included.
 
-1. **orient** — read the inputs end-to-end; reconstruct the work-unit's arc.
-2. **gather** — collect candidate findings: emergent patterns, decisions
-   whose premise later shifted, framework-feed candidates.
-3. **consolidate** — distill into the output template; each finding carries a
-   class + evidence pointer (`gate / artifact / file:line`).
-4. **prune** — discard noise (absorb-next-touch trivia, duplicates,
-   low-signal). Short retro beats complete.
+## Process
 
-## Output — the retro 1-pager
+1. **Look.** Read the run's records and what `--next` prints at the step (rounds with their reasons, other runs of the
+   task, aborted ones included; it knows only the runs of this checkout). Go through the user's messages of this work
+   one by one. Read the sections an earlier run of the task left: propose only what they do not hold.
+2. **Answer** in the run's state file, once per run, each key on one line:
 
-Written by Buddy to `docs/<workflow>/<slug>-retro.md` (`<slug>` = the active
-workflow state-file's slug). Sections:
+   ```markdown
+   ## Detours <run ID>
 
-- **§Stale-Decisions** (the novel core). A stale-decision = a **T0** decision
-  (from the brief / RCA — made before implementation) that a **T1** artifact
-  (review verdict / spec-drift / RETURN-SUMMARY — made during/after) shifted
-  or invalidated. Each row: `Decision (T0)` + `Invalidated-by (T1, file:line)`
-  + `Action: supersede | amend-spec | re-open-task | accept-shift | no-action`.
-  A row **without** a cited T1 invalidator is NOT a stale-decision — it is a
-  pattern (→ §Patterns-Emerged). The cross-temporal link is artifact-derived,
-  not session-memory. **Invalidator, not mention:** the cited T1 statement
-  must assert a fact that makes the T0 decision *wrong* (or moots it) — a
-  verdict that merely comments on the decision's topic or area is not an
-  invalidator (that is a pattern, not a stale-decision).
-- **§Patterns-Emerged** — `Pattern` + `Evidence (file:line)`. → consumed by
-  `knowledge_processor` (mode=process) as its `information` input.
-- **§Framework-Feed** — forge-feed-format candidate entries (pre-write filter
-  per `docs/dogfood-learnings/README.md`). This IS the replaced retro
-  sub-step's output, now systematic. NOT the review-finding router.
+   - repair-returned: no
+   - work-discarded: yes: <place>
+   - found-after-done: no
+   - user-corrected: yes: <place>; <place>
+   ```
 
-## distill → emit
+   An answer is `no`, `no: <reason>` or `yes: <place>`; a place is a path with line, a commit, a run ID or a quoted
+   message with its date. After three or more review rounds a `no` to `repair-returned` carries its reason. A line the
+   talk chat wrote stays; add to it. No state file yet: create `docs/<workflow>/<date>-<slug>.md` with `task_ref` in
+   its frontmatter, or name the file with `--complete detour-check --set state_file <path>`.
+3. **Four times no:** complete the step. Say nothing of it to the user.
+4. **One yes: call the agent** `close-retro` (`agents/close-retro.md`, by `skills/_protocols/role-dispatch.md`, model by
+   `framework/models.md`) with the paths of: the record with the answers, the brief or root cause or frame report, the
+   returns, the review verdicts, the spec drift, the task file, the project's checks (test and lint commands, hooks, CI)
+   and its rules file. It sees no chat: what the user said reaches it through the quotes in the answers. Save its return
+   with the work's records, outside the state file.
+5. **Check each moment at its source** and drop a proposal whose moment does not hold or that you would not recommend to
+   the user now; note the reason beside the agent's saved return. Mend an overtaken text in this close only where a
+   recorded decision of the user already settles its new wording, and name the place in the record; otherwise it takes
+   one of the three places.
+6. **Write down what is left** under `## Proposals <run ID>` in the state file: one to three numbered entries, each with
+   its `Moment:`, or `none: <reason>`. Then complete the step; the run closes without waiting for the user.
+7. **Bring them to the user** in the final message of the chat that talks with them, after the result. Each proposal
+   is two sentences in everyday words, what would change and what they gain, then the question whether to do it; name
+   a price only if they would notice it. A change that belongs in Forge: say so, and ask for what the yes does, a task
+   there or a report they can send. More than one proposal: number them and ask once at the end which to do. Leave out
+   the detour, its cause, the four questions and the retrospective: they decide on a change, and the history hides
+   what you ask. Tell it when they ask. Example: "I would add an automatic check that compares the field names in the
+   tests with a real plan. Such a mistake then shows at once instead of in the second review. Add it?" A building chat
+   puts the proposals into its return; the talk chat brings them in this form and drops what it would not recommend,
+   with the reason in the record. Build nothing of a proposal and write nothing of it into a rule before the user's
+   yes to that proposal.
 
-close_retro replaces the `workflow retro` sub-step; its three sections feed
-the workflow's **existing** close sub-steps (per `docs/specs/374` §8 table):
+### After the user's answer
 
-- §Stale-Decisions → `documentation_and_adrs` ADR-triple (build/solve close;
-  fix has no ADR sub-step → §Stale-Decisions stays noted in the retro). In
-  build and solve, a row whose action is not an ADR reaches its owner in the
-  same close: `re-open-task` → the task's notes or a new task
-  (`task_creation`), `amend-spec` → the spec's amendment path, `supersede` →
-  a new entry in the record that holds the T0 decision (decision record or
-  ADR), not an edit of the brief. `accept-shift` and `no-action` stay in the
-  retro.
-- §Patterns-Emerged → `knowledge_processor` (`information`, mode=process).
-- §Framework-Feed → forge-feed entries (the replaced sub-step's output).
-- `risk_followup_routing` (review `remaining_findings:`) — **untouched**;
-  orthogonal to close_retro's lessons.
+- **Yes, cause in the project:** the change takes its normal path (`framework/direct-eligibility.md`, otherwise a task).
+- **Yes, cause in Forge:** a task in Forge's source repository with the moment and the presumed cause, when the
+  project's rules or the user's own instructions name such a repository of the user's. Otherwise give the user a text for
+  Forge's public issue list: what happened in general words, the presumed cause and the place in Forge, with private
+  content replaced by `skills/session_diagnosis/dimensions.md` §Shared copy. Tell them that anyone can read it there, ask
+  them to check it for anything confidential, and send it only on their order. A security gap in Forge goes the way
+  `SECURITY.md` names, never to the public list. The project gets no substitute rule, the installed copy of Forge no
+  change.
+- **No:** one line with the reason at the text the proposal would be made from again (`agents/buddy/chat-content.md`
+  §Places).
+- **No answer yet:** a return to a coordinator carries the line `Open proposals:`; the owner of the handoff enters them
+  into its open topics, and they leave when the user decides.
 
-When close_retro is **skipped**, the sub-step reverts to its `workflow retro`
-safety-net behaviour (capture-now missed entries) — no regression.
+### Abort
 
-## Dispatch (Buddy)
+Before you abort a run in which building had begun, answer the four cases in its record as in steps 1 and 2; with a yes
+go on with steps 4 to 7. An abort for a wrong route with nothing built needs none of it.
 
-1. Decide fire vs skip (trigger above). Skip → one-line rationale, done.
-2. Dispatch `agents/close-retro.md` (read-only, fresh-context) with the input
-   set + the target workflow (build/solve/fix — narrows the artifact set).
-3. Agent returns the retro 1-pager inline (read-only — no write target).
-4. Buddy writes it to `docs/<workflow>/<slug>-retro.md`.
-5. The close emit sub-steps consume it per the §8 mapping; in build and solve,
-   route each non-ADR §Stale-Decisions row to its owner (§distill → emit).
+### Correction after the return
 
-## Boundary
+The user corrects a result that was returned as finished: that is a detour of its task. The chat that talks with the
+user writes the case under `## Detours after the return <date>` into the task's state file, without one into its task
+file, and runs steps 4 to 7, with the proposals under `## Proposals after the return <date>`. While the run is still
+open, reopen it instead: `--retry detour-check --reason "<the user's words>"`.
 
-- NOT the review-finding router (`risk_followup_routing`) — orthogonal.
-- NOT a parallel forge-feed store/router — §Framework-Feed = forge-feed
-  entries via the replaced sub-step.
-- NOT EXEC-007 (task_status_update atomic terminal-close) — separate task.
+## Red Flags
 
-## Anti-patterns
+- A proposal without a place somebody opened.
+- A rule proposed where a test, a lint rule or a hook would find the mistake.
+- The user hears about the questions after smooth work, or reads how the mistake came about without having asked.
+- You show a proposal and advise against it.
 
-- **NOT** "the brief says the decision held" → that is not evidence. The T1
-  artifacts are ground truth for what actually happened. Cite the T1
-  artifact, not a restatement.
-- **NOT** a §Stale-Decisions row without a T0×T1 cross-temporal link →
-  reclassify as a pattern.
-- **NOT** fire on a trivial work-unit → rote noise; skip below the trigger.
-- **NOT** call/duplicate `risk_followup_routing` for §Framework-Feed →
-  forge-feed format via the replaced sub-step.
+## Common Rationalizations
+
+| Excuse | Answer |
+|---|---|
+| "The user said it kindly, that was no correction." | The course or the result changed because of their message: `user-corrected: yes`. |
+| "Each round had a finding, so nothing came back." | Compare what was guaranteed, not the wording of the finding. The same guarantee failing twice is a yes. |
+| "Three proposals look more thorough than one." | Fewer or none is a good result; made-up advice costs the user's trust. |
+
+## Contract
+
+- **INPUT:** the run's ID and state file, its records, the user's messages of this work.
+- **OUTPUT:** the sections of steps 2 and 6; after a yes the proposals in the final message or the return.
+- **DONE:** the engine check `detours-answered` passed, and the proposals stand where the user reads them.
+- **FAIL:** the agent cannot be started or returns `escalate:`. Look for the cause yourself by its role file, say in the
+  record that no uninvolved reader looked, and complete the step.
+
+## Source
+
+Idea only: Matt Pocock's skills, `retro` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.

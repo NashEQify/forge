@@ -30,7 +30,7 @@ clarification because the User-Intent is not yet captured anywhere.
 |---|---|
 | Retroactive catch-up | `skills/retroactive_spec_update/SKILL.md` |
 | Feature addition to existing spec (needs Interview) | `skills/spec_authoring/SKILL.md` (§"Wann aufrufen" covers this) |
-| Cross-spec consistency post-amendment | `skills/spec_amendment_verification/SKILL.md` |
+| Cross-spec consistency of a change no spec board checks | `skills/spec_amendment_verification/SKILL.md` |
 | Spec quality review | `skills/spec_board/SKILL.md` |
 
 ## Why deprecated

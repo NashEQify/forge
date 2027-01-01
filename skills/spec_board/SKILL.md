@@ -39,7 +39,7 @@ Section numbers are skill-wide: §0, §3, §5 and §7–§10 here, §1–§2 in 
 
 Direct board dispatch without prior `frame`: plan block (scope /
 tool / alternatives) + self-review + (non-trivial) `plan-adversary`
-dispatch. With existing frame report: reference, don't re-run.
+dispatch, none on a change with one reviewer (`depth-and-team.md` §2d). With existing frame report: reference, don't re-run.
 Templates + triggers: `_protocols/plan-review.md`.
 
 ## Mandatory adoption ownership
@@ -75,12 +75,11 @@ a separately tracked child retains its existing explicit parent identity.
 
 When deciding scope and depth mode and assembling the team, before dispatching the board and before each later
 pass's team: read and follow `skills/spec_board/depth-and-team.md` (§1 depth mode: §1.0 the floors that need
-Deep and the pre-gate FAILs; §2 team composition with the
-architect-roots and implementer triggers and the cold seat after a mechanism redesign).
+Deep and the pre-gate FAILs; §2 which check a spec or spec change gets: none, one reviewer, two or Deep, with its triggers).
 
 ## 3. Flow
 
-**Standard:** dispatch → Buddy reads both returns, verifies and
+**Standard:** dispatch → Buddy reads each return, verifies and
 consolidates → SAVE → 0C+0H DONE; else fix and §3a.
 
 **Post-convergence check (required after consolidation):** the
@@ -109,7 +108,7 @@ Same flow as above; starts with pass 1 (7) and loops through pass 2+
 
 UX review is not a separate skill. For UI-heavy specs `spec_board` runs in
 `mode=ux` with UX personas (`board-ux-heuristic`, `board-ux-ia`,
-`board-ux-interaction`) as extended team variant. Functional + UX
+`board-ux-interaction`) as extended team variant; on a change with one reviewer that one takes the question (`depth-and-team.md` §2d). Functional + UX
 findings in same consolidated. When the change has a look and an
 experience contract (`skills/ux_authoring/SKILL.md`), each UX seat's
 prompt names both files with the behaviour spec as the review subject.
@@ -204,7 +203,7 @@ repair goes back to the design; stop at 9. At the stop → ESCALATE.
 - **NOT** start spec fix as new full pass. INSTEAD scoped pre-check
   + delta review (pass inflation = wasted tokens).
 - **NOT** dispatch agents without context isolation. INSTEAD every
-  agent gets ONLY the spec (anchoring bias).
+  agent gets ONLY the spec (anchoring bias); a single reviewer also what `depth-and-team.md` §2d names.
 - **NOT** Deep because a spec is large or drew findings. INSTEAD Deep
   only on a floor of §1.0.
 - **NOT** skip the §Module-Decomposition OR §Test-Strategy pre-gate

@@ -50,7 +50,7 @@ unsure: code already exists? Yes → retroactive, no → authoring.
 
 - **Bring existing spec to as-is code state** → `retroactive_spec_update`.
 - **Only review** → `spec_board`.
-- **Cross-spec verify after amendment** → `spec_amendment_verification`.
+- **Cross-spec verify of a change no board checks** → `spec_amendment_verification`.
 
 ## Phase 1 — Interview
 
@@ -152,7 +152,8 @@ a changed rule's covering tasks are listed and handled (owner:
 
 Greenfield authoring is run by Buddy (interview + draft), not handed to `brief-architect`: the architect grounds
 against an existing artifact, and a greenfield spec has none; the interview needs the user in the loop. Author
-anchoring is caught by the independent `spec_board`. Substantial amendments to locked specs do get the architect
+anchoring is caught by the independent `spec_board` (two reviewers; a changed rule in an existing spec one:
+`skills/spec_board/depth-and-team.md` §2). Substantial amendments to locked specs do get the architect
 (`brief-architect mode=spec_amendment`).
 
 ## Contract
@@ -179,7 +180,7 @@ sharpening.
 
 - No update of existing specs → `spec_update`.
 - No board review → `spec_board`.
-- No cross-spec verify → `spec_amendment_verification`.
+- No cross-spec verify → `spec_board`, where none runs `spec_amendment_verification`.
 
 ## Anti-patterns
 

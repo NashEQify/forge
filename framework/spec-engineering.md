@@ -222,7 +222,7 @@ spec_authoring              (NEW specs + new feature sections, interview-based)
 retroactive_spec_update     (EXISTING specs, code-as-evidence catch-up,
                              prevents feature creep)
      ?
-spec_amendment_verification (read-only cross-spec consistency check; rule placement, stale tasks)
+spec_amendment_verification (read-only cross-spec check where no spec_board runs; rule placement, stale tasks)
      ?
 spec_board                  (rebuild-ready quality review against 5 dimensions)
 ```
