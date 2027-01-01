@@ -65,8 +65,8 @@ counted:
   resting on?"; `council` (multi-perspective) when the deeper
   question is "between which paths are we choosing?". `frame`
   already pulls `bedrock_drill` as step 2 in deep mode, in Solve and in Build; standalone
-  `bedrock_drill` is the direct path when `frame` is overkill. What
-  something should be is no facet to judge: the drill is due there by its §When it is due.
+  `bedrock_drill` is the direct path when `frame` is overkill. Where
+  something builds on the answer it is no facet to judge: the drill is due by its §When it is due.
 - **Plural solution-space** — multiple legitimate paths, dialectic
   needed. Symptom: picked one, can't articulate against the others.
 - **Blind-spot compensation** — dimensions one perspective

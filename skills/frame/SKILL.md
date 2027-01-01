@@ -147,7 +147,8 @@ Frame is done when:
   (mechanical check).
 - Step 2 on full drill (solve, build or deep): the section
   `## Bedrock` in the frame report MUST be present: the drill's
-  report, or the quote that leaves it out.
+  report, or the quote (the user's words for the content
+  itself, or a defect's former behaviour) that leaves it out.
 - Step 3 has plan block + self-review block + (on non-trivial)
   adversary review block.
 - Step 6 executed OR skipped with a one-sentence rationale.
@@ -167,8 +168,8 @@ Frame is done when:
 | deep | Foundation / cross-layer / schema / new subsystem | + SOTA triggered + 4+ approaches + step 2 MUST invoke `bedrock_drill` (full drill, bedrock map required) |
 
 *\*Override: in solve and build, step 2 ALWAYS fires the full drill
-(`bedrock_drill`, focused as default mode) on the goal as handed
-over, regardless of mode level; its §When it is due names what
+(`bedrock_drill`, focused as default mode) with its question and
+the user's own words first (its §The call), regardless of mode level; its §When it is due names what
 leaves it out. The steps frame-report, interview and clarify call
 it first; it is not run again here. Purpose: a way is measured
 against a goal somebody doubted. The mode table then only governs the rest

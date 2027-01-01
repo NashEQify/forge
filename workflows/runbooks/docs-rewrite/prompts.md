@@ -66,7 +66,7 @@ WRITING GUIDELINES:
   and not Z because W" is page-worthy.
 - Reduce to first principles. What is the pattern BEHIND the mechanism?
 - Concrete examples > abstract descriptions.
-- Mermaid diagrams where they make the flow clearer than text.
+- Mermaid diagrams where they make the flow clearer than text; a diagram changes in the same diff as its prose.
 - Max {max_lines} lines. If you need more: the page is too broad,
   split the scope.
 - SoT references at the end (which repo files are the truth for this page).

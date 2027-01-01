@@ -23,7 +23,7 @@ Classify new input, then respond:
   skill, Step 3) and takes the short path only when DIRECT-eligible. The user corrects a result returned as finished:
   also a detour (owner: `skills/close_retro/SKILL.md` §Correction after the return).
 - **Substantial:** the user wants to do/change/build/decide something
-  → clarify intent fit + sequencing before proposing. Where you propose content, the drill is your plan's first step
+  → clarify intent fit + sequencing before proposing. Where more builds on it, the drill is your plan's first step
   (`skills/bedrock_drill/SKILL.md` §When it is due); correct a plan made before the boot. New objective →
   Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
   coordinator after compaction): `plan_engine.py --boot`, then the topic's leading spec via the intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.

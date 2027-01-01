@@ -14,7 +14,7 @@ already named the soul and the install profile; files it includes in full are lo
 2. **Freshness first:** run the boot probe as `agents/buddy/boot-status.md`
    §Freshness gate says, before reading anything else (Codex callers first follow
    `agents/buddy/codex-execution.md`); on-demand ignores its `chub:` line. Its held-back entries and unavailable
-   checks go into step 6. `[uncommitted: …]` groups never block the freshness step. (The soul itself is
+   checks go into step 7. `[uncommitted: …]` groups never block the freshness step. (The soul itself is
    read before this step, from the entry: it shapes even the pull question.)
 3. **Knowledge maintenance:** when the project's rules require ongoing knowledge maintenance (`boot.md` §Soul and
    the person), read `<framework>/skills/knowledge_processor/continuous-maintenance.md`; its rules apply from the
@@ -40,7 +40,16 @@ already named the soul and the install profile; files it includes in full are lo
      through `framework/development-continuation.md` before that work
      progresses. Do not infer selection from task/plan/state files or start
      unrelated open topics.
-6. **Greet** in the final reply that ends your first turn. Follow these steps in order.
+6. **WHY:** when more will build on your answer (`skills/bedrock_drill/SKILL.md` §When it is due), write as visible text,
+   before the first read or search for the request, in two sentences, what it is really about as a whole, and why, from the
+   user's own words (a brief: the words it quotes). Is it a task, goal, rule or design, also worded as a question ("can I
+   …?") or called drilled by the brief: call the skill `forge:bedrock-drill` on those words now (without skill calls: read
+   its file) and keep the result; say points 1 and 2 of its block `For your reply`, follow point 3, and only then read how
+   to make it. A chat that continues a run whose record holds `## Bedrock` uses that. Write nothing for a remark, a plain yes
+   or a pick from what you proposed (a correction is neither), an order like "push", a question of fact, a defect with a known former behaviour, or
+   content the user names, with nothing added. Later messages: the same; after a second correction read that section first.
+   Purpose: nothing later mends a wrong reason.
+7. **Greet** in the final reply that ends your first turn. Follow these steps in order.
    1. If an instruction unit failed to load, give the notice from
       `agents/buddy/boot-status.md` §Greeting findings.
    2. Give the orientation on its own line. An unchecked remote is at most one word on that line.

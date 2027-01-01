@@ -77,7 +77,7 @@ Contents of a first or further session brief. Before writing, read and follow
 `framework/spec-engineering-implementation-specs.md` §Convention: one goal per change.
 
 - **Outcome and stop condition.**
-- **Goal first.** Where the session is to propose content, name the drill (`skills/bedrock_drill/SKILL.md`) on this order as its first act, quote the user's words, and mark each way or answer the brief brings along as one. Purpose: the order's steps become its plan.
+- **Goal first.** Where something will build on what the session works out, name the drill (`skills/bedrock_drill/SKILL.md`) on this order as its first act with its question (what is this really about as a whole, and why?), quote the user's words, objections included, and mark each way or answer the brief brings along as one. Never write that the drill is done: an earlier one goes along as a sentence to doubt. Only a chat that continues the same run gets the path of the run's `## Bedrock` instead. Purpose: the order's steps become its plan.
 - **Task file.** Its path, the agreement the session resumes from; a further brief names the task-file change it
   carries, and the session updates the task file when its work changes plan, steps or `Not yet`.
 - **Model** (`framework/models.md` §A persistent session's model).

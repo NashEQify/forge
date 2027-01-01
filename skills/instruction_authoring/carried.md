@@ -80,8 +80,12 @@ Owner: `skills/_protocols/instruction-form.md`, the sections named.
   - When it does not show the failure, check what the live session had loaded at the decision moment and place it;
     when the current text prescribes the right action and the scenario lacked the live pull, add the pull and read
     again.
-  - One reading runs on the final text, after the review; a case it fails is read once more after the change. A later live
-    failure starts the step again.
+  - One fresh reader reads the final text, after the review; a case it fails is read once more after the change.
+  - A rule that was loaded and not followed in live work is tried in real sessions of the host in place of the readings:
+    from the message before the failure, in an isolated copy of the project (no remotes, no logins to outside services,
+    no other project, no service running on this machine), on the failed session's model, two runs per text; the old text fails first, then the new one holds.
+    An old text that holds: check what the live session had loaded, as above. No such session possible, or the failure out of
+    its reach: the record says so and the readings stand in.
 - **Step 8, the read path** (§Read-path record). When the changed sentence is not in the text the named reader has
   at the named moment, say `on-demand` or move the sentence to a carrier.
 

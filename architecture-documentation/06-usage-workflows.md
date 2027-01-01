@@ -60,7 +60,7 @@ Choose a method by what is uncertain:
 | Method | Use when | Example | Output |
 |---|---|---|---|
 | [Frame](../skills/frame/SKILL.md) | The problem or solution space is unclear | “Frame why this plan keeps slipping.” | Reformulated problem, constraints, distinct approaches and a recommendation |
-| [Bedrock](../skills/bedrock_drill/SKILL.md) | You settle what something should contain or do, or an assumption needs deeper examination | “Use Bedrock on the goal of this page before we design it.” “Use Bedrock to examine why we think this deadline is fixed.” | The goal to solve for and what it rests on; assumption tree, underlying constraints/values, blind spots and implications |
+| [Bedrock](../skills/bedrock_drill/SKILL.md) | Something will build on the answer (what a thing should be, a direction, advice), or an assumption needs deeper examination | “Use Bedrock on the goal of this page before we design it.” “Use Bedrock to examine why we think this deadline is fixed.” | The goal to solve for and what it rests on; assumption tree, underlying constraints/values, blind spots and implications |
 | [Council](../skills/council/SKILL.md) | A consequential choice needs multiple perspectives | “Compare these options with a Council, including the option to wait.” | Consolidated positions, trade-offs, uncertainty and a recommendation |
 
 Supply the goal, alternatives already considered, constraints and available evidence.

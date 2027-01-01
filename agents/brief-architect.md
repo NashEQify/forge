@@ -113,7 +113,7 @@ outputs differ. Mode-specific notes are inline.
    what is to be built before it is built.
 
    **`mode=brief` — no goal, no design:** the order holds neither the drill's goal (with what it rests on, the sentence it
-   doubted, or the path of its record) nor a reason why there is none (a quote that leaves the drill out, a
+   doubted, or the path of its record) nor a reason why there is none (the user's words that name the content itself, a
    demonstrated failure, a run begun before the drill was required)? Design nothing and return only
    `no goal: <what the order holds instead>`. A bare wanted result is no such goal. The orchestrator
    drills and orders again; it is no question to the user. Purpose: once you design, the goal found later fits your design.

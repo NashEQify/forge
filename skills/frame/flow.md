@@ -13,7 +13,8 @@ to the steps defined here.
    the assumptions of the reformulated problem down to the
    fundamental point. Runs BEFORE the plan (step 3) so axioms are
    in place before solution paths are planned — no anchoring bias
-   from the plan. **Full drill (`bedrock_drill` skill invoke) MUST
+   from the plan. **Full drill (`bedrock_drill` skill invoke, by its
+   §The call: the user's own words first, not your reformulation) MUST
    fire when:** (a) called from solve or build (always, focused as
    default mode; where the step that called the frame already ran
    it, its report is this step's result), (b) mode = deep, (c)

@@ -51,7 +51,7 @@ the user's request.
 
 | The agent … | Failure type | Form | Wrong form |
 |---|---|---|---|
-| had text that prescribes the right action and did otherwise | rule-skipping | A prohibition, plus each excuse a reproduction shows, with its answer | Advice ("prefer", "consider") |
+| had text that prescribes the right action and did otherwise | rule-skipping | A prohibition, plus each excuse a reproduction shows, with its answer. A prescribed act left out again after one rewording: a step or call that has to hand back a result | Advice ("prefer", "consider"); for that act a second rewording |
 | follows the text, but its output has the wrong parts, size or order | wrong output shape | A recipe: the output's parts in order, and its count | A list of things not to produce |
 | produces the right thing without a part it needs | missing element | A required slot or field in the template or record the author already fills | A reminder in prose next to the template |
 | acts the same way in cases that need different actions | conditional behaviour | A condition keyed to something the agent can check at that moment, with the check named ("when a newer dump passed a restore check, …") | One unconditional rule, in either direction, plus exemption clauses |
@@ -123,7 +123,15 @@ This step applies when a change to standing instruction text is meant to stop a 
 5. **Record** the scenario, the readings verbatim, the classification and the result in the change's record.
 
 Any further reading needs what every added check needs (`agents/buddy/delegation.md` §Cumulative effort). A reading shows how
-the text is understood, not how a live session behaves under pressure. A later live failure starts this step again.
+the text is understood, not how a live session behaves under pressure.
+
+**A rule that was loaded and not followed in live work is tried in real sessions, in place of steps 2 and 4:** sessions of
+the host, started with the message or dispatch before the failure, in an isolated copy of the project: no remotes, no
+logins to outside services, no other project, no service running on this machine (Claude Code: `claude -p --plugin-dir <framework copy>` in a sandbox); the
+failed session's model, two runs per text. The old text has to fail first, in one run at least; if it holds in both, go on as in step 2, "It does not
+show the failure". Then the new one holds in both, or its form changes by the table. Where the host allows no such session,
+or it cannot reach the failure, the record says so and the readings stand in. Purpose: a rule nobody follows shows before
+the release.
 
 ## Read-path record
 

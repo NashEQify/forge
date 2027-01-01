@@ -35,12 +35,12 @@ scope).
    `$FRAMEWORK_DIR/framework/workflow-selection.md`.
    **For `on-demand`:** continue with `$FRAMEWORK_DIR/agents/buddy/boot-on-demand.md`
    from its step 3 (steps 1–2 are done) and GREET as it says. Skip the
-   software steps 4–7 (`boot-software.md`); a project may explicitly require its own probes.
+   software steps 4–8 (`boot-software.md`); a project may explicitly require its own probes.
    This branch also governs generic boot summaries supplied by adapters.
    **For software:** load `$FRAMEWORK_DIR/agents/buddy/operational.md` now, before
    the greeting, also for a quick request. Then read and follow
-   `$FRAMEWORK_DIR/agents/buddy/boot-software.md`: steps 4–7 (ROUTE, LOAD,
-   RESUME, GREET).
+   `$FRAMEWORK_DIR/agents/buddy/boot-software.md`: steps 4–8 (ROUTE, LOAD,
+   RESUME, WHY, GREET).
 
 **Boot ends with the greeting.** From the first user turn on, the selected
 mode's working rules apply.
@@ -113,7 +113,7 @@ to a step that needs those instructions. Keep the boot's logical rounds:
    require ongoing knowledge maintenance, the continuous-maintenance rules. Read project navigation first per
    `boot-routing.md` §Project navigation at boot, then the mode's other project context and handoff.
    Every other unit loads at the step that uses it, through that step's own
-   read trigger. Then GREET.
+   read trigger. Then WHY (the mode's unit), before any read for the request, and GREET.
 
 The early pull question is an allowed interruption before GREET. A round-count
 optimization permits neither stale context ahead of the freshness gate nor clipped
@@ -133,9 +133,9 @@ or CWD-relative (session-specific).
 |-------|------|-------|
 | context-rules.md | `agents/buddy/context-rules.md` | Only when listed in the Context field |
 | plan_engine --boot | `$FRAMEWORK_DIR/scripts/plan_engine.py --boot` | Not at boot: when choosing or taking up a task, or taking up a programme from the session handoff (a new chat taking the role, or the coordinator after compaction), where `docs/plan.yaml` exists (bash call; `operational.md` §Phase 1, `task_status_update` Step 1b) |
-| boot-status.md | `agents/buddy/boot-status.md` | Every boot: step 2 (freshness gate) and step 7 (greeting findings) |
+| boot-status.md | `agents/buddy/boot-status.md` | Every boot: step 2 (freshness gate) and the greeting (greeting findings) |
 | boot-routing.md | `agents/buddy/boot-routing.md` | Every boot: RESOLVE and ROUTE; again when choosing a write path |
-| boot-software.md | `agents/buddy/boot-software.md` | Software mode: steps 4–7, read at step 3 |
+| boot-software.md | `agents/buddy/boot-software.md` | Software mode: steps 4–8, read at step 3 |
 
 Project-specific context: derive paths from intent.md Context field.
 

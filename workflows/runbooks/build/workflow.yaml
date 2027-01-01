@@ -140,20 +140,22 @@ steps:
     instruction: >
       First get the goal this is built from, before an architect is called or
       a way is chosen: call the skill forge:bedrock-drill (a host without skill
-      calls: read skills/bedrock_drill/SKILL.md and follow it) and hand it,
-      word for word, the goal as it was handed over: the order, the acceptance
-      lines, what an older Solve settled. Its report goes into the build record
-      under `## Bedrock`. Left out only where you can quote the place that
-      holds this drill for the whole thing with the user's yes to its goal,
-      nothing in it changed since; or the user's words in this order that name
-      the content itself, not a way to it, and you add nothing; or, for a defect, the spec or
-      former behaviour that says what it should be: then that quote stands
-      under `## Bedrock`. An approval alone is no such place, also not of
-      acceptance an agent worded. What the drill leaves open, the user's own
+      calls: read skills/bedrock_drill/SKILL.md and follow it) with the question what this is
+      really about as a whole, and why. Hand it, word for word, first the user's
+      own words on the matter, objections included, then as sentences to doubt
+      the goal of the order, the acceptance lines, what an older Solve settled. Its report goes into the build record
+      under `## Bedrock`. Left out only where
+      the user's words in this order name the content itself, not a way to it, and you add
+      nothing; or, for a defect, the spec or former behaviour says what it
+      should be: then that quote stands under `## Bedrock`. An earlier drill, an
+      older Solve or a yes, also to acceptance an agent worded, does not replace
+      it: each goes in at the root as a sentence to doubt. Only a drill this
+      chat ran on this same order goes in as it is, not run again. What the drill leaves open, the user's own
       choices and an approved line the goal no longer carries go to them in
       clarify. (owner: skills/bedrock_drill/SKILL.md §When it is due)
 
-      Then design from that goal, the whole thing and not only the addition.
+      Then design from that goal, the whole thing and not only the addition;
+      a part you added that no reason carries falls out.
       List every way the request, the task, a
       plan or an older Solve names, each with the words that decide it. Only
       two things decide a way: the user choosing it by name among ways shown or
@@ -249,15 +251,17 @@ steps:
       older text; an old `## Bedrock Map` is none), get the goal this is built
       from now, before its design. Call the skill forge:bedrock-drill (a
       host without skill calls: read skills/bedrock_drill/SKILL.md and follow
-      it) and hand it, word for word, the goal as it was handed over: the
-      order, the acceptance lines, what an older Solve settled. Its report goes
-      into the build record under `## Bedrock`. Left out only where you can
-      quote the place that holds this drill for the whole thing with the user's
-      yes to its goal, nothing in it changed since; or the user's words in this
-      order that name the content itself, not a way to it, and you add nothing; or, for a
-      defect, the spec or former behaviour that says what it should be: then
-      that quote stands under `## Bedrock`. An approval alone is no such place,
-      also not of acceptance an agent worded. The section is there: it stands,
+      it) with the question what this is
+      really about as a whole, and why. Hand it, word for word, first the user's
+      own words on the matter, objections included, then as sentences to doubt
+      the goal of the order, the acceptance lines, what an older Solve settled. Its report goes
+      into the build record under `## Bedrock`. Left out only where
+      the user's words in this order name the content itself, not a way to it, and you add
+      nothing; or, for a defect, the spec or former behaviour says what it
+      should be: then that quote stands under `## Bedrock`. An earlier drill, an
+      older Solve or a yes, also to acceptance an agent worded, does not replace
+      it: each goes in at the root as a sentence to doubt. Only a drill this
+      chat ran on this same order goes in as it is, not run again. The section is there: it stands,
       the drill is not run twice. From its goal follows the whole thing, not
       only the addition. (owner: skills/bedrock_drill/SKILL.md §When it is due)
 

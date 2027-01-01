@@ -67,7 +67,7 @@ engine.
 
 ## Detail per gate
 
-**1. frame-report** — first the skill `bedrock_drill` on the goal as handed over, before any way is planned; the
+**1. frame-report** — first the skill `bedrock_drill` on the user's own words (its §The call), before any way is planned; the
 step closes on the goal it found or on the quote that leaves it out. Then `frame/SKILL.md` 8
 sub-steps: reformulate, plan + review, first-principles, repo-check, constraints, SOTA,
 solution-space, evaluate + recommend. Result is a connected frame
@@ -102,7 +102,7 @@ lands in process-map / STRUCTURE.md / handoff fields.
   adopt its current decision.
 - For instruction text (standing text an agent follows) use class `code`, reviewed per
   `framework/agent-autonomy.md` §Review of instruction text: a separate seat
-  always, one reading of the final text where an observed behaviour is to stop.
+  always, a reading or isolated sessions where an observed behaviour is to stop.
 - For an architecture decision, run critic or Council per `skills/council/SKILL.md` §1.0 (one Refine ran on it counts) and
   record the authorized decision maker's disposition. For an implementation
   plan, apply `impl_plan_review` after delegation and before coding when the

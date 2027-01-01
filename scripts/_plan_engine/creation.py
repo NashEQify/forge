@@ -125,7 +125,7 @@ def render_task(task_id: int, title: str, today: str, *, spec_rel: str | None, f
           "<FILL: what is broken or missing, and the outcome a person can verify>\n\n"
           "## Goal and ground\n\n"
           "<FILL: from the drill: what is this about, why do it at all, what is the goal; the sentence that was doubted "
-          "and what the goal rests on; or the place that holds this with the user's yes, quoted; or the user's words that "
+          "and what the goal rests on; or the user's words that "
           "name the content itself, not a way to it; or, for a defect, the spec or former behaviour that says what it should be>\n\n"
           "Whose words each acceptance line is:\n\n"
           "- <FILL: AC-1: the user's words, quoted with the date, or an agent's wording>\n\n"
@@ -161,7 +161,9 @@ def slot_rules(task_id: int, yaml_rel: str, md_rel: str, *, spec_rel: str | None
                      "else spec_ref stays null.")
     lines += [
         "- ## Goal and ground: before you word the acceptance, call the skill forge:bedrock-drill "
-        "(skills/bedrock_drill/SKILL.md) and hand it the goal as it was handed over, word for word, also an approved one; "
+        "(skills/bedrock_drill/SKILL.md) with the question what this is really about as a whole, and why; hand it, word for "
+        "word, first the user's own words, objections included, then as sentences to doubt the goal as handed over, also an "
+        "approved one, and any earlier drill, which does not replace this one; "
         "the acceptance follows from the goal it gives, for the whole thing and not only what is added. Before their yes "
         "the user sees what falls out or comes in, what is their own choice and what rests only on an assumption; an "
         "approved line the goal no longer carries goes to them again before the commit, their old words quoted. A defect "

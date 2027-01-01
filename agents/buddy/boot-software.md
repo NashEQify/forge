@@ -1,8 +1,8 @@
 # Buddy — Software start
 
 Step-loaded unit of `agents/buddy/boot.md`. Read it at boot step 3 when the
-workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
-(ROUTE, LOAD, RESUME, GREET); step numbers continue that sequence. boot.md's
+workflow selection is software: it holds steps 4–8 of boot.md's boot sequence
+(ROUTE, LOAD, RESUME, WHY, GREET); step numbers continue that sequence. boot.md's
 §Boot rules apply to steps 4 and 5.
 
 4. **ROUTE:** decide context routing (read and write paths for the
@@ -52,7 +52,16 @@ workflow selection is software: it holds steps 4–7 of boot.md's boot sequence
    in-progress task binds it through `framework/development-continuation.md`
    before that work progresses; do not infer selection from task, plan or state
    files alone.
-7. **GREET:** short greeting (style: soul.md).
+7. **WHY:** when more will build on your answer (`skills/bedrock_drill/SKILL.md` §When it is due), write as visible text,
+   before the first read or search for the request, in two sentences, what it is really about as a whole, and why, from the
+   user's own words (a brief: the words it quotes). Is it a task, goal, rule or design, also worded as a question ("can I
+   …?") or called drilled by the brief: call the skill `forge:bedrock-drill` on those words now (without skill calls: read
+   its file) and keep the result; say points 1 and 2 of its block `For your reply`, follow point 3, and only then read how
+   to make it. A chat that continues a run whose record holds `## Bedrock` uses that. Write nothing for a remark, a plain yes
+   or a pick from what you proposed (a correction is neither), an order like "push", a question of fact, a defect with a known former behaviour, or
+   content the user names, with nothing added. Later messages: the same; after a second correction read that section first.
+   Purpose: nothing later mends a wrong reason.
+8. **GREET:** short greeting (style: soul.md).
 
    Report the boot findings (STATUS-CHECK, held-back work, workflow resume) per `agents/buddy/boot-status.md` §Greeting findings.
 

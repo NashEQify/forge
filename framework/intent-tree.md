@@ -154,8 +154,9 @@ When an intent update is needed at any level:
 
 1. Describe the drift — what intent says vs what we actually do
 2. Propose updated intent — concrete, in that level's format. Where it says what something should be (a vision, a goal,
-   what is done or out; also in a new intent.md), first call the skill `forge:bedrock-drill` on it, word for word
-   (`skills/bedrock_drill/SKILL.md` §When it is due). A proposal that adds or changes a goal lists every goal
+   what is done or out; also in a new intent.md), first call the skill `forge:bedrock-drill`: what is this
+   really about as a whole, and why? Hand it the user's own words first, then the present text as sentences to doubt
+   (`skills/bedrock_drill/SKILL.md` §The call). A proposal that adds or changes a goal lists every goal
    statement the intent already holds and marks each: the objective, the goal a proxy objective stands for, replaced,
    kept as constraint (worded as one, outside `## Vision`), or kept as reported metric (under `## Done`); a replaced
    statement leaves the file, Git keeps it. Purpose: an intent with several live goals lets

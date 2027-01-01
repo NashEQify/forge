@@ -79,7 +79,8 @@ A map at 3 layers above the detail:
 3. **Domain vocabulary:** which terms (GLOSSARY.md if present,
    otherwise derived from code comments + spec refs).
 
-Format: short text + table OR ASCII tree, NOT long prose.
+Format: a picture in the chat (`framework/standing-block.md`, "Picture"),
+else a table OR ASCII tree, with short text, NOT long prose.
 
 ### Vocabulary discipline
 

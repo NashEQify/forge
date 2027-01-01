@@ -47,21 +47,22 @@ steps:
     instruction: >
       First get the goal the solution is found from, before any way is planned:
       call the skill forge:bedrock-drill (a host without skill calls: read
-      skills/bedrock_drill/SKILL.md and follow it) and hand it, word for word,
-      the goal as it was handed over in the order, the task or an approved
-      text. Its report goes into the state file under `## Bedrock`. Left out
-      only where you can quote the place that holds this drill for the whole
-      thing with the user's yes to its goal, nothing in it changed since; or
-      the user's words in this order that name the content itself, not a way to it,
-      and you add nothing; or, for a defect, the spec or former behaviour that says what it
-      should be: then that quote stands under `## Bedrock`. An approval alone
-      is no such place, also not of acceptance an agent worded. What the drill
+      skills/bedrock_drill/SKILL.md and follow it) with the question what this is
+      really about as a whole, and why. Hand it, word for word, first the user's
+      own words on the matter, objections included, then as sentences to doubt
+      the goal in the order, the task or an approved text. Its report goes into the state file under `## Bedrock`. Left out only where
+      the user's words in this order name the content itself, not a way to it, and you add
+      nothing; or, for a defect, the spec or former behaviour says what it
+      should be: then that quote stands under `## Bedrock`. An earlier drill, an
+      older Solve or a yes, also to acceptance an agent worded, does not replace
+      it: each goes in at the root as a sentence to doubt. Only a drill this
+      chat ran on this same order goes in as it is, not run again. What the drill
       leaves open, the user's own choices and an approved line the goal no
       longer carries go to them in refine.
       (owner: skills/bedrock_drill/SKILL.md §When it is due)
 
       Then the problem framing via frame skill, from that goal and for the
-      whole thing, not only the addition: reformulate, plan + review,
+      whole thing, not only the addition; a part you added that no reason carries falls out: reformulate, plan + review,
       first-principles (the drill above; it is not run again), repo-check,
       constraints, SOTA, solution-space, evaluate + recommend. Result is a
       connected frame report in the state file.
@@ -241,7 +242,10 @@ steps:
       plan or evidence due now, or unresolved authority (owner: REFERENCE.md §Planning and plan maintenance).
 
       For instruction text that is to stop an observed behaviour, take the
-      current-text reading before writing, unless a recorded case shows it (owner:
+      current-text reading before writing, unless a recorded case shows it; a
+      loaded rule that live work did not follow is tried in real sessions in an
+      isolated copy (no remotes, no outside logins) in place of the readings, the
+      old text first (owner:
       skills/_protocols/instruction-form.md §Reproduce before rewriting).
 
       Create the artefact based on the sharpened frame + chosen approach.
@@ -326,7 +330,7 @@ steps:
       finding one code-verification seat looks at the changed rule again; the
       same rule failing again is written anew. Every fix retries
       Validate and captures again before the next seat. (5) Where the change is meant to stop
-      an observed behaviour, the one new-text reading of
+      an observed behaviour, the one new-text reading, or the isolated real sessions in its place, of
       skills/_protocols/instruction-form.md §Reproduce before rewriting passes on
       the final text, and the verdict names it; readings never replace the
       review. (6) Adopt, then complete.

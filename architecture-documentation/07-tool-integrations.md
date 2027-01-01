@@ -166,6 +166,21 @@ and starts a new session for a further brief
 worktrees, only one writing workstream runs per checkout
 (`agents/buddy/concurrent-writers.md`).
 
+## Pictures in the chat
+
+Where the user would have to piece an answer together from text, Buddy draws it in the chat
+(`framework/standing-block.md`, "Picture"). Where one picture is not enough, it draws several and offers
+an HTML version from Diagram Design, if that separate plugin is installed; Forge neither contains nor installs it.
+What a host draws in the chat:
+
+| Host | Draws with | Evidence |
+|---|---|---|
+| Claude desktop app | Its drawing tool (`show_widget`) | Pictures seen in use |
+| Claude Code CLI | Nothing known: table or short text | No drawing tool seen; not verified by a run |
+| Codex app | Mermaid, and its bundled `visualize` plugin | The app's own instructions to the model and the plugin's text, app version 0.180.0-alpha.5.1; no picture seen |
+| Codex CLI | Mermaid, as a character drawing | 0.171.0 drew a flowchart in the user's message; an answer was not seen |
+| OpenCode, Cursor | Not verified: table or short text | None |
+
 ## Hooks and enforcement
 
 Shared Git hooks run at commit time when installed in the active repository.

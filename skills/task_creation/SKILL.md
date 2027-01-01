@@ -211,7 +211,7 @@ integration point gets a spike (`REFERENCE.md` §Dependency-spike
 check).
 
 **Body:** problem, `## Goal and ground` (before you word the
-acceptance call the skill `forge:bedrock-drill`), acceptance,
+acceptance call `forge:bedrock-drill` on the user's words), acceptance,
 status and references; the work log goes to the build folder. `--validate` warns over the
 schema's bound.
 

@@ -51,7 +51,7 @@ file the user reads in one go and a fresh chat continues from.
 ### 2. Open the map
 
 1. Settle with the user where it goes: the goal, when it is done, the fixed limits. Before you ask, call the skill
-   `forge:bedrock-drill` on the goal as handed over. Their yes to these comes first.
+   `forge:bedrock-drill` on their words, then the goal. Their yes to these comes first.
 2. Write `docs/maps/<slug>.md` by §The file. List as questions only what can be
    asked precisely today; the rest is one line each under `## Not yet askable`. Every known part gets its row, also a
    part that waits for nothing.

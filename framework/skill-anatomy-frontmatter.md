@@ -122,6 +122,12 @@ example user triggers.
 Vocabulary is strict for `primary`; extend only via spec update + hook allowlist.
 `secondary` remains documentation-level, not strict-validated.
 
+#### `context: fork` and `agent`
+
+Claude Code runs the skill's call in a context of its own and returns only its result; other hosts ignore both keys. Used
+by `bedrock_drill`: loaded into the caller's context it was opened and its result not written (seen in real sessions).
+Such a skill knows only the words of the call, so its text says what to hand over and ends in what the caller needs.
+
 #### `disable-model-invocation`
 - `true`: hidden from auto-discovery, explicit-only
 - `false` default: in discovery pool

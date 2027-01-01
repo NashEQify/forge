@@ -20,3 +20,22 @@ approved point. Steps, order, routes, gates and variables are unchanged.
 
 Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier text closes
 `interview` and `frame-report` without evidence.
+
+## No earlier drill replaces the drill
+
+The definitions build (`24acca47…` to `767f8234…`) and solve (`453f8280…` to `aa7a74e6…`) changed only in the `instruction:` text of
+`interview`, `clarify` and `frame-report`: the drill is no longer left out by quoting an earlier drill with the user's yes; that
+quote goes in at the root and is doubted. The user's words that name the content itself and a defect's former behaviour still
+leave it out. Only a drill the same chat ran on the same order is taken over. Every call asks the same question and hands over the user's own words first (`skills/bedrock_drill/SKILL.md` §The call). A part the designer added that no reason carries falls out; what the user named or approved stays a question to them. Steps, order, evidence, checks, gates and variables are unchanged.
+
+A completed step keeps its evidence, also where it closed on such a quote: no drill is run afterwards. An open step takes the
+current text. A `## Bedrock` section the run already holds stands. Unfinished solve runs as in the table above. Upgrade-only,
+also from each earlier generation that reached the previous definition directly.
+
+## Real sessions in place of the readings
+
+The definition solve (`aa7a74e6…` to `30958f91…`) changed only in the `instruction:` text of `write-artifact` and `validate`: for a loaded rule
+that live work did not follow, real sessions in an isolated copy take the place of the reading of the current and of the new text
+(`skills/_protocols/instruction-form.md` §Reproduce before rewriting). Steps, order, evidence, checks, gates and variables are
+unchanged; a completed step keeps its evidence. Upgrade-only, also from each earlier generation that reached the previous
+definition directly.

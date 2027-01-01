@@ -153,7 +153,8 @@ its own row; a task file, a brief for one dispatch, the session handoff and a co
    again after its repair: write it anew from its purpose instead of repairing it. At the limit each finding is
    ruled per `skills/convergence_loop/at-the-cap.md` (`framework/workflow-engine-cookbook.md` §Iteration cap and review rounds).
 4. **One reading last.** Where the change is meant to stop an observed behaviour, one reading runs on the final text, after the
-   review's fixes (`skills/_protocols/instruction-form.md` §Reproduce before rewriting). A reading that forces a change is
+   review's fixes; for a loaded rule that live work did not follow, isolated real sessions in its place
+   (`skills/_protocols/instruction-form.md` §Reproduce before rewriting). A reading that forces a change is
    repeated once for the case it failed. Readings never replace the review.
 
 ### Path precedence

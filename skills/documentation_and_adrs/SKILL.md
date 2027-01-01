@@ -153,6 +153,12 @@ architecture pointer to ADRs.
 Changelog: for releases with Added / Fixed / Changed —
 consistent with the consumer-repo convention.
 
+## Pictures in a document
+
+Where the reader would have to piece together from text how something hangs together, the document shows it as a
+picture, kept as text in the repository (a Mermaid block or the project's own diagram source) and changed in the same
+diff as the prose it belongs to. Purpose: a picture nobody can edit goes stale.
+
 ## Documentation for agents
 
 - `CLAUDE.md` / `AGENTS.md` — project rules; written and changed
