@@ -265,7 +265,7 @@ the exact boundary and result states.
 | Method | Main question | Typical result |
 |---|---|---|
 | Frame | Are we solving the right problem? | Reformulated problem and solution space |
-| Bedrock | Which assumptions does this depend on? | First-principles analysis and synthesis |
+| Bedrock | What is this about, why do it at all, what is the goal? Which assumptions does this depend on? | The goal to solve for; first-principles analysis and synthesis |
 | Council | How do viable alternatives compare? | Perspectives, disagreements and a reasoned recommendation |
 
 These methods can operate on supplied context and return useful inline output.

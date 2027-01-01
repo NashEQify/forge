@@ -45,11 +45,32 @@ steps:
     name: "Frame report (frame skill, 8 sub-steps)"
     category: content
     instruction: >
-      Problem framing via frame skill: reformulate, plan + review,
-      first-principles, repo-check, constraints, SOTA, solution-space,
-      evaluate + recommend. Result is a connected frame report in the
-      state file.
+      First get the goal the solution is found from, before any way is planned:
+      call the skill forge:bedrock-drill (a host without skill calls: read
+      skills/bedrock_drill/SKILL.md and follow it) and hand it, word for word,
+      the goal as it was handed over in the order, the task or an approved
+      text. Its report goes into the state file under `## Bedrock`. Left out
+      only where you can quote the place that holds this drill for the whole
+      thing with the user's yes to its goal, nothing in it changed since; or
+      the user's words in this order that name the content itself, not a way to it,
+      and you add nothing; or, for a defect, the spec or former behaviour that says what it
+      should be: then that quote stands under `## Bedrock`. An approval alone
+      is no such place, also not of acceptance an agent worded. What the drill
+      leaves open, the user's own choices and an approved line the goal no
+      longer carries go to them in refine.
+      (owner: skills/bedrock_drill/SKILL.md §When it is due)
+
+      Then the problem framing via frame skill, from that goal and for the
+      whole thing, not only the addition: reformulate, plan + review,
+      first-principles (the drill above; it is not run again), repo-check,
+      constraints, SOTA, solution-space, evaluate + recommend. Result is a
+      connected frame report in the state file.
+
+      Complete with --evidence holding the sentence that was doubted, the goal
+      that came out and what it rests on; or the quote that leaves the drill
+      out.
     skill_ref: skills/frame/SKILL.md
+    evidence_required: true
     completion:
       type: compound
       checks:
@@ -61,7 +82,7 @@ steps:
         - type: file_content_check
           path: "{state_file}"
           condition: has_match
-          pattern: "First.Principles"
+          pattern: "(?m)^## Bedrock *$"
     commit_gate: false
     on_fail: block
     context_refs:
@@ -111,10 +132,13 @@ steps:
           it costs, what is hard to undo; and what a word means that can mean
           two things, or is used otherwise than in the project's GLOSSARY.md,
           where the result depends on it. List these points from the request
-          and the frame report. Look up every fact yourself, and strike a
-          point the user's words or a text they approved already decide, unless
-          these disagree. The
-          technical way is yours: you choose it and report it with the
+          and the frame report, first from its `## Bedrock`: a way they
+          ordered or wished, neither chosen nor confirmed, that the goal does not need, its open points, the user's own choices, what rests only on an assumption. Look up
+          every fact yourself, and strike a point the user already answered to
+          the drill, or their words or a text they approved decide, unless
+          these disagree or the goal no longer carries it: then ask again and
+          quote their old words. The
+          technical way, where they ordered or wished none, is yours: you choose it and report it with the
           reason; where it has such a consequence, ask about the consequence,
           not the technique.
           Ask one question per reply, first the one other answers hang on, in
@@ -125,8 +149,9 @@ steps:
           references/project-glossary.md, and list again what is
           still open.
           With nothing open, also when nothing was open from the start, and
-          after (b), state in a few sentences what the user gets and what is
-          left out, and wait for their yes; a short yes is enough. An earlier
+          after (b), state in a few sentences what it is about, why it is done
+          and the goal, what the user gets, what fell out or came in because of
+          that goal and what is left out, and wait for their yes; a short yes is enough. An earlier
           yes counts only when the user was shown this content, alone or as
           part of a larger whole, and it has not changed since. The order to
           start and a "go on" given before this summary are not that yes. The

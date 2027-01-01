@@ -135,25 +135,25 @@ change adds:
   a way is no need, nor is a condition not met today. Undecided and
   without a need, it is not built: drop it, `not yet: <task>`, or
   `asked: what do you want to do with <outcome>?`, the way not named.
-- **Decided** is what the user chose by name in a message, or approved
-  acceptance or an approved Solve, Council, ADR or spec passage settles by
+- **Decided** is what the user chose by name among ways shown or weighed, or
+  confirmed as required, in a message, or approved acceptance or an approved Solve, Council, ADR or spec passage settles by
   name. It is built and not reopened; without a need the cell reads
   `decided: '<words>'` and the purpose is asked once. A better way than
   one in approved acceptance goes back as a question. A question, an idea,
   the start order, silence, task text beyond his quoted choice and a rule
-  nobody compared or approved decide nothing. Every other way, the user's
-  idea included, is a candidate: compared by name, free to win, reported
-  as your choice, never as the user's yes.
-- **Nothing added:** the section reads `None.`, with no rows.
+  nobody compared or approved decide nothing. Any other way, the user's
+  idea too, is a candidate: compared by name, free to win, reported
+  as your choice, not the user's yes.
+- **Ordered or wished, not chosen:** taken if the goal is missed without it; else ask:
+  a requirement, or only <the need>? Open until then
+  (`skills/bedrock_drill/SKILL.md` §Close).
+- **Nothing added:** the section reads `None.`
 - **Where the rows go.** The spec holds the rows of its design; a brief
   carries the rows it implements plus its own
   (`skills/_protocols/mca-brief-template.md` §Complexity-Tracking, which
-  is also the home of the stricter rule for fixes). Review traces the diff
+  also holds the stricter rule for fixes). Review traces the diff
   back to these rows (`skills/code_review_board/brief-and-team.md` §2 step 4).
-- **Project-owned and extensible.** These rules are deliberately few. A
-  project extends them in its own rules, for example with further kinds of
-  addition or a dependency policy a row's need must meet; an extension adds
-  to the rules and never removes the need column.
+- **Extensible.** Project rules may add, never drop the need column.
 
 Source: spec-kit (MIT License, © GitHub, Inc.); Forge's register of adopted methods.
 

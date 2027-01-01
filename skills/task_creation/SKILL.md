@@ -110,9 +110,8 @@ What operational impact does NOT doing this have?
   bug, measurable downstream cost → continue to step 2.
 
 **User-override:** if trigger=user AND the floor says `accept`,
-surface the outcome before proceeding —
-*"Value-floor says accept (Grund X) — really file?"*. Explicit
-yes overrides; otherwise: no task.
+ask *"Value-floor says accept (Grund X) — really file?"*; without
+an explicit yes no task.
 
 ### 1.6. Claim verification (MUST when trigger formulations present)
 
@@ -188,8 +187,7 @@ New tasks are open → MUST carry `effort` (`S|M|L|XL`) and `priority`
 `title`, `status`, `milestone`, `blocked_by`, `created`, `updated`).
 
 **`milestone`** MUST be a key from `docs/plan.yaml` milestones.
-Pick the milestone that fits the task **inhaltlich** (read the
-content, don't default to the last-used one). If no existing
+Pick it by the task's content, not the last-used one. If no existing
 milestone fits, read and follow `REFERENCE.md` §No milestone fits
 before continuing.
 
@@ -212,8 +210,9 @@ its component's task (owner:
 integration point gets a spike (`REFERENCE.md` §Dependency-spike
 check).
 
-**Body:** goal, acceptance, status and references; the running
-work log goes to the build folder. `--validate` warns over the
+**Body:** problem, `## Goal and ground` (before you ask for the yes
+call the skill `forge:bedrock-drill`), acceptance,
+status and references; the work log goes to the build folder. `--validate` warns over the
 schema's bound.
 
 **MD content quality** — problem (why understandable?),

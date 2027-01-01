@@ -89,7 +89,7 @@ see "Retired / deprecated skills" at the end of this section.
 | `knowledge_processor` | context-system write mechanism (mode: process/wrap-up) | cross-cutting in all harmonized workflows |
 | `root_cause_fix` | 5-step root-cause analysis (phase A + B) | fix specify + execute |
 | `testing` | test-case design + execution (L0-L5 pyramid) | build prepare test-design, fix verify |
-| `bedrock_drill` | recursive first-principles drill | frame step 2 (solve override) |
+| `bedrock_drill` | doubts the goal as handed over, gives the goal to solve for | build interview / clarify, solve phase 1; frame step 2 |
 | `decision_map` | one file with the open decisions several parts hang on, settled one at a time | before build/solve, when such a decision is open |
 | `improve_codebase_architecture` | codebase-wide friction map + deepening opportunities | manual, periodic / build specify when refactor |
 | `security_and_hardening` | security-first development discipline: 3-level boundary, OWASP top-10 prevention, input-validation patterns, audit triage. Methodology-layer complement to `agents/security` (pentest) + `agents/code-security` (static review). | build verify (security sub-agent), shipping_and_launch pre-production review |

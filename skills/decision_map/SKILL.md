@@ -50,7 +50,8 @@ file the user reads in one go and a fresh chat continues from.
 
 ### 2. Open the map
 
-1. Settle with the user where it goes: the goal, when it is done, the fixed limits. Their yes to these comes first.
+1. Settle with the user where it goes: the goal, when it is done, the fixed limits. Before you ask, call the skill
+   `forge:bedrock-drill` on the goal as handed over. Their yes to these comes first.
 2. Write `docs/maps/<slug>.md` by §The file. List as questions only what can be
    asked precisely today; the rest is one line each under `## Not yet askable`. Every known part gets its row, also a
    part that waits for nothing.
@@ -71,7 +72,7 @@ Take the first question that hangs on nothing open. One question at a time with 
 run beside it.
 
 - **Talk:** in the form of Build's `clarify`: one question per reply, with your recommendation, its reason and its
-  drawback. What the user would notice later is theirs to decide. The technical rest you settle and report.
+  drawback. What the user would notice later is theirs to decide. The technical rest, where they ordered or wished no way, you settle and report.
 - **Research:** look it up (`workflows/runbooks/research/WORKFLOW.md` for a larger one). The source goes into the
   answer. What the user would notice later, they decide on the finding.
 - **Trial:** §4.

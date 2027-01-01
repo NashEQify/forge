@@ -69,7 +69,9 @@ The orchestrator sets `mode` at dispatch. Three values:
 The orchestrator's prompt declares the mode and provides mode-specific
 inputs:
 
-- **`mode=brief`:** spec authority files, ACs, scope + defer +
+- **`mode=brief`:** the goal the drill found and what it rests on
+  first, then spec authority files, ACs, each marked as
+  the user's words or an agent's wording, scope + defer +
   forbidden-adjacent, `intent_chain`, optional `perspective`
   (single: `generalist`; multi: `pattern` / `integration` / `scope`).
 - **`mode=spec_amendment`:** target spec file(s) (often >1 for
@@ -99,6 +101,23 @@ outputs differ. Mode-specific notes are inline.
    - `mode=retro_spec_update`: which spec sections describe each
      code area, and where the scope-shortlist hints might be
      incomplete.
+
+   **`mode=brief` — the goal against the acceptance:** before you design,
+   hold each acceptance line against the goal. Name every line that does
+   not serve it in the block `### Acceptance lines that do not serve the
+   goal` of your output; change, drop or reword none, design all of them.
+   An agent's wording is no intention of the user's. Dispatched without a
+   goal: say so there. In a fix the goal is that the demonstrated failure
+   is gone, and no line is named for lack
+   of another one. Purpose: the designer is the last one who can question what is
+   to be built before it is built.
+
+   **`mode=brief` — one real case through the design:** where the design
+   hangs on what somebody meets and how much of it they need, walk one
+   real case with the real numbers through it, a good and a bad day: what
+   do they meet first, and how much of it do they need then? It tests your
+   design and sets no goal; a line it shows to be superfluous goes into
+   the same block.
 
    **`mode=brief` — lens-output ingestion (when present):** the
    orchestrator's dispatch may include `lens_output: <path>` — the
@@ -330,9 +349,12 @@ dispatched path (per §3.1 + §14.4).
 ### `mode=brief`
 
 Return the brief body as the main content of your final message,
-followed by these two blocks:
+followed by these three blocks:
 
 ```
+### Acceptance lines that do not serve the goal
+- <AC-n, the user's words | an agent's wording>: <why it does not serve it>   # or: none | no goal given
+
 ### Critical Files for Implementation
 List 3-5 files most critical for implementing this plan:
 - path/to/file1
@@ -355,7 +377,7 @@ Followed by the sign-off field on its own line, exactly one of:
 
 or
 
-    ready_with_question: <one-sentence question for the user>
+    ready_with_question: <one-sentence question for the user>   (also when the first block names a line)
 
 or
 

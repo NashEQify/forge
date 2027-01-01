@@ -23,8 +23,8 @@ Mechanic: `skills/frame/SKILL.md` (SoT). 8 sub-steps run as part of
 the interview. Especially:
 
 - Sub-step 1: reformulate the problem.
-- Sub-step 2: first-principles drill — on foundation specs, run the
-  full `bedrock_drill` skill with bedrock map.
+- Sub-step 2: first-principles drill — the `bedrock_drill` report from
+  before the first question (SKILL.md §Phase 1), not run again.
 - Sub-step 7: ≥3 fundamentally different approaches; null option
   allowed.
 - Sub-step 8: happy path / edge case / effort / reversibility +

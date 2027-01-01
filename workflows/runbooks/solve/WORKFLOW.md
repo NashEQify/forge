@@ -28,7 +28,7 @@ that several parts hang on → `skills/decision_map/SKILL.md`; `refine` checks f
 The standard and full routes share one path through all 8 named gates. Depth scales
 over the frame modes (quick / focused / deep) inside the
 `frame-report` gate. For "directed" runs where the user already has
-the problem + direction defined, Buddy can short-circuit through
+the problem defined and the direction chosen, Buddy can short-circuit through
 `refine` with a one-line approach; the user's yes to what they get stays due.
 
 ## Named gates
@@ -38,7 +38,7 @@ are engine-internal.
 
 | # | Gate | Skill | Conditional |
 |---|------|-------|-------------|
-| 1 | frame-report | `frame/SKILL.md` (8 sub-steps) | depth: quick / focused / deep |
+| 1 | frame-report | goal doubted and found (`bedrock_drill/SKILL.md`), then `frame/SKILL.md` (8 sub-steps) | depth: quick / focused / deep |
 | 2 | refine | — (the user's decisions and yes + optional critic or council + refinement notes) | per `skills/council/SKILL.md` §1.0 |
 | 3 | write-artifact | `spec_authoring/SKILL.md` or build sub-workflow (with registration plan as inline sub-step) | select the exact artifact path |
 | 4 | validate | choose the review method by artifact and consumer | apply the method's roster, decision owner and success policy |
@@ -67,8 +67,9 @@ engine.
 
 ## Detail per gate
 
-**1. frame-report** — `frame/SKILL.md` 8 sub-steps: reformulate,
-plan + review, first-principles, repo-check, constraints, SOTA,
+**1. frame-report** — first the skill `bedrock_drill` on the goal as handed over, before any way is planned; the
+step closes on the goal it found or on the quote that leaves it out. Then `frame/SKILL.md` 8
+sub-steps: reformulate, plan + review, first-principles, repo-check, constraints, SOTA,
 solution-space, evaluate + recommend. Result is a connected frame
 report in the state file.
 

@@ -41,6 +41,7 @@ a trigger.
 |---|---|---|
 | Work of more than one piece arrives; where each piece runs | `delegation.md` §Vehicle choice | the step text naming its executor |
 | A decision several parts of an undertaking hang on is open, or an open map covers the work | `skills/decision_map/SKILL.md` | the step texts `clarify` (Build) and `refine` (Solve); `skills/task_creation/SKILL.md` §1.4; `framework/direct-eligibility.md` |
+| Proposing or settling what something should be, and the user's correction of it | `skills/bedrock_drill/SKILL.md` §When it is due | standing block "Bedrock first"; the step texts `interview`, `clarify` (Build) and `frame-report` (Solve); the slot `## Goal and ground` of a new task; the designer's brief |
 | The user's yes is given and building starts: which chat builds | `chat-cuts.md` | the step texts `phase-prepare` (Build) and `write-artifact` (Solve) |
 | A finished task is integrated: does a new coordinating chat take over | `skills/knowledge_processor/coordinator-handoff.md` §Replacing the coordinating chat | `coordinating-sessions.md` §Session end |
 | An agent call and its model | `framework/models.md` §Naming the model | standing block "Agent call"; `skills/_protocols/role-dispatch.md` step 4 |

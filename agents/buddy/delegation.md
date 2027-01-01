@@ -127,8 +127,8 @@ threshold:
   spec is the least-trustworthy source for a brief's code claims).
   Any code-touching brief outside `framework/process-map.md` DIRECT
   eligibility → dispatch `brief-architect` (fresh context,
-  greps `src/`), with a dispatch package of spec authority + ACs +
-  scope + intent_chain + optional lens_output ONLY — never a
+  greps `src/`), with the dispatch package of spec 306 §3.1 ONLY (the
+  drill's goal first, each AC with whose words it is) — never a
   Buddy-authored draft/spec-summary. DIRECT may include clear local new
   behavior after reading the actual code; existing spec context alone is
   insufficient grounding. Resolve missing facts before classifying; unresolved

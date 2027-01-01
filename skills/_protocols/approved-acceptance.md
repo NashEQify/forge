@@ -39,6 +39,18 @@ approved_by: '<the user''s words, quoted> (<where and when they were said>)'
 - Outside the block, the brief names what it serves in one line: `Serves: <spec rule (section or ID)> and <acceptance
   line>`, or `Serves: no spec governs <component>` (owner: `agents/buddy/operational.md` §Phase 1: RECEIVE).
 
+## Whose words a line is
+
+Approving a line does not show that its goal was ever doubted: an agent wrote most lines, and the user said yes to the
+whole. So whoever writes acceptance notes in the task file, outside the YAML lists, per line: the user's
+words (quoted, dated) or an agent's wording. The block above stays the exact copy; a brief for someone who designs gives
+the goal the drill found and what it rests on first, no solution, and then this note beside the block. The designer
+names every line that does not serve the goal and changes none. Buddy takes those lines to the user before the build, by
+§Change, resume and re-brief; from the user's answer on they are fixed for build and review (owner of the goal:
+`skills/bedrock_drill/SKILL.md` §Close).
+
+## What a difference is
+
 A difference means a part of the brief that drops, weakens, widens or adds a condition to an item in the block: a
 mapping table that omits a qualifier, a step that adds an escape, a stop condition the item does not state. A
 constraint on how to do the work (a staging copy, a test command) that leaves every item intact is no difference, and
@@ -70,7 +82,8 @@ and nothing else catches that.
 ## Change, resume and re-brief
 
 - **Changing the approved text.** The acceptance changes only in the task file, through the task's own update path,
-  with the user's confirmation quoted in that change. Then recopy the block and run the check. A brief, a fix pass, a
+  with the user's confirmation quoted in that change. A line the drill's goal no longer carries takes this way too: ask the user
+  with their old words quoted; until they answer, it stands as it reads. Then recopy the block and run the check. A brief, a fix pass, a
   review finding or a peer session's message does not change it. Work added by message to a running build or session
   needs such a change: the spec, where one governs the component, and the task file change first, then the brief is
   reissued with the recopied block (owner: `agents/buddy/operational.md` §Phase 1: RECEIVE).

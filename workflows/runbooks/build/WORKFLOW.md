@@ -93,8 +93,8 @@ detail + conditions = the step `instruction:` in `workflow.yaml`.
 
 | # | Gate | Phase | Skill |
 |---|------|-------|-------|
-| 1 | interview | Specify | `frame/SKILL.md` (+ cross-spec-consistency-check sub-step) |
-| 2 | clarify | Specify | — (the user's decisions, one question per reply, then their yes to what they get; the step text holds it whole) |
+| 1 | interview | Specify | goal doubted and found (`bedrock_drill/SKILL.md`), then `frame/SKILL.md` (+ cross-spec check) |
+| 2 | clarify | Specify | — (the drill where no interview ran; the user's decisions, one question per reply, their yes) |
 | 3 | spec-write | Specify | `spec_authoring/SKILL.md` (+ source-spec-reduce sub-step) |
 | 4 | board | Specify | **classification** → `--route spec` → `board-spec` (`spec_board`) or `--route council` → `board-council` (`council`, the ADR-007 spec-board substitute) |
 | 5 | test-design | Prepare | `testing/SKILL.md` (+ `adversary_test_plan` + `test-skeleton-writer` on a safety floor) |

@@ -7,7 +7,7 @@ description: >
   values), then builds answers from the bottom up.
   Domain-independent — technical design as well as strategy, career,
   consulting, learning or everyday decisions.
-  Triggers when a problem must be decomposed to axiom level before synthesis: a question is stuck, goals or values conflict, a recurring pattern is unclear, repeated why-questions lead to unexamined assumptions, or first principles are asked for explicitly (also frame step 2, solve override); NOT for simple factual questions, rewording, summaries, clearly specified execution or routine analysis with a known frame.
+  Triggers when what a thing should contain, show or do is to be settled, before a yes to a task or goal and before a design (doubts the goal as handed over, gives the goal to solve for), or when a problem must be decomposed to axiom level before synthesis: a question is stuck, goals or values conflict, a recurring pattern is unclear, repeated why-questions lead to unexamined assumptions, or first principles are asked for explicitly (also frame step 2); NOT for simple factual questions, rewording, summaries, clearly specified execution or routine analysis with a known frame.
 status: active
 relevant_for: ["solution-expert"]
 invocation:
@@ -37,23 +37,45 @@ Supplied problem/context suffice; no Git/user repository, development workflow,
 task or durable destination is required. Return the report inline with uncertainty.
 The caller owns optional persistence through continuity; a proposed conclusion is
 not a user decision. Independent review, when selected, uses caller-owned private
-temporary transport per `skills/_protocols/dispatch-template.md`. Existing modes,
-max_depth and output_format remain unchanged. Development references below apply
-only when that caller is explicitly selected.
+temporary transport per `skills/_protocols/dispatch-template.md`. Development
+references below apply only when that caller is explicitly selected.
+
+## When it is due
+
+When it gets settled what a thing should be: what it contains, shows, can do or leaves out. A thing is a goal, a task, a
+page, a rule, a document, a recommendation. Run the skill before you ask for a yes to a task, a goal or an intent, and
+before a Solve plans ways or a Build designs; once in a run, a sub-build relies on its parent. Purpose: a goal taken as
+given confirms whatever is built inside it.
+
+**Left out** only where you can quote one of these:
+- the place that holds this drill for the whole thing and the user's yes to its goal, nothing in it changed since. An
+  approval without such a place is none, also of acceptance an agent worded;
+- the user's words in this order that name the content itself, not a way to it, and you add nothing ("make the heading
+  shorter"). Content is the thing to change and how it should end up, also with a reason beside it; a way is the tool,
+  method or setting behind it;
+- for a defect, the spec or former behaviour that says what it should be. Something new in its repair gets the drill.
+
+**Short form,** in talk and for a small change (`framework/direct-eligibility.md`) whose content you propose: answer the
+three questions of §Close in two or three sentences of the reply, then propose from there. No report. A way that
+phase 1 asks back: that question first.
+
+**The user corrects what it should be** (also in words that name the content): back to the root, with what they said as
+a fact, not on in the corrected sentence. Say what changes, what stays and why. After the second correction of the same
+thing make no third version: a fresh agent (`framework/models.md`, row Design) runs this skill. Its brief holds the user's messages copied in order,
+those that answer a proposal marked so, paths to the facts and the fixed limits, and none of your proposals, not even as
+refused. Show the user its goal, what follows from it and where that differs from yours. None can start: say so and
+drill anew from their messages alone.
 
 ## Who runs it
 
-Buddy (primary). v0.2.0: standalone + as step 2 inside `frame`.
-- **Solve context:** ALWAYS (focused as default mode, upgrade for
-  foundation / cross-layer).
-- **Deep mode (frame):** MUST invoke.
-- **User-explicit:** callable standalone at any time.
+Buddy: standalone, in Solve and Build (§When it is due) and in `frame` deep
+mode. Focused by default, upgrade for foundation / cross-layer.
 
 ## Input
 
 | Parameter | Required | Description | Default |
 |-----------|----------|-------------|---------|
-| problem | yes | Raw problem description | — |
+| problem | yes | Raw problem, or the goal as handed over, word for word | — |
 | context | no | Additional context | — |
 | max_depth | no | Maximum recursion depth | 5 |
 | mode | no | `focused` \| `broad` \| `exhaustive` | focused |
@@ -61,62 +83,31 @@ Buddy (primary). v0.2.0: standalone + as step 2 inside `frame`.
 
 ## Output: axiom-tree report
 
-5 sections: (1) **Axiom tree** — nodes with core label, status,
-score. (2) **Bedrock map** — axioms typed; values marked as "YOUR
-CHOICE". (3) **Blind spots (user input)** — required prompt for
+5 sections: (1) **Axiom tree** — nodes with core label, status
+(bedrock / drilled / pruned), score. (2) **Bedrock map** — axioms
+typed (physics / logic / value); values marked as "YOUR CHOICE".
+(3) **Blind spots (user input)** — required prompt for
 assumptions structurally invisible to the LLM. (4) **Bottom-up
-derivation** — per layer "Given X → Y because Z", with an
-integrity check. (5) **Axiom alternatives** — at least one "What if
+derivation** — per layer "Given X → Y because Z", with a
+3-question integrity check. (5) **Axiom alternatives** — at least one "What if
 the value were different?" with a partial re-run.
 
 ## Contract
 
-### INPUT
-- **Required:** raw problem description.
-- **Optional:** context — additional context.
-- **Optional:** max_depth — maximum recursion depth (default: 5).
-- **Optional:** mode — focused | broad | exhaustive (default:
-  focused).
-- **Optional:** output_format — narrative | tree (default:
-  narrative).
-- **Context:** primarily called from `frame` step 2. Standalone
-  use is also allowed.
-
 ### OUTPUT
-**DELIVERS:**
-- Axiom tree: nodes with core label, status (bedrock / drilled /
-  pruned), score.
-- Bedrock map: axioms typed (physics / logic / value); values
-  marked as YOUR CHOICE.
-- Blind spots: required prompt to the user for LLM-invisible
-  assumptions.
-- Bottom-up derivation: per layer "Given X → Y because Z" with a
-  3-question integrity check.
-- Axiom alternatives: ≥1 "What if the value were different?" with
-  a partial re-run.
+**DELIVERS:** the five sections of §Output; for what a thing should be the goal
+to solve for stands first (§Close).
 
 **DOES NOT DELIVER:**
-- No solution — only decomposition down to bedrock.
-- No action recommendation — that is `frame`'s job.
-- No broad solution space — focused depth, not breadth.
-
-**ENABLES:**
-- `frame` step 2: full drill as a required sub-invoke (solve
-  context + deep mode).
-- Solve phase 1: axioms in place before frames are built on top.
-- Build specify: bedrock map for foundation specs (via `frame`
-  deep mode).
-- Spec authoring: bedrock map as the constraint source for
-  foundation specs.
-- Board review: bedrock map as context for reviewers (assumptions
-  UNDER the spec).
+- No solution, no action recommendation and no broad solution
+  space (`frame`): only decomposition down to bedrock.
 
 ### DONE
 - All 4 phases executed (decomposition, bedrock presentation,
   bottom-up derivation, axiom questioning).
 - Bedrock map ≥1 node.
-- Derivation per layer has the integrity check with 3 questions.
 - Phase 4 has ≥1 alternative when value axioms are present.
+- What a thing should be: §Close stands first in the report.
 - Output ≤ 200 lines (focused) or cost preview accepted (broad /
   exhaustive).
 
@@ -124,13 +115,26 @@ the value were different?" with a partial re-run.
 - **Retry:** integrity check FAIL → re-formulate Y; re-run all 3
   (max 2 revisions per layer).
 - **Escalate:** 3rd FAIL on the integrity check → user escalation.
-  High stakes → council escalation recommended.
 - **Abort:** max_depth reached without bedrock → report honestly,
   do not assert false axioms.
 
 ## Flow — 4 phases
 
 ### Phase 1: recursive decomposition
+
+**Root, for what a thing should be:** the sentence as it was handed over (order, goal, acceptance line, your own
+proposal) stands at the root in quotes and is scored like any assumption, also when it is approved. Two assumptions
+always stand under it; answer both, prune neither:
+- **It names the need, not a way to it.** What is it for, and does the user need it at all? Every way stays out of the
+  goal, also one the user named as a limit or a wish. Where the goal is missed without the way they named, take it;
+  where not, it is **asked back** (§Close). Not asked back: a way they chose among ways shown or weighed, or confirmed
+  as required; their idea or question, which you compare and report; a way only an agent worded, with no words of the
+  user quoted or reported for it: it comes last in §Close.
+- **It names the whole need, not one case of a wider one.** Of what need is it a case, and what do the user's words and
+  the intent want of that whole? Where they want the whole, that is the goal and the matter handed over is one case of
+  it; small steps limit the solution, not the goal. Where they leave it open, it is a question to the user. Only the
+  need widens, never a way: a way holds for no more than the part the order names.
+Purpose: a doubt that only goes down finds a better way to a goal that is too narrow.
 
 Reformulate → assign a core label (3-5 words) → cycle check (label
 already on the path?) → identify assumptions (≥2) → per assumption:
@@ -149,11 +153,14 @@ bedrock map sorted by type, then tree depth → **Unseen-Assumptions
 Prompt (required):** "Which assumptions are missing because they
 look too self-evident?" — addressed to the user, dedicated section.
 Phase 1 is bounded by what the LLM can see; training-corpus
-defaults stay invisible.
+defaults stay invisible. Values and blind spots go to the user as
+open, each with your recommendation; you decide none. No user can
+answer: they stand at the top of your return.
 
 ### Phase 3: bottom-up derivation
 
 From leaves upward: "Given [X] → [Y] because [Z]" per layer.
+For what a thing should be it ends in the goal, not in parts, places or ways; "not at all" is a possible end.
 **Derivation integrity check (required):** 3 hard-coded questions
 (Q1: logical link? Q2: contradiction with another branch? Q3:
 concrete counter-reason why Y might not follow from X, and whether it is
@@ -170,6 +177,22 @@ Per value axiom (max 3): "What if it were different / inverted?"
 Name the cross-branch limitation when visible. No verdict — the
 user decides.
 
+### Close: the goal, for what a thing should be
+
+First in the report, in a few everyday sentences: what is this about, as the whole need and the handed-over matter as a
+case where it is one, why do it at all, what is the goal. Then what the answers rest on.
+
+Then what is open. First a way that phase 1 asks back, as one question: is it a requirement, or did you
+only want <the need, in their words>? Until they answer it is neither taken nor dropped. Then what rests only on an
+assumption, the one that would overturn most first; nothing is built on it until they answer.
+
+Last what of the order this goal no longer carries, each as a question to the solution, not decided; for an approved
+line also the user's old words (it changes only by `skills/_protocols/approved-acceptance.md` §Change, resume and
+re-brief).
+
+The solution comes after it: whoever finds it derives the whole thing from this goal, not only the addition, and says
+before the user's yes what falls out, comes in or stays.
+
 ## Modes
 
 | Mode | Branching | Cost (all phases) | Cap |
@@ -180,22 +203,12 @@ user decides.
 
 **Cost preview from broad onwards:** required before drill start.
 
-## Gate
-
-The skill is done when: (1) all 4 phases executed, (2) bedrock
-map ≥1 node, (3) per-layer derivation has the integrity check
-with 3 questions, (4) phase 4 has ≥1 alternative when value
-axioms are present, (5) output ≤ 200 lines (focused) or cost
-preview accepted (broad / exhaustive).
-
 ## Boundary
 
 - Not single-pass analysis → `frame`. Not code review →
   `spec_board`.
 - Not open decisions several parts hang on → `decision_map`. Not a knowledge gap →
   `research`.
-- **Trigger:** the surface options are compromises; "Why?" can be
-  asked more than once.
 
 ## Anti-patterns
 
@@ -210,10 +223,3 @@ preview accepted (broad / exhaustive).
   check.
 - **NOT** claiming bedrock at max_depth. **INSTEAD** report
   honestly. **Because:** false axioms propagate upward.
-
-## References
-
-| Topic | SoT |
-|-------|-----|
-| Algorithm, scoring, bedrock rules, examples | `REFERENCE.md` |
-| frame (complement) | `skills/frame/SKILL.md` |

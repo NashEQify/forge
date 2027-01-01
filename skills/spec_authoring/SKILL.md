@@ -56,9 +56,11 @@ unsure: code already exists? Yes → retroactive, no → authoring.
 
 Buddy settles with the user what they would notice later: what the result can do, what is left out, what it costs,
 what is hard to undo. One question per reply, each with a recommendation, its reason and its drawback; facts are
-looked up, never asked; the technical way is Buddy's to choose and report. Then Buddy states in a few sentences what
-the user gets and what is left out, and writes the spec only after their yes. In a Build and a Solve this happened
-in step `clarify` or `refine`: write from what was confirmed there, do not ask again.
+looked up, never asked; the technical way, where the user ordered or wished none, is Buddy's to choose and report. Then Buddy states in a few sentences what
+the user gets and what is left out, and writes the spec only after their yes. Before the first question Buddy
+calls the skill `forge:bedrock-drill` on the order as handed over and writes from the goal it gives
+(`skills/bedrock_drill/SKILL.md` §When it is due). In a Build and a Solve all this happened up to step `clarify` or
+`refine`: write from what was confirmed there, do not ask again.
 
 Buddy works out himself, before and while writing:
 
@@ -83,9 +85,9 @@ Order of the questions and terms that conflict with the project's own: REFERENCE
 
 Mechanic: `skills/frame/SKILL.md` (SoT). 8 sub-steps run inside the
 interview. Especially: reformulate problem, first-principles drill
-(`bedrock_drill` on foundation specs), ≥3 fundamentally different
+(the `bedrock_drill` report above, not run again), ≥3 fundamentally different
 approaches (null option allowed), happy/edge/effort/reversibility
-evaluation. Bedrock map (when drilled) flows in as constraint source
+evaluation. Its bedrock map flows in as constraint source
 — physics/logic axioms = hard constraints, YOUR-CHOICE = soft with
 rationale. If a council fires after exploration: council gets frame
 approaches as input (no fresh start).

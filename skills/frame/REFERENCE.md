@@ -12,9 +12,9 @@ Decompose the reformulated problem: "What is X really? Why this and
 not Y? Which assumption sits behind it?" Drill until a fundamental point is
 reached — do not stop at the first plausible explanation.
 
-**Full drill (bedrock_drill):** MUST in solve context or
-deep mode. Output: bedrock map as its own section in the frame report. Flows
-as constraint input into all subsequent steps.
+**Full drill (bedrock_drill):** MUST in solve, build or
+deep mode. Output: `## Bedrock` in the frame report, the goal first, then the
+bedrock map. Flows as goal and constraint input into all subsequent steps.
 
 ## Plan + Review (Step 3) — detail
 

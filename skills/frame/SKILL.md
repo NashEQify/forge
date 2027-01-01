@@ -41,7 +41,7 @@ preparation (solution-candidate input).
 | problem | yes | The user's raw problem description |
 | context | no | Additional context (task, spec, existing artifacts) |
 | depth | no | quick \| standard \| deep. Default: standard |
-| caller | no | solve \| build \| standalone. Default: standalone. **Drives the step-2 drill trigger:** solve → full drill always (solve override). Others → per the mode table. MUST be set explicitly by the calling workflow. |
+| caller | no | solve \| build \| standalone. Default: standalone. **Drives the step-2 drill trigger:** solve and build → full drill always (override). Others → per the mode table. MUST be set explicitly by the calling workflow. |
 
 ## Standalone boundary
 
@@ -101,8 +101,8 @@ and variation lenses; 8 evaluate + recommend; present all approaches fairly befo
   plan + review, repo hits, constraints, solution space (≥3
   approaches with distinguishing axes), context-specific
   recommendation.
-- Bedrock map (on full drill — solve context or deep mode): its
-  own section in the frame report with typed axioms.
+- On full drill (solve, build or deep mode): its report under
+  `## Bedrock` in the frame report, the goal first.
 - On decomposition: one frame per unresolved sub-problem in the same report;
   retain known work and defect obligations in the parent scope without another
   frame.
@@ -124,8 +124,7 @@ and variation lenses; 8 evaluate + recommend; present all approaches fairly befo
   on trivial; step 6 skipped with rationale).
 - Step 2: ≥1 assumption naming + ≥1 counter-question
   (mechanically checkable).
-- Step 2 on full drill: bedrock map as a dedicated section in the
-  frame report.
+- Step 2 on full drill: `## Bedrock` in the frame report.
 - Step 7: ≥3 approaches (≥2 in quick), each with a distinguishing
   axis; null option checked.
 - Recommendation justified context-specifically.
@@ -146,9 +145,9 @@ Frame is done when:
   skipped on trivial).
 - Step 2 has ≥1 assumption naming + ≥1 counter-question
   (mechanical check).
-- Step 2 on full drill (solve context or deep): bedrock map as a
-  dedicated section `## Bedrock Map` in the frame report MUST be
-  present.
+- Step 2 on full drill (solve, build or deep): the section
+  `## Bedrock` in the frame report MUST be present: the drill's
+  report, or the quote that leaves it out.
 - Step 3 has plan block + self-review block + (on non-trivial)
   adversary review block.
 - Step 6 executed OR skipped with a one-sentence rationale.
@@ -167,10 +166,12 @@ Frame is done when:
 | standard | Default | All "always" steps run normally, SOTA conditional, ≥3 approaches. Step 2 minimum* (no skill invoke) |
 | deep | Foundation / cross-layer / schema / new subsystem | + SOTA triggered + 4+ approaches + step 2 MUST invoke `bedrock_drill` (full drill, bedrock map required) |
 
-*\*Solve override: in solve context, step 2 ALWAYS fires the full
-drill (`bedrock_drill`, focused as default mode), regardless of
-mode level. Solve is by definition for uncertain problems — the
-drill is proportional. The mode table then only governs the rest
+*\*Override: in solve and build, step 2 ALWAYS fires the full drill
+(`bedrock_drill`, focused as default mode) on the goal as handed
+over, regardless of mode level; its §When it is due names what
+leaves it out. The steps frame-report, interview and clarify call
+it first; it is not run again here. Purpose: a way is measured
+against a goal somebody doubted. The mode table then only governs the rest
 (SOTA trigger, approaches minimum, etc.), not the drill level.*
 
 **Hard gate — auto-upgrade to deep (MUST):**

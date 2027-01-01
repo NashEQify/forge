@@ -1,7 +1,10 @@
-# gitleaks: the default rules, plus one path whose values are file content hashes, not secrets.
+# gitleaks: the default rules, plus the sha256 content hashes of the Codex role copies, which are not secrets: in their
+# manifest, and where a saved review diff quotes a line of it.
 [extend]
 useDefault = true
 
 [allowlist]
 description = "generated manifest of sha256 content hashes for the Codex role copies"
 paths = ['''^\.codex/agents/\.forge-managed\.json$''']
+regexTarget = "line"
+regexes = ['''^[ +-]?\s*"[a-z0-9-]+\.toml": "[0-9a-f]{64}",?\s*$''']

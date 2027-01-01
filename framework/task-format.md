@@ -116,6 +116,7 @@ When a task reaches a terminal status: read and follow `framework/task-format-li
 | Block | Written by | Purpose |
 |---|---|---|
 | `## Dependency: blocked_by N` | `task_creation` Step 1b | Free-text justification for the `blocked_by` entry — why this dependency, which direction, what order. |
+| `## Goal and ground` | `task_creation` §4 | The drill's goal, what it rests on, whose words each acceptance line is (`skills/bedrock_drill/SKILL.md`). |
 | `## Size` | `task_creation` §1.8; `framework/spec-engineering-rule-placement.md` §Placement at a spec change | Why an L or XL task stays whole. `plan_engine --validate` reads it: an open L task without it warns `DECOMPOSE`. |
 
 The Dependency block is rationale, the YAML field is the graph SoT; for
@@ -147,7 +148,7 @@ Readiness levels (dashboard):
   - [what is explicitly out of scope]
 
 Required rules:
-0. The body holds goal, acceptance, status and references; the running work log (attempts, findings, returns,
+0. The body holds goal and ground, acceptance, status and references; the running work log (attempts, findings, returns,
    review rounds) goes to the build folder (`docs/build/`) and the body links it. `plan_engine --validate` warns
    (`TASK_BODY_LONG`) when an open task's body exceeds `body_bound.md_lines` in `framework/task-schema.yaml`.
 1. `## Workflow` is required when the task has more than one step.
@@ -190,7 +191,7 @@ zone, auto-move, cross-refs, reverse move, ephemeral tasks).
 ## Subtask creation by main-code-agent
 
 main-code-agent can create subtasks:
-1. Create `NNN.yaml` + `NNN.md` with `plan_engine.py --new-task "<title>"`
+1. Create both files with `plan_engine.py --new-task "<title>"`
 2. Set `parent_task` to the parent task ID
 3. Extend `sub_tasks` in the parent YAML
 4. Set `ephemeral: true` if no permanent artifact is created
@@ -225,17 +226,13 @@ docs/tasks/<NNN>.md:
 
   # Add session-handoff persistence
 
-  Sessions currently restart from zero. Add a handoff file written on
-  `save` and read at boot.
+  Sessions restart from zero. Add a handoff file written on
+  `save`, read at boot.
 
   ## Workflow
   - [x] Step 1: Spec the handoff format
   - [x] Step 2: Implement save-side write
   - [ ] Step 3: Implement boot-side read — in_progress
-  - [ ] Step 4: Smoke test the cross-session round-trip
-
-  ## Blockers
-  - none
 
   ## Not yet
   - Multi-machine sync (separate task)

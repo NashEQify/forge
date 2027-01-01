@@ -62,7 +62,8 @@ be issued. Phase 1 finds only assumptions that the training corpus knows
 as such. Civilisational defaults are structurally invisible.
 
 ## Phase 3 Pre-Step: Re-read the original problem. The derivation answers the
-QUESTION ASKED, not a drift variant.
+QUESTION ASKED, not a drift variant. For what a thing should be the question is always: what is
+the goal? Not the order's own question, which stands doubted at the root.
 
 ## Derivation Integrity Check (Phase 3 Step 4)
 3 hard-coded questions per synthesis layer:
@@ -87,9 +88,18 @@ recursion path, extending/trimming on drill(). E.g.: "Sovereignty-as-Core-Value"
 
 ## Axiom-tree output template
 
+In a Build or Solve record it stands under `## Bedrock`, each heading one level lower.
+
 ```
+## Goal (only for what a thing should be; SKILL.md §Close)
+What is this about: ... Why do it at all: ... The goal: ...
+Asked first, for a way that phase 1 asks back: is <way> a requirement, or did you only want <need>?
+Rests on: ... | open, only assumed: ... | what of the order it no longer carries: ...
+
 ## Axiom Tree
-- [L0] "Original problem" (core: <label>)
+- [L0] "Original problem, or the sentence as handed over, in quotes" (core: <label>)
+  - [L1] (only for what a thing should be) It names the need, not a way: <what the way is for> | <named by the user, in words quoted or reported: no, comes last | idea or question, compared | chosen or confirmed, kept | named, "<words>", for <the part the order names>> | <the goal is missed without it: yes, taken | no, asked> (answered)
+  - [L1] (only for what a thing should be) It names the whole need, not one case: <the wider need, no way> | <wanted by: words, intent | open> (answered)
   - [L1] Assumption A (score: 5, status: drilled)
     - [L2] Sub-A.1 (bedrock:value) YOUR CHOICE: "<value>"
     - [L2] Sub-A.2 (score: 3, pruned)
@@ -104,7 +114,7 @@ recursion path, extending/trimming on drill(). E.g.: "Sovereignty-as-Core-Value"
 
 ## Derivation (L2 -> L1 -> L0)
 L2->L1: Given [Sub-A.1]->[A] because [Z]. Q1:PASS|Q2:PASS|Q3:PASS (limitation: self-critique)
-L1->L0: Given [A+B]->[answer] because [Z]. Q1-Q3: ...
+L1->L0: Given [A+B]->[goal | answer] because [Z]. Q1-Q3: ...
 
 ## Axiom Alternatives
 What if Sub-A.1 were different ("no <value>")?

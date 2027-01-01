@@ -43,7 +43,7 @@ implicit_decisions_surfaced:
 
 | Addition | Need | Simpler alternative it beats |
 |---|---|---|
-| <layer, abstraction, dependency, store, option, guard; also each one the task or an older Solve names> | <the words that require it, copied, not only "AC-n": the acceptance result, the shown failure, the named consumer, or the user on what it is for; else `not yet: <task>`, or `asked: what do you want to do with <outcome, the way not named>?`> | <the more direct way, and why it misses that need> |
+| <layer, abstraction, dependency, store, option, guard; also each one the task or an older Solve names> | <the words that require it, copied, not only "AC-n": the acceptance result, the shown failure, the named consumer, or the user on what it is for; else `not yet: <task>`, or `asked: what do you want to do with <outcome, the way not named>?`, or for a way the user ordered or wished, neither chosen nor confirmed, that the goal does not need `asked: is <way> a requirement, or only <need>?`> | <the more direct way, and why it misses that need> |
 
 <Nothing added: `None.` instead of the table. What is a need, what is decided (then the cell reads `decided: '<words>'`)
 and what is neither, such as the text or question that proposes the way: owner

@@ -14,16 +14,20 @@ to the steps defined here.
    fundamental point. Runs BEFORE the plan (step 3) so axioms are
    in place before solution paths are planned — no anchoring bias
    from the plan. **Full drill (`bedrock_drill` skill invoke) MUST
-   fire when:** (a) called from the solve workflow (always, focused
-   as default mode), (b) mode = deep, (c) user-explicit.
+   fire when:** (a) called from solve or build (always, focused as
+   default mode; where the step that called the frame already ran
+   it, its report is this step's result), (b) mode = deep, (c)
+   user-explicit.
    **Otherwise:** minimum — 1 explicit assumption naming + 1
    counter-question (mechanically checkable, no skill invoke).
    **On full drill — output disposition:** `bedrock_drill` returns
-   5 sections. All go into the frame report: (1) **Bedrock map**
-   → its own section `## Bedrock Map` (required artifact, gate
-   relevant). (2) **Axiom tree** → part of the bedrock-map section
+   its goal and 5 sections. All go into the frame report under
+   `## Bedrock` (required, gate relevant), **the goal first**: it is
+   what steps 3-8 solve for, in place of the goal as handed over.
+   (1) **Bedrock map**. (2) **Axiom tree** → beside the map
    (node hierarchy). (3) **Blind spots** → required prompt to the
-   user in the same turn (not deferred). (4) **Bottom-up
+   user in the same turn (not deferred); in solve and build with
+   the drill's other open points in refine or clarify. (4) **Bottom-up
    derivation** → reference inside the bedrock map ("Given X → Y
    because Z"). (5) **Axiom alternatives** → its own subsection
    after the bedrock map. **Bedrock-map bind rules (steps 3-8):**
@@ -83,8 +87,12 @@ to the steps defined here.
    lens ("what would a domain expert find obvious?"). Not all
    lenses per frame — pick the 2-3 that produce orthogonal
    approaches.
-8. **Evaluate + recommend** (always). Per approach: happy path +
-   edge case + effort + reversibility. A recommendation FOR THIS
+8. **Evaluate + recommend** (always). Per approach: what it gives the
+   goal of step 2 + happy path + edge case + effort + reversibility. Where
+   a way hangs on what somebody meets and how much of it they need,
+   walk one real case with the real numbers through it, a good and a
+   bad day: what do they meet first, and how much of it do they need
+   then? It tests the way; it sets no goal. A recommendation FOR THIS
    context, not "best practice". Every approach not chosen gets its
    reason against the problem, `not yet` for a part nobody needs today
    included; one without a reason is still open.

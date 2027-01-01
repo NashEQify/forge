@@ -123,6 +123,12 @@ def render_task(task_id: int, title: str, today: str, *, spec_rel: str | None, f
     md = (f"# Task {task_id} — {title}\n\n"
           "## Problem and intended outcome\n\n"
           "<FILL: what is broken or missing, and the outcome a person can verify>\n\n"
+          "## Goal and ground\n\n"
+          "<FILL: from the drill: what is this about, why do it at all, what is the goal; the sentence that was doubted "
+          "and what the goal rests on; or the place that holds this with the user's yes, quoted; or the user's words that "
+          "name the content itself, not a way to it; or, for a defect, the spec or former behaviour that says what it should be>\n\n"
+          "Whose words each acceptance line is:\n\n"
+          "- <FILL: AC-1: the user's words, quoted with the date, or an agent's wording>\n\n"
           "## Size\n\n"
           "<FILL: why the task stays whole; required for effort L, else delete this section>\n\n"
           "## Not yet\n\n"
@@ -154,10 +160,18 @@ def slot_rules(task_id: int, yaml_rel: str, md_rel: str, *, spec_rel: str | None
         lines.append("- spec_ref and covers: when the task implements a spec, rerun with --spec <path> instead; "
                      "else spec_ref stays null.")
     lines += [
+        "- ## Goal and ground: before you word the acceptance, call the skill forge:bedrock-drill "
+        "(skills/bedrock_drill/SKILL.md) and hand it the goal as it was handed over, word for word, also an approved one; "
+        "the acceptance follows from the goal it gives, for the whole thing and not only what is added. Before their yes "
+        "the user sees what falls out or comes in, what is their own choice and what rests only on an assumption; an "
+        "approved line the goal no longer carries goes to them again before the commit, their old words quoted. A defect "
+        "names the spec or the former behaviour that says what it should be; something new in its repair gets the drill.",
+        "- Whose words: per acceptance line the user's, quoted with the date, or an agent's wording.",
         "- acceptance_criteria: one checkable result each (AC-1, AC-2 …), self-contained, no \"see above\"; a result, "
         "never a file, tool or way, unless that is itself the result. A line that waits for a condition (\"as soon as\") goes to the task that brings it about.",
         "- ## Problem and intended outcome: why the task exists, in the user's words what it is for, and what a person can "
-        "verify at the end. Findings and limits belong here too; so does a way the user chose, with his words and the date; a way nobody decided goes under ## Open points as a "
+        "verify at the end. Findings and limits belong here too; so does a way the user chose, ordered or wished, with their words and the date, and for one not chosen "
+        "whether the goal needs it or the question is still open; a way nobody asked for goes under ## Open points as a "
         "proposal.",
         "- ## Not yet: what the task leaves out; when nobody named it, ask the user.",
         "- blocked_by: the IDs whose result this task needs; when an open task needs this one, add this ID to its "
