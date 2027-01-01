@@ -68,6 +68,22 @@ mechanism is reviewed one route at a time, across many passes. Without 8
 a rule has no owner, and a spec change cannot name the tasks it makes
 stale.**
 
+### Taking over from an older spec (REQUIRED where the new spec covers what an older one holds)
+
+Done last, before the board; the board gets the older spec with the new one. Go through the older spec section by section:
+
+- **Covered by the new spec:** replace the text with a pointer under its old heading: `> MOVED to <new-spec>.md §A.B`.
+  Purpose: one place holds the rule, and old references still arrive.
+- **Not covered:** the section stays in the older spec, in force, until one of three holds it: an open task that
+  already builds it; a new task (`task_creation`); or a deliberate end with its reason, and the section is cut. An end
+  that drops something the user would notice is theirs to decide. With a task the section goes only when that task is
+  done. Never cut it silently. Purpose: what the new spec forgot would otherwise vanish with the old one.
+
+Record each section, its way and its task or reason under `## Taken over from older specs` in the build record (no
+build: in the new spec's §Changelog). Nothing but pointers left: move the older spec to the project's archive or
+delete it, as the project's rules say, and update SPEC-MAP and every reference. One section still in force: it stays
+active. More than 30 uncovered sections: stop, the undertaking is too large for one spec; cut it into parts.
+
 ### Verify-before-recommend
 
 When spec recommends a library / API / tool / pattern: invoke

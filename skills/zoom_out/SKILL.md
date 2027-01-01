@@ -1,10 +1,9 @@
 ---
 name: zoom-out
 description: >
-  User-triggered: provide a wider context / higher abstraction
-  level for an unfamiliar code area. Use when the user is
-  unfamiliar with a section, asks "how does X fit into the
-  picture", or mentions "zoom out".
+  Map an unfamiliar code area from further away: its modules, callers and
+  terms. Use when the user does not know a part of the code, asks how it
+  fits into the whole, or says "zoom out".
 status: active
 invocation:
   primary: user-facing
@@ -14,7 +13,7 @@ invocation:
     - "how does this fit"
     - "what's the context"
     - "map this area"
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 Read and follow `framework/work-principle.md` before taking up work.
@@ -49,8 +48,6 @@ Distinct from:
 What only this skill delivers:
 - Quick "how does X fit into the picture" map without process
   discipline.
-- User-explicit-only (`disable-model-invocation: true`) — not
-  auto-discovered.
 - Bridge between user uncertainty and the detail question.
 
 ## When to call
@@ -113,8 +110,8 @@ context. Detail now rides on map vocabulary.
 
 | Rationalization | Reality |
 |---|---|
-| "User asked a detail question" | The user used the trigger phrase. Map first, then detail. |
-| "Map is overhead" | A user-explicit trigger means the user wants the map. Otherwise it would not be invoked. |
+| "User asked a detail question" | They do not know the area around it. Map first, then detail. |
+| "Map is overhead" | In an area the user does not know, a detail answer alone leaves them without the connections. |
 | "No GLOSSARY.md, so no glossary possible" | Code comments / spec refs / framework principles provide vocabulary. |
 
 ## Contract

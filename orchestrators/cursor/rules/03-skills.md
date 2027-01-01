@@ -30,7 +30,7 @@ These can be invoked directly by user:
 - `task_creation`, `decision_map`, `frame`, `improve_codebase_architecture`,
   `shipping_and_launch`, `deprecation_and_migration`,
   `api_and_interface_design`, `caveman`, `zoom_out`,
-  `youtube_subtitles`
+  `show_open_tasks`, `session_diagnosis`
 
 ## Cross-cutting (`invocation.primary: cross-cutting`)
 

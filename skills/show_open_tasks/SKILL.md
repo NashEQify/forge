@@ -1,11 +1,9 @@
 ---
 name: show-open-tasks
 description: >
-  Fast terminal overview of the OPEN tasks in a docs/tasks/ tree, grouped by
-  priority, newest first. Triggers when the user wants a task list / overview /
-  status table ("liste aller tasks", "zeig offene tasks", "task overview"); NOT
-  for changing a task's status (use task_status_update) or creating one (use
-  task_creation).
+  Show a project's open tasks as one table, in the order of its plan, each with
+  a short description. Use when the user asks which tasks are open, what is
+  next or for the plan ("zeig offene tasks"); NOT for creating or changing tasks.
 status: active
 relevant_for: ["buddy"]
 invocation:
@@ -17,202 +15,67 @@ uses: []
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: show-open-tasks
 
 ## Purpose
 
-A read-only, at-a-glance overview of the open work in a project:
-*what is still on the list, how urgent, how old, what depends on
-what, when last touched.* One compact terminal table per priority
-group, **sorted by created date descending (newest first)** within
-each group — no file-by-file hand-reading.
+One table that shows what is open in a project, in the order it is planned, and what each task is about, without the
+user opening a file. Read-only. It works in every project with `docs/tasks/<NNN>.yaml`.
 
-Project-neutral: works in any repo following the
-`docs/tasks/<NNN>.yaml` convention. Read-only — never edits task
-files. Status changes go through `task-status-update`; creation
-through `task-creation`.
+## When to call
 
-## Script-less
+- The user wants the open tasks, an overview, a status table or what comes next ("zeig offene tasks", "welche Tasks
+  sind offen", "show open tasks", "zeig mir den Plan").
 
-This skill carries **no `.py` script**. The procedure below is run
-directly with standard shell tools. The data extraction is one shell
-loop; the table is rendered from the resulting rows.
+### When not to call
 
-## Definition of "open"
+- Changing a task's status: `task_status_update`. Creating one: `task_creation`.
+- Choosing or starting the next task: `plan_engine.py --boot` (`agents/buddy/operational.md` §Phase 1).
 
-Open = `status` NOT in the terminal set. Per the schema SoT
-(`framework/task-schema.yaml` → `terminal_status`): terminal =
-`done, superseded, wontfix, absorbed`. Everything else (`pending,
-in_progress, blocked`, any unknown/in-flight label) is **open** —
-unknown values are read tolerantly as open, never silently terminal.
-Default tasks dir: `docs/tasks` (override per the active project's
-docs routing).
+## Process
 
-## Priority normalization
+1. **Get the rows.** From the project's root run `python3 <root>/skills/show_open_tasks/open_tasks.py` (`<root>`: the
+   framework root, two levels above this skill's folder). It prints one tab-separated row per open task, already in
+   order: place, ID, title, status, open tasks it waits for, text for the description.
+   With `docs/plan.yaml` the order is: in progress, the critical path, what can start now, then the rest by the plan's
+   milestones. Without one: priority, newest first.
+2. **Apply the agreed order.** When the output has an `AGREED ORDER:` line, the tasks it still orders come in that order,
+   right after those in progress. The line itself is not shown. Purpose: what the user agreed leads over the computed order.
+3. **Show the table in your reply,** as Markdown, in the user's language, every open task in it:
+   `| # | Task | Worum es geht | Stand | Wartet auf |`. "Task" holds number and title. The description is one sentence of at
+   most 15 words from the last column, and says what the user gets; where that column is empty, take it from the title.
+   Under the table: the number of open tasks and, when there is a `NOT READ:` line, those files. Nothing else, unless the
+   user asked for it. Purpose: a command's output is folded away on some hosts, the reply is not.
 
-`priority` is read tolerantly per the schema SoT
-(`framework/task-schema.yaml` → `fields.priority.read_aliases`): first
-word, lowercased; the alias map (`mid|med|normal → medium`,
-`hi → high`, `lo → low`) is **defined there, not here** — this skill
-applies it, the schema owns it. Trailing notes (e.g.
-`high (YYYY-MM-DD)`) stripped. Missing/unrecognized → `unknown`.
+On request add a column: priority, `created`, or the last change (`git log -1 --date=short --format='%ad — %s' --
+docs/tasks/<id>.yaml docs/tasks/<id>.md`).
 
-## Columns
+## Red Flags
 
-| Column  | Source field        | Format                          |
-|---------|---------------------|---------------------------------|
-| ID      | filename `NNN.yaml` | numeric, left-aligned, width 5  |
-| TITLE   | `title:`            | dynamic width, clipped + `…`    |
-| DEP     | `blocked_by:`       | comma-joined IDs, `—` if empty  |
-| STATUS  | `status:`           | identifier (no prose), width 12 |
-| CREATED | `created:`          | YYYY-MM-DD, width 10            |
-| TOUCHED | `updated:`          | YYYY-MM-DD, width 10            |
+- A query of your own in place of step 1: it misses the plan's order.
+- Tasks left out "for brevity" without the user asking for a selection.
 
-**Inline-comment-strip rule** (applies to all parsed fields):
-everything from the first `#` to end-of-line is dropped before
-further parsing — so `blocked_by: []  # note text` reads as `[]`.
+## Common Rationalizations
 
-**`blocked_by` parsing:** inline list form only — `[]`, `[123]`,
-`[123, 456]`. Block-style YAML lists (`blocked_by:\n  - 123`) are
-**not** parsed. Convert to inline form if needed.
+| Rationalization | Reality |
+|---|---|
+| "A quick grep over the task files shows the same." | It shows neither the plan's order nor what a task is about, and the user asks again. |
+| "The titles say enough." | The user asked for a description in several such requests; a title names the work, not what it brings. |
 
-## Sort
+## Contract
 
-Two-key sort, with implicit ID tie-breaker:
-1. Priority rank ascending: `high < medium < low < unknown`
-2. Created date **descending** within each priority group (newest
-   first)
+### INPUT
+A project with `docs/tasks/<NNN>.yaml`; `docs/plan.yaml` is optional.
 
-## Width
+### OUTPUT
+One table of all open tasks (`framework/task-schema.yaml` `terminal_status` names the closed states) in the reply.
+Not delivered: a change to any file, advice on what to do next.
 
-Dynamic via the `COLS` env var (default **140**, fallback
-`$COLUMNS`, minimum 30). Fixed column widths: ID=5, DEP=10,
-STATUS=12, CREATED=10, TOUCHED=10. TITLE absorbs the remainder:
-`COLS − 58`. Group bars and dashed sub-header rows use the same
-total width.
+### DONE
+Every open task stands in the table once, in order, with a description; the count matches the script's.
 
-## Procedure
-
-One self-contained pipeline. `TASKS` = the active project's tasks
-dir (per docs routing — e.g. `docs/tasks`, or an absolute path).
-`COLS` = terminal width (default 140 when unset/undetectable; in
-Claude Code the env is typically empty, so the default applies).
-
-```bash
-TASKS=docs/tasks
-COLS=${COLS:-${COLUMNS:-140}}
-TWIDTH=$((COLS - 58))
-[ $TWIDTH -lt 30 ] && TWIDTH=30
-{
-for f in "$TASKS"/[0-9]*.yaml; do
-  [ -e "$f" ] || continue
-  id=$(basename "$f" .yaml)
-  case "$id" in *[!0-9]*) continue;; esac          # pure-numeric task files only
-  val() { v=$(sed -n "s/^$1:[[:space:]]*//p" "$f" | head -1); \
-          v=${v%%#*}; \
-          v="${v%"${v##*[![:space:]]}"}"; \
-          v=${v%$'\r'}; v=${v#[\"\']}; v=${v%[\"\']}; \
-          printf '%s' "$v"; }
-  st=$(val status | tr '[:upper:]' '[:lower:]')
-  case "$st" in done|superseded|wontfix|absorbed) continue;; esac
-  pr=$(val priority | tr '[:upper:]' '[:lower:]'); pr=${pr%% *}
-  case "$pr" in mid|med|normal) pr=medium;; hi) pr=high;; lo) pr=low;; high|medium|low) ;; *) pr=unknown;; esac
-  case "$pr" in high) pk=0;; medium) pk=1;; low) pk=2;; *) pk=3;; esac
-  cr=$(val created); up=$(val updated)
-  dep=$(val blocked_by); dep=${dep#[}; dep=${dep%]}; dep=$(printf '%s' "$dep" | tr -d ' "'"'")
-  [ -z "$dep" ] && dep="—"
-  ti=$(val title)
-  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-    "$pk" "${cr:-9999-99-99}" "$pr" "$id" "$ti" "$dep" "${st:-?}" "${up:-—}"
-done
-} | sort -t$'\t' -k1,1n -k2,2r | awk -F'\t' -v tw=$TWIDTH -v cw=$COLS '
-  BEGIN {
-    fmt = sprintf(" %%-5s  %%-%ds  %%-10s  %%-12s  %%-10s  %%-10s\n", tw)
-    bar = ""; for (i=0; i<cw; i++) bar = bar "━"
-    dashtitle = ""; for (i=0; i<tw; i++) dashtitle = dashtitle "─"
-  }
-  $3 != g {
-    if (g != "") print ""
-    g = $3
-    pad = cw - length(g) - 4
-    if (pad < 4) pad = 4
-    printf "━━ %s %s\n", toupper(g), substr(bar, 1, pad)
-    printf fmt, "ID", "TITLE", "DEP", "STATUS", "CREATED", "TOUCHED"
-    printf fmt, "─────", dashtitle, "──────────", "────────────", "──────────", "──────────"
-  }
-  {
-    n++
-    t = $5
-    if (length(t) > tw) t = substr(t, 1, tw-1) "…"
-    printf fmt, $4, t, $6, $7, $2, $8
-  }
-  END { printf "\n%d open\n", n }
-'
-```
-
-**What it does, by stage:**
-
-1. **Extract** — per pure-numeric task YAML, read `status`,
-   `priority`, `blocked_by`, `created`, `updated`, `title` with a
-   quote-and-comment-safe `val()` helper (strips inline `# …`
-   comment, trailing whitespace, one layer of surrounding `"`/`'`,
-   `\r`). Terminal statuses skipped. `priority` normalized per the
-   rules above. `blocked_by` brackets + spaces stripped → CSV IDs or
-   `—`. Emits a sort-key prefix (priority-rank · `created`) followed
-   by the row data.
-
-2. **Sort** — `sort` on priority-rank ascending (`-k1,1n`), then
-   `created` **descending** (`-k2,2r`, reverse) → newest task on top
-   within each priority group.
-
-3. **Render** — `awk` prints a full-width `━━ PRIORITY ━━━…` bar at
-   each group boundary, then a column-header row + dashed
-   sub-header, then one data row per task (title clipped to
-   `TWIDTH−1` with `…`). Footer = total open count.
-
-Adjust column widths or default `COLS` to taste; the pipeline is the
-contract, the awk formatting is cosmetic. Keep it scannable — this
-is a fast glance, not a detail dump.
-
-### Optional: last git change
-
-When the user asks for the factual trail beyond `updated:`, add a
-`LAST CHANGE` column: `git -C <repo> log -1 --date=short
---format='%ad — %s' -- "$TASKS/$id.yaml" "$TASKS/$id.md"` (→
-`uncommitted` if empty, `—` if not in git). Off by default — costs
-one git call per task. The `updated:` field captures the intended-
-state signal; the git column is the factual-trail.
-
-## CC-Rendering (Claude Code orchestrator path)
-
-When the skill is invoked by Buddy in a Claude Code session
-(orchestrator, not direct terminal use), long bash stdout gets
-folded by the CC UI with a `Ctrl+O to expand` marker. That blocks
-side-by-side typing and breaks the at-a-glance purpose.
-
-**Mitigation:** Buddy runs the pipeline with output captured (via
-a redirect into the host's scratch folder, e.g. `bash … > <scratch>/sot-$$.txt`) and **inlines
-the rendered table verbatim into the assistant message as a fenced
-code block**. Assistant-message text is not subject to the bash-
-output fold. The user reads the table in the reply, no Ctrl+O
-dance.
-
-When the user runs the pipeline directly in their own shell (no
-orchestrator in the loop): the fold does not apply; output goes to
-stdout as usual. No special handling needed.
-
-## Boundaries
-
-- Read-only. No status mutation, no file writes (except the optional
-  tmpfile for CC-rendering), no commits.
-- Not a backlog renderer — reads task YAMLs, not `backlog.md`.
-- Not a plan/critical-path tool — that is `plan_engine`. This skill
-  is the fast human glance, deliberately decoupled from plan_engine.
-  **No commentary, no "what to do next", no observations layer.**
-  Render the table, stop. Footer line `N open` is the end.
-- The YAML `updated:`/`created:` dates are the intended-state
-  signal; the optional git line is the factual-trail signal.
-- Multi-line block-style `blocked_by:` lists are not parsed — use
-  inline form.
+### FAIL
+The script stops with an error: show the error and the file it names; do not fall back to a guess.

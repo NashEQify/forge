@@ -18,3 +18,20 @@ for one reviewer as for two.
 
 Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier text asks two reviewers and a separate
 check for the same change.
+
+## Merged skills
+
+Further edges of build, review and research. Skills that became part of others are no longer named: in build, `interview` holds the comparison of
+the specs a new one builds on, the older specs read for ideas and the call of `api_and_interface_design`, and `spec-write` the rule for an older
+spec the new one takes over from, now recorded in the build record in place of `drift-list-cross.md` and `drift-items.yaml`. In review every route
+runs `spec_board`; the routes `sectional` and `architecture` are now `long-spec` and `spec-set`. In research the step `knowledge-capture` keeps its
+ID and files the result through `knowledge_processor`. Steps, order, gates, completion checks and variables are unchanged.
+
+| Retained run | On the current definition |
+|---|---|
+| Completed steps | Keep their evidence; nothing is replayed, and older drift files stay as they are. |
+| A pending `interview`, `spec-write`, `routing`, `board-dispatch` or `knowledge-capture` | Takes the current text. |
+| A review already routed `sectional` or `architecture` | Goes on. `board-dispatch` says which section it follows now: `long-spec` (§2e) for the first, `spec-set` (§2f) for the second. |
+
+Upgrade-only, in build and review also from each earlier generation that reached the previous definition directly: the earlier text leads to skills that
+are gone.

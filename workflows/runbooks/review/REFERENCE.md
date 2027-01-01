@@ -104,7 +104,6 @@ read patterns:
 | Task status update | `skills/task_status_update/SKILL.md` |
 | Workflow template (compliance) | `workflows/workflow-template.md` |
 | Spec board | `skills/spec_board/SKILL.md` |
-| Sectional Deep Review | `skills/sectional_deep_review/SKILL.md` |
-| Architecture Coherence Review | `skills/architecture_coherence_review/SKILL.md` |
+| Long spec, set of specs | `skills/spec_board/depth-and-team.md` §2e, §2f |
 | UX Review (mode=ux) | `skills/spec_board/SKILL.md` |
 | Convergence loop | `skills/convergence_loop/SKILL.md` |

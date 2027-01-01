@@ -164,8 +164,7 @@ def _ref_points_at(ref: str, skill_dir_name: str) -> bool:
 def _step_skill_ref_matches(step: dict, skill_dir_name: str) -> bool:
     """True wenn step.skill_ref ODER ein Eintrag in step.alternative_skill_refs
     auf skill_dir_name zeigt. alternative_skill_refs deklariert die weiteren
-    Skills, die ein Routing-/Dispatch-Step fahren kann (z.B. review board-dispatch
-    routet spec_board / sectional_deep_review / architecture_coherence_review) —
+    Skills, die ein Routing-/Dispatch-Step fahren kann und
     sie teilen das pointer_check-completion dieses Steps, also zaehlen sie als
     Tier-1-backed."""
     if _ref_points_at(step.get("skill_ref", ""), skill_dir_name):

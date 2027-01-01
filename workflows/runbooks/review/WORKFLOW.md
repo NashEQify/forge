@@ -19,12 +19,14 @@ Review or validate spec(s). No code — only spec quality.
 ## Review routing
 
 ```
-change to existing spec(s), any size     → spec_board (check: skills/spec_board/depth-and-team.md §2)
-1 spec, standard size                    → spec_board (standard or deep)
-1 spec, >1000 lines, foundation          → sectional_deep_review
-2+ specs, shared contracts               → architecture_coherence_review
-UI spec after a functional PASS          → spec_board (mode=ux)
+change to existing spec(s), any size     → standard  (check: skills/spec_board/depth-and-team.md §2)
+UI spec after a functional PASS          → standard  (mode=ux)
+2+ existing specs that share interfaces  → spec-set  (§2f: do they fit together?)
+1 whole spec over 1000 lines             → long-spec (§2e)
+1 whole spec                             → standard
 ```
+
+Every route runs `spec_board`; the first line that fits decides.
 
 ## Named gates
 
@@ -34,8 +36,8 @@ not over workflow variants.
 
 | # | Gate | Skill | Conditional |
 |---|------|-------|-------------|
-| 1 | routing | classification | route: standard / sectional / architecture |
-| 2 | board-dispatch | `spec_board/SKILL.md` (or sectional / architecture per route) | Chief recommends; Buddy owns the decision and checks pivotal source claims |
+| 1 | routing | classification | route: standard / long-spec / spec-set |
+| 2 | board-dispatch | `spec_board/SKILL.md` | Chief recommends; Buddy owns the decision and checks pivotal source claims |
 | 3 | convergence-loop | `convergence_loop/SKILL.md` | only on NEEDS-WORK; again only after a heavy finding, stop at 9 |
 | 4 | close-bookkeeping | `task_creation/SKILL.md` | risk follow-up: only when verdict has non-empty `remaining_findings:` |
 | 5 | commit | git pre-commit hooks | — |
@@ -53,13 +55,12 @@ Frontmatter, body content per phase, drift notes: `REFERENCE.md`.
 
 ## Detail per gate
 
-**1. routing** — pick the review skill based on the spec set (table
+**1. routing** — pick the route by what is reviewed (table
 above). Pick mid-flow via `--complete routing --route <key>`.
 
-**2. board-dispatch** — dispatch the routed skill. Output paths:
-- spec_board               → `docs/reviews/board/{spec_name}-consolidated-pass{N}.md`
-- sectional_deep_review    → `docs/reviews/sectional/{spec_name}-deep.md`
-- architecture_coherence_review → `docs/reviews/architecture/{spec_name}-coherence.md`
+**2. board-dispatch** — dispatch `spec_board` for the route. Output:
+`docs/reviews/board/{spec_name}-consolidated-pass{N}.md`; the route `spec-set` adds
+`docs/reviews/board/{review_name}-interfaces.md`, and `{spec_name}` is then the review's name.
 
 Chief consolidates findings per pass. At adoption Buddy writes the
 adoption verdict `docs/reviews/board/{task_id}-spec-verdict.md`
@@ -99,8 +100,6 @@ commit or push; a review request is not publication permission.
 | Topic | Detail SoT |
 |-------|------------|
 | Spec board | `skills/spec_board/SKILL.md` |
-| Sectional deep review | `skills/sectional_deep_review/SKILL.md` |
-| Architecture coherence | `skills/architecture_coherence_review/SKILL.md` |
 | Convergence loop | `skills/convergence_loop/SKILL.md` |
 | Workflow engine CLI | `framework/workflow-engine-cookbook.md` |
 

@@ -184,10 +184,25 @@ steps:
       goal no longer carries, goes to them as a question (owner:
       framework/spec-engineering-implementation-specs.md §Convention:
       §Complexity-Tracking).
-      Pre-interview: cross-spec-consistency-check is
-      a frame sub-step (frame step 4 source-grounding) — high-severity conflicts
-      must be resolved BEFORE the interview proceeds. Skip-eligible on greenfield
-      spec without a source-grounding set.
+      Before a new spec that builds on two or more existing specs, compare
+      those with each other, also where the frame is skipped: the same name with
+      another meaning, one concept or one data structure described in two ways,
+      two specs that each claim to lead. A conflict that leaves open which spec
+      the new one follows is settled before this step closes: mend the existing
+      spec, have the new one name which it overrides, or take it through the
+      Council gate. Specs compared and conflicts go into the build record under
+      `## Spec conflicts` (owner: skills/frame/flow.md step 4).
+
+      Older specs on the same subject are read for ideas, not as rules; the user
+      decides per class in clarify what is taken over (owner:
+      skills/spec_authoring/SKILL.md §Older specs as a source of ideas).
+
+      Where the change designs an interface other code relies on (an API or
+      endpoint, an MCP tool, an event stream, a module boundary, a shared data
+      type), call the skill forge:api-and-interface-design before choosing its
+      shape (a host without skill calls: read
+      skills/api_and_interface_design/SKILL.md). Purpose: once others use a shape,
+      changing it breaks them.
 
       The drill is step 2 of the frame and is not run again there.
 
@@ -308,7 +323,7 @@ steps:
     on_fail: block
 
   - id: spec-write
-    name: "Spec write (5 primitives) + source-spec-reduce"
+    name: "Spec write (5 primitives), older specs reduced"
     category: content
     instruction: >
       Write the spec from what the user confirmed in clarify.
@@ -327,9 +342,12 @@ steps:
       and placement), invariants with enforcement locus. One matrix, not one
       rule per scenario; the board, test design, brief and re-verify read it.
 
-      Source-spec-reduce is a final sub-step — when a source spec is overlaid:
-      3-way triage (existing-task / new-task / delete) → source patches +
-      docs/build/{build_id}/drift-items.yaml. Skip-eligible on greenfield NEW.
+      Last, where the new spec takes over from an older one: cut from the older
+      spec what the new one covers and leave a pointer; a part it does not cover
+      stays in force there until an open task, a new task or a deliberate end
+      holds it. Write each part with its way into the build record under
+      `## Taken over from older specs`; without it the step does not close
+      (owner: skills/spec_authoring/writing.md §Taking over from an older spec).
 
       Amendment path (per spec 306 §14.2): when this step operates on an
       EXISTING spec (mid-build mechanism shift, class rename, contract

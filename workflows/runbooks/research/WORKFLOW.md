@@ -37,7 +37,7 @@ are engine-internal.
 | 1 | scope | classification | route: standard / high |
 | 2 | research | `get_api_docs/SKILL.md` + WebSearch / WebFetch | — |
 | 3 | synthesis | — (Buddy or general-purpose agent) | High mode adds adversary check |
-| 4 | knowledge-capture | `knowledge_capture/SKILL.md` | each of (persist, context-gap-check, impact) skip-eligible with one-line rationale |
+| 4 | knowledge-capture | `knowledge_processor/larger-results.md` | each of (persist, context-gap-check, impact) skip-eligible with one-line rationale |
 | 5 | commit | git pre-commit hooks | only with applicable authorization; otherwise skip |
 
 ## State tracking
@@ -63,8 +63,8 @@ gain). Decide quality level: standard or high. Pick mid-flow via
 adversary check via `board-adversary` on weaknesses of the research.
 
 **4. knowledge-capture** — four skip-eligible sub-checks:
-(a) persist findings via `knowledge_capture` (SOTA maps to
-`<active-context>/research/` or `docs/research/`);
+(a) file the findings by `skills/knowledge_processor/larger-results.md` (place, sources,
+extend an existing file instead of a second one);
 (b) context-gap check — do findings close documented gaps? If yes,
 update context files;
 (c) impact — does the research affect open tasks / specs? If yes, add
@@ -101,8 +101,7 @@ research; do not claim that a skipped commit or push was performed.
 | Topic | Detail SoT |
 |-------|------------|
 | WebSearch / WebFetch | built-in tools |
-| Knowledge capture | `skills/knowledge_capture/SKILL.md` |
-| Knowledge processor | `skills/knowledge_processor/SKILL.md` |
+| Knowledge processor, filing a larger result | `skills/knowledge_processor/SKILL.md`, `larger-results.md` |
 | Task status update | `skills/task_status_update/SKILL.md` |
 | Workflow engine CLI | `framework/workflow-engine-cookbook.md` |
 

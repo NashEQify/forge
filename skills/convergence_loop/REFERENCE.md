@@ -99,7 +99,7 @@ diff trail, the per-cycle unresolved findings, and a recommendation
 
 **Risk carry-forward (mandatory when the user ships the residual):**
 the next verdict file written by the calling skill (spec_board /
-code_review_board / sectional_deep_review) MUST contain a top-level
+code_review_board) MUST contain a top-level
 `remaining_findings:` block listing every still-open finding (schema
 in those skills' SKILL.md). The `close-bookkeeping` step of the build, fix and review workflows
 (risk follow-up) consumes it and files a single follow-up task. Accept-without-carry-

@@ -2,7 +2,7 @@
 
 Prevents accidental deletion of valuable spec/code content during
 fixes.
-Referenced by: spec_board, code_review_board, sectional_deep_review.
+Referenced by: spec_board, code_review_board.
 
 ## Rule
 

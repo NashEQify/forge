@@ -1,10 +1,9 @@
 ---
 name: improve-codebase-architecture
 description: >
-  Codebase-wide architecture improvement via the deep-modules pattern
-  (Ousterhout / Feathers) — find tightly-coupled modules worth consolidating and
-  deepening. Use when looking for refactor opportunities or to make the codebase
-  more testable + AI-navigable; run periodically (every few days), not diff-centric.
+  Walk a whole codebase for modules worth merging or deepening and propose
+  refactorings. Use when the user looks for refactoring opportunities, or the
+  code has become messy, hard to change or hard to test; NOT for reviewing a diff.
 status: active
 invocation:
   primary: user-facing
@@ -21,6 +20,7 @@ disable-model-invocation: false
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: improve-codebase-architecture
@@ -34,8 +34,8 @@ deep modules. The goal is testability + AI-navigability.
 Complementary to existing review skills:
 - `code_review_board` (L1/L2) is **diff-centric** — review of
   recent changes.
-- `architecture_coherence_review` is **cross-spec** — interface
-  contracts between specs.
+- `spec_board` (`depth-and-team.md` §2f) is **cross-spec** —
+  interface contracts between specs.
 - `improve_codebase_architecture` is **codebase-wide +
   periodic** — an every-few-days friction walk, not
   diff-centric.
@@ -54,7 +54,7 @@ Distinct from:
 - `code_review_board` (L1/L2) — diff-centric, post-MCA
   return. This skill is codebase-wide + periodic; no diff
   required.
-- `architecture_coherence_review` — cross-spec interface
+- `spec_board` (`depth-and-team.md` §2f) — cross-spec interface
   contracts (≥2 specs). This skill is codebase-wide within a
   single repo, not cross-spec.
 - `code-architecture` persona (absorbed into code-review) —
@@ -94,7 +94,7 @@ What only this skill delivers:
 ### Do not call for
 
 - PR diff review → `code_review_board` L1 / L2.
-- Cross-spec interface check → `architecture_coherence_review`.
+- Cross-spec interface check → `spec_board` (`depth-and-team.md` §2f).
 - Single-module refactor with a clear plan → direct MCA
   delegation.
 - Performance optimization (hot path) → `code-review`
@@ -175,8 +175,8 @@ rejection).
   material.
 - No diff review — `code_review_board` is a different
   domain.
-- No cross-spec review — `architecture_coherence_review` is
-  a different domain.
+- No cross-spec review — that is `spec_board`
+  (`depth-and-team.md` §2f).
 
 **ENABLES:**
 - A codebase-wide refactor roadmap.
@@ -213,7 +213,7 @@ rejection).
 - `skills/documentation_and_adrs/SKILL.md` — ADR format on
   rejection.
 - `skills/code_review_board/SKILL.md` — diff counterpart.
-- `skills/architecture_coherence_review/SKILL.md` —
+- `skills/spec_board/depth-and-team.md` §2f —
   cross-spec counterpart.
 - `skills/deprecation_and_migration/SKILL.md` — when a
   refactor retires an old system.

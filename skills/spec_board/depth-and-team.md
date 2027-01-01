@@ -73,14 +73,16 @@ small the edit:
    §2d; its dispatch names it.
 3. A new spec, or a new section for something that did not exist, with its own flow and its own states:
    **standard with two reviewers**, `board-adversary` + `board-implementer`. In an existing spec the adversary also takes
-   question 1 of §2d.
+   question 1 of §2d. Does the new spec take over from an older one, its dispatch names the older spec and the record
+   `## Taken over from older specs` and asks: is each cut section covered, do its pointers arrive, does each section
+   left have its task or reason, does one rule stand in both?
 4. Every other change to an existing spec, a new, changed or dropped rule included: **standard with one reviewer**,
    `board-adversary`, §2d.
 
 Purpose: a second reviewer earns its place at a flow with several states; one changed rule needs one fresh look.
 Standard has no chief, Buddy consolidates. Before the build no separate `spec_amendment_verification` runs on any line.
 A spec changed again after its verdict and before building begins reopens the board step and gets its line anew.
-Mending the review's own findings before the PASS is adopted is no such change, unless the fix itself meets line 2 or 3.
+Mending the review's own findings before the PASS is adopted is no such change, unless the fix itself meets line 2 or 3 or follows §2f.
 With one reviewer `post-pass.md` §3a alone says whether someone looks again; otherwise §2b, §2c and the Deep passes
 hold as well.
 Where no board runs, another check holds: a spec changed after building
@@ -151,3 +153,39 @@ places, the author's edit-list where one exists, and these questions, answered i
 
 No other agent checks the change before the build: no specialist or UX seat, no `plan-adversary` for the dispatch.
 The author's pre-gates of §1.0 stay; they are no reviewers. After the findings: `post-pass.md` §3a.
+
+### 2e. A spec too long for one reading
+
+Holds when a seat reviews a whole spec of more than 1000 lines; a change to one is read by §2d. The team stays the one
+§2 gives: length adds no seat and no depth. Buddy splits before the dispatch, the seats read in two steps:
+
+1. **Groups:** three to five groups of sections that belong together by content (a subsystem, a phase, a component), at
+   most 800 lines each, the one others depend on first. The dispatch lists per group its sections and the paths of what
+   it touches outside (neighbouring sections, code, specs that read it), and step 2 word for word; no expected finding.
+2. **Parts, then the whole:** each seat reads group by group and writes a group's findings before it opens the next.
+   Then it reads the spec once from start to end with one question: what falls between the groups, such as a rule one
+   group assumes and no group states, or two that contradict each other? `## Checked scope` names every group and the
+   whole reading.
+
+Purpose: one pass over a long text gets thin towards its end, and parts alone hide the gaps between them.
+
+### 2f. A set of specs that share interfaces
+
+For the question whether two or more existing specs fit together, not whether each is good: each has its own review
+first, because gaps inside one hide those between them. At most five specs; more are split by subsystem. §0 and the
+adoption rules hold as for one spec, with every spec of the set in the capture.
+
+1. **Extract** (Buddy, no agent): from `docs/specs/SPEC-MAP.md` and the specs, every point two of them share, with what
+   each says and where: signatures, types, schemas (tables, events), names, configuration, errors (codes, fallback),
+   lifecycle (states, retries, timeouts, clean-up).
+2. **Compare:** mark each point `consistent`, `divergent` (they contradict each other) or `gap` (one defines it, another
+   that needs it does not). Save the list as `docs/reviews/board/{review-name}-interfaces.md`.
+3. **One reviewer,** `board-adversary`; its dispatch names the list and the specs and asks: is each divergence an error or intended, and which
+   shared point is missing from the list? It is the only seat, also where the points are schemas or public contracts:
+   comparing changes nothing, and a mended spec gets its own check (step 4).
+4. **Decide each divergence and gap:** kept, with the reason, or aligned. Aligned: name the spec that leads
+   (where the project keeps a list of spec owners, by it); it stays, the others follow it. None can lead without a basic
+   design decision: that goes through the Council gate (`skills/council/SKILL.md` §1.0). A mended spec gets the check
+   §2 gives a change.
+
+Purpose: reviews of single specs do not see the seams, and a known divergence nobody decided is built twice.

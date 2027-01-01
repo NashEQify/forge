@@ -1,8 +1,7 @@
 # Protocol: Context Isolation
 
 Prevents anchoring bias in multi-pass reviews.
-Referenced by: spec_board (incl. mode=ux), code_review_board,
-sectional_deep_review.
+Referenced by: spec_board (incl. mode=ux), code_review_board.
 
 ## Rule
 

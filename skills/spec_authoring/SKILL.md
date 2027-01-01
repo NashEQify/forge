@@ -28,9 +28,8 @@ not in the code.**
 Authoring = product decision act, not documentation. What is in the
 spec gets built. When something surfaces during implementation that
 the spec doesn't cover: **back to the spec**, don't improvise in
-code. Theory (5 primitives, conventions):
-`framework/spec-engineering.md`. Detail mechanics (grilling,
-mediator audit, lessons-table): `REFERENCE.md`.
+code. Theory: `framework/spec-engineering.md`. Detail (grilling, mediator audit,
+lessons-table): `REFERENCE.md`.
 
 ## When to call
 
@@ -81,6 +80,13 @@ and architecture, the change needs, and their observable triggers).
 
 Order of the questions and terms that conflict with the project's own: REFERENCE.md §Grilling.
 
+### Older specs as a source of ideas
+
+Where `docs/specs/` holds older specs on the same subject, read the close ones (by SPEC-MAP) for ideas, not as rules:
+what did they think through that this design lacks, even if their architecture is gone? Sort each idea: already in; take in now; better than our way
+(Council gate); later (link the milestone or task that holds it, a new one only if none does); dropped. The user
+decides per class. Purpose: worked-out thinking is kept, and an old picture is no order.
+
 ### Solution-space exploration (REQUIRED)
 
 Mechanic: `skills/frame/SKILL.md` (SoT). 8 sub-steps run inside the
@@ -96,8 +102,8 @@ approaches as input (no fresh start).
 
 When the interview moves to writing the spec, before drafting a new spec or section, and before locking a
 recommendation or a named external or internal surface in it: read and follow `skills/spec_authoring/writing.md`
-(artifact checklist, REQUIRED on every new spec, items 1–8; verify-before-recommend; integration-surface grounding,
-REQUIRED; mediator pass-through audit; the 5 primitives).
+(artifact checklist, REQUIRED on every new spec, items 1–8; taking over from an older spec; verify-before-recommend;
+integration-surface grounding, REQUIRED; mediator pass-through audit; the 5 primitives).
 
 ## Phase 3 — Contribution path, before lock
 
@@ -155,8 +161,7 @@ a changed rule's covering tasks are listed and handled (owner:
 Greenfield authoring is run by Buddy (interview + draft), not handed to `brief-architect`: the architect grounds
 against an existing artifact, and a greenfield spec has none; the interview needs the user in the loop. Author
 anchoring is caught by the independent `spec_board` (two reviewers; a changed rule in an existing spec one:
-`skills/spec_board/depth-and-team.md` §2). Substantial amendments to locked specs do get the architect
-(`brief-architect mode=spec_amendment`).
+`skills/spec_board/depth-and-team.md` §2).
 
 ## Contract
 
@@ -181,8 +186,7 @@ sharpening.
 ## Boundary
 
 - No update of existing specs → `spec_update`.
-- No board review → `spec_board`.
-- No cross-spec verify → `spec_board`, where none runs `spec_amendment_verification`.
+- No review, no cross-spec verify → `spec_board`, where none runs `spec_amendment_verification`.
 
 ## Anti-patterns
 

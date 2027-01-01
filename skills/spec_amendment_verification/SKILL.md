@@ -208,8 +208,8 @@ re-brief). A done task is never rewritten: Buddy reopens it
 
 - No spec review, and no check before a build → `spec_board`.
 - No code review → `code_review_board`.
-- No pre-amendment cross-spec coherence →
-  `architecture_coherence_review`.
+- Whether several existing specs fit together, without a change →
+  `spec_board` (`depth-and-team.md` §2f).
 - Read-only: Buddy does not fix here, only verifies.
 
 ## Anti-patterns

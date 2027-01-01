@@ -1,10 +1,10 @@
 ---
 name: api-and-interface-design
 description: >
-  API and interface design discipline (Hyrum's law, contract-first, validate at
-  boundaries, prefer addition over modification). Use when designing a new API,
-  module boundary, type contract between modules, REST/SSE endpoint, or schema
-  pipeline boundary.
+  Design an interface other code relies on: contract first, errors, validation,
+  room to extend. Use when designing or changing an API, endpoint, MCP tool,
+  event stream, module boundary or shared data type, before it is built; NOT
+  for reviewing one.
 status: active
 invocation:
   primary: user-facing
@@ -21,6 +21,7 @@ disable-model-invocation: false
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: api-and-interface-design
@@ -71,7 +72,8 @@ What only this skill delivers:
 
 ## When to call
 
-- Designing new API endpoints (REST or SSE).
+- The Build step `interview`, before the shape of an interface is chosen.
+- Designing new API endpoints (REST or SSE) or the tools an MCP server offers.
 - Defining module boundaries or contracts between teams.
 - Creating Pydantic model schemas.
 - Designing a database schema that informs the API shape.

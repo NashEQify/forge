@@ -61,7 +61,7 @@ cheaper; safety floors are never bypassed. Authorization is governed by
 Pre-write gates appear in two structurally different forms:
 
 - **Review-skill gate**: `spec_board` (incl. mode=ux), `code_review_board`,
-  `impl_plan_review`, `architecture_coherence_review`.
+  `impl_plan_review`.
   Gate is satisfied by running the skill.
 - **Peer-consultation gate**: `council`, `solution-expert`.
   Gate is satisfied by consultation, and in merger-cases

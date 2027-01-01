@@ -5,8 +5,7 @@
 | Skill | Description | Status |
 |-------|-------------|--------|
 | adversary-test-plan | Adversary extension of a test plan BEFORE implementation — a code-adversary adds the edge-case tests the implementer's bias systematically misses (RED tests as a required pre-fix gate). | active |
-| api-and-interface-design | API and interface design discipline (Hyrum's law, contract-first, validate at boundaries, prefer addition over modification). | active |
-| architecture-coherence-review | Cross-spec coherence review for specs that share contracts or interfaces. | active |
+| api-and-interface-design | Design an interface other code relies on: contract first, errors, validation, room to extend. | active |
 | bedrock-drill | Recursive first-principles drill with bottom-up synthesis. | active |
 | boot | Start Buddy, Forge's orchestrator, in a session that loads Forge as a plugin. | active |
 | caveman | Ultra-compressed replies: ~75% fewer tokens, full technical accuracy. | active |
@@ -15,7 +14,6 @@
 | consistency-check | Checks the structural integrity of the repo. | active |
 | convergence-loop | Intra-gate iteration protocol. | active |
 | council | Independent perspectives on an unresolved decision, with Chief consolidation. | active |
-| cross-spec-consistency-check | Pre-authoring conflict detection across the specs in a build's source-grounding set — API naming drift, double authority, schema drift, authority overlap. | active |
 | decision-map | Keep the open decisions of a large unclear undertaking in one file, settle them one at a time and build a part only when nothing it hangs on is open. | active |
 | deprecation-and-migration | Deprecation and migration discipline (code-as-liability; strangler / adapter / feature-flag patterns; churn + zombie-code handling). | active |
 | documentation-and-adrs | Capture decisions + documentation for people with the why, alternatives, and trade-offs — ADRs, README / changelog, API docs. | active |
@@ -24,35 +22,30 @@
 | frontend-ui-engineering | Build UI code: components, state, responsive layout, accessibility (WCAG 2.1 AA), empty/loading/error states. | active |
 | get-api-docs | Fetch current API documentation for external libraries before coding against them. | active |
 | impl-plan-review | Multi-perspective review of an implementation plan BEFORE coding — validate the implementer's reading of the spec before code is written. | active |
-| improve-codebase-architecture | Codebase-wide architecture improvement via the deep-modules pattern (Ousterhout / Feathers) — find tightly-coupled modules worth consolidating and deepening. | active |
+| improve-codebase-architecture | Walk a whole codebase for modules worth merging or deepening and propose refactorings. | active |
 | instruction-authoring | Write or change text an agent follows (a skill, CLAUDE.md, a role) so each rule reaches its actor when it acts. | active |
-| knowledge-capture | Persist a larger knowledge artifact (research, SOTA map, solve state, interview insights) from a context window or session. | draft |
 | knowledge-processor | Reconcile useful new information with scoped knowledge and retrieve relevant context before dependent work. | active |
-| pre-build-spec-audit | Mine pre-MVP / pre-build specs for methodology, architecture, and pattern ideas worth carrying into the current build scope (a concept harvest, NOT a compliance check against old specs). | active |
 | python-code-quality-enforcement | Python code quality and conventions for forge consumers. | active |
 | retroactive-spec-update | Sync an EXISTING spec to the as-is code (code = evidence, git = scope) — only "what does the code already do that the spec omits", never "what could be added". | active |
 | return-summary | Format for preparing or adopting a sub-agent or session return. | active |
 | risk-followup-routing | Route a chief verdict's `remaining_findings:` entries by their `target:` annotation (instead of one task per finding). | active |
-| root-cause-fix | Evidence-driven diagnosis and permanent defect repair. | active |
-| sectional-deep-review | Deep review for a large foundation spec (>1000 lines, many subsections) by splitting it into pattern groups + a final full-spec composition pass. | active |
+| root-cause-fix | Find a defect's cause and fix it for good. | active |
 | security-and-hardening | Security-first development discipline. | active |
-| session-diagnosis | Read a session's transcript and its subagent transcripts in place, check first whether Forge loaded, then report per dimension what happened, with a path:line for every finding and the question whether the problem occurs without Forge. | active |
+| session-diagnosis | Find out from a session's transcript why an agent or Forge went wrong, with a path:line per finding. | active |
 | setup | Set Forge up after its plugin is installed: switch Buddy on or off in a project, check the setup, or remove Forge's settings. | active |
-| shipping-and-launch | Production-launch discipline with pre-launch checklist + feature-flag strategy + staged rollout + rollback plan + monitoring. | active |
-| show-open-tasks | Fast terminal overview of the OPEN tasks in a docs/tasks/ tree, grouped by priority, newest first. | active |
-| source-spec-reduce | Post-authoring source-spec reduction — cut each absorbed section, leave a pointer stub, archive the source when fully dissolved. | active |
+| shipping-and-launch | Take something live safely: checks before launch, data dump, rollback plan, staged rollout, monitoring. | active |
+| show-open-tasks | Show a project's open tasks as one table, in the order of its plan, each with a short description. | active |
 | spec-amendment-verification | Read-only cross-spec verification after spec amendments. | active |
 | spec-authoring | Interview-based authoring of a NEW spec or spec section — solution-space exploration + intent_chain + the path by which it pays into the intent. | active |
-| spec-board | Multi-perspective review of whether an EXISTING spec is rebuild-ready — could an implementer rebuild it 1:1 from the spec alone? Use when a spec needs a quality check after writing and before build (completeness / consistency / contract / dependency gaps); reach for it instead of eyeballing a spec yourself. | active |
+| spec-board | Multi-perspective review of whether an EXISTING spec is rebuild-ready — could an implementer rebuild it 1:1 from the spec alone? Use when a spec needs a quality check after writing and before build, a very long one included, or when several specs that share interfaces must fit together. | active |
 | spec-update | DEPRECATED. | deprecated |
 | task-creation | Create a new, self-contained task (acceptance criteria + duplicate / dependency check). | active |
 | task-status-update | Closing or completing a task (status→done), or any other task-status change — start (→in_progress), block, supersede, wontfix, absorbed. | active |
 | testing | Methodology and formats for test-case design and execution across the entire SSDLC. | active |
 | ux-authoring | Draw out and write the UX of a change a person operates: a look contract (tokens, components) and an experience contract (surfaces, states, named-protagonist journeys, voice), with a surface-closure check. | active |
 | workflow-router | 'forge workflow router — Use when you need to: implement a feature or task; do periodic context-system maintenance; rewrite reader-facing docs / README / positioning; fix a bug or handle an incident; research, evaluate or spike; review or validate a spec; persist a session; solve a problem whose solution shape is still open; → use the direct common or method entry; start the engine only for selected development.' | active |
-| youtube-subtitles | Read YouTube videos via subtitles instead of watching them. | active |
-| zoom-out | User-triggered: provide a wider context / higher abstraction level for an unfamiliar code area. | active |
+| zoom-out | Map an unfamiliar code area from further away: its modules, callers and terms. | active |
 
-Active: 46 | Other: 2
+Active: 40 | Other: 1
 
 *Status: 2027-01-01*

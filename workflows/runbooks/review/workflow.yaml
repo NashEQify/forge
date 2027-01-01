@@ -22,15 +22,15 @@ steps:
     category: classification
     routes:
       standard: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
-      sectional: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
-      architecture: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
+      long-spec: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
+      spec-set: [phase-execute, board-dispatch, phase-verify, convergence-loop, phase-close, close-bookkeeping, commit]
     instruction: >
-      Pick the review skill based on the spec set, first line that fits:
-      - change to existing spec(s), any size            → spec_board, route standard (check: skills/spec_board/depth-and-team.md §2)
-      - 1 spec, standard / deep                         → spec_board (Standard or Deep)
-      - 1 spec >1000 lines, foundation                  → sectional_deep_review
-      - 2+ specs sharing contracts (API / NATS / models) → architecture_coherence_review
-      - UI spec after functional PASS                   → spec_board (mode=ux)
+      Every route runs skills/spec_board/SKILL.md; the route says what is reviewed, first line that fits:
+      - change to existing spec(s), any size             → standard (check: depth-and-team.md §2)
+      - UI spec after functional PASS                    → standard (mode=ux)
+      - 2+ existing specs that share interfaces, to fit together → spec-set (depth-and-team.md §2f)
+      - 1 whole spec over 1000 lines                     → long-spec (depth-and-team.md §2e)
+      - 1 whole spec                                     → standard
       Pick mid-flow via `--complete routing --route <key>`.
     completion:
       type: manual
@@ -55,26 +55,18 @@ steps:
       an explicit decision, then check the declared policy before completion or
       review-derived task writes. Relevant fixes require retry and fresh applicable
       capture. For code, declare state/report/decision exclusions before capture.
-      Dispatch the routed skill (spec_board / sectional_deep_review /
-      architecture_coherence_review). The skill's consolidator (standard spec board: Buddy, else the
-      chief) writes the verdict artifact. Buddy owns the decision and checks decisive source
+      Dispatch spec_board for the route (long-spec, in an older run sectional: depth-and-team.md §2e;
+      spec-set, in an older run architecture: §2f). Its
+      consolidator (standard: Buddy, Deep: the chief) writes the verdict artifact. Buddy owns the decision and checks decisive source
       evidence per shared Invariant 1; complete inline reports are persisted
       verbatim before downstream consumption.
-      Output paths:
-      - spec_board               → docs/reviews/board/{spec_name}-consolidated-pass{N}.md
-      - sectional_deep_review    → docs/reviews/sectional/{spec_name}-deep.md
-      - architecture_coherence_review → docs/reviews/architecture/{spec_name}-coherence.md
+      Output: docs/reviews/board/{spec_name}-consolidated-pass{N}.md; spec-set adds
+      docs/reviews/board/{review_name}-interfaces.md, and {spec_name} is then the review's name.
       At adoption Buddy writes docs/reviews/board/{task_id}-spec-verdict.md
       (task-less run: docs/reviews/board/{spec_name}-verdict.md; spec_board
-      §7 adoption verdict, schema_version: 1) for whichever skill ran;
+      §7 adoption verdict, schema_version: 1);
       completion binds to it, not to a historical pass file.
     skill_ref: skills/spec_board/SKILL.md
-    # This step dispatches the routed skill; the pointer_check completion below
-    # backs whichever runs. alternative_skill_refs declares the other Tier-1
-    # reviewers it can route to (consumed by consistency_check tier1-drift).
-    alternative_skill_refs:
-      - skills/sectional_deep_review/SKILL.md
-      - skills/architecture_coherence_review/SKILL.md
     completion:
       type: compound
       checks:

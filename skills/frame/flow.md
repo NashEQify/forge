@@ -64,6 +64,26 @@ to the steps defined here.
    (`_protocols/cross-phase-source-grounding.md`) — mapping table
    required.
    Standalone: inspect supplied evidence/context instead; no repository is required.
+   **Before a new spec that builds on two or more existing specs:**
+   compare those with each other, not every spec of the project.
+   Four kinds of conflict: the same name with another signature or
+   meaning; one concept described in two ways; one data structure
+   defined in two ways; two specs that each claim to lead on the same
+   matter. **Heavy** is a conflict that leaves open which of them the
+   new spec follows: it is settled before the spec is written, in one
+   of three ways: mend the existing spec; the new spec names, in a
+   section `§Authority-Conflicts`, which one it overrides and why; or
+   the Council gate (`skills/council/SKILL.md` §1.0). One the new spec
+   can settle itself is noted with how; a mere difference in naming is
+   listed. Record the specs compared, each conflict with both places,
+   its weight and its way, under `## Spec conflicts` in the work's
+   record. More than five heavy ones: stop and tell the user, the
+   existing specs need a review as a set first
+   (`skills/spec_board/depth-and-team.md` §2f). Purpose: a new spec on
+   top of two that disagree inherits the contradiction.
+   **Older specs on the same subject** are also read for ideas
+   (`skills/spec_authoring/SKILL.md` §Older specs as a source of
+   ideas).
 5. **Identify constraints** (always). Hard (applicable authorization and supplied constraints,
    sovereignty, skill taxonomy) vs negotiable. Instruction size is
    a loading/coherence review signal, not a hard constraint.

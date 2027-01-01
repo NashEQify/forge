@@ -35,7 +35,7 @@ and agents need.
 
 | Artifact | Canonical location (framework consumer) |
 |----------|---------------------------------------------------|
-| ADR / architecture decision | `docs/decisions/` (see also the `knowledge_capture` skill, knowledge type **Decision**) |
+| ADR / architecture decision | `docs/decisions/` |
 | Solve / large research | `docs/solve/`, `docs/research/` |
 | Architecture notes | `docs/architecture/` |
 
@@ -206,8 +206,7 @@ After documentation work:
 - **Required:** decision context (problem, options,
   constraints) or an existing ADR on update.
 - **Optional:** link to a task ID / spec ref.
-- **Context:** consumer `docs/STRUCTURE.md`,
-  `knowledge_capture` for routing Decision → `docs/decisions/`.
+- **Context:** consumer `docs/STRUCTURE.md`.
 
 ### OUTPUT
 

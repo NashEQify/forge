@@ -1,11 +1,10 @@
 ---
 name: session-diagnosis
 description: >
-  Read a session's transcript and its subagent transcripts in place, check first whether Forge loaded, then report
-  per dimension what happened, with a path:line for every finding and the question whether the problem occurs
-  without Forge. Use when a session went wrong and the user asks why (a skill that did not fire, an ignored plan or
-  rule, repeated work, stumbles, unsupported claims, cost or time), or to gather evidence for a Forge report; NOT for
-  repairing the defect (use root_cause_fix) or reviewing code (use code_review_board).
+  Find out from a session's transcript why an agent or Forge went wrong, with
+  a path:line per finding. Use when the user asks why a chat ignored a rule or
+  skill, repeated work, claimed something untrue or took too long; NOT for
+  repairing it (use root_cause_fix) or reviewing code.
 status: active
 invocation:
   primary: user-facing
@@ -16,6 +15,7 @@ uses: []
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: session-diagnosis

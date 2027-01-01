@@ -93,9 +93,9 @@ detail + conditions = the step `instruction:` in `workflow.yaml`.
 
 | # | Gate | Phase | Skill |
 |---|------|-------|-------|
-| 1 | interview | Specify | goal doubted and found (`bedrock_drill/SKILL.md`), then `frame/SKILL.md` (+ cross-spec check) |
+| 1 | interview | Specify | goal doubted and found (`bedrock_drill/SKILL.md`), then `frame/SKILL.md` (+ conflicts, interfaces) |
 | 2 | clarify | Specify | — (the drill where no interview ran; the user's decisions, one question per reply, their yes) |
-| 3 | spec-write | Specify | `spec_authoring/SKILL.md` (+ source-spec-reduce sub-step) |
+| 3 | spec-write | Specify | `spec_authoring/SKILL.md` (older specs reduced) |
 | 4 | board | Specify | **classification** → `--route spec` → `board-spec` (`spec_board`) or `--route council` → `board-council` (`council`, the ADR-007 spec-board substitute) |
 | 5 | test-design | Prepare | `testing/SKILL.md` (+ `adversary_test_plan` + `test-skeleton-writer` on a safety floor) |
 | 6 | architect-lens | Prepare | `agents/code-architect-lens.md` (preventive plan-time module lens; idle below scope-threshold) |
@@ -128,8 +128,8 @@ begins `board-spec`, retried when it already completed; afterwards `spec_amendme
 
 Several earlier-version named steps are now sub-steps; the condition is
 mechanical and lives in the parent gate's `instruction:`:
-- **cross-spec-consistency-check** → interview (frame step 4 source-grounding).
-- **source-spec-reduce** → final sub-step of spec-write.
+- **conflicts between specs** → interview (`frame/flow.md` step 4).
+- **older spec reduced** → end of spec-write (`spec_authoring/writing.md`).
 - **adversary-test-plan + test-skeleton-write** → adversary mode of test-design, on a safety floor only (`adversary_test_plan/SKILL.md` §When to call).
 - **spec-amendment-verify + spec-co-evolve-check** → one spec-drift-check.
 

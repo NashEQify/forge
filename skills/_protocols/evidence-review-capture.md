@@ -103,6 +103,6 @@ The current reports are those of the final applicable review under the existing 
 initial full review, which may be a single one; the reproduction verifier and any reviewers code-board §4 adds for a scoped fix; the
 delta seat's return when spec-board §3a triggers; below that trigger, Buddy's bounded
 fix-verification report in a slot with role `verification` (fresh scoped capture with the fix obligations in
-`focus` and the original reports in `history`); complete-spec final returns after sectional fixes; the existing
-verification of a coherence review. Earlier reports are history, never current, and their approval is not
+`focus` and the original reports in `history`); the one reviewer's return of a review of several specs
+(`skills/spec_board/depth-and-team.md` §2f). Earlier reports are history, never current, and their approval is not
 inherited.

@@ -54,13 +54,13 @@ development-specific catalogue below. Profile availability does not select work.
 
 ---
 
-## Skills (48 in tree — 43 active + 1 draft + 1 deprecated below; boot, setup, instruction_authoring via the plugin listing)
+## Skills (41 in tree — 40 active + 1 deprecated; boot, setup and instruction_authoring are in the plugin listing, not in the tables)
 
 Type legend: **Capability** = multi-phase, callable from workflow steps.
 **Utility** = single function, directly callable by Buddy.
 **Protocol** = rule/format loaded by other skills.
 
-The two tables below enumerate the 43 active skills. The
+The two tables below enumerate the other 37 active skills. The
 `spec_board` UX-mode row is the same skill in a different mode, not
 a separate skill. `spec_update` is deprecated (still in tree) —
 see "Retired / deprecated skills" at the end of this section.
@@ -70,24 +70,19 @@ see "Retired / deprecated skills" at the end of this section.
 | Skill | Purpose | Called where |
 |---|---|---|
 | `frame` | 8-step problem analysis with first principles | solve phase 1, build specify interview |
-| `spec_board` | spec review (new spec 2 agents, changed spec 1, safety floor 7) | build specify, review execute |
+| `spec_board` | spec review (new spec 2 agents, changed spec 1, safety floor 7); a spec over 1000 lines in groups; several specs that share interfaces | build specify, review execute |
 | `code_review_board` | code review (L1/L2) with checked-scope enforcement | build verify |
 | `spec_board` (`mode=ux`) | UX review as spec_board mode (3 UX personas) | build verify (conditional) |
 | `convergence_loop` | fix->review loop, again after a heavy finding, stop at 9 | review verify, spec_board internal |
 | `council` | delicate decision: one critic, or a Council of 3+ members | solve refine (conditional) |
 | `impl_plan_review` | MCA implementation plan review | build execute (conditional) |
-| `sectional_deep_review` | cross-reference-based sectional review | review execute (type: sectional) |
-| `architecture_coherence_review` | cross-spec interface + contracts review | review execute (type: arch) |
 | `spec_amendment_verification` | spec-change check where no board runs | build verify (conditional) |
-| `spec_authoring` | interview-based authoring of a NEW spec/section — solution-space exploration, artifact checklist, intent_chain alignment | build specify step 3 (spec-write), solve step 3 (write-artifact) |
+| `spec_authoring` | interview-based authoring of a NEW spec/section — solution-space exploration, artifact checklist, intent_chain alignment; older specs read for ideas, and reduced where the new one takes over | build specify step 3 (spec-write), solve step 3 (write-artifact) |
 | `retroactive_spec_update` | sync EXISTING specs to as-is code state (git = scope, code = evidence); never asks "what to add", only "what code does that spec omits" | spec-drift catch-up — existing spec drifted from code (spec-engineering lifecycle, no dedicated runbook step) |
-| `pre_build_spec_audit` | concept mining from pre-MVP/pre-build specs — methodology/architecture/pattern extraction + 5-way triage, conditional council | build specify (conditional — pre-build source specs in scope) |
-| `cross_spec_consistency_check` | pre-authoring conflict detection in source-grounding set (4 pattern classes, severity triage) | build specify (skip-eligible for greenfield without source-grounding set) |
-| `source_spec_reduce` | post-authoring source-spec section migration with 3-way triage + drift-items.yaml | build specify (skip-eligible for greenfield without source predecessor) |
 | `adversary_test_plan` | adversary-driven test-plan extension before implementation — code-adversary adds edge-case TCs the implementer misses; RED tests as pre-fix gate | build prepare step 5 (test-design, adversary mode on a safety floor only) |
 | `risk_followup_routing` | routes chief-verdict `remaining_findings:` per `target:` annotation (7-value enum), instead of one-task-per-finding | build close step 13 (close-bookkeeping), fix close |
-| `knowledge_processor` | context-system write mechanism (mode: process/wrap-up) | cross-cutting in all harmonized workflows |
-| `root_cause_fix` | 5-step root-cause analysis (phase A + B) | fix specify + execute |
+| `knowledge_processor` | context-system write mechanism (mode: process/wrap-up); files larger results such as research (`larger-results.md`) | cross-cutting in all harmonized workflows |
+| `root_cause_fix` | 5-step root-cause analysis (phase A + B) | before the first change for a defect whose cause is not shown, always before a second fix; fix specify + execute |
 | `testing` | test-case design + execution (L0-L5 pyramid) | build prepare test-design, fix verify |
 | `bedrock_drill` | doubts the goal as handed over, gives the goal to solve for | build interview / clarify, solve phase 1; frame step 2 |
 | `decision_map` | one file with the open decisions several parts hang on, settled one at a time | before build/solve, when such a decision is open |
@@ -104,19 +99,17 @@ see "Retired / deprecated skills" at the end of this section.
 |---|---|---|
 | `task_creation` | create a new task with duplicate check + 5-step flow | Buddy directly at RECEIVE (actionable work) |
 | `task_status_update` | atomic task status changes (only allowed path) | cross-cutting, every workflow phase + Buddy direct |
-| `knowledge_capture` (draft) | persist SOTA maps, comparisons, research artifacts | research close, manual |
 | `consistency_check` | structural repo integrity (dead refs, orphan files, adapter drift) | Buddy pre-commit gate, after structural changes |
 | `get_api_docs` | fetch current API docs for external libraries via chub CLI | build specify step 5 SPEC + step 7 EVAL |
 | `return_summary` | return format; the decisions list of returns and final messages | delegated agents; Buddy at the final message |
 | `python_code_quality_enforcement` | Python conventions, Ruff/Mypy tooling | MCA during coding |
-| `youtube_subtitles` | video summary via subtitles | manual for video research |
 | `documentation_and_adrs` | ADRs, README, changelog, API docs, agent rules (why-context) | at the decision act; solve/build close for decisions a later artifact invalidated |
-| `shipping_and_launch` | production-launch discipline (pre-launch checklist + feature flags + staged rollout + rollback) | before every production deploy |
+| `shipping_and_launch` | production-launch discipline (pre-launch checklist + feature flags + staged rollout + rollback) | a first launch, or a rollout that can lose data or is hard to undo |
 | `deprecation_and_migration` | code-as-liability discipline (decision framework + compulsory/advisory + strangler/adapter/feature-flag patterns + churn rule + zombie code) | when removing old systems/APIs/features |
-| `api_and_interface_design` | API authoring discipline (Hyrum's law + one-version rule + contract-first + validate-at-boundaries + schema and event-stream patterns, e.g. Pydantic/SSE) | when designing new APIs/interfaces |
-| `show_open_tasks` | fast terminal overview of OPEN tasks in a `docs/tasks/` tree, grouped by priority, newest first | Buddy directly on task-list/overview request |
+| `api_and_interface_design` | API authoring discipline (Hyrum's law + one-version rule + contract-first + validate-at-boundaries + schema and event-stream patterns, e.g. Pydantic/SSE) | build step `interview` when an interface is designed; user-facing |
+| `show_open_tasks` | table of the open tasks in the plan's order, each with a short description | Buddy directly on task-list/overview request |
 | `session_diagnosis` | transcript diagnosis: Forge loaded?, seven dimensions, `path:line` per finding | user asks why a session failed |
-| `zoom_out` | wider context / higher abstraction level for an unfamiliar code area | Buddy directly on "zoom out" / "bigger picture" request |
+| `zoom_out` | wider context / higher abstraction level for an unfamiliar code area | user does not know a code area, or says "zoom out" |
 | `caveman` | ultra-compressed communication mode (~75% token reduction, technical accuracy kept) | Buddy directly on "caveman mode" / "be brief" / `/caveman` |
 | `workflow_router` | injected workflow-discovery sign-post — need-phrased catalog of the 8 workflows (generated, points to `process-map.md`) | injected into available-skills reminder; surfaces a workflow on a matching need |
 
@@ -130,7 +123,7 @@ see "Retired / deprecated skills" at the end of this section.
 Deprecated (still in tree, do not invoke):
 - `spec_update` — split into `spec_authoring` (new spec/section) +
   `retroactive_spec_update` (code-as-evidence catch-up). Counted in the
-  46 tree files; not an active skill.
+  41 tree files; not an active skill.
 
 Retired (removed from tree; available in git history):
 - `ux_review` — absorbed into `spec_board` as `mode=ux`.

@@ -64,9 +64,8 @@ Contract schema:
 
 ## Skills — AUTO (frontmatter SoT)
 
-43 skill dirs in tree: 41 active + 1 draft (`knowledge_capture`) +
-1 deprecated (`spec_update`). Draft and deprecated skills stay in
-the dir count (dir still present) but are bucketed separately.
+41 skill dirs in tree: 40 active + 1 deprecated (`spec_update`). A deprecated skill stays in
+the dir count (dir still present) but is bucketed separately.
 
 <!-- SKILL-MAP-AUTO-START -->
 
@@ -76,11 +75,11 @@ Canonical for `consistency_check` §Skill-Map; sub-sections derived from `invoca
 
 ### Direct-Invokable Capabilities (`invocation.primary: user-facing`)
 
-`api_and_interface_design`, `boot`, `caveman`, `decision_map`, `deprecation_and_migration`, `frontend_design_tty`, `improve_codebase_architecture`, `session_diagnosis`, `setup`, `shipping_and_launch`, `show_open_tasks`, `task_creation`, `workflow_router`, `youtube_subtitles`, `zoom_out`
+`api_and_interface_design`, `boot`, `caveman`, `decision_map`, `deprecation_and_migration`, `frontend_design_tty`, `improve_codebase_architecture`, `session_diagnosis`, `setup`, `shipping_and_launch`, `show_open_tasks`, `task_creation`, `workflow_router`, `zoom_out`
 
 ### Workflow-Step / Sub-skill (`workflow-step` | `sub-skill`)
 
-`adversary_test_plan`, `architecture_coherence_review`, `bedrock_drill`, `close_retro`, `code_review_board`, `convergence_loop`, `council`, `cross_spec_consistency_check`, `documentation_and_adrs`, `frame`, `frontend_ui_engineering`, `get_api_docs`, `impl_plan_review`, `knowledge_capture`, `pre_build_spec_audit`, `python_code_quality_enforcement`, `retroactive_spec_update`, `return_summary`, `risk_followup_routing`, `root_cause_fix`, `sectional_deep_review`, `security_and_hardening`, `source_spec_reduce`, `spec_amendment_verification`, `spec_authoring`, `spec_board`, `testing`, `ux_authoring`
+`adversary_test_plan`, `bedrock_drill`, `close_retro`, `code_review_board`, `convergence_loop`, `council`, `documentation_and_adrs`, `frame`, `frontend_ui_engineering`, `get_api_docs`, `impl_plan_review`, `python_code_quality_enforcement`, `retroactive_spec_update`, `return_summary`, `risk_followup_routing`, `root_cause_fix`, `security_and_hardening`, `spec_amendment_verification`, `spec_authoring`, `spec_board`, `testing`, `ux_authoring`
 
 ### Service Skills (`disable-model-invocation: true`)
 
@@ -109,8 +108,7 @@ Canonical for `consistency_check` §Skill-Map; sub-sections derived from `invoca
 ## Active skills by type
 
 **Workflows:**
-sectional_deep_review, root_cause_fix,
-architecture_coherence_review
+root_cause_fix
 
 **Capabilities:**
 spec_board, code_review_board, impl_plan_review, council, testing,
@@ -139,8 +137,8 @@ reviewer-base, spec-reviewer-protocol,
 ux-reviewer-protocol
 
 **Utilities:**
-knowledge_processor, knowledge_capture, task_creation, task_status_update,
-get_api_docs, youtube_subtitles, documentation_and_adrs
+knowledge_processor, task_creation, task_status_update,
+get_api_docs, documentation_and_adrs
 
 **Deleted:** selective_review (-> spec_board + cross-ref brief),
 backlog_management (-> plan_engine, task_creation, task_status_update)
@@ -156,7 +154,7 @@ Detailed mechanics (input/output/gate/failure/autonomy/protocols) live in runboo
 |-------|-------|-------|--------|-----|----------|
 | **Specify/Frame** | frame (8 sub-steps) + research sub-workflow conditional | frame (as interview building block), council, spec_board, testing (§design) | review routing (type+depth) | root_cause_fix phase A | question + scope |
 | **Prepare/Refine** | user dialog, council conditional | testing (§design), delegation, impl_plan_review conditional | dispatch-ready | fix plan conditional | — |
-| **Execute/Artifact** | write artifact (runbook/skill/spec/ADR/plan) | MCA inline: plan->[plan-review]->implement->L0 | spec_board / sectional_deep / arch_coherence / spec_board(mode=ux) -> chief -> [discourse] | root_cause_fix phase B | WebSearch, get_api_docs, synthesis |
+| **Execute/Artifact** | write artifact (runbook/skill/spec/ADR/plan) | MCA inline: plan->[plan-review]->implement->L0 | spec_board (routes standard / long-spec / spec-set; mode=ux) -> chief -> [discourse] | root_cause_fix phase B | WebSearch, get_api_docs, synthesis |
 | **Verify/Validate** | board matching artifact type (spec_board / code_review_board, also for instruction text / impl_plan_review / spec_board(mode=ux)) | code_review_board (L1/L2), spec_board(mode=ux) conditional, spec_amendment | convergence_loop (stop at 9) | code_review_board (L1) + retest | — |
 | **Close/Execute** | state file done + handoff to fitting workflow or self-apply + commit | task_status_update, knowledge_processor, commit guard, deploy | task_status_update (board_result+readiness), commit | task_status_update, lessons learned, commit | knowledge_processor, commit |
 

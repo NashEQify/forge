@@ -2,8 +2,7 @@
 
 Prevents silent loss in multi-agent review consolidation.
 Loaded by: spec_board (chief dispatch, incl. mode=ux),
-code_review_board (code-chief dispatch), sectional_deep_review,
-architecture_coherence_review.
+code_review_board (code-chief dispatch).
 
 ## The problem this protocol solves
 

@@ -1,9 +1,10 @@
 ---
 name: root-cause-fix
 description: >
-  Evidence-driven diagnosis and permanent defect repair.
-  Triggers when a defect needs investigation; NOT for a verified known fix
-  eligible for DIRECT, planned feature work, or initial incident recovery.
+  Find a defect's cause and fix it for good. Use when something is broken,
+  fails, hangs or is slow, or came back after a fix, before changing
+  anything, also when the fix looks obvious; NOT for planned features or
+  before an ongoing outage is stopped.
 status: active
 relevant_for: ["main-code-agent"]
 invocation:

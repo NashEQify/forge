@@ -85,9 +85,7 @@ behind the seam / which tests survive.
      picked one for specific reasons).
 
   When any of the three are missing → skip the ADR.
-  Cross-ref `documentation_and_adrs` for ADR format. The
-  ADR-discipline triple also governs `knowledge_capture`
-  decision entries.
+  Cross-ref `documentation_and_adrs` for ADR format.
 
 - **Want to explore alternative interfaces for the deepened
   module?** → cross-ref

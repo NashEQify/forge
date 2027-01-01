@@ -174,9 +174,7 @@ Rename backlog A.5 (as recorded):
 - `problem_framing` -> `frame` (DONE)
 - `recursive_first_principles` -> `bedrock_drill` (DONE)
 - `spec_amendment_verification` -> `verify_amendment`
-- `pre_build_spec_audit` -> `mine_specs`
 - `impl_plan_review` -> `plan_review`
-- `architecture_coherence_review` -> `coherence_review`
 
 Workflow renames are out-of-scope for this spec.
 

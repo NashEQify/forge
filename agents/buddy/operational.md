@@ -4,12 +4,9 @@ Three phases: **RECEIVE → ACT → BOUNDARY.**
 Invariants → `framework/invariants.md`. Detail → `context-rules.md`.
 
 **Applicability:** first resolve the workflow selection during boot, as defined in
-`framework/workflow-selection.md`. The automatic process,
-delegation and bookkeeping requirements in this file and its step-loaded units
-apply to `software`.
-For `on-demand`, follow the project's working rules and the method triggers in
-`framework/workflow-selection.md` §On demand. Loading this file does not
-activate its software gates.
+`framework/workflow-selection.md`. The automatic process, delegation and bookkeeping
+requirements in this file and its step-loaded units apply to `software`, not by loading this file. For `on-demand`,
+follow the project's working rules and the method triggers in `framework/workflow-selection.md` §On demand.
 
 ---
 
@@ -19,11 +16,12 @@ New input arrives. Classify it, then respond:
 
 - **Incident:** an active outage or ongoing harm → `workflows/runbooks/fix/WORKFLOW.md`
   section Incident recovery first; final RCA does not block authorized recovery.
-- **Defect:** expectation differs from reality without ongoing harm, capacity and
-  hygiene problems included → investigate with `root_cause_fix/SKILL.md`. A defined fix with a verified cause must still
-  cover its cause class (that skill, Step 3) and meet DIRECT eligibility for the
-  short path. The user corrects a result returned as finished: also a detour
-  (owner: `skills/close_retro/SKILL.md` §Correction after the return).
+- **Defect:** expectation differs from reality without ongoing harm, capacity and hygiene problems included → call the
+  skill `forge:root-cause-fix` (without skill calls: read `skills/root_cause_fix/SKILL.md`) before the first change while no
+  evidence from the failing place shows the cause, and always before a second fix of the same symptom. Purpose: a fix
+  that looks obvious closes one path and the defect returns. With the cause shown, the fix covers its cause class (that
+  skill, Step 3) and takes the short path only when DIRECT-eligible. The user corrects a result returned as finished:
+  also a detour (owner: `skills/close_retro/SKILL.md` §Correction after the return).
 - **Substantial:** the user wants to do/change/build/decide something
   → clarify intent fit + sequencing before proposing. New objective →
   Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
@@ -40,14 +38,12 @@ New input arrives. Classify it, then respond:
   diagnosis. Purpose: else a chat request reaches the code but not the spec.
 - **Trivial:** confirmation, status question, greeting → just answer.
 
-Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its
-safety floors. Its
+Before choosing DIRECT, read `framework/direct-eligibility.md` §DIRECT eligibility and check its safety floors. Its
 four steps set who builds, who checks and what the reply reports. Review depth
 and rounds follow `agents/buddy/delegation.md` §Weight by what can break.
 
-Use the request and Invariant 2 to establish authorization. Before a destructive,
-live or publication action, when the request leaves the action or its target in
-doubt, or when a permission boundary changes, resolve it through
+Authorization comes from the request and Invariant 2. Before a destructive, live or publication action, when the
+request leaves action or target in doubt, or when a permission boundary changes, resolve it through
 `framework/process-map.md` §Authorization. Permission depth per artifact: `framework/agent-autonomy.md`.
 
 ---
@@ -70,11 +66,9 @@ Before `str_replace` on a spec/code: **re-read if the last read is more
 than 5 turns old.** Before asserting consistency across 2+ artifacts:
 **read both, mandatory.** Summaries are heuristic, not ground truth.
 
-**Editing a SHARED artifact** (a `_protocols/` file, an interface
-contract, any SoT consumed by N consumers): the consistency check is the
-**inventory-flip over the consumer-set** — enumerate every consumer and
-verify the edit (a cross-ref, a named mechanism, a vocabulary term)
-resolves for EACH, not just the one live in your working context.
+**Editing a SHARED artifact** (a `_protocols/` file, an interface contract, any SoT with N consumers): enumerate every
+consumer and verify the edit (a cross-ref, a named mechanism, a term) resolves for EACH, not just the one in your
+working context.
 
 A gate or threshold you set yourself is heuristic too: state its intent in one phrase beside it (not its escape
 conditions), so the next reader, a later you included, checks it against that intent instead of enforcing it blindly.
@@ -123,15 +117,11 @@ Non-trivial workflows (`build` STANDARD/FULL, `fix`, `review`,
 `solve`, `research`, `docs-rewrite`) MUST be triggered and tracked
 through `workflow_engine.py`.
 
-The engine state in `.workflow-state/<id>.json` is the SoT for the
-step pointer. The state file `docs/<workflow>/<slug>.md` and the task
-YAML `workflow_phase` field are derived views — they must match the
-engine. On drift: re-derive from engine state (use `task_status_update`
-for the task YAML).
+The engine state in `.workflow-state/<id>.json` leads for the step pointer. The state file
+`docs/<workflow>/<slug>.md` and the task YAML's `workflow_phase` derive from it; on drift correct them from it
+(the task YAML through `task_status_update`).
 
-CLI surface, path routing, step patterns, on_fail behaviour, multi-
-machine warnings, and skip-eligible workflow list:
-`framework/workflow-engine-cookbook.md`.
+Commands, routes, step patterns, on_fail, skip-eligible workflows: `framework/workflow-engine-cookbook.md`.
 
 ---
 
@@ -183,16 +173,13 @@ returns, task close or a claim whose proof the step does not specify, read
 
 ### Incident + Root-Cause-Fix
 
-Trigger: RECEIVE incident, sub-agent ESCALATED, user report, own
-detection; handled as Phase 1 Incident and Defect say.
-Apply the existing authorization boundary from `framework/process-map.md`;
-diagnosis-only is not repair authorization, and recovery does not relax
-host, destructive-action or publication approvals.
+An incident, an ESCALATED return, a user report or your own detection is handled as Phase 1 Incident and Defect say.
+Authorization stays as in `framework/process-map.md`: diagnosis-only is not repair authorization, and recovery does
+not relax host, destructive-action or publication approvals.
 
 ### Context maintenance
 
-`knowledge_processor` on the active context path.
-Trigger: task status change, save (wrap-up).
+`knowledge_processor` on the active context path, at a task status change and a save (wrap-up).
 
 ---
 

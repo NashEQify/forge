@@ -3,10 +3,10 @@ name: spec-board
 description: >
   Multi-perspective review of whether an EXISTING spec is rebuild-ready —
   could an implementer rebuild it 1:1 from the spec alone? Use when a spec
-  needs a quality check after writing and before build (completeness /
-  consistency / contract / dependency gaps); reach for it instead of
-  eyeballing a spec yourself. NOT for authoring a new spec (use
-  spec_authoring) or syncing a spec to code (use retroactive_spec_update).
+  needs a quality check after writing and before build, a very long one
+  included, or when several specs that share interfaces must fit together.
+  NOT for authoring a new spec (use spec_authoring) or syncing a spec to
+  code (use retroactive_spec_update).
 status: active
 verification_tier: 1
 evidence_layout: per_finding
@@ -75,7 +75,8 @@ a separately tracked child retains its existing explicit parent identity.
 
 When deciding scope and depth mode and assembling the team, before dispatching the board and before each later
 pass's team: read and follow `skills/spec_board/depth-and-team.md` (§1 depth mode: §1.0 the floors that need
-Deep and the pre-gate FAILs; §2 which check a spec or spec change gets: none, one reviewer, two or Deep, with its triggers).
+Deep and the pre-gate FAILs; §2 which check a spec or spec change gets: none, one reviewer, two or Deep; §2e a spec over
+1000 lines; §2f several specs that share interfaces).
 
 ## 3. Flow
 
@@ -164,7 +165,7 @@ quality dimensions; chief consolidates per dimension. Use after
 
 ## 8. Contract
 
-**INPUT:** spec file, SPEC-MAP read; exact mandatory owner when nested. Optional: frame
+**INPUT:** spec file, or the set of §2f, SPEC-MAP read; exact mandatory owner when nested. Optional: frame
 report, engine context. Context: protocols (reviewer-base, spec-
 reviewer-protocol, dispatch-template, consolidation-preservation,
 piebald-budget).
@@ -203,7 +204,7 @@ repair goes back to the design; stop at 9. At the stop → ESCALATE.
 - **NOT** start spec fix as new full pass. INSTEAD scoped pre-check
   + delta review (pass inflation = wasted tokens).
 - **NOT** dispatch agents without context isolation. INSTEAD every
-  agent gets ONLY the spec (anchoring bias); a single reviewer also what `depth-and-team.md` §2d names.
+  agent gets ONLY the spec (anchoring bias); and what `depth-and-team.md` §2–§2f names for it.
 - **NOT** Deep because a spec is large or drew findings. INSTEAD Deep
   only on a floor of §1.0.
 - **NOT** skip the §Module-Decomposition OR §Test-Strategy pre-gate

@@ -1,26 +1,24 @@
 ---
 name: shipping-and-launch
 description: >
-  Production-launch discipline with pre-launch checklist +
-  feature-flag strategy + staged rollout + rollback plan +
-  monitoring. Use when deploying to production, preparing a
-  release, migrating data / infra, opening beta, or any
-  deployment that carries risk.
+  Take something live safely: checks before launch, data dump, rollback plan,
+  staged rollout, monitoring. Use when a service or feature goes live for the
+  first time, or a rollout can lose data or is hard to undo (database,
+  migration, move to another host); NOT for a routine deploy by the project's runbook.
 status: active
 invocation:
   primary: user-facing
   secondary: [workflow-step]
   trigger_patterns:
-    - "deploy to production"
-    - "ship to prod"
     - "production launch"
-    - "rollout"
-    - "release"
+    - "go live for the first time"
+    - "risky rollout"
 disable-model-invocation: false
 ---
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: shipping-and-launch
@@ -31,6 +29,11 @@ Production-launch discipline. The goal is not just deploying —
 it's **deploying safely** with active monitoring, a tested
 rollback plan, and a clear definition of success. Every launch
 should be reversible, observable, and incremental.
+
+**The project's own runbook comes first.** Where the project has one
+for this deploy, follow it; this skill adds only what it does not
+settle. The dump before every database deploy (INVARIANT-1) holds
+either way.
 
 Deploy-discipline invariants (pg_dump before a DB deploy, mount
 verification before a recreate) are formal skill obligations here, not
@@ -68,14 +71,17 @@ What only this skill delivers:
 
 ## When to call
 
-- Before the first production deploy of a feature.
-- On every significant release for users.
-- On data or infrastructure migration.
-- On beta or early-access opening.
-- On every deploy that carries risk (every deploy).
+- The first time a service, or a feature users will rely on, goes
+  live, a beta or early-access opening included.
+- A rollout that can lose data: it touches a database, stored files
+  or a volume, or migrates data or infrastructure.
+- A rollout that is hard to undo: no earlier version can simply be
+  deployed again.
 
 ### Do not call for
 
+- A routine deploy that the project's runbook covers and a redeploy
+  undoes: follow the runbook.
 - Docs-only deploy via `deploy-docs.sh` — minimal risk; the
   save workflow step 10 is enough.
 - Internal-tooling updates without user impact — use

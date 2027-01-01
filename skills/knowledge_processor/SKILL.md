@@ -4,8 +4,8 @@ description: >
   Reconcile useful new information with scoped knowledge and retrieve relevant
   context before dependent work. Shared continuity infrastructure for all work;
   no software workflow or user repository is required for project knowledge.
-  Use when new information is worth keeping or prior context is needed before
-  dependent work; NOT for a larger research artifact (use knowledge_capture).
+  Use when new information or a larger result (research, comparison, interview
+  insights) is worth keeping, or prior context is needed before dependent work.
 status: active
 relevant_for: ["solution-expert"]
 invocation:
@@ -65,6 +65,8 @@ Archive a qualifying document once when it still lacks durable storage. Read and
 
 When writing history or the handoff, importing sources, or restructuring (splitting, merging or renaming) owners:
 read and follow `skills/knowledge_processor/history-imports.md`.
+
+When filing a larger result: read and follow `skills/knowledge_processor/larger-results.md`.
 
 ## Modes and outcome
 

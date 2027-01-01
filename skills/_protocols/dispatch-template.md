@@ -1,8 +1,7 @@
 # Protocol: Anti-Bias Dispatch Template
 
 Prevents Buddy's own analysis from biasing the board agents (GAP-03).
-Referenced by: spec_board (incl. mode=ux), code_review_board,
-sectional_deep_review.
+Referenced by: spec_board (incl. mode=ux), code_review_board.
 
 ## Rule
 
@@ -30,10 +29,8 @@ The call that carries it, an agent type or a general agent told to read the seat
 
 - Focus points from the risk assessment (in `code_review_board`
   review brief).
-- Reference-material paths (in `sectional_deep_review` cross-ref
-  briefs).
-- Scope narrowing (in `sectional_deep_review`: "Sections in scope:
-  {list}").
+- Reference-material paths, and for a long spec its groups with the
+  paths each touches outside (`skills/spec_board/depth-and-team.md` §2e).
 
 The caller retains integration responsibility. Supply the applicable commissioning
 requirements and relevant unresolved obligations as neutral outcome and assignment

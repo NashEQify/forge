@@ -60,13 +60,14 @@ MB from the public marketplace, 165 MB from a local checkout of a large working 
 Codex's boot status line then names a few uncommitted entries of that copy beside your
 own.
 
-The plugin lists sixteen stand-alone skills (`council`, `frame`, `bedrock-drill`,
+The plugin lists twenty-one stand-alone skills (`council`, `frame`, `bedrock-drill`,
 `code-review-board`, `root-cause-fix`, `spec-board`, `testing`,
 `security-and-hardening`, `instruction-authoring`, `frontend-ui-engineering`,
-`frontend-design-tty`, `caveman`, `workflow-router`, `zoom-out`, `boot`, `setup`) and six read-only roles
-whose tool limits the host enforces. Claude Code's own estimate of its always-on cost, in a
-clean home, is about 1,800 tokens. Estimates for the same package have differed between
-installs by a few hundred tokens. Every other skill and
+`frontend-design-tty`, `caveman`, `show-open-tasks`, `shipping-and-launch`,
+`api-and-interface-design`, `session-diagnosis`, `improve-codebase-architecture`,
+`workflow-router`, `zoom-out`, `boot`, `setup`) and six read-only roles whose tool limits the host enforces.
+Its always-on cost is about 2,200 tokens: Claude Code's own estimate of 1,800 in a clean home for sixteen skills,
+and about 400, reckoned from their length, for the five added since. Estimates for the same package have differed between installs by a few hundred tokens. Every other skill and
 role is reached by path from the framework tree and runs as a general agent reading its
 role file.
 

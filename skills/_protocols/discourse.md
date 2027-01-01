@@ -2,7 +2,7 @@
 
 Shared cross-validation protocol for all board skills.
 Referenced by: spec_board (incl. mode=ux), code_review_board,
-sectional_deep_review, impl_plan_review, council.
+impl_plan_review, council.
 
 ## When
 
