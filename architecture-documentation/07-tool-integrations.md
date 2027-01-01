@@ -141,6 +141,13 @@ working folder put a question to the user whether to trust that folder, and a de
 with nothing run (four such starts; none of 21 sessions started in the project's own folder and sent to their
 worktree by the brief brought the question, and none started in a worktree the app cut itself inside a project). What the coordinator does about it:
 `agents/buddy/concurrent-writers.md` §Concurrent writers.
+Facts of the Claude desktop app behind a change from talk chat to building chat and the replacement of a coordinating chat
+(`agents/buddy/chat-cuts.md`). Seen in use: a session started from a chat in a worktree with `use_worktree: false` works in
+that worktree on its branch and finds the open workflow run there; `get_usage` reports a chat's own size in tokens. Per its
+tool descriptions, not verified by a run: without that parameter such a session gets a worktree of its own; archiving a
+chat also archives the finished sessions it started; `detach_session` ends that tie and the turn-end reports to the
+starter, and is refused for a session that shares another session's worktree. Whether other hosts report a chat's size is
+not verified here.
 A host's permission prompts for a session's tool
 calls appear in that session, not in the coordinating chat. Other hosts' start
 models, turn-end notices and archiving are not verified here.

@@ -364,7 +364,23 @@ steps:
   - id: phase-prepare
     name: "workflow_phase=prepare (engine-internal)"
     category: deterministic
-    instruction: "task_status_update workflow_phase=prepare; then bring the task file's steps and Not yet up to date with what the last phase changed (agents/buddy/operational.md §Post-Action Obligations)"
+    instruction: >
+      First settle which chat builds. Go on here in a sub-build, for a change
+      that meets framework/direct-eligibility.md, in a chat a brief started for
+      this task in which the user settled nothing about its content beyond a
+      yes to the summary made from the files (it is the building chat), and on
+      a host without sessions. Every other chat held the talk and ends its part
+      here, without asking the user: write what was settled, its reasons and
+      the rejected ways into task file or spec, write the building chat's
+      brief, commit both where the project's rules allow it, leave this step
+      open and start one visible building chat in this checkout, which goes on
+      from the files with this run to the close. Purpose: building does not pay
+      for the talk at every step, and nothing stays only in the chat. Read the
+      owner before the cut (owner: agents/buddy/chat-cuts.md §The cut).
+
+      In the chat that builds: task_status_update workflow_phase=prepare; then
+      bring the task file's steps and Not yet up to date with what the last
+      phase changed (agents/buddy/operational.md §Post-Action Obligations).
     completion:
       type: manual
     on_fail: block

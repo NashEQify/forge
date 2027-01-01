@@ -17,7 +17,8 @@ Workflow selection, intent-driven work and the invariants (numbered as cited
 elsewhere: "Inv 4" and so on) hold in every project and live
 in `framework/invariants.md`; read and follow it before taking up work (the boot
 entry names it). This file adds the host's load list and the rules that apply
-only when the active project is the forge repository itself.
+only when the active project is the forge repository itself. Before selecting or repeating a test, review or Council,
+apply [Invariant 9](framework/invariants.md#9-proportionality-of-effort) to the question still open.
 
 ## Language Policy
 - Default language for all new work is English.

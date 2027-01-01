@@ -117,7 +117,8 @@ than authoring inline; sub-threshold edits stay Buddy-direct.
 ## Phase intent (one line each)
 
 - **Specify** — what behaviour does this add (interview → the user's yes → spec → board)?
-- **Prepare** — what do we test, how do we hand off (test-design → delegation)?
+- **Prepare** — what do we test, how do we hand off (test-design → delegation)? From here to the close the task runs in
+  its own building chat, started from the files by the chat that holds the talk (`agents/buddy/chat-cuts.md`).
 - **Execute** — implement the change (MCA writes code, runs L0).
 - **Verify** — does the code do what the spec said (review → spec-drift)?
 - **Close** — distill→emit bookkeeping (`close_retro` → ADR + risk + knowledge); commit/push/deploy only under existing authorization in `framework/process-map.md` §Authorization. Local completion does not prove publication.

@@ -57,5 +57,5 @@ Inside a workflow, specs follow the work as its steps say.
 
 ## At a save
 
-Go through the user's messages of the session one by one, after a compaction from the host's transcript where it keeps
+The same pass runs before a building chat starts (`agents/buddy/chat-cuts.md` §The cut). Go through the user's messages of the session one by one, after a compaction from the host's transcript where it keeps
 one, and add what is missing (`workflows/runbooks/save/WORKFLOW.md` §1).

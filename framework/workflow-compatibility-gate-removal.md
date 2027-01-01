@@ -116,3 +116,12 @@ order, routes, predicates, gates and variables are unchanged. A completed step
 keeps its evidence; a review already dispatched is finished with its team; a pending step takes the current text. An unfinished solve
 still needs its creation-bound definition. Upgrade-only, also from each earlier generation that reached the previous definition directly: the
 earlier text orders checks the current one no longer asks for.
+
+## Building starts in a chat of its own
+
+The build definition (`46548fe6…` to `20c09d2b…`) changes the text of `phase-prepare`, the solve definition (`25ff31c9…` to `59279e6d…`) the
+text of `write-artifact`: the chat that held the talk completes the files, leaves the step open and starts a building chat that goes on with the same
+run (`agents/buddy/chat-cuts.md`). Steps, order, routes, gates, predicates and variables are unchanged. A completed step keeps its evidence; a retained
+build that is past `phase-prepare` goes on in its chat, one before it takes the current text. An unfinished solve still needs its creation-bound
+definition. Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier text keeps building in the chat
+of the talk.

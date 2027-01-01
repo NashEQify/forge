@@ -84,7 +84,9 @@ Both entries reach dialogue and notes independently of the Council decision, and
 (c) **refinement notes** — chosen approach, rationale, open points
 as a "Phase 2" section in the state file.
 
-**3. write-artifact** — create the artefact (spec / workflow /
+**3. write-artifact** — an artefact that is the product itself (code,
+instruction text) is written in a building chat of its own, from the files
+(`agents/buddy/chat-cuts.md`). Create the artefact (spec / workflow /
 protocol / code plan). Keep essential guidance self-contained and conditional
 detail reachable per `skills/_protocols/piebald-budget.md`. Inline
 sub-step: write a "Registration" section explaining how the artefact

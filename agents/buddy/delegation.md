@@ -97,9 +97,10 @@ Line counts and one aggregate sample do not establish savings.
 **Vehicle choice.** Where work runs follows its organisation: a workflow step that names its executor decides it,
 and product code goes to main-code-agent outside the quick path (Inv 4). A task of its own, with its own result, always
 runs in its own visible session, which Buddy starts himself without asking the user (purpose: a fresh context, and
-the user sees the work); work that would fill this chat goes to a persistent session too; Buddy starts both within
-host and role limits; a
-bounded question or a required independent view goes to an isolated agent; the rest stays inline. Follow the user's
+the user sees the work). Building a task whose content the user settled in this chat goes to its building chat, also when
+this chat is a session itself (owner: `agents/buddy/chat-cuts.md` §Does the work change chats here?). Work that would
+fill this chat, or that the user wants to see or steer, goes to a persistent session too. Buddy starts all three
+within host and role limits; a bounded question or a required independent view goes to an isolated agent; the rest stays inline. Follow the user's
 direction about where work runs. On a refused or unavailable start, use the fallback and report it in one line
 (`agents/buddy/coordinating-sessions.md` §Coordinator). A start grants no new authority
 (`framework/process-map.md` §Authorization). Send a further brief when a running session holds the context, and keep

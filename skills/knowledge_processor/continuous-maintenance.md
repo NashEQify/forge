@@ -7,7 +7,7 @@ maintenance causes, and again after compaction, read `retrieve.md` for the basel
 
 §Admission is the skill's one admission check. `write.md` §2 sends every write to it, in every mode; a reader who
 comes from there without continuous maintenance reads that section only. A coordinating chat reads
-`coordinator-handoff.md` in this directory with §Admission when it takes the role and after compaction.
+`coordinator-handoff.md` in this directory with §Admission when it takes the role, after compaction and before it is replaced.
 
 ## Admission
 

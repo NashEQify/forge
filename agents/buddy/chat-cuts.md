@@ -1,0 +1,78 @@
+# Buddy — Where a task changes chats
+
+Step-loaded unit of `workflows/runbooks/build/workflow.yaml` (`phase-prepare`) and
+`workflows/runbooks/solve/workflow.yaml` (`write-artifact`). Read it at those steps, and when a brief names your chat as
+a building chat. Applicability: software mode; on demand where a Solve runs, by check 4.
+
+Intent: every model call rereads the whole chat, so building after a long talk pays for the talk at each step, and what
+only the chat holds is lost when the host compacts it. The work changes chats at one chosen point, after the user's yes,
+and there the files carry it.
+
+**Talk chat:** the chat in which the user settled what the task delivers. Request, decisions, spec with its review and
+task cut stay in it. **Building chat:** the chat that takes the task from there to its close, from files alone.
+
+## Does the work change chats here?
+
+Check in this order; the first line that fits decides.
+
+1. The step runs in a sub-build or sub-fix, the work is a Fix or an incident recovery, or the change meets
+   `framework/direct-eligibility.md`: go on in this chat.
+2. The Solve's artifact is a spec, a plan or a decision: write it in this chat.
+3. A brief started this chat for this task, and the user settled nothing about the task's content in it beyond a yes to
+   the summary made from the files: this is the building chat; go on, §The building chat.
+4. The host offers no sessions (`architecture-documentation/07-tool-integrations.md` §Delegation vehicles), or the
+   project's work is on demand and neither the user nor its rules ask for a session: go on in this chat.
+5. Every other chat is the talk chat: §The cut.
+
+## The cut
+
+The talk chat does this in order, without asking the user:
+
+1. **Complete the files.** Go through the user's messages (`agents/buddy/chat-content.md` §At a save). Write what is
+   settled, its reason and each rejected way with its reason into the task file or the spec. Test: someone who has only
+   these files could build it without asking.
+2. **Write the brief** into the task's records, by `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy. Where
+   that section's passage says “the coordinator”, write “the chat that started you”: questions and the return come to the
+   talk chat. For a building chat the brief also holds:
+   - the checkout's path, its branch and the workflow run's ID; the first act is `git rev-parse --show-toplevel`,
+     `git branch --show-current` and `workflow_engine.py --next --id <run>` there. Something else printed or no run found:
+     report it, commit nothing, start no second run. The ID selects the run; the building chat writes no binding into the
+     handoff;
+   - the files to read, by path, in place of any retelling of the talk;
+   - this passage: “Something these files should have told you: ask the chat that started you in one message that names the
+     file the answer should have stood in. Write the answer into that file before you go on; a path held by an open review
+     capture gets it after the adoption. List every gap in your return, also one you closed by looking it up
+     (owner: `agents/buddy/chat-cuts.md` §The building chat).”
+3. **Commit** files and brief where the project's rules allow a commit. Leave the workflow step open; the building chat
+   completes it.
+4. **Start one visible building chat** for the task, with a fresh context (no copy of this chat), in this checkout (Claude
+   desktop app: `use_worktree: false`; engine state is not in Git, so another checkout has no run). Its prompt, with any
+   background text the start call asks for, names the brief and the files and tells nothing of the talk. A chat that is
+   itself a session starts it too. Refused: say in one line that the user's next message here starts it, and start it then.
+
+While the building chat runs, the talk chat writes nothing in that checkout, except plan and handoff where it is the
+coordinator. It ends its turn on a named wait (`agents/buddy/background-wait.md`): the building chat, its state as the host
+shows it, the return's path.
+
+## The building chat
+
+- It runs the remaining steps to the close, with its own implementer and reviewers. They get files: never a copy of this
+  chat, never a retelling of it. It starts no session.
+- A gap in the files goes to the talk chat as the brief's passage says. The talk chat answers with the text and its place,
+  and asks the user only for what is the user's to decide.
+
+## After the return
+
+The talk chat commissioned the building chat: it answers its questions and checks its return
+(`agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy). Under a coordinator it hands that return on as its own task
+return; integration, plan and handoff stay with the coordinator. Where another chat holds the role but did not commission
+this one, the talk chat integrates this task and sends the role's holder one message that it did; plan and handoff stay with
+the holder. Where no chat holds the role, all three are the talk chat's. The building chat is archived with the talk chat.
+
+Replacing the coordinating chat after a finished task: `skills/knowledge_processor/coordinator-handoff.md` §Replacing the
+coordinating chat.
+
+## Source
+
+Idea only: Matt Pocock's skills (MIT License, © 2026 Matt Pocock) and BMAD-METHOD (MIT License, © 2025 BMad Code, LLC);
+Forge's register of adopted methods.

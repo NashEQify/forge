@@ -178,6 +178,21 @@ steps:
     name: "Write artefact (with registration plan)"
     category: content
     instruction: >
+      First settle which chat writes. Go on here when the artifact is a spec, a
+      plan or a decision, for a change that meets
+      framework/direct-eligibility.md, in a chat a brief started for this task
+      in which the user settled nothing about its content beyond a yes to the
+      summary made from the files (it is the building chat), on a host without
+      sessions, and in on-demand work where neither the user nor the project's
+      rules ask for a session. Every other chat held the talk and ends its part here,
+      without asking the user: write what was settled, its reasons and the
+      rejected ways into the Solve record and the task file, write the building
+      chat's brief, commit them where the project's rules allow it, leave this
+      step open and start one visible building chat in this checkout, which
+      goes on from the files with this run to the close. Purpose: building does
+      not pay for the talk at every step, and nothing stays only in the chat.
+      Read the owner before the cut (owner: agents/buddy/chat-cuts.md §The cut).
+
       If the agreement spans separately commissioned work, compare the current
       plan, evidence and authority with it before dependent artifact writing
       or Build commission. Hold both for a missing, unreachable or incomplete
