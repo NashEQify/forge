@@ -289,7 +289,7 @@ check you haven't missed why it's actually fine:
   sees or reaches what they may not, no service stops and nothing stays stopped, nobody is told
   that something worked, failed or is safe when it is not, and nobody builds
   something different because of it (owner: `agents/_protocols/reviewer-base.md`
-  §Findings, Severity). List it in one line; ask for no fix and no test, and
+  §Findings). List it in one line; ask for no fix and no test, and
   do not FAIL on it. Rarity alone does not make a finding low, and an
   acceptance criterion that is not met or has no test is at least `medium`.
 

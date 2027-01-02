@@ -141,7 +141,7 @@ activation_here() {
   done
   return 1
 }
-# One switch per project, as user_scope.activation_branch: the walk's AGENTS.md paths on every local branch but the
+# One switch per project, as user_scope.activation_branch without its upstream check (no time left here): the walk's AGENTS.md paths on every local branch but the
 # checked-out one, most recently committed first, read from the repository (no checkout, no fetch, no prompt). Prints
 # "<checkout>\t<branch>" for the first branch that carries the line.
 forge_git() {
@@ -275,7 +275,7 @@ if ! activation_here; then
     line="Forge: this checkout (${found%%$'\t'*}) lacks the activation line in AGENTS.md; branch ${found#*$'\t'} of the same repository carries it, so Buddy starts here as in every checkout of this project. Say this in one line when you greet the user."
     BRANCH_TAIL="\\n\\n$(json_escape "$line")"
   elif sign="$(forge_sign)"; then
-    notice="Forge: Buddy is off in this folder. No AGENTS.md here or above it up to the Git root, and no local branch of this repository, carries Forge's activation line, so Forge loaded no boot entry and no standing rules. This project shows that Buddy is meant to run: ${sign}. Before you work on anything else, tell the user in one line that Buddy is off here and why, and offer forge setup for this project (the forge:setup skill adds the activation line); then go on as the user decides."
+    notice="Forge: Buddy is off in this folder. No AGENTS.md here or above it up to the Git root, and no local branch of this repository, carries Forge's activation line (the current branch's upstream counts only where it adds the line), so Forge loaded no boot entry and no standing rules. This project shows that Buddy is meant to run: ${sign}. Before you work on anything else, tell the user in one line that Buddy is off here and why, and offer forge setup for this project (the forge:setup skill adds the activation line); then go on as the user decides."
     printf '{"%s":{"hookEventName":"SessionStart","additionalContext":"%s"}}\n' hookSpecificOutput "$(json_escape "$notice")"
     exit 0
   else

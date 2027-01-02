@@ -75,13 +75,15 @@ Off-plan starts and held-back work never pass silently. Before Step 2:
    programme tasks at `in_progress`. Any start that is not the agreed next
    task — listed in the agreement or not — needs the user's confirmation
    recorded in the agreement (`agents/buddy/coordinating-sessions.md`
-   §Programme order); without it, refuse the start. A start beside another
+   §Programme order); without it, refuse the start. Another chat holds the
+   role: the user's order, quoted in the task file, is that confirmation; the
+   holder enters it on your message. A start beside another
    `in_progress` programme task needs the parallel-start record in the
    agreement (`agents/buddy/concurrent-writers.md` §Parallel start: which tasks
    run at the same time, what in the user's order needs it and what each
    independence check showed); without it, or with a check that failed or did
-   not run, refuse the start. A paused task is set back to `pending` or `blocked`
-   through this skill, with its reason; there is no third state. Uncommitted
+   not run, refuse the start. A paused task goes back to `pending` or `blocked`
+   here, with its reason. Uncommitted
    work it leaves gets the entry of item 2.
 2. **Commit state (`done`).** Take the task's changed paths from its diff or
    its return's list of changes (never `context_manifest`, which lists

@@ -62,7 +62,7 @@ below. If violated: shorten the text — don't post-rationalize.
 
 Before dispatch intended to satisfy a mandatory result/readiness/completion gate,
 load `skills/_protocols/evidence-pointer-schema.md` §9. Resolve the exact owner
-first: standalone spec-board owns `agent-dispatch`; nested callers supply their
+first: a spec board outside any other workflow runs as the Review workflow, whose `board-dispatch` owns it; nested callers supply their
 exact parent owner and retain the existing explicit parent workflow identity.
 Capture before current production. For code capture, declare owner-state and all
 intended report/decision outputs or dedicated prefixes before enumeration; review

@@ -55,7 +55,7 @@ when the caller explicitly selects that development workflow.
 
 - **Inside solve:** the frame report goes into the state-file body
   under `## Phase 1: Frame`.
-- **Inside build:** the frame report is inline in the chat AND a
+- **Inside build:** the user reads the result, not the report. A
   compact summary (8-12 bullets — decisions + rationales, no full
   prose) is logged to the build state-file phase-log at
   `docs/build/<slug>.md` under `## Gate 1 — interview`. Build has
@@ -111,7 +111,7 @@ and variation lenses; 8 evaluate + recommend; present all approaches fairly befo
 - No solution / implementation — only solution-space analysis.
 - No spec — frame is input for spec authoring, not the spec itself.
 - No implementation decision — recommendation only; the user
-  decides.
+  decides what they would notice later, Buddy the technical way.
 
 **ENABLES:**
 - Solve phase 2 (refine): user can challenge and sharpen the

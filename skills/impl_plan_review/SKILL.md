@@ -85,8 +85,8 @@ Dispatch via `_protocols/dispatch-template.md` (anti-bias).
 
 ```
 APPROVED:  0 critical, 0 high → MCA starts coding (full_plan step 3)
-REVISE:    ≥1 high → MCA revises the plan, another review (max 2 iterations)
-REJECT:    ≥1 critical OR after 2 REVISE iterations → Buddy escalates to user
+REVISE:    ≥1 critical or high → MCA revises the plan, another review (max 2 iterations)
+REJECT:    still critical or high after 2 REVISE iterations → Buddy escalates to user
 ```
 
 ## Output paths
@@ -118,8 +118,8 @@ conditional when `spec_ref` is set) → step 3 implement (MCA codes).
 
 ### OUTPUT
 **DELIVERS:**
-- Gate decision: APPROVED (0C+0H) / REVISE (≥1H) / REJECT (≥1C
-  or after 2 REVISE).
+- Gate decision: APPROVED (0C+0H) / REVISE (≥1C or ≥1H) / REJECT
+  (after 2 REVISE).
 - Agent review: one `code-adversary` review under
   `docs/reviews/impl-plan/`.
 - Findings with severity, affected plan aspects, concrete
@@ -145,7 +145,7 @@ conditional when `spec_ref` is set) → step 3 implement (MCA codes).
 ### FAIL
 - **Retry:** REVISE → MCA revises the plan → re-review (max 2
   iterations).
-- **Escalate:** REJECT (≥1C) or after 2 REVISE iterations →
+- **Escalate:** REJECT after 2 REVISE iterations →
   Buddy escalates to the user.
 - **Abort:** not foreseen — escalate to the user instead of
   aborting.

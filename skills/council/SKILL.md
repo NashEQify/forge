@@ -38,7 +38,7 @@ Buddy checklist (§4 in `run.md`) + operational detail.
 
 ## 0. Plan + review (required without a frame)
 
-Direct council dispatch without prior `frame`: plan block (scope / tool / alternatives) + self-review + (non-trivial) `plan-adversary` dispatch. With existing frame report: reference, don't re-run. Templates + triggers: `_protocols/plan-review.md`. A single critic (§1.0) needs none of this.
+Direct council dispatch without prior `frame`: plan block (scope / tool / alternatives) + self-review + (delicate plan) `plan-adversary` dispatch. With existing frame report: reference, don't re-run. Templates + triggers: `_protocols/plan-review.md`. A single critic (§1.0) needs none of this.
 
 ## 1. Mode determination
 

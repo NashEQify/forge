@@ -120,7 +120,11 @@ Decide this before the §4 re-verify table. When none of the last review's verif
 (`skills/_protocols/finding-verification.md` step 4), a fix of the `fix-now` ones (a low is not fixed: `skills/_protocols/finding-verification.md` §What follows) is evidenced by
 the tests that failed before it, run until they are green, plus L0 on the touched files. It gets no re-verify, no new
 review round and no broad run. Where no test failed before it (a wording, comment or log fix), the L0 checks are its
-evidence; no test is written only to record it. Record the run (command, red before, green after) in the review decision under `## After the review`. The §4
+evidence; no test is written only to record it. In this order, because a review's subject may not change under it: save
+the seats' returns, fix, `--retry` the review step, capture again with one slot of role `verification`, write
+your own fix-verification report into it (the run: command, red before, green after; the original reports as `history`), adopt,
+complete. That report is no new look and calls no reviewer. A fix after the step is completed would make the close
+refuse the review's result. On DIRECT, without a capture, the run goes into the record. The §4
 re-verify table's other rows apply instead when the fix changes a test's expected value or an oracle, or touches a safety floor (§1).
 
 ### Persisting a seat's return

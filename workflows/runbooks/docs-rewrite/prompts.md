@@ -48,10 +48,10 @@ Back every claim with a source file.
 **Agent:** CC subagent_type `general-purpose` (1 spawn per page, parallel where possible)
 **NOT MCA** — doc pages are not code, MCA expects delegation artefacts
 (intent_chain, spec, test plan) which do not exist here.
-**Output:** finished markdown page as a file in `docs/architecture/framework/`
+**Output:** finished markdown page as a file in the docs location the scope names
 
 ```
-Write the page "{title}" for the forge framework documentation.
+Write the page "{title}" for {subject}.
 Write the finished page to: {file_path}
 
 CORE QUESTION this page answers: {core_question}
@@ -70,7 +70,7 @@ WRITING GUIDELINES:
 - Max {max_lines} lines. If you need more: the page is too broad,
   split the scope.
 - SoT references at the end (which repo files are the truth for this page).
-- Language: English (working language of the framework site).
+- Language: {language} (the project's rules name it).
 
 DO NOT:
 - list files ("there is agents/board-adversary.md, agents/board-chief.md...")

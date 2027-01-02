@@ -142,6 +142,8 @@ steps:
           technical way, where they ordered or wished none, is yours: you choose it and report it with the
           reason; where it has such a consequence, ask about the consequence,
           not the technique.
+          A point that is a delicate choice between ways gets (b) first, then the
+          question; what only the user can know or want needs no gate.
           Ask one question per reply, first the one other answers hang on, in
           everyday words: your recommendation, its reason, its drawback,
           worded so that a yes accepts it. End the turn, wait, write the
@@ -252,7 +254,10 @@ steps:
       Type is context-dependent (spec, workflow, protocol, code plan).
       Keep essential guidance self-contained and conditional detail reachable
       per skills/_protocols/piebald-budget.md; length alone is not a gate. For specs:
-      use spec_authoring skill. For code: MCA via the build sub-workflow.
+      use spec_authoring skill. For code: MCA via the build sub-workflow, started
+      as a run of its own (`--start build --route sub-build --parent <this run>`),
+      which brings test design, brief, review and spec check; validate takes
+      its review over.
 
       Sub-step — registration plan: write a "Registration" section into
       the state file describing how the artefact lands in process-map,
@@ -260,6 +265,11 @@ steps:
       problem_statement, scope_summary, frame_report_ref.
       Complete the exact step with --set artifact_path PATH --evidence TEXT
       to record the selected nonempty project file and its registration.
+
+      Send no reviewer from here, for a spec as for code: complete this step and
+      phase-validate, then read the step text of validate by itself. It holds
+      the capture that has to come first; a review without it leaves a run that
+      cannot close.
     evidence_required: true
     completion:
       type: file_content_check
@@ -304,8 +314,12 @@ steps:
       Choose the review for the selected artifact's actual consumer.
       Apply the method's roster, decision owner, success outcome and limits.
 
-      For code use code_review_board and code_success. For spec use Spec Board
-      Standard. For ui-spec use Spec Board mode=ux. For reader-facing-doc use
+      For code use code_review_board and code_success. Did a sub-build of this
+      run build it, its adopted review covers the whole artifact and nothing
+      changed since: no second reviewer; capture here with your own
+      verification report as the one slot and the sub-build's reports as
+      history. For spec use the Spec
+      Board at the depth skills/spec_board/depth-and-team.md §2 gives. For ui-spec use Spec Board mode=ux. For reader-facing-doc use
       Spec Board mode=ux with board-ux-ia and board-ux-heuristic. Use
       spec_success for all three Spec Board classes. Capture on this exact
       Solve ID and validate step, listing the selected artifact in the capture files.
@@ -329,7 +343,9 @@ steps:
       artifact sets the class. (4) After a HIGH or CRITICAL
       finding one code-verification seat looks at the changed rule again; the
       same rule failing again is written anew. Every fix retries
-      Validate and captures again before the next seat. (5) Where the change is meant to stop
+      Validate and captures again, before the next seat or, where none is due,
+      with your own verification report as the one slot
+      (skills/code_review_board/review-package.md §Small fix after a passing review). (5) Where the change is meant to stop
       an observed behaviour, the one new-text reading, or the isolated real sessions in its place, of
       skills/_protocols/instruction-form.md §Reproduce before rewriting passes on
       the final text, and the verdict names it; readings never replace the
@@ -344,7 +360,9 @@ steps:
       For impl-plan, locate the actual commissioned MCA plan, that
       implementation task's spec and delegation artifact. Apply
       impl_plan_review after delegation and before coding when its trigger
-      applies. Buddy reads the reviewers directly and records APPROVED to
+      applies. A plan that is not delicate is no artifact of its own: select
+      the spec or decision it carries out, review that, and hand the plan on
+      with it. Buddy reads the reviewers directly and records APPROVED to
       advance. REVISE keeps Validate open and REJECT requires the skill's
       escalation. Preserve its two-iteration limit. A missing prerequisite
       or ineligible artifact holds Validate (owner: skills/impl_plan_review/SKILL.md).
@@ -509,7 +527,9 @@ steps:
     instruction: >
       Close the state file checked during Frame with phase: done, status: done,
       and its original task_ref (null for a taskless run). For an attached
-      task, set its status=done via task_status_update. Apply framework/process-map.md
+      task, set its status=done via task_status_update. Does a Build of the
+      same task still have to build it: leave this step open and the task in
+      progress; the last step of that Build completes it. Apply framework/process-map.md
       section Authorization to commit, push and dashboard deployment;
       do not publish without applicable authorization. Local result
       persistence can complete the solve independently of publication.

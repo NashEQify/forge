@@ -41,7 +41,7 @@ interpretation. Users retain one conversational entry and their current folders.
 | `scripts/forge_setup.py`, `framework/installation-activation.md` | Shared setup and source-update boundary |
 | Release synchronization | Distribution inclusion; retain supported old routes |
 
-The plugin ships the whole tree; there is no per-capability selection, plugin registry
+The plugin ships the whole tree except what only Forge's own development uses (`docs/` records, the feed); there is no per-capability selection, plugin registry
 or independent release. Every path reference in the instruction owners resolves
 (`tests/capabilities/test_reference_resolution.py`).
 

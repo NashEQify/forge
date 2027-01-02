@@ -88,8 +88,8 @@ that authorization rather than asking for the same decision again. Ask when
 the intended result is unclear, a consequential design decision is unresolved,
 or the scope, risk, affected host or data impact materially changes. A Solve,
 and a Build outside DIRECT, also waits for the user's yes to what they get and
-what is left out (owner: step `clarify` of `workflows/runbooks/build/workflow.yaml`,
-step `refine` of `workflows/runbooks/solve/workflow.yaml`).
+what is left out (steps `clarify` in `workflows/runbooks/build/workflow.yaml` and
+`refine` in `workflows/runbooks/solve/workflow.yaml`).
 Diagnosis-only and proposal-only requests do not authorize implementation. A
 request that asks for the outcome (fix it, empty it, clean it up) authorizes
 its fix even when it also asks for analysis; a question or a report alone is

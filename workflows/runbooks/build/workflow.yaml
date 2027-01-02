@@ -190,9 +190,9 @@ steps:
       those with each other, also where the frame is skipped: the same name with
       another meaning, one concept or one data structure described in two ways,
       two specs that each claim to lead. A conflict that leaves open which spec
-      the new one follows is settled before this step closes: mend the existing
-      spec, have the new one name which it overrides, or take it through the
-      Council gate. Specs compared and conflicts go into the build record under
+      the new one follows is decided before this step closes: the existing spec
+      is wrong (it is mended in spec-write, after the user's yes), the new one
+      names which it overrides, or the Council gate decides. Specs compared and conflicts go into the build record under
       `## Spec conflicts` (owner: skills/frame/flow.md step 4).
 
       Older specs on the same subject are read for ideas, not as rules; the user
@@ -376,6 +376,9 @@ steps:
       runs; a spec changed after board-spec completed and before building begins
       retries board-spec; one changed after building began gets
       spec_amendment_verification.
+      Send no reviewer from here: complete this step and `board`, then read the
+      step text of board-spec by itself. It names the reviewer and the capture
+      that has to come before the dispatch.
     skill_ref: skills/spec_authoring/SKILL.md
     completion:
       type: manual
@@ -399,6 +402,7 @@ steps:
       not by this classification). This is the engine-recognized form of
       the spec_board-OR-council gate: a council-substitute build no longer
       hits the spec_board-shaped completion pointer.
+      Then run `--next` alone and read it before you send any reviewer.
     completion:
       type: manual
     on_fail: block
@@ -416,10 +420,11 @@ steps:
 
       Before mandatory review dispatch, load skills/_protocols/evidence-pointer-schema.md
       section 9. Capture this exact workflow/step before production, one slot per reviewer, also
-      for a single one: a review that ran before its capture cannot be adopted, and this step
-      then does not complete. Pass its owner
+      for a single one: a review that ran before its capture cannot be adopted as it is. Did one
+      run already: capture now and have the same reviewer confirm its review against the
+      captured text (owner: skills/_protocols/evidence-review-capture.md §9.2). Pass its owner
       to nested skills without a competing capture. Name the captured files, including
-      authority inputs, and pinned history. Until adoption, the commissioner keeps those paths
+      authority inputs, and pinned history. Until this step is completed, the commissioner keeps those paths
       write-free and puts reports, the decision and other records outside them to preserve the
       capture (owner: skills/_protocols/evidence-review-capture.md §9.2). Use successful capture
       stdout for run/subject metadata, preserve complete current returns and write the explicit
@@ -783,6 +788,9 @@ steps:
       return, and the chat that started it shows them. Cannot be opened here: say that nobody
       compared it. Purpose: the user gets what they saw (owner:
       skills/ux_authoring/SKILL.md §Process).
+
+      Send no code reviewer before you have read the next step's text by itself:
+      it holds the capture that has to come first.
     completion:
       type: manual
     on_fail: block
@@ -795,7 +803,9 @@ steps:
       section 9. Capture this exact workflow/step before production; pass its owner
       to nested skills without a competing capture. Name the captured files and diff
       roots and the pinned history. Declare eligible state/report/decision exclusions before
-      capture. Until adoption, the commissioner keeps these captured paths and pinned history
+      capture (state file, build folder, `context`, `docs/plan.yaml`, and what another chat may
+      write here). Without a task first `--set task_id <slug>`, which names the verdict file.
+      Until this step is completed, the commissioner keeps these captured paths and pinned history
       write-free and puts records outside them or in eligible exclusions already declared
       for this capture (owner: skills/_protocols/evidence-review-capture.md §9.2). Use successful
       capture stdout for run/subject metadata, preserve complete current returns and write the
@@ -804,7 +814,9 @@ steps:
       `--review-adopt`; adopt on success, then check the declared policy before completion
       or review-derived task writes. The completion check reads that verdict path and refuses
       an adoption held at another path. For a changed subject or relevant fix, retry and freshly capture before
-      the applicable review (owner: skills/_protocols/evidence-review-adoption.md §9.4).
+      the applicable review (owner: skills/_protocols/evidence-review-adoption.md §9.4); a small fix after
+      a passing review takes your own verification report instead of a reviewer
+      (owner: skills/code_review_board/review-package.md §Small fix after a passing review).
       Select light / L1 / L2 using skills/code_review_board/SKILL.md §1.
       Safety floors precede file counts and other size signals. DIRECT
       eligibility comes from framework/process-map.md; this step defines
@@ -921,7 +933,9 @@ steps:
       interface contracts, pipeline phases)? Yes → spec patch in the SAME
       block-commit, then re-verify with spec_amendment_verification.
 
-      No spec-defined behaviour touched: skip with one-line rationale.
+      No spec-defined behaviour touched: skip with one-line rationale; in a
+      sub-build, whose last step this is, complete it with that line instead,
+      because a linked run does not close on a skip.
     skill_ref: skills/spec_amendment_verification/SKILL.md
     tier1_pointer_exempt: "conditional spec patch inside the code block-commit; no standalone artifact path"
     required: false
@@ -997,9 +1011,11 @@ steps:
       surprising-without-context + result-of-real-trade-off? Yes → write ADR
       via documentation_and_adrs/SKILL.md. Otherwise one-line skip.
 
-      (b) Risk follow-up: for every verdict file in Verify, check
-      `remaining_findings:`. Non-empty → route each entry by its `target:`
-      via skills/risk_followup_routing/SKILL.md. No remaining: skip.
+      (b) Risk follow-up: for every verdict file of this run, the spec
+      board's included, check `remaining_findings:`. Non-empty → route each
+      entry by its `target:` via skills/risk_followup_routing/SKILL.md; an entry
+      of the spec board has none and goes to the task's `## Open points`, or
+      into a task when this one closes. No remaining: skip.
 
       (c) Knowledge process: give knowledge_processor mode=process what this
       work taught that lasts beyond it.
@@ -1020,6 +1036,8 @@ steps:
       persist-gate; a hand edit silently skips all of them (half-closed
       archive, dangling blocked_by). Conditional on whether the workflow
       closes the WHOLE task (skip on sub-build — parent owns task status).
+      A Solve of this task that still waits at its own commit-deploy
+      (`--find --task <id>`) is completed right after, in this turn.
 
       Persist the completed local result. Apply framework/process-map.md
       section Authorization separately to commit, push and deployment.

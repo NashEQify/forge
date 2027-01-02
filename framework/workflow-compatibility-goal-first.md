@@ -51,3 +51,25 @@ gates and variables are unchanged.
 A completed step keeps its evidence. A run past `clarify` gets its drafts at an open `phase-prepare`; past that it goes on
 without them, and `phase-verify` has nothing to compare. An open step takes the current text. Upgrade-only, also from each
 earlier generation that reached the previous definition directly.
+
+## Step texts that agree with their owners
+
+Edges of build, fix, solve, review, research, docs-rewrite and spec_board. Steps, ids, order, routes and variables are unchanged.
+
+| Definition | What its texts now say |
+|---|---|
+| build | `interview`: a conflict between specs is decided there, the existing spec is mended after the user's yes. `spec-write`, `board`, `phase-verify`: no reviewer before the next step's text is read by itself, because it holds the capture. `board-spec`, `code-review-board`: captured paths stay unchanged until the step is completed, not only until adoption; a review that ran too early is confirmed under a new capture; a small fix after a passing review takes Buddy's own verification report. `close-bookkeeping` reads the spec board's verdict too. `spec-drift-check` as the last step of a linked sub-run is completed, not skipped; the same in fix. `commit-deploy` completes a Solve of the same task that waits there. |
+| fix | The same for `phase-verify` and `code-review`; `test-plan`: for instruction text the recorded case or a reading takes the test's place. |
+| solve | `refine`: a delicate choice between ways gets its critic before the question to the user. `write-artifact`: code is built by a sub-build that is a run of its own; no reviewer before the text of `validate` is read. `validate` takes a sub-build's adopted review over instead of ordering a second one. `validate`: the spec board at the depth its owner gives; an ordinary plan is no artifact of its own. `commit-deploy` waits for a Build of the same task. |
+| review | `phase-close` checks policy `spec_close` instead of `spec_success`: a PASS is checked as before; a NEEDS-WORK whose findings the user leaves open closes with `REJECTED`, carries `remaining_findings` and grants no readiness. |
+| research, docs-rewrite | Where earlier research is looked up; a change to `intent.md` waits for the user's yes. |
+| spec_board | The spec is mended by Buddy; `fix-findings` no longer checks a file that was not the spec; either wording of the weakest point counts; the name of the delta report. |
+
+| Retained run | On the current definition |
+|---|---|
+| Completed steps | Keep their evidence; nothing is replayed. |
+| An open step | Takes the current text. |
+| Unfinished solve and spec_board | Still need their creation-bound definition and do not go on after the update; abort, then a new run on the same record (for a Solve the refusal names the way). |
+
+Upgrade-only, also from each earlier generation that reached the previous definition directly: the earlier texts let a review run
+before its capture and leave a run that cannot close.

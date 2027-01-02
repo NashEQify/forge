@@ -16,6 +16,8 @@ WORKFLOWS = frozenset({"build", "fix", "solve"})
 KEYS = ("repair-returned", "work-discarded", "found-after-done", "user-corrected")
 # The review steps that look at the built result, per workflow.
 REVIEW_STEPS = {"build": "code-review-board", "fix": "code-review", "solve": "validate"}
+# The step at which a run begins building; an abort after it answers the questions first.
+BUILD_STEPS = {"build": "mca-implementation", "fix": "fix-execute", "solve": "write-artifact"}
 SUB_ROUTES = frozenset({"sub-build", "sub-fix"})
 ROUND_LIMIT = 3
 

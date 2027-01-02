@@ -71,24 +71,25 @@ small the edit:
    §Board-skip discipline.
 2. A floor of §1.0 is touched: **Deep**. In an existing spec `board-impact` also takes question 1 of
    §2d; its dispatch names it.
-3. A new spec, or a new section for something that did not exist, with its own flow and its own states:
-   **standard with two reviewers**, `board-adversary` + `board-implementer`. In an existing spec the adversary also takes
-   question 1 of §2d. Does the new spec take over from an older one, its dispatch names the older spec and the record
+3. A new spec, a new section for something that did not exist, with its own flow and its own states, or an existing
+   spec to be reviewed as a whole: **standard with two reviewers**, `board-adversary` + `board-implementer`. In an existing spec the adversary also takes
+   question 1 of §2d. Takes the new spec over from an older one, its dispatch names the older spec and the record
    `## Taken over from older specs` and asks: is each cut section covered, do its pointers arrive, does each section
-   left have its task or reason, does one rule stand in both?
+   left have its task or reason, does a rule stand in both?
 4. Every other change to an existing spec, a new, changed or dropped rule included: **standard with one reviewer**,
    `board-adversary`, §2d.
 
-Purpose: a second reviewer earns its place at a flow with several states; one changed rule needs one fresh look.
+Purpose: a second reviewer pays at a flow with several states; one changed rule needs one fresh look.
 Standard has no chief, Buddy consolidates. Before the build no separate `spec_amendment_verification` runs on any line.
-A spec changed again after its verdict and before building begins reopens the board step and gets its line anew.
-Mending the review's own findings before the PASS is adopted is no such change, unless the fix itself meets line 2 or 3 or follows §2f.
+A spec changed again after its verdict and before building begins reopens the board step and gets its line anew. No such
+change: a bug-class row the test design appends (`skills/testing/test-design.md`), and mending the review's own
+findings before the PASS is adopted, unless the fix itself meets line 2 or 3 or follows §2f.
 With one reviewer `post-pass.md` §3a alone says whether someone looks again; otherwise §2b, §2c and the Deep passes
 hold as well.
-Where no board runs, another check holds: a spec changed after building
-began, in a fix, or synced to the code gets `skills/spec_amendment_verification/SKILL.md`. A change that meets
-`framework/direct-eligibility.md` and runs on DIRECT gets the check its path names, also when it changes a spec rule; a
-changed rule that fails eligibility goes to the Build and gets its reviewer.
+Without a board: a spec changed after building
+began, in a fix, or synced to the code gets `skills/spec_amendment_verification/SKILL.md`. On DIRECT
+(`framework/direct-eligibility.md`) a change to a spec rule takes path reviewed; its one seat also takes question 1 of
+§2d. A changed rule that fails eligibility goes to the Build and gets its reviewer.
 
 - **Deep pass 1:** all 7 (+ Adv-2, Adv-3 Sonnet, Consumer Sonnet)
   + **architect-roots** (ALWAYS in pass 1).
@@ -142,7 +143,7 @@ places, the author's edit-list where one exists, and these questions, answered i
 
 1. **Other specs:** does the change still agree with them? By the scope rule and the rows that apply of
    `skills/spec_amendment_verification/SKILL.md` §1 and §3. A break is a finding with a severity, mended like every other;
-   that skill's result block and its escalation to the user do not apply. Stale tasks are listed after the findings;
+   that skill's result block does not apply. Stale tasks are listed after the findings;
    Buddy handles them by its §4.
 2. **Producers:** who writes each field and calls each flow the change names (§2b)?
 3. **Architecture spine,** when the change writes or amends a linked one: the substance check of

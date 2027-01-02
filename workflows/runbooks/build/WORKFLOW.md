@@ -8,10 +8,9 @@ Implement a feature or task. From intent to done.
 prints at `--next`. WORKFLOW.md is not read by the engine — do not duplicate
 the step instructions here.
 
-**Forge-feed trigger (active throughout):** framework-relevant friction (failed
-assumption, brief drift, tooling gap, agent-protocol weakness) → apply the
-pre-write filter in `$FRAMEWORK_DIR/docs/dogfood-learnings/README.md`; if it
-passes, append to `forge-feed.md` on notice (not at close).
+**Forge-feed trigger (active throughout):** friction with Forge itself, on notice, not at close: one entry in the feed
+of Forge's source repository where your rules name it (`docs/dogfood-learnings/`, filter in its README), else one line
+in your return or reply; never into the installed copy.
 
 ## Trigger / NOT for
 
@@ -29,7 +28,8 @@ map comes first (`skills/decision_map/SKILL.md` §1; the step `clarify` asks it 
 ```
 Nested in a parent build (locked spec, parent has remaining ACs)?            → SUB-BUILD
 Spec at spec_ref locked from ANY source (parent closed, predecessor, manual,
-  external) AND no spec rule changes in scope AND implementation-only?        → STANDARD-IMPLEMENTATION-ONLY
+  external) AND no spec rule changes in scope AND implementation-only, or no
+  `spec_ref` and the task's acceptance is the contract?                       → STANDARD-IMPLEMENTATION-ONLY
 Authority-only task (spec / ADR / plan, no code output)?                      → AUTHORITY-ONLY
 All DIRECT criteria in framework/process-map.md satisfied?                   → DIRECT
 Consequential uncertainty, interacting failure effects or
@@ -63,9 +63,8 @@ eager-activated via `workflow_engine.py --start build --task <id> --route
 SoT)** — not re-listed here. What each route skips:
 - **SUB-BUILD** — skips Specify (parent owns spec and the user's yes) + Close (parent owns task status and `detour-check`).
 - **STANDARD-IMPLEMENTATION-ONLY** — starts with `clarify`, skips the rest of Specify; KEEPS Close (no active parent
-  to inherit closing from). The engine's default for a task without `spec_ref` (the
-  task's acceptance is the contract; `--route standard` authors a spec), or chosen
-  explicitly when `spec_ref` names a spec locked upstream.
+  to inherit closing from). The engine's default for a task without `spec_ref`
+  (`--route standard` authors a spec).
 - **AUTHORITY-ONLY** — skips Prepare/Execute/Verify (no code surface).
 
 ## Path discipline (why each path exists)

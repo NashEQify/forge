@@ -19,7 +19,7 @@ import yaml
 
 from scripts.lib.evidence_pointers import _FENCE_RE, review_evidence
 
-POLICIES = frozenset({"evidence", "spec_success", "code_success"})
+POLICIES = frozenset({"evidence", "spec_success", "spec_close", "code_success"})
 OPTION_FIELDS = frozenset(
     {"review_owner_workflow", "review_owner_step", "review_policy"}
 )
@@ -65,7 +65,7 @@ def validate_adoption_options(comp: dict[str, Any]) -> list[str]:
         not isinstance(comp["review_policy"], str)
         or comp["review_policy"] not in POLICIES
     ):
-        errors.append("review_policy must be evidence, spec_success or code_success")
+        errors.append("review_policy must be evidence, spec_success, spec_close or code_success")
     return errors
 
 
@@ -777,6 +777,45 @@ def _mediator_marker(project_root: Path, files: list[str]) -> str | None:
     return None
 
 
+def yaml_blocks(text: str) -> list[str]:
+    """The frontmatter and every fenced yaml block of a Markdown file, unparsed."""
+    lines = text.splitlines()
+    blocks: list[str] = []
+    if lines and lines[0].strip() == "---":
+        end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+        if end is not None:
+            blocks.append("\n".join(lines[1:end]))
+    fence: tuple[str, bool] | None = None  # (opening marker, is yaml) while inside a fence
+    body: list[str] = []
+    for line in lines:
+        match = _FENCE_RE.match(line)
+        if fence is None:
+            if match:
+                info = match.group(2).split()
+                fence, body = (match.group(1), bool(info) and info[0].lower() in {"yaml", "yml"}), []
+        elif (match and match.group(1)[0] == fence[0][0] and len(match.group(1)) >= len(fence[0])
+              and not match.group(2).strip()):
+            if fence[1]:
+                blocks.append("\n".join(body))
+            fence = None
+        else:
+            body.append(line)
+    return blocks
+
+
+def _lists_remaining_findings(text: str) -> bool:
+    """True when a yaml block holds `remaining_findings:` with at least one entry."""
+    for block in yaml_blocks(text):
+        try:
+            parsed = yaml.safe_load(block)
+        except yaml.YAMLError:
+            continue
+        findings = parsed.get("remaining_findings") if isinstance(parsed, dict) else None
+        if isinstance(findings, list) and findings:
+            return True
+    return False
+
+
 def check_adoption(
     project_root: Path,
     capture: dict[str, Any],
@@ -796,8 +835,9 @@ def check_adoption(
     try:
         check_subject(project_root, capture)
         verdict = _path(adoption["verdict_path"])
+        decision_bytes = _read(project_root, verdict)
         _require(
-            _sha(_read(project_root, verdict)) == adoption["sha256"],
+            _sha(decision_bytes) == adoption["sha256"],
             f"adopted decision bytes changed: {verdict}",
         )
         for ref in adoption["current_reports"]:
@@ -815,7 +855,12 @@ def check_adoption(
     except ReviewRefusal as exc:
         return ReviewCheck(False, False, adoption.get("decision"), str(exc))
     family, decision = capture["request"]["family"], adoption["decision"]
-    if family == "spec" and policy == "spec_success":
+    # spec_close closes a Review run: a PASS exactly as spec_success, a NEEDS-WORK with its open findings listed.
+    if family == "spec" and policy == "spec_close" and decision == "NEEDS-WORK":
+        listed = _lists_remaining_findings(decision_bytes.decode("utf-8", errors="replace"))
+        outcome = "permitted" if listed else "refused: the adopted verdict lists no entry under remaining_findings:"
+        return ReviewCheck(True, listed, decision, f"current {family} {decision}; {policy}: {outcome}")
+    if family == "spec" and policy in ("spec_success", "spec_close"):
         marker = _mediator_marker(project_root, capture["request"]["files"])
         if marker:
             return ReviewCheck(
@@ -823,7 +868,7 @@ def check_adoption(
             )
     permitted = (
         policy == "evidence"
-        or (policy == "spec_success" and family == "spec" and decision == "PASS")
+        or (policy in ("spec_success", "spec_close") and family == "spec" and decision == "PASS")
         or (
             policy == "code_success"
             and family == "code"

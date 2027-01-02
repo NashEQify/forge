@@ -73,15 +73,18 @@ Buddy's explicit decision and adopt it. Dispatch completion checks current
 decision and verifies pivotal source claims after reading the relevant sources;
 Chief consolidation is a recommendation.
 
-**3. convergence-loop** — on NEEDS-WORK: fix-loop via `convergence_loop`,
+**3. convergence-loop** — on NEEDS-WORK, when the order covers mending (an order to
+review alone gives the user the findings and waits for theirs): fix-loop via `convergence_loop`,
 a further pass only after a heavy finding (stop at 9), rising severity threshold. PASS at 0C+0H. Skip-eligible
 when the first pass was already PASS. Relevant fixes explicitly retry
 `board-dispatch`, fresh-capture the changed subject before applicable verification,
 adopt the new decision and return through existing steps. A skipped optional
 convergence step never grants success.
 
-**Required phase-close** checks `spec_success` on the retained `board-dispatch`
-owner before task-status writes and completion. On refusal/error leave requested
+**Required phase-close** checks `spec_close` on the retained `board-dispatch`
+owner before completion: a PASS passes as under `spec_success`; a NEEDS-WORK passes
+only with its open findings in `remaining_findings:`, which the user left open in
+their words. Task-status writes toward readiness still need `spec_success`. On refusal/error leave requested
 review-derived fields unchanged. PASS writes APPROVED; current NEEDS-WORK maps to
 REJECTED for repair and cannot advance readiness. Apply public §9.6 through
 `task_status_update` with the exact owner, including spec_states ready.

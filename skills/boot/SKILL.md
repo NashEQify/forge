@@ -26,6 +26,9 @@ follow the boot entry it returns."
 
 1. If this session's context already holds the `BUDDY-BOOT REQUIRED` entry,
    the boot is running: do not start it again, follow that entry.
+   After a compaction, when Forge's reread list did not arrive by itself, run step 3 with `--after-compaction` added
+   and reread what it prints, one call per file; then go on with the work. That is no new start: no greeting. Purpose:
+   the compaction removed the rules, and a summary does not carry them.
 2. The framework root `<root>` is the directory that holds `.claude-plugin/`,
    two levels above this skill's folder (`<root>/skills/boot`). Take the
    absolute folder from the skill listing the host shows.

@@ -69,7 +69,7 @@ Verdict file MUST carry unfixed findings forward in top-level YAML
 block `remaining_findings:` listing every unfixed finding above `low` (lows stay in the tracking table) with `id`,
 `severity`, `locator`, `title`, `rationale_for_carry_over`,
 `proposed_action`. The `close-bookkeeping` step of the review workflow
-(risk follow-up) reads the
+(risk follow-up), in a Build its own step `close-bookkeeping`, reads the
 block and files ONE follow-up task per workflow run via `task_creation`.
 Empty/absent block → skip with rationale.
 

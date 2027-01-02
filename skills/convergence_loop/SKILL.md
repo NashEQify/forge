@@ -160,7 +160,7 @@ that supports a qualified historical attribution; no baseline leaves it unknown.
 | Situation | Decision |
 |-----------|----------|
 | Mechanism with an owner-approved exit criterion (before every other row, §Pass-3 termination's too) | **CONVERGED** only when every part holds (`at-the-cap.md` §Exit criterion); zero findings above the threshold is not enough |
-| Pass N (pass 1 included) has 0 findings above the threshold | **CONVERGED** — proceed to the next gate |
+| Pass N (pass 1 included) has no BLOCKER or MAJOR (from pass 3: no BLOCKER) | **CONVERGED** — what is below is mended or listed without a further pass; proceed to the next gate |
 | Finding requires an architecture decision | **ESCALATE immediately** — not an iteration problem (any pass) |
 | Pass 3 or later BLOCKERs | see §Pass-3 termination (and further passes) |
 | Pass 9 BLOCKERs remain | **ESCALATE** to the user |

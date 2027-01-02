@@ -105,7 +105,7 @@ for reference only.
 
 | Category | Who edits | Who must review | On conflict |
 |---|---|---|---|
-| **Orchestrator-text** (`agents/`, `framework/`, `skills/`, `workflows/`, `references/`, `context/`, `docs/`; in any project, text an agent follows) | Buddy directly | text an agent follows: §Review of instruction text; other text: spec_board on substantive changes; none on wording/typo | run `plan_engine --validate`; on disagreement, escalate to user |
+| **Orchestrator-text** (`agents/`, `framework/`, `skills/`, `workflows/`, `references/`, `context/`, `docs/`; in any project, text an agent follows) | Buddy directly | text an agent follows: §Review of instruction text; other text: spec_board on substantive changes; none on wording/typo or for a context note | run `plan_engine --validate`; on disagreement, escalate to user |
 | **Consumer code** (`src/`, `scripts/` consumer-side, `tests/`) | main-code-agent (NOT Buddy, except the quick path of Invariant 4) | code_review_board post-write; on DIRECT, the check its path names | MCA iterates; spec change ⇒ escalate to Buddy |
 | **Spec** (`docs/specs/*.md`) | Buddy in Specify, or at a decision | spec_board before the build (which check: `skills/spec_board/depth-and-team.md` §2); a decision taken is written at once, reviewed at its next review | convergence_loop (again only after a heavy finding, stop at 9) → user escalation |
 | **ADR** (`docs/decisions/` or the project's ADR path) | Buddy | critic or council on architecture decisions (`skills/council/SKILL.md` §1.0); none on small docs | council decision binds |

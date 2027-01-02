@@ -134,7 +134,7 @@ settled; they say nothing about the fresh contract SURFACE the
 implementation introduces, which is exactly what the board scrutinizes
 (an ADR-realizing amendment can ship type-safe but permanently inert).
 Not skippable does not mean large: a change to an existing spec mostly gets
-one reviewer (owner: `skills/spec_board/depth-and-team.md` §2).
+one reviewer, on DIRECT the one seat of path reviewed (owner: `skills/spec_board/depth-and-team.md` §2).
 The workflow-engine's required-step refusal is the backstop where an
 engine runs; this rationale is the portable rule that holds where it does
 not.

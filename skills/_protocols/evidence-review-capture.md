@@ -64,8 +64,14 @@ that directory, not a sibling whose name only starts with the same letters; capt
 existing directory, such as a file-name stem, before any dispatch. Create a declared output directory, such as
 `docs/reviews`, before the capture.
 
-At capture, name the explicit files, code diff roots and their declared exclusions, and pinned history. Until
-adoption, the commissioner keeps captured paths and history write-free and keeps records outside them or in
+**A review that ran before its capture** is not lost: capture now, send the same reviewer the run, subject and slot, and
+have it compare its findings with the captured text and return the whole review under them. Never write the identity into
+the old return yourself. The reviewer cannot be reached: a fresh one.
+
+At capture, name the explicit files, code diff roots and their declared exclusions, and pinned history. Exclude what is
+written while the review runs and is not its subject: the run's state file and build folder, `context`, `docs/plan.yaml`,
+`docs/maps`, and what else another chat may write in this checkout (`agents/buddy/chat-cuts.md` §The cut). Until
+the step is completed, the commissioner keeps captured paths and history write-free and keeps records outside them or in
 eligible exclusions already declared for that capture.
 
 The subject holds each file's raw-byte sha256 and Git mode and, for code, every changed path's before and after
@@ -101,7 +107,9 @@ missing subject digest or slot is a diagnostic; a slot echo that names another s
 
 The current reports are those of the final applicable review under the existing method: all producers of an
 initial full review, which may be a single one; the reproduction verifier and any reviewers code-board §4 adds for a scoped fix; the
-delta seat's return when spec-board §3a triggers; below that trigger, Buddy's bounded
+delta seat's return when spec-board §3a triggers; where no further look is due (below that trigger; for code and for
+instruction text in a Solve `skills/code_review_board/review-package.md` §Small fix after a passing review; for a Solve
+whose sub-build's adopted review covers the whole artifact, unchanged since), Buddy's bounded
 fix-verification report in a slot with role `verification` (fresh scoped capture with the fix obligations in
 `focus` and the original reports in `history`); the one reviewer's return of a review of several specs
 (`skills/spec_board/depth-and-team.md` §2f). Earlier reports are history, never current, and their approval is not

@@ -43,8 +43,9 @@ to the steps defined here.
 3. **Plan + review** (required for non-trivial; skip for trivial).
    Plan block (scope + tool choice + min 2 alternatives + expected
    artifacts) + self-review (scope check, instance-vs-class,
-   rationalization reflex) + on non-trivial dispatch to the
-   `plan-adversary` persona. **On a mechanism change** (new field
+   rationalization reflex) + the adversary's criteria applied by
+   yourself; the `plan-adversary` is dispatched only where the plan is
+   delicate (`skills/council/SKILL.md` §1.0) and no critic follows. **On a mechanism change** (new field
    / flag / step / skill / hook / state field): existing-primitives
    survey BEFORE the plan block — 3-4 greps + reuse-vs-new decision
    (prevents class-architecture mistakes; the paths-vs-routes

@@ -182,7 +182,8 @@ observes file identity and records the method as agent-confirmed.
 1. Artefact is a spec/plan for feature implementation
 2. Record the artefact as input for Build intake; start task-bound execution
    when an applicable task exists
-3. solve Phase 5 = document handover + status: done
+3. Build has a task of its own: close now. It is the Solve's task: finish up to `close-bookkeeping`, leave
+   `commit-deploy` open; the Build's last step completes it
 4. The build workflow continues independently
 5. knowledge_processor wrap-up in solve close
 6. Persist state file `status: done`; final commit only when authorized under the rule above; retain any authorized missing publication separately
@@ -221,11 +222,11 @@ build: the frame report documents trade-offs, Refine sharpens them, Apply
 activates them. The chosen approach's ADR, citing the frame report, is written
 when it is adopted (`agents/buddy/operational.md` §Post-Action Obligations).
 
-One-line skip, no block. Anti-pattern: ADR inflation.
+One-line skip, no block.
 
 ## Trigger validation (Phase 0 — at intake)
 
-Before Phase 1 starts: trigger validation against the NOT-FOR list in
+Before Phase 1: check the NOT-FOR list in
 WORKFLOW.md. If the problem actually belongs to another workflow
 (bug, knowledge question, clear feature): redispatch immediately, do not force it
 through Phase 1. Document the redispatch decision in the state file

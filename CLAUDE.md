@@ -35,10 +35,12 @@ decides it). A change that touches a safety floor gets its whole-suite run befor
 committed directly to `main`. Purpose: test effort follows what can break.
 
 ## Bookkeeping
-The answer comes first. Commit, push and release run after it, together in one command: in the background with a
-completion notice where the host offers one, otherwise right after the answer text. Commit per finished work package,
+The answer comes first. Commit and push run after it, together in one command: in the background with a
+completion notice where the host offers one, otherwise right after the answer text; a chat that reports to another chat
+commits first. A release takes the two calls of `scripts/release.sh`, with a look at the printed hits between them. Commit per finished work package,
 not per edit; push at save or release. The session handoff changes at save, topic switch and
-task close, and by one line in the same reply where what the user said waits there (`agents/buddy/chat-content.md`); the public release is recorded by the public repository's log, not in the handoff.
+task close, by one line in the same reply where what the user said waits there (`agents/buddy/chat-content.md`), and for
+a coordinator at the moments of `skills/knowledge_processor/coordinator-handoff.md`; the public release is recorded by the public repository's log, not in the handoff.
 
 ## Commit
 Format and types are enforced by the `pre-commit` hook (CG-CONV). On
@@ -76,13 +78,15 @@ does not prove that a host invokes it.
 SessionStart on Claude Code, from the plugin (`orchestrators/claude-code/plugin-hooks.json`):
 - `buddy-boot-inject --plugin` — triggers the Buddy boot sequence where the
   project's `AGENTS.md` carries the activation line (in the working tree or on
-  another local branch, then naming that branch); where the line is missing but
+  another local branch or the fetched upstream, then naming that branch); where the line is missing but
   the project shows an old path boot or a `Forge workflows:` line, it prints one
   notice that Buddy is off and offers setup instead. It yields to a leftover
   machine or project entry so Buddy boots once. After a compaction it sends only
   the reread list, not the start entry. Load-bearing for boot.
 - `buddy-boot-inject --plugin --standing-block` — a second handler on the same
   events that injects the Forge standing rules block.
+- The same start hook removes skill links an earlier Forge version installed and nothing needs any more
+  (`scripts/clean_installed_wrappers.py`).
 
 PostToolUse on Claude Code, from the plugin (matcher `Bash`):
 - `moved-output-notice` — after a shell command whose output the host saved to a
@@ -127,8 +131,8 @@ Everything else is carried by discipline, not hooks:
 - Delegation prompt quality: `skills/_protocols/dispatch-template.md` +
   `skills/_protocols/mca-brief-template.md` carry the brief shape; Buddy authors with the
   protocol open.
-- Plan-adversary: Buddy invokes `plan-adversary` explicitly on non-trivial
-  Tier-1 edits per `_protocols/plan-review.md`.
+- Plan-adversary: Buddy invokes `plan-adversary` explicitly on a delicate
+  plan per `_protocols/plan-review.md`.
 - MCA return: Buddy reads the return summary himself per `operational.md`
   §Sub-Agent Return.
 - Board / council output: read-only reviewers and Chiefs return artifacts;

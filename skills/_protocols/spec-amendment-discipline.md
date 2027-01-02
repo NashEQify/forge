@@ -160,7 +160,7 @@ Buddy dispatches via the `Agent` tool:
 
 - `subagent_type: brief-architect`
 - prompt sets `mode: spec_amendment`
-- prompt provides: target spec file(s) + change-trigger description
+- prompt provides: the drill's goal first, or why there is none; target spec file(s) + change-trigger description
   (mechanism shift / class rename / contract retraction) + affected
   ACs/sections + cross-spec references that need coordination +
   `intent_chain`. Architect explores freely from there — no
@@ -173,7 +173,7 @@ the prose and version/changelog changes; in a spec that marks its rules he
 runs `spec_coverage.py --rev <before>..`, completes the fates and writes
 each one not carried out on its task.
 
-**Check, whoever wrote the amendment:** before a build the spec board, mostly one reviewer who also compares the other
+**Check, whoever wrote the amendment:** on DIRECT the seat of path reviewed, always for a changed rule; before a build the spec board, mostly one reviewer who also compares the other
 specs (owner: `skills/spec_board/depth-and-team.md` §2); where no board runs (after building began, in a fix),
 `skills/spec_amendment_verification/SKILL.md`.
 

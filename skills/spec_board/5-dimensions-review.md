@@ -106,10 +106,10 @@ but your main contribution is {PRIMARY_DIMS}.
 **Finding format:**
 
 Every finding MUST carry a dimension. Finding-ID format:
-`{ROLE_SHORT}-{DIM}-{NUM}` — e.g., `ADV-COMP-001`, `IMP-INTF-003`.
+`F-{ROLE_SHORT}-{DIM}-{NUM}` — e.g., `F-ADV-COMP-001`, `F-IMP-INTF-003`.
 
 Each finding:
-- **ID**: `{ROLE_SHORT}-{DIM}-{NUM}`
+- **ID**: `F-{ROLE_SHORT}-{DIM}-{NUM}`
 - **Severity**: CRITICAL / HIGH / MEDIUM / LOW
 - **Location**: section, approximate line
 - **Problem**: 1-2 sentences, concrete
@@ -127,8 +127,8 @@ severity descending. Finish with a one-line summary per dimension:
 ## Findings by Dimension
 
 ### COMP (Completeness) — 4 findings
-- ADV-COMP-001 CRITICAL: ...
-- ADV-COMP-002 HIGH: ...
+- F-ADV-COMP-001 CRITICAL: ...
+- F-ADV-COMP-002 HIGH: ...
 
 ### CONS (Consistency) — 2 findings
 ...

@@ -114,8 +114,8 @@ Before a spec, objective or contract is locked, in a build or in direct conversa
 
 1. **Use:** who consumes the output, at what cadence, which part must be exact and which may stay coarse. The design
    follows the use, not the method. Code the spec does not build that reads its rules, or their planned first caller,
-   is named here and walked on real data before board pass 1, else the spec board FAILs it (owner:
-   `skills/_protocols/spec-amendment-discipline.md` §Pre-edit code-source-grounding gate step 4).
+   is named here and walked on real data before board pass 1, else the spec board FAILs it (step 4 of
+   `skills/_protocols/spec-amendment-discipline.md` §Pre-edit code-source-grounding gate).
 2. **Path:** how that output moves the objective of the active `intent.md` as it stands now, and one case where a
    proxy in the design and the real goal diverge.
 3. **Degenerate cases,** when the design defines an objective, score or ranking: evaluate it by hand on doing nothing,
@@ -166,7 +166,7 @@ anchoring is caught by the independent `spec_board` (two reviewers; a changed ru
 ## Contract
 
 **INPUT:** user intent, no existing spec file for this scope,
-access to `framework/spec-engineering.md` + `docs/specs/Spec header.md`.
+access to `framework/spec-engineering.md`.
 Optional: decision map, frame report.
 
 **OUTPUT:** new spec under `docs/specs/`, SPEC-MAP entry,

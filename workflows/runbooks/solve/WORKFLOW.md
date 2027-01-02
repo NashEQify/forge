@@ -2,13 +2,11 @@
 
 Problem-driven workflow. Starts from a **problem** (not a feature /
 bug / spec / question) and ends with a **reproducible solution
-artefact**. For cases where the form of the solution itself is part
-of what has to be figured out.
+artefact**, where the form of the solution is itself open.
 
-**Forge-feed trigger (active throughout this workflow):** framework-
-relevant friction → apply the pre-write filter in
-`$FRAMEWORK_DIR/docs/dogfood-learnings/README.md`; if it passes, append to
-`$FRAMEWORK_DIR/docs/dogfood-learnings/forge-feed.md` on notice. Not at close.
+**Forge-feed trigger (active throughout):** friction with Forge itself, on notice, not at close: one entry in the feed
+of Forge's source repository where your rules name it (`docs/dogfood-learnings/`, filter in its README), else one line
+in your return or reply; never into the installed copy.
 
 ## Trigger / NOT for
 
@@ -16,8 +14,8 @@ relevant friction → apply the pre-write filter in
 workflow allocation, meta-problems (new processes, structural
 questions, methodology decisions).
 
-**NOT for:** clear features → build, clear bugs → fix, spec
-validation → review, knowledge questions → research.
+**NOT for:** features → build, bugs → fix, spec
+validation → review, questions → research.
 
 **solve and the decision map:** solve = one problem whose solution form is still
 open (spec? runbook? code? process?). A large undertaking with an open decision
@@ -95,7 +93,7 @@ lands in process-map / STRUCTURE.md / handoff fields.
 **4. validate** — select the review by the actual artifact and its consumer.
 
 - For code, use `code_review_board` and `code_success`. For `spec` use
-  Spec Board Standard. For `ui-spec` use Spec Board `mode=ux`. For
+  the Spec Board at the depth `skills/spec_board/depth-and-team.md` §2 gives. For `ui-spec` use Spec Board `mode=ux`. For
   `reader-facing-doc` use Spec Board `mode=ux` with `board-ux-ia` and
   `board-ux-heuristic`. Use `spec_success` for all three Spec Board classes.
   Capture the selected artifact on this exact Solve's `validate` step and

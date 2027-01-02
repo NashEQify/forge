@@ -51,7 +51,7 @@ workflow selection is software: it holds steps 4–8 of boot.md's boot sequence
    trigger, not at boot. A request that takes up the handoff's work or an
    in-progress task binds it through `framework/development-continuation.md`
    before that work progresses; do not infer selection from task, plan or state
-   files alone.
+   files alone. A chat that works from a brief binds nothing: the brief selects the run.
 7. **WHY:** when more will build on your answer (`skills/bedrock_drill/SKILL.md` §When it is due), write as visible text,
    before the first read or search for the request, in two sentences, what it is really about as a whole, and why, from the
    user's own words (a brief: the words it quotes). Is it a task, goal, rule or design, also worded as a question ("can I

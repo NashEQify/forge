@@ -61,7 +61,7 @@ boundary, as for §Module-Decomposition).
 
 | Situation | Author | When |
 |---|---|---|
-| New spec with a state carrier | Buddy with the user in the spec interview (`spec_authoring` Phase 1–2) | before the spec board |
+| New spec with a state carrier | Buddy (`spec_authoring` Phase 2); the user answers what they would notice | before the spec board |
 | Substantial amendment adding a state, operation or invariant | `brief-architect mode=spec_amendment` (returned inline, orchestrator integrates) | in the amendment return |
 | Retro-model (§Trigger) | the orchestrator | before fix pass 1 on that mechanism |
 | Any later decision on the mechanism — board ruling, simplification, user decision, mid-build LD | whoever makes the decision edits the matrix in the same change as the spec text | same commit |
@@ -156,8 +156,8 @@ Corollaries:
 - **simplify-before-patch gate:** `model` row first; `simpler_mechanism` is
   answered against the matrix; `patch` names every cell it changes.
 - **verdict floor (blocking severities only):** a finding at a blocking
-  severity (CRITICAL/HIGH, BLOCKER/MAJOR), or one that falsifies a stated
-  invariant, on a `now` cell is `fix-now` or goes to the simplify gate —
+  severity (CRITICAL/HIGH, BLOCKER/MAJOR), or one that dangerously falsifies a stated
+  invariant (`finding-verification.md` step 4), on a `now` cell is `fix-now` or goes to the simplify gate —
   never `new_task`, `accept`, `watch_item` or `absorb_next`; a verdict that
   carries one open is FAIL, not PASS_WITH_RISKS. Lower severities follow the
   normal triage (`accept`, `new_task` at MEDIUM+), with the cell annotated in

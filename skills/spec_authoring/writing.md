@@ -5,12 +5,11 @@ drafting a new spec or section, and before locking a recommendation or a named e
 
 ## Phase 2 — Write the spec
 
-User + agent write together. Agent proposes; user decides.
+The agent writes. The user decides what they would notice later; the technical way is the agent's.
 
 ### Artifact checklist (REQUIRED on every new spec)
 
-1. **Header:** template from `docs/specs/Spec header.md` (design or
-   impl variant). `intent_chain` + metadata table (layer, status,
+1. **Header,** in the form the project's other specs have: `intent_chain` + metadata table (layer, status,
    `spec_version`, consumers) + "What this spec describes" (3-6 sentences).
 2. **SPEC-MAP:** entry in `docs/specs/SPEC-MAP.md` (role / purpose
    — key components). Update consumer columns of all consumed specs
@@ -47,9 +46,9 @@ User + agent write together. Agent proposes; user decides.
    consumer, the states × operations matrix with every cell filled and
    placed (`now` / `task-N` / `beyond-MVP` — the vision decides what is
    modelled, the plan when it is built), invariants with enforcement
-   locus. Rule: protocol §Scope and placement. Phase 1 elicits it with the user: walk each
-   state and ask "what can happen to it, who does that, what must hold
-   afterwards?" — one table instead of one rule per scenario.
+   locus. Rule: protocol §Scope and placement. Walk each
+   state: what can happen to it, who does that, what must hold
+   afterwards? One table instead of one rule per scenario. To the user goes only an answer they would notice.
 8. **Rule IDs (implementation spec, no `Category: reference`):** one
    marker per normative rule (a MUST, a required behaviour, a limit, an
    invariant): `<!-- rule: <ID>; class: <c> -->`, or `applies-to: <c>`

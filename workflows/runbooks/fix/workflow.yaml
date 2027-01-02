@@ -82,7 +82,8 @@ steps:
       disposition to another component, enter through the normal caller and
       assert both the exact input the deciding consumer receives and its
       resulting effect, including an action that must be withheld. Use cases of
-      the same test for multiple routes. Run it RED before the fix.
+      the same test for multiple routes. Run it RED before the fix. Instruction text:
+      the recorded case, or a reading that shows the failure, takes the test's place.
     completion:
       type: manual
     on_fail: block
@@ -160,7 +161,7 @@ steps:
   - id: phase-verify
     name: "workflow_phase=verify (engine-internal)"
     category: deterministic
-    instruction: "task_status_update workflow_phase=verify; then bring the task file's steps and Not yet up to date with what the last phase changed (agents/buddy/operational.md §Post-Action Obligations)"
+    instruction: "task_status_update workflow_phase=verify; then bring the task file's steps and Not yet up to date with what the last phase changed (agents/buddy/operational.md §Post-Action Obligations). Send no code reviewer before you have read the next step's text by itself: it holds the capture that has to come first."
     completion:
       type: manual
     on_fail: block
@@ -173,7 +174,9 @@ steps:
       section 9. Capture this exact workflow/step before production; pass its owner
       to nested skills without a competing capture. Name the captured files and diff
       roots and the pinned history. Declare eligible state/report/decision exclusions before
-      capture. Until adoption, the commissioner keeps these captured paths and pinned history
+      capture (state file, build folder, `context`, `docs/plan.yaml`, and what another chat may
+      write here). Without a task first `--set task_id <slug>`, which names the verdict file.
+      Until this step is completed, the commissioner keeps these captured paths and pinned history
       write-free and puts records outside them or in eligible exclusions already declared
       for this capture (owner: skills/_protocols/evidence-review-capture.md §9.2). Use successful
       capture stdout for run/subject metadata, preserve complete current returns and write the
@@ -182,7 +185,9 @@ steps:
       `--review-adopt`; adopt on success, then check the declared policy before completion
       or review-derived task writes. The completion check reads that verdict path and refuses
       an adoption held at another path. For a changed subject or relevant fix, retry and freshly capture before
-      the applicable review (owner: skills/_protocols/evidence-review-adoption.md §9.4).
+      the applicable review (owner: skills/_protocols/evidence-review-adoption.md §9.4); a small fix after
+      a passing review takes your own verification report instead of a reviewer
+      (owner: skills/code_review_board/review-package.md §Small fix after a passing review).
       Select light / L1 / L2 using skills/code_review_board/SKILL.md §1.
       Safety floors precede file counts and other size signals. DIRECT
       eligibility comes from framework/process-map.md; a fix is not
@@ -263,7 +268,8 @@ steps:
       Post-fix check: did the fix change behaviour defined in a spec
       (Cypher templates / state machines / schemas / interface contracts)?
       Yes → spec patch in the SAME block-commit. No spec-defined behaviour
-      touched: skip with one-line rationale.
+      touched: skip with one-line rationale; in a sub-fix linked to its parent
+      complete it with that line instead, a linked run does not close on a skip.
     skill_ref: skills/spec_amendment_verification/SKILL.md
     tier1_pointer_exempt: "conditional spec patch inside the fix block-commit; no standalone artifact path"
     required: false

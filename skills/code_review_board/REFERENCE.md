@@ -180,12 +180,12 @@ Verdict):
 remaining_findings:
   - id: C2-003                                 # cluster / finding ID
     target: new_task                           # routing target — see enum table below
-    severity: high                             # critical | high | medium | low
+    severity: medium                           # critical | high | medium | low
     locator: src/foo.py:47-52                  # file:lines or spec §
     title: "Validator regex rejects v1 forms"
     rationale_for_carry_over: >
-      PASS_WITH_RISKS — H-finding, within 2H budget, documented per
-      re-review-limit hit without severity drop
+      PASS_WITH_RISKS: rejects forms no caller sends yet; the named
+      caller arrives with the next task
     proposed_action: "Tighten regex per C2-004 — ~10 LOC"
   - id: C2-006
     target: spec_text                          # batch-patched, no task
@@ -221,7 +221,7 @@ slot: `verdict.md` §5 (verdict, triage, causes, value floor) and this file (sch
 
 review: <light | L0 | L1 | L2>, seats: <names; a joined lens: its trigger; a substituted seat: asked → used> | waived because <reason>   # owner: agents/buddy/multi-perspective.md
 re_reviews: <n> on <mechanism>   # only after a heavy finding; same guarantee again: back to the design; at most 9 runs (§Re-review limit)
-verdict: <PASS | PASS_WITH_RISKS | FAIL | PARTIAL>   # 0C+0H | 0C+<=2H, carry-forward, no blocked live mechanism cell | >=1C, >2H or a blocked live cell | incomplete evidence
+verdict: <PASS | PASS_WITH_RISKS | FAIL | PARTIAL>   # 0C+0H of this change | the same, carry-forward, no blocked live mechanism cell | a CRITICAL or HIGH of this change, or a blocked live cell | incomplete evidence
 unchecked_inputs: <per `unchecked` or `not supplied` line of the brief's External inputs block: input, accepted because <reason> | finding <id>> | none
 
 ## Findings
@@ -272,8 +272,7 @@ file without the block on PASS_WITH_RISKS is an invalid verdict
 
 ## PASS_WITH_RISKS history (rationale)
 
-PASS_WITH_RISKS was historically "≤2H documented" with "documented"
-as an unspecified string — findings ended up in the verdict prose
+Carried findings once ended up in the verdict prose
 and never became follow-up tasks. Structured `remaining_findings:`
 block + workflow step makes carry-forward mechanically enforced,
 not bookkeeping-dependent.

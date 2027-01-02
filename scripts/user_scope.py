@@ -4,16 +4,17 @@
 Consumers: the Claude Code plugin hook (`--hook-json`, `--plugin`), the boot skill (`--boot-entry`),
 forge_setup.py, continuity.py, the generators and eval runners. Buddy starts only where the project carries
 the activation line (activation_found): in the folder's AGENTS.md or one above it up to the Git root, or, one
-switch per project, in that AGENTS.md on another local branch of the same repository (then the start says so
-in BRANCH_LINE); no user setting is read.
+switch per project, in that AGENTS.md on another local branch of the same repository or on the current branch's
+upstream as last fetched (then the start says so in BRANCH_LINE); no user setting is read.
 
-CLI: user_scope.py [--framework-root P] (--hook-json | --boot-entry | --standing-block) [--plugin]
+CLI: user_scope.py [--framework-root P] (--hook-json | --boot-entry [--after-compaction] | --standing-block) [--plugin]
 --hook-json prints the SessionStart JSON with the boot entry; with --plugin it reads the SessionStart
 payload from stdin and prints nothing unless the project carries the activation line, or, without it, the
 OFF_NOTICE where the project shows a sign that Buddy is meant to run (forge_sign).
 --boot-entry prints the plugin entry as plain text (the boot skill), followed by the standing block,
 when the working folder (the project on every host) carries the activation line; without it, the
 notice no_activation_notice() instead, naming a sign when one is found.
+With --after-compaction, --boot-entry prints only what to reread (compact_context with the Codex rereads).
 --standing-block prints the standing block (framework/standing-block.md, the
 lines between its markers); with --plugin, as the plugin's second start
 handler's JSON and only under the activation line, after BRANCH_LINE where another branch carries it. A block that is missing, empty,
@@ -76,6 +77,12 @@ ENTRY_UNITS: tuple[EntryUnit, ...] = (
 ACTIVATION_LINE = (
     "Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns."
 )
+# The second line setup writes directly below it: Codex puts AGENTS.md back after a compaction, which removes the
+# reread order a command printed. It switches nothing on; the switch is ACTIVATION_LINE alone.
+REREAD_LINE = (
+    "Forge: after a compaction, when Forge's reread list did not arrive by itself, run the forge:boot skill again "
+    "before you go on and reread what it names."
+)
 ACTIVATION_FILE = "AGENTS.md"
 # What --boot-entry prints instead of the entry where the project carries no activation line: a leftover global
 # AGENTS.md line of an earlier version (Codex, OpenCode) asks for the boot skill in every folder.
@@ -88,7 +95,8 @@ _NO_ACTIVATION_OFFER = "To start Buddy in this project, offer forge setup for th
 NO_ACTIVATION_NOTICE = _NO_ACTIVATION_HEAD + " " + _NO_ACTIVATION_OFFER
 ACTIVATION_MAX_BYTES = 1 << 20  # at most 1 MiB of AGENTS.md is read
 # One switch per project: where the folder's AGENTS.md lacks the line, another local branch of the
-# same repository that carries it starts Buddy here too. The start says so in this line (branch names short).
+# same repository, or the current branch's upstream as last fetched, that carries it starts Buddy here too.
+# The start says so in this line (branch names short).
 BRANCH_LINE = (
     "Forge: this checkout ({current}) lacks the activation line in AGENTS.md; branch {branch} of the same repository "
     "carries it, so Buddy starts here as in every checkout of this project. Say this in one line when you greet the "
@@ -106,8 +114,8 @@ SIGN_INTENT_TEXT = '{path} has a "Forge workflows:" line'
 # What the Claude Code start hook prints where Buddy does not start but a sign shows he is meant to.
 OFF_NOTICE = (
     "Forge: Buddy is off in this folder. No AGENTS.md here or above it up to the Git root, and no local branch of "
-    "this repository, carries Forge's activation line, so Forge loaded no boot entry and no standing rules. This "
-    "project shows that Buddy is meant to run: {sign}. Before you work on anything else, tell the user in one line "
+    "this repository, carries Forge's activation line (the current branch's upstream counts only where it adds the line), so Forge loaded no "
+    "boot entry and no standing rules. This project shows that Buddy is meant to run: {sign}. Before you work on anything else, tell the user in one line "
     "that Buddy is off here and why, and offer forge setup for this project (the forge:setup skill adds the "
     "activation line); then go on as the user decides."
 )
@@ -238,8 +246,9 @@ COMPACT_HEAD = (
 )
 
 
-def compact_context(framework_root: Path | str) -> str:
+def compact_context(framework_root: Path | str, codex_reread: bool = False) -> str:
     """The Claude Code hook's context after compaction (payload source "compact"): the reread alone, absolute paths.
+    codex_reread=True (--boot-entry --after-compaction, what Codex runs) adds the rereads reread_line names for Codex.
 
     The whole start entry re-sent after compaction was read as a boot already done, and the reread was skipped;
     the files come from ENTRY_UNITS and MAINTENANCE_UNIT, as in reread_line(codex_reread=False).
@@ -247,8 +256,10 @@ def compact_context(framework_root: Path | str) -> str:
     framework = Path(os.path.abspath(framework_root))
     groups: dict[str | None, list[str]] = {None: [str(forge_soul(framework))]}
     for unit in ENTRY_UNITS:
-        if unit.qualifier != "codex":
+        if codex_reread or unit.qualifier != "codex":
             groups.setdefault(unit.qualifier, []).append(str(framework / unit.path))
+    for qualifier, extra in _REREAD_EXTRA.items() if codex_reread else ():
+        groups.setdefault(qualifier, []).extend(str(framework / path) for path in extra)
     parts = [", ".join(groups.pop(None))]
     parts += [f"{_REREAD_QUALIFIERS[q]} {_and_join(files)}" for q, files in groups.items()]
     parts.append(str(framework.joinpath(*MAINTENANCE_UNIT)))
@@ -403,8 +414,8 @@ def _activation_dirs(start: Path) -> list[Path]:
         current = current.parent
 
 
-def has_activation_line(path: Path) -> bool:
-    """True when the regular file `path` holds ACTIVATION_LINE as one line (surrounding whitespace stripped).
+def has_activation_line(path: Path, wanted: str = ACTIVATION_LINE) -> bool:
+    """True when the regular file `path` holds `wanted` (ACTIVATION_LINE, or setup's REREAD_LINE) as one line (surrounding whitespace stripped).
     Reads at most ACTIVATION_MAX_BYTES; any read error counts as absent. Byte-wise, as the bash fallback."""
     if _kind(path) != "file":
         return False
@@ -413,7 +424,7 @@ def has_activation_line(path: Path) -> bool:
             data = handle.read(ACTIVATION_MAX_BYTES)
     except OSError:
         return False
-    return _holds_line(data)
+    return _holds_line(data, wanted)
 
 
 def activation_here(start: Path) -> bool:
@@ -443,10 +454,12 @@ def _git(root: Path, args: list[str], until: float) -> bytes | None:
 
 
 def activation_branch(start: Path) -> tuple[str, str] | None:
-    """(the checkout's branch or "detached HEAD", the first other local branch whose AGENTS.md carries the line), or
+    """(the checkout's branch or "detached HEAD", the first other branch whose AGENTS.md carries the line), or
     None. Read from the repository (no checkout, no fetch): the AGENTS.md paths of activation_here's walk, relative
     to the Git root, on every local branch but the checked-out one and those at HEAD's commit (the working file
-    decides, so an uncommitted removal holds), most recently committed first. None without a Git root or a commit,
+    decides, so an uncommitted removal holds), most recently committed first; then on the checked-out branch's
+    upstream as last fetched, counted only where no merge base of HEAD and the upstream carries the line, so the
+    line was added there: a removal here holds, committed or not, whatever else the upstream gained. None without a Git root or a commit,
     for a partial clone, or on any git error or past GIT_DEADLINE."""
     if _kind(Path(start)) != "dir":
         return None
@@ -461,40 +474,51 @@ def activation_branch(start: Path) -> tuple[str, str] | None:
     common, head = (part.decode("utf-8", "replace").strip() for part in probe.splitlines())
     if b"partialclone" in _head(Path(root, common, "config")).lower():
         return None
-    refs = _git(root, ["for-each-ref", "--sort=-committerdate", "--format=%(HEAD)%(objectname) %(refname)",
+    refs = _git(root, ["for-each-ref", "--sort=-committerdate", "--format=%(HEAD)%(objectname) %(refname) %(upstream)",
                        "refs/heads"], until)
     if refs is None:
         return None
-    current, others = "detached HEAD", []
+    current, others, upstream = "detached HEAD", [], ""
     for line in refs.decode("utf-8", "replace").splitlines():
-        tip, _, ref = line[1:].partition(" ")
+        tip, _, names = line[1:].partition(" ")
+        ref, _, tracked = names.partition(" ")
         if line.startswith("*"):
-            current = ref.removeprefix("refs/heads/")
+            current, upstream = ref.removeprefix("refs/heads/"), tracked
         elif ref and tip != head:  # a branch at HEAD's commit holds the checkout's own commit (also detached)
             others.append(ref)
     rels = [os.path.relpath(d / ACTIVATION_FILE, root) for d in dirs]
-    if not others:
-        return None
-    # One git grep over every branch's AGENTS.md paths, literal pathspecs; the whole blob is read (no 1 MiB cut).
-    hits = _git(root, ["grep", "--no-color", "--text", "-l", "-E", "-e", BRANCH_PATTERN, *others, "--", *rels],
-                until)
-    if hits is None:
-        return None
-    matched = {line.split(":", 1)[0] for line in hits.decode("utf-8", "replace").splitlines()}
-    for ref in others:
-        if ref in matched:
-            return current, ref.removeprefix("refs/heads/")
+    def carrying(revs: list[str]) -> set[str]:
+        # One git grep over every rev's AGENTS.md paths, literal pathspecs; the whole blob is read (no 1 MiB cut).
+        hits = _git(root, ["grep", "--no-color", "--text", "-l", "-E", "-e", BRANCH_PATTERN, *revs, "--", *rels],
+                    until)
+        return set() if hits is None else {line.split(":", 1)[0] for line in hits.decode("utf-8", "replace").splitlines()}
+
+    if others:
+        matched = carrying(others)
+        for ref in others:
+            if ref in matched:
+                return current, ref.removeprefix("refs/heads/")
+    if upstream and upstream not in others:
+        bases = _git(root, ["merge-base", "--all", "HEAD", upstream], until)  # None: gone ref or no common history
+        if bases is None:
+            return None
+        base_ids = bases.decode("ascii", "replace").split()
+        # One call for both: a separate grep of the bases could not tell "no line there" from a failed or late call.
+        matched = carrying([upstream, *base_ids])
+        if upstream in matched and not matched.intersection(base_ids):
+            return current, upstream.removeprefix("refs/heads/").removeprefix("refs/remotes/")
     return None
 
 
-def _holds_line(data: bytes) -> bool:
-    wanted = ACTIVATION_LINE.encode("utf-8")
-    return any(line.strip(_LINE_SPACE) == wanted for line in data.split(b"\n"))
+def _holds_line(data: bytes, wanted: str = ACTIVATION_LINE) -> bool:
+    encoded = wanted.encode("utf-8")
+    return any(line.strip(_LINE_SPACE) == encoded for line in data.split(b"\n"))
 
 
 def activation_found(start: Path) -> bool:
     """Buddy starts here: the activation line in the working tree (activation_here) or, failing that, on another
-    local branch of the same repository (activation_branch; one switch per project)."""
+    local branch of the same repository or the current branch's upstream (activation_branch; one switch per
+    project)."""
     return activation_here(start) or activation_branch(start) is not None
 
 
@@ -769,12 +793,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--plugin", action="store_true",
                         help="with --hook-json or --standing-block: the plugin hook's output, only under the "
                              "project's activation line (payload on stdin)")
+    parser.add_argument("--after-compaction", action="store_true",
+                        help="with --boot-entry: only what to reread after a compaction, no new start")
     mode = parser.add_mutually_exclusive_group(required=True)
     for flag in ("--hook-json", "--boot-entry", "--standing-block"):
         mode.add_argument(flag, action="store_true")
     args = parser.parse_args(argv)
     if args.plugin and not (args.hook_json or args.standing_block):
         parser.error("--plugin renders the plugin hook's entry; use it with --hook-json")
+    if args.after_compaction and not args.boot_entry:
+        parser.error("--after-compaction goes with --boot-entry")
     if args.standing_block:
         return _standing_block_mode(args.framework_root, args.plugin)
     try:
@@ -784,6 +812,9 @@ def main(argv: list[str] | None = None) -> int:
             if branch is None and not activation_here(folder):
                 sys.stdout.write(no_activation_notice(forge_sign(folder)) + "\n")
                 return 0  # no activation line: the notice, not the entry
+            if args.after_compaction:
+                sys.stdout.write(compact_context(args.framework_root, codex_reread=True) + "\n")
+                return 0
             out = plugin_boot_entry(args.framework_root).rstrip("\n")
             if branch is not None:
                 out += "\n\n" + branch_line(branch)

@@ -43,7 +43,7 @@ inline in the final message; the orchestrator (Buddy) writes the
 artifact to disk:
 
 - `mode=brief`: orchestrator writes the brief to
-  `docs/build/<date>-task-<id>-brief.md`.
+  `docs/build/<date>-task-<id>-<slug>/mca-brief.md`.
 - `mode=spec_amendment`: orchestrator integrates the inline
   amendment prose into the target spec file(s).
 - `mode=retro_spec_update`: orchestrator integrates the inline
@@ -75,7 +75,8 @@ inputs:
   the user's words or an agent's wording, scope + defer +
   forbidden-adjacent, `intent_chain`, optional `perspective`
   (single: `generalist`; multi: `pattern` / `integration` / `scope`).
-- **`mode=spec_amendment`:** target spec file(s) (often >1 for
+- **`mode=spec_amendment`:** the goal the drill found first, as in
+  `mode=brief`, then target spec file(s) (often >1 for
   cross-spec coupling), the change that triggered the amendment
   (mechanism shift / class rename / contract retraction / etc.),
   affected ACs or sections, cross-spec references that need

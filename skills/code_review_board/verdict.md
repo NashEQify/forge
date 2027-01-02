@@ -8,8 +8,7 @@ consolidated or decided, and before dispatching a multi-reviewer re-review. Sect
 
 **Reality first, then disposition.** At L2 the chief first uses recall-biased KEEP / REFUTED triage
 (`agents/code-chief.md` §CHIEF-1 step 3), using only existing reviewer evidence to refute and carrying each
-kept finding's trigger-certainty verbatim. The chief supplies no confidence rating. This lets uncertain findings reach normal
-disposition (a narrow latent HIGH still → `accept`). Verify each kept finding at its cited location
+kept finding's trigger-certainty verbatim. The chief supplies no confidence rating. Verify each kept finding at its cited location
 (`skills/_protocols/finding-verification.md`). Triage once, verify once, then disposition once using the verified grade.
 
 **Before adopting the verdict**, qualify the current reports of the final
@@ -26,9 +25,9 @@ pointer ≠ verified); SILENT rendered loud; FALSIFIED → re-frame, don't
 adopt.
 
 ```
-PASS:            0C + 0H
-PASS_WITH_RISKS: 0C + ≤2H (carry-forward MANDATORY), no open finding the Mechanism-cell floor blocks
-FAIL:            ≥1C or >2H, or an open finding the Mechanism-cell floor below blocks
+PASS:            0C + 0H of this change, nothing carried forward
+PASS_WITH_RISKS: 0C + 0H of this change, findings carried forward (MANDATORY), none the Mechanism-cell floor blocks
+FAIL:            a C or H of this change, or an open finding the Mechanism-cell floor below blocks
                  → triage → MCA fixes fix-now → look at the mechanism again (§Re-review)
 ```
 
@@ -43,7 +42,7 @@ Schema + example: REFERENCE.md.
 - `spec_text` — MEDIUM+ only; batch-patched, no task
 - `new_task` — MEDIUM+ only; LOW FORBIDDEN
 - `watch_item` — appended to `context/risk-watch.md`
-- `accept` — DEFAULT non-blocking; MANDATORY for LOW (owner: `finding-verification.md` §What follows)
+- `accept` — DEFAULT non-blocking; MANDATORY for LOW (owner: `skills/_protocols/finding-verification.md` §What follows)
 - `absorb_next` — MEDIUM+ only; kept in the verdict, next file-touch closes
 - `closes_with: <id>` — duplicate / convergence to another fix
 - `re_review: <reviewer>` — scoped specialist re-look
@@ -58,7 +57,7 @@ re-verify table):
 
 | Disposition | Criterion |
 |---|---|
-| **fix-now** | blocks requirement OR reproduces reported defect; every CRITICAL and the safety floors below. HIGH narrow latent = `accept` unless a safety floor applies |
+| **fix-now** | blocks requirement OR reproduces reported defect; every CRITICAL and HIGH this change caused or exposed (Invariant 9), and the safety floors below |
 | **accept** | non-blocking AND (narrow+backstopped OR latent OR self-introduced narrower than original). DEFAULT non-blocking |
 | **watch** | `accept` + named future trigger |
 | **fix-later** | MEDIUM+ only. Named concrete defect + measurable downstream cost. LOW FORBIDDEN |

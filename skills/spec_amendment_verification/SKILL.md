@@ -141,9 +141,10 @@ evidence in Notes; put unmet required outcomes or comparisons in Issues,
 as defined by the amendment protocol. Retain the existing result format.
 
 On `PASS` with no `Stale tasks`: Buddy logs and moves on.
-On `ISSUES_FOUND`: Buddy escalates to the user with the issue
-list. Buddy does NOT fix autonomously — the user decides whether
-a fix is needed or acceptable.
+On `ISSUES_FOUND`: Buddy mends each issue in the spec that is
+wrong by the decisions in force and has the mended places checked
+once more. To the user goes only an issue whose mending changes what
+they would notice or an approved acceptance line.
 
 On `Stale tasks`: in the change that integrates the amendment,
 Buddy adjusts each open task to the changed rule and re-applies
@@ -187,7 +188,6 @@ re-brief). A done task is never rewritten: Buddy reopens it
 
 **ENABLES:**
 - Build verify: cross-spec consistency after spec amendments.
-- User decision: issue list as a basis for the fix decision.
 - Fix routing: issues show which consumer specs are affected.
 
 ### DONE
@@ -199,9 +199,9 @@ re-brief). A done task is never rewritten: Buddy reopens it
 - Verification result returned: PASS or ISSUES_FOUND.
 
 ### FAIL
-- **Retry:** not foreseen — verification is a single pass.
-- **Escalate:** ISSUES_FOUND → Buddy escalates to the user with
-  the issue list (Buddy does NOT fix autonomously).
+- **Retry:** one second look at the mended places.
+- **Escalate:** only an issue whose mending changes what the user
+  would notice or an approved acceptance line (§4).
 - **Abort:** not foreseen.
 
 ## Boundary

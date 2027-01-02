@@ -9,8 +9,8 @@ steps:
     category: content
     instruction: >
       Bei direktem Board-Dispatch ohne vorheriges frame:
-      Plan-Block (Scope/Tool/Alternativen) + Self-Review + Dispatch an plan-adversary
-      (nicht bei einem einzigen Pruefer, depth-and-team.md SS2d).
+      Plan-Block (Scope/Tool/Alternativen) + Self-Review + bei heiklem Plan
+      (skills/council/SKILL.md SS1.0) Dispatch an plan-adversary (nicht bei einem einzigen Pruefer, depth-and-team.md SS2d).
       Bei bestehendem Frame-Report: Referenz statt Re-Run.
       Ref: SKILL.md SS0, _protocols/plan-review.md.
     completion:
@@ -55,7 +55,7 @@ steps:
     category: content
     instruction: >
       Standard, Buddy konsolidiert: neue Spec oder neuer Abschnitt mit eigenem Ablauf und
-      eigenen Zustaenden -> Adversary + Implementer (Opus); jede andere Aenderung einer
+      eigenen Zustaenden oder bestehende Spec als Ganzes -> Adversary + Implementer (Opus); jede andere Aenderung einer
       bestehenden Spec -> ein Pruefer, board-adversary (Opus), vergleicht auch mit den anderen
       Specs (SS2d), kein weiterer Sitz.
       Deep Pass 1: alle 7 (+ Adv-2, Adv-3, Consumer Sonnet).
@@ -138,7 +138,7 @@ steps:
       type: file_content_check
       path: "{artifact_path}"
       condition: has_match
-      pattern: "Schwaechster Punkt"
+      pattern: "Schwaechster Punkt|Weakest point"
     commit_gate: false
     required: true
 
@@ -169,11 +169,10 @@ steps:
       take the seat of post-pass.md section 3a; final teams remain unchanged.
       NEEDS-WORK: Findings nach post-pass.md SS6 fixen.
       Kein Finding ueber low offen: `--skip fix-findings`.
-      MCA fixt, Buddy dispatcht + committed.
+      Buddy fixt (framework/agent-autonomy.md, Zeile Spec) und committet.
       CONVERGED: DONE. Ref: checklist-and-dispatch.md SS4.9.
     completion:
-      type: file_modified_after
-      path: "{artifact_path}"
+      type: manual
     commit_gate: false
     required: false
 
@@ -191,7 +190,8 @@ steps:
       Ref: post-pass.md SS3a.
       Buddy-judged (kein Engine-Guard — der Trigger ist eine Bewertung,
       nicht mechanisch berechenbar): Trigger nicht erfuellt → `--skip
-      delta-verify`; erfuellt → Sitz ausfuehren, dann `--complete`.
+      delta-verify`; erfuellt → Sitz ausfuehren, seinen Bericht als
+      docs/reviews/board/{spec-name}-delta-pass<N>.md sichern, dann `--complete`.
     completion:
       type: file_created_matching
       pattern: "docs/reviews/board/*-delta-*.md"

@@ -35,17 +35,18 @@ the user in one line and asks whether to split the programme.
 Purpose: every call rereads the whole chat, so a coordinating chat that outlives its tasks makes each later one dearer;
 plan and handoff carry what the next one needs.
 
-After a finished task is integrated and before the next one's session starts, the coordinator replaces itself without asking when all of these hold:
+After a finished task is integrated, before it offers the next one and before that one's session starts, the coordinator
+looks at its size and replaces itself without asking when all of these hold:
 - the host reports this chat above 200,000 tokens (Claude desktop app: `get_usage`, `context.tokensUsed`); a host that
   reports no size: no replacement on Buddy's own initiative;
-- no question to the user is open and the user's last message is answered; an unanswered offer to archive a finished
-  session is no such question, it goes into the handoff;
+- no question to the user is open and the user's last message is answered; the coordinator's own offer to start the next
+  task or to archive a finished session is no such question, it goes into the handoff;
 - no session it started is running or still owes its result, also one that waits for the user's answer (a parked one that reported it owes none), and no own agent
   or command is running: their reports come to this chat.
 
 In this order:
 1. Bring plan and handoff to the state a new chat can act on, by the rules above. Test: the successor asks the user for
-   nothing already settled. The handoff lists the chats to close: those this programme's coordinators started,
+   nothing already settled; the whole handoff in the form and bound of `workflows/runbooks/save/WORKFLOW.md` §2. It lists the chats to close: those this programme's coordinators started,
    this one last, each with ID, task, what it still holds and any wish of the user's to keep it.
 2. Rewrite the role entry: the role passes to the chat started from it at <date, time>, which enters its own ID first.
    Commit where the project's rules allow it.

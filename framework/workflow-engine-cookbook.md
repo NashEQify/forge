@@ -87,7 +87,7 @@ classification primitive is a deferred option, not done.
 | `fix` | standard, full, sub-fix | standard | sub-fix = nested in a parent build (skips task-status-done — the parent owns task-level status) |
 | `solve` | standard, full | standard | `--start decision` returns a Solve ID. Resume with that ID. |
 | `research` / `docs-rewrite` | none | n/a | No top-level routes. |
-| `spec_board` | classification-step routes (standard/deep) | mid-flow | choose mid-workflow via `--complete classify --route deep` |
+| `spec_board` | classification-step routes (standard/deep) | mid-flow | choose mid-workflow via `--complete tiefenmodus-check --route deep` |
 
 ## Workflow step patterns
 

@@ -55,7 +55,8 @@ nested skills. Persist complete attributed returns, write an explicit current
 decision, and adopt it. Dispatch uses evidence policy so NEEDS-WORK can reach repair.
 After relevant fixes: retry that owner, fresh-capture, run the existing applicable
 verification, adopt the resulting decision and return through existing steps.
-Required phase-close checks spec_success BEFORE review-derived task YAML writes;
+Required phase-close checks spec_close (a PASS as spec_success; a NEEDS-WORK the user
+leaves open, with its remaining_findings) BEFORE review-derived task YAML writes;
 optional convergence skip cannot bypass it. Refusal/error leaves requested fields
 unchanged. Result/readiness mapping is public §9.6, not a task-existence predicate.
 Canonical locators must match retained bytes; earlier payloads remain history.

@@ -34,7 +34,8 @@ user nothing. Governing spec: `docs/specs/374-close-retro.md`.
 
 ### When not to call
 
-A sub-build or sub-fix (its parent answers), other DIRECT work, and work that is already closed.
+A sub-build or sub-fix (its parent answers), DIRECT work, and work that is already closed; a correction of a task's
+returned result is none of these, whatever way the task took.
 
 ## The four cases
 
@@ -109,13 +110,14 @@ The size of the work plays no part. The cases cover the whole task, its other ru
 ### Abort
 
 Before you abort a run in which building had begun, answer the four cases in its record as in steps 1 and 2; with a yes
-go on with steps 4 to 7. An abort for a wrong route with nothing built needs none of it.
+go on with steps 4 to 7. The engine refuses the abort until they are answered. An abort for a wrong route with nothing
+built needs none of it.
 
 ### Correction after the return
 
 The user corrects a result that was returned as finished: that is a detour of its task. The chat that talks with the
-user writes the case under `## Detours after the return <date>` into the task's state file, without one into its task
-file, and runs steps 4 to 7, with the proposals under `## Proposals after the return <date>`. While the run is still
+user writes the case under `## Detours after the return <date>` into the task's state file, without one into a record in
+the task's build folder (`docs/build/<date>-task-<id>-<slug>.md` where it has none; never the archived task file), and runs steps 4 to 7, with the proposals under `## Proposals after the return <date>`. While the run is still
 open, reopen it instead: `--retry detour-check --reason "<the user's words>"`.
 
 ## Red Flags

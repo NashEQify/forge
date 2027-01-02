@@ -2,11 +2,9 @@
 
 Research, evaluate, spike. Result: knowledge, not code.
 
-**Forge-feed trigger (active throughout this workflow):** methodology-
-level friction (cluster scoping, adversary timing, evaluation gap) →
-apply the pre-write filter in `$FRAMEWORK_DIR/docs/dogfood-learnings/README.md`;
-if it passes, append to `$FRAMEWORK_DIR/docs/dogfood-learnings/forge-feed.md` on
-notice. Cluster-specific feeds stay in cluster files. Not at close.
+**Forge-feed trigger (active throughout):** friction with Forge itself, on notice, not at close: one entry in the feed
+of Forge's source repository where your rules name it (`docs/dogfood-learnings/`, filter in its README), else one line
+in your return or reply; never into the installed copy. Cluster-specific feeds stay in cluster files.
 
 ## Trigger
 
@@ -51,7 +49,7 @@ Frontmatter:
 ## Detail per gate
 
 **1. scope** — read existing research artefacts under
-`<active-context>/research/sota-*.md` and `docs/research/` (max ~5
+`<active-context>/research/` (for Forge itself `docs/research/`), chosen by subject (max ~5
 files, judgment-based — more loads cognitive cost without information
 gain). Decide quality level: standard or high. Pick mid-flow via
 `--complete scope --route <key>`.

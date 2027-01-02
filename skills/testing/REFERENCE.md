@@ -86,11 +86,8 @@ work demonstrates the unchanged contract without fabricating a failure.
 
 ## Retest gate (required after every fix)
 
-| Fix type | Retest scope |
-|---------|--------------|
-| Code fix without spec impact | L0 + affected L1 |
-| Spec change | L0 + L1 + matrix TCs for the changed AC |
-| Framework change | L0 + L1 + L2 smoke |
+The reproduction, then the selected set (`skills/testing/run-strategy.md` §Test selection); after a spec change also the
+matrix TCs of the changed AC. Instruction text runs no pytest: its failing case or reading is repeated.
 
 After retest: update the matrix — eval status, AC quality if
 anything shifted.

@@ -109,6 +109,9 @@ Update along the 5 primitives (from `spec-engineering.md`):
   the existing code have? Add them to the failure-modes table.
 - **P5 interfaces & protocols:** exact API / event /
   state definitions when present.
+- **Rule IDs,** in a spec that marks its rules: each new rule gets its ID here, before the
+  check of phase 4 asks for it, and the place `gap` with the reason `built before the rule
+  was written` (`framework/spec-engineering-rule-placement.md`).
 
 ---
 

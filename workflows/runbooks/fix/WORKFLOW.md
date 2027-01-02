@@ -3,10 +3,9 @@
 Investigate and permanently repair a defect. Active incidents use recovery
 first; recovery is not a claim that the root cause has been fixed.
 
-**Forge-feed trigger (active throughout this workflow):** framework-
-relevant friction → apply the pre-write filter in
-`$FRAMEWORK_DIR/docs/dogfood-learnings/README.md`; if it passes, append to
-`$FRAMEWORK_DIR/docs/dogfood-learnings/forge-feed.md` on notice. Not at close.
+**Forge-feed trigger (active throughout):** friction with Forge itself, on notice, not at close: one entry in the feed
+of Forge's source repository where your rules name it (`docs/dogfood-learnings/`, filter in its README), else one line
+in your return or reply; never into the installed copy.
 
 ## Trigger
 
@@ -59,7 +58,8 @@ Otherwise                                                          → STANDARD 
 FULL = reserved for future-extension (L2 board on schema-impact fixes).
 ```
 
-`workflow_engine.py --start fix --task <id> --route <path>`. SUB-FIX
+`workflow_engine.py --start fix --task <id> --route <path>`. No task yet: file one first
+(`skills/task_creation/SKILL.md`). SUB-FIX
 mechanically excludes `detour-check`, `close-bookkeeping` and `commit-deploy` — the
 parent owns task-level status.
 
@@ -93,7 +93,8 @@ the bug. Do NOT patch symptoms.
 
 **2. test-plan** — write one failing test that triggers the bug
 symptom, or strengthen the existing test that reaches its path; several
-routes to the defect are cases of that test. MUST be RED before the fix.
+routes to the defect are cases of that test. MUST be RED before the fix. Instruction text: the
+recorded case, or a reading that shows the failure, instead.
 Hand-built external input: `skills/testing/test-design.md` §Execution-faithfulness, line beside the test.
 
 **3. fix-brief** — architect-authored fix-brief on substantial

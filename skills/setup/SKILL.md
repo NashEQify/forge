@@ -35,8 +35,8 @@ else `<root>`, and the script then notes that the setup must be run again after 
 
 Run `S status --project <project folder>` as its own call (the project folder is the session's working folder unless
 the user named another). It prints JSON: the hosts found and their plugin roots (OpenCode: its CLI, the framework
-root its boot skill points at, and whether that skill is in place), whether the project carries the activation line,
-the allow rules and Forge's deny rules present, Claude Code's temp folder variable (`tmpdir`: its value,
+root its boot skill points at, and whether that skill is in place), whether the project carries the activation line
+and the reread line below it (`project.reread_line`), the allow rules and Forge's deny rules present, Claude Code's temp folder variable (`tmpdir`: its value,
 whether the temp folder is in memory, whether `project` would set it and why not), any setting an earlier Forge version wrote for every session, and
 `project.old_boot`, each place the project's `AGENTS.md` or `CLAUDE.md` still starts Buddy by path. Decide from it; do
 not read or parse the host files yourself.
@@ -44,7 +44,7 @@ not read or parse the host files yourself.
 ## 2. The choice
 
 Buddy runs in a project that carries Forge's activation line in its `AGENTS.md`; teammates get it when the line is
-committed. On Claude Code the line on any local branch starts Buddy in every checkout of that repository; on Codex and
+committed. On Claude Code the line on any local branch, or added on the fetched upstream of the current one, starts Buddy in every checkout of that repository; on Codex and
 OpenCode the checkout's own `AGENTS.md` must carry it. Without the line the
 plugin's listed skills stay usable and Buddy does not start. The plugin's own switch, for the user or per project in
 the host's settings, decides only whether Forge's skills are available; switching it on does not start Buddy. When the
@@ -82,7 +82,9 @@ JSON, or an edited `forge-boot` skill); report it and ask the user how to procee
 yourself.
 
 After `project` or `project --off`, the activation line is a change in the project's `AGENTS.md`: tell the user, and
-offer to commit it, so the whole team and every machine get the change.
+offer to commit it, so the whole team and every machine get the change. `project` writes the reread line below it: on
+Codex nothing else brings Forge's rules back after a compaction. Where the status shows the activation line without it,
+run `project` again; it adds only that line.
 
 ### Old boot entries
 

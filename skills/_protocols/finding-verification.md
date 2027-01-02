@@ -89,8 +89,8 @@ first. A seat's rows are persisted verbatim before adoption.
 - **Disposition runs on the verified grades** (`skills/code_review_board/verdict.md` §5, `skills/spec_board/post-pass.md`
   §6). A cluster takes the highest verified grade among its members.
 - **`low`:** A low finding is neither fixed nor tested nor turned into a task, and no later review raises it again.
-  The final reply gives the number of lows and at most three of them, each in one everyday sentence with its
-  consequence. A low is fixed only when the user names it or when it is the defect the user reported. A superfluous
+  The final reply, and the return of a chat another chat started, gives the number of lows and at most three of them,
+  each in one everyday sentence with its consequence. A low is fixed only when the user names it or when it is the defect the user reported. A superfluous
   test the change added is still deleted (`skills/code_review_board/test-findings.md`). It enters no fix pass, small
   fix or `absorb_next`, and its row stays in the record.
 - **`false`:** rejected on its refutation. The row stays; it takes no target and is not carried forward.

@@ -45,17 +45,21 @@ record is that it does what it should. Choose one path per change:
   defect could pass the builder's tests unseen, so someone who did not build
   it checks.
 
+A change that adds, changes or drops a rule of a spec always takes **reviewed**, however small: the seat also checks the
+rule against the other specs (`skills/spec_board/depth-and-team.md` §2d, question 1). A rewording that changes no meaning
+does not. Purpose: a changed rule binds later work, and its author misses what it contradicts.
 A still-eligible fix that changes what an existing boundary passes to a downstream
 decision or action takes **reviewed**. Its effect must be tested at the consumer.
 
 In doubt between two paths, ask what a defect would do: it would do real harm and stay unnoticed, or be hard to take back:
-**reviewed**; otherwise the lighter one. Name the path with its reason in the result. The user's word sets the path in either
+**reviewed**; otherwise the lighter one. Name the path with its reason where step 4 says. The user's word sets the path in either
 direction for the change it names ("quick", "reviewed"), and so does a standing
-preference in the user profile the session supplies; neither lifts a safety floor or eligibility:
+preference in the user profile the session supplies; neither lifts a safety floor or eligibility, and a standing
+preference never drops the reviewer of a changed spec rule:
 work outside them gets one sentence saying why, and the path it takes instead.
 Interactive and autonomous work choose the same way. A question, a lookup or a
 request that changes no code has no path to choose and gets no question about
-one; a substantive change to instruction text takes **reviewed**, written by Buddy
+one; a changed spec rule alone, or a substantive change to instruction text, takes **reviewed**, written by Buddy
 himself (owner: `framework/agent-autonomy.md` §Review of instruction text).
 
 ## The DIRECT run
@@ -100,16 +104,12 @@ DIRECT is a short complete lifecycle of four steps, in this order:
    check the conditions for the same-turn exception below. The final reply, after any boot status the first answer opens with
    (`agents/buddy/boot.md` §Restricted scope), says what the change now
    does in the request's own terms (the behaviour it promised, not only the
-   code edit) and the results of the checks. For a test, give the command run after
-   the edit, its exit status and the pass, fail and skip counts. Say what it exercised. One line after it
-   names the path, why it was chosen when Buddy chose it, who changed the code
-   and what did not run (on quick: "changed by Buddy himself, no independent
-   check"). On reviewed it names the verifying agent run by its name or id,
-   with its verdict and the commands it ran. A check that Buddy or the building
-   agent ran itself is reported as its own check, never as independent; so is a
-   verifier run that executed nothing or returned PARTIAL. When no separate
-   agent run can be started for reviewed, the reply says the change has no
-   independent check.
+   code edit). One or two plain sentences follow: what was tried and with what result, the counts of a test run
+   included, what did not run, whether someone who did not build it checked it, and on quick that Buddy changed it himself. A check that Buddy or the building
+   agent ran itself is never called independent; nor is a verifier run that executed nothing or returned PARTIAL.
+   When no separate agent run can be started for reviewed, the reply says the change has no independent check.
+   The path with its reason, the commands with exit status, who changed the code and the verifying agent's id and
+   verdict go into the commit message, without a commit into the record. Purpose: the user reads the result, not how it came about.
    Where the user chose a draft, the reply shows the built surface beside it and names the differences.
    A low finding is neither fixed nor tested nor turned into a task, and no later review raises it again. The
    final reply gives the number of lows and at most three of them, each in one everyday sentence with its
@@ -126,21 +126,27 @@ No separate spec, architect or signoff cycle, and no workflow engine.
 The work **closes in its turn** when it has no task record (`docs/tasks/<id>`),
 no fix pass has started, and its result goes into this turn's final reply.
 Then the four steps carry it: no brief, dispatch, report, review-brief, review
-or verdict files, no review package and no review capture. On quick and checked
+or verdict files and no review package. On quick and checked
 nothing else is recorded either, except one handoff line when the change stays
 uncommitted at the end of the turn (Invariant 2); on reviewed the handoff keeps
 what continuous maintenance writes. Otherwise the steps
 keep their roles, and the files of `skills/_protocols/mca-dispatch.md` and the
-review package and capture of `skills/code_review_board/SKILL.md` apply. When
+review package of `skills/code_review_board/review-package.md` apply. When
 the work stops closing in its turn (a failed check starts a fix pass, a task
 record is made, the turn ends on a question other than the choice of a draft), Buddy first saves the record as the
 brief file and the returns so far, verbatim, in the record directory
-(`mca-dispatch.md` §The files); a check that ran without a capture is history,
-and the next mandatory review gets a fresh capture.
+(`mca-dispatch.md` §The files).
 
-When the next mandatory review needs a capture, resolve its applicable owner
-before dispatch. If there is no applicable owner, retain the work and evidence,
-leave the review and completion open, and resolve the route before proceeding.
+**No review capture on DIRECT,** with or without a task: only a workflow run can own one. The seat's return, saved
+verbatim with the range it covers, is the evidence, also at the task's close.
+
+**After the check,** whatever the change is: the builder mends what is above `low` and runs its tests again. After a
+CRITICAL or HIGH finding one seat looks at the mended place again. Nothing heavy: done.
+
+**DIRECT no longer fits** (a criterion above fails, or the same guarantee fails again after its repair; instruction text is
+then written anew, `framework/agent-autonomy.md` §Review of instruction text, 3): start the run
+`framework/process-map.md` names, Build or Fix, from its first step, and give it the record, the returns and the diff as
+input. What the user already said yes to counts there as long as it is unchanged.
 DIRECT stays outside the workflow engine.
 
 An authorization boundary and an independent quality check are different gates.

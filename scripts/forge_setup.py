@@ -11,7 +11,8 @@ by status and removed by `every-session --off` and `remove`; this script is thei
 
 CLI: forge_setup.py [--dry-run] [--host claude-code|codex|opencode]... <command> [options]
   status [--project DIR]                         facts as JSON, writes nothing
-  project --project DIR [--off]                  the activation line in DIR/AGENTS.md (+ Claude's rules)
+  project --project DIR [--off]                  the activation line and the line for after a compaction in
+                                                 DIR/AGENTS.md (+ Claude's rules)
   every-session --off                            remove the every-session settings an earlier version wrote
   remove-migration-wrappers --project DIR --wrapper PATH=TARGET_STATE:SHA256...  remove only the approved
                                                  wrapper migration conflicts (the command the setup skill uses)
@@ -60,6 +61,7 @@ try:
         ACTIVATION_FILE,
         ACTIVATION_LINE,
         ACTIVATION_MAX_BYTES,
+        REREAD_LINE,
         SIGN_RULES_FILES,
         SIGN_RULES_PATTERN,
         _inside,
@@ -80,6 +82,7 @@ except ImportError:
         ACTIVATION_FILE,
         ACTIVATION_LINE,
         ACTIVATION_MAX_BYTES,
+        REREAD_LINE,
         SIGN_RULES_FILES,
         SIGN_RULES_PATTERN,
         _inside,
@@ -94,6 +97,7 @@ PLUGIN_ID = "forge@forge"
 PLUGIN_MANIFEST = Path(".claude-plugin") / "plugin.json"
 WRAPPER_REMOVAL_COMMANDS = ("remove-stale-wrappers", "remove-migration-wrappers")
 LINE = ACTIVATION_LINE.encode("utf-8")
+SECOND_LINE = REREAD_LINE.encode("utf-8")  # written directly below LINE; it switches nothing on
 OFFER_LINE = (
     "Forge setup: Buddy is not switched on here. Offer the user the forge:setup skill "
     "(Buddy in this project) once."
@@ -367,31 +371,58 @@ def _is_line(line: bytes) -> bool:
     return line.strip(_LINE_SPACE) == LINE
 
 
+def _is_second(line: bytes) -> bool:
+    return line.strip(_LINE_SPACE) == SECOND_LINE
+
+
+def _is_forge_line(line: bytes) -> bool:
+    return _is_line(line) or _is_second(line)
+
+
 def add_line(plan: Plan, path: Path) -> dict | None:
-    """Append the activation line unless the file holds it; the record entry of an added line, else None."""
+    """Append the activation line and the second line below it, or add only the second line below an activation line
+    already there; the record entry of an appended activation line, else None."""
     data = plan.read(path) if _kind(path) == "file" or not os.path.lexists(path) else None
-    if data is not None and any(_is_line(line) for line in _lines(data[:ACTIVATION_MAX_BYTES])):
-        plan.same(path, "activation line already present")
+    head = _lines(data[:ACTIVATION_MAX_BYTES]) if data is not None else []
+    if any(_is_line(line) for line in head):
+        if any(_is_second(line) for line in head):
+            plan.same(path, "activation line already present")
+        else:
+            _add_second(plan, path, _lines(data))
         return None
     data = plan.read(path)
     if data is None:
-        plan.put(path, LINE + b"\n", "file created with the activation line")
+        plan.put(path, LINE + b"\n" + SECOND_LINE + b"\n", "file created with the activation line")
         return {"path": str(path), "created": not os.path.lexists(path), "separator": False}
     eol = b"\r\n" if b"\r\n" in data else b"\n"
+    data = b"".join(line for line in _lines(data) if not _is_second(line))  # it moves below the activation line
     separator = bool(data) and not data.endswith(b"\n")
-    plan.put(path, data + (eol if separator else b"") + LINE + eol, "activation line appended")
+    plan.put(path, data + (eol if separator else b"") + LINE + eol + SECOND_LINE + eol, "activation line appended")
     return {"path": str(path), "created": False, "separator": separator}
 
 
+def _add_second(plan: Plan, path: Path, lines: list[bytes]) -> None:
+    at = next(i for i, line in enumerate(lines) if _is_line(line))
+    eol = b"\r\n" if b"\r\n" in b"".join(lines) else b"\n"
+    if not lines[at].endswith(b"\n"):
+        lines[at] += eol
+    lines.insert(at + 1, SECOND_LINE + eol)
+    for entry in plan.old_boot:  # a hand-written entry reported below it moved down one line
+        if entry["path"] == str(path) and entry["kind"] == HAND_WRITTEN and entry["start"] > at + 1:
+            entry.update(start=entry["start"] + 1, end=entry["end"] + 1)
+    plan.put(path, b"".join(lines), "line for after a compaction added below the activation line")
+
+
 def drop_line(plan: Plan, path: Path, entry: dict | None) -> None:
-    """Remove every activation line, the separator this script added, and a file it created that is now empty."""
+    """Remove every activation line and second line, the separator this script added, and a file it created that
+    is now empty."""
     data = plan.read(path)
     lines = _lines(data) if data is not None else []
-    if not any(_is_line(line) for line in lines):
+    if not any(_is_forge_line(line) for line in lines):
         plan.same(path, "no activation line")
         return
-    out = b"".join(line for line in lines if not _is_line(line))
-    if entry and entry.get("separator") and _is_line(lines[-1]):
+    out = b"".join(line for line in lines if not _is_forge_line(line))
+    if entry and entry.get("separator") and _is_forge_line(lines[-1]):
         for eol in (b"\r\n", b"\n"):
             if out.endswith(eol):
                 out = out[: -len(eol)]
@@ -528,7 +559,10 @@ def replace_old_boot(plan: Plan, folder: Path, agents: Path) -> bool:
         for entry in reversed(blocks):
             start, end = entry["start"] - 1, entry["end"] - 1
             eol = lines[end][len(lines[end].rstrip(b"\r\n")):]
-            put = [LINE + eol] if into and entry is blocks[0] else []
+            put = []
+            if into and entry is blocks[0]:
+                second_kept = any(_is_second(line) for i, line in enumerate(lines) if i not in cut)
+                put = [LINE + eol] if second_kept else [LINE + (eol or b"\n"), SECOND_LINE + eol]
             lines[start:end + 1] = put
             entry["action"] = "replaced by the activation line" if put else "removed"
             for hand in mine:  # a hand-written entry's lines as they stand in the file written
@@ -1179,6 +1213,7 @@ def cmd_status(args) -> dict:
         agents = folder / ACTIVATION_FILE
         line = has_activation_line(agents)
         project = {"dir": str(folder), "agents_md": str(agents), "line": line,
+                   "reread_line": has_activation_line(agents, REREAD_LINE),
                    "line_inherited": not line and activation_found(folder)}
         project["wrapper_migration"] = wrapper_migration(folder)
         project["old_boot"] = old_boot_entries(folder) if _kind(folder) == "dir" else []

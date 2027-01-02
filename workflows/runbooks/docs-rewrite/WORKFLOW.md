@@ -47,7 +47,7 @@ Entry points (Buddy fills these in before dispatch from
 context):
 - Always: intent.md (vision), framework/invariants.md (invariants),
   process-map.md (workflows).
-- Framework rewrite: 273.md (design decisions), workflow runbooks.
+- Framework rewrite: the design decisions of the task that commissioned it, workflow runbooks.
 - Product rewrite: ARCHITECTURE.md, specs, container
   atlas.
 - Buddy derives entry points from scope + reason. No
@@ -149,8 +149,8 @@ Check points:
 - **Output:** index / README entry (updated), site nav
   (updated, when the project has a site config such as
   `mkdocs.yml`), cross-links, old pages removed /
-  replaced; intent.md updated when positioning or intent
-  surfaces are in scope.
+  replaced; a change to intent.md proposed when positioning or intent
+  surfaces are in scope, written after the user's yes (`framework/intent-tree.md` §Intent update).
 - **Gate:** all pages reachable from the index / nav.
   Local link + anchor check passes (`mkdocs build
   --strict` where a site config exists). Each journey has

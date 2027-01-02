@@ -38,7 +38,7 @@ Section numbers are skill-wide: §0, §3, §5 and §7–§10 here, §1–§2 in 
 ## 0. Plan + review (required without a frame)
 
 Direct board dispatch without prior `frame`: plan block (scope /
-tool / alternatives) + self-review + (non-trivial) `plan-adversary`
+tool / alternatives) + self-review + (delicate) `plan-adversary`
 dispatch, none on a change with one reviewer (`depth-and-team.md` §2d). With existing frame report: reference, don't re-run.
 Templates + triggers: `_protocols/plan-review.md`.
 
@@ -58,7 +58,8 @@ mandatory result/readiness write or completion. Current negative evidence suppor
 repair; it grants no success permission. Identity does not replace substantive
 coverage, source interpretation, severity/risk rules or authorization.
 
-Standalone execution owns `agent-dispatch`; receive a caller-supplied exact owner
+A review outside another workflow runs as the Review workflow (`workflows/runbooks/review/WORKFLOW.md`); its
+`board-dispatch` owns it, also without a task; receive a caller-supplied exact owner
 for nested execution and do not create another capture. Pass
 `review_owner_workflow_id` and `review_owner_step_id` into the readiness consumer;
 a separately tracked child retains its existing explicit parent identity.

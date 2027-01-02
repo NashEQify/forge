@@ -41,6 +41,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import subprocess  # noqa: F401 — retained interception seam for observational regression tests
 import sys
 from datetime import UTC, datetime, timedelta
@@ -75,10 +76,9 @@ from scripts.lib.yaml_loader import (  # noqa: E402
 
 
 from scripts.lib import detours  # noqa: E402
-from scripts.lib.evidence_pointers import _FENCE_RE  # noqa: E402
 from _plan_engine.core import spec_ref_text  # noqa: E402
 from scripts.lib.review_adoption import (  # noqa: E402
-    OPTION_FIELDS, POLICIES, ReviewEvaluationError, ReviewRefusal,
+    OPTION_FIELDS, POLICIES, ReviewEvaluationError, ReviewRefusal, yaml_blocks,
     _metadata,
     capture_subject, check_adoption, check_subject, qualify_decision,
     validate_adoption_options,
@@ -476,7 +476,7 @@ def _print_capture_obligations(record: dict[str, Any]) -> None:
     lines += [
         f"- Each seat prompt ends with the evidence layout of {protocol}"
         " (§Mandatory envelope, §Output format), the run and subject above verbatim; the dispatcher adds no return shape.",
-        "- Until adoption the captured paths stay unchanged; records go outside them or into the declared exclusions.",
+        "- Until this step is completed the captured paths stay unchanged; records go outside them or into the declared exclusions.",
     ]
     print("\n".join(lines), file=sys.stderr)
 
@@ -806,7 +806,7 @@ def _ensure_state_variables_resolved(state: dict[str, Any]) -> bool:
     # lazy state_file re-discovery
     if not variables.get("state_file"):
         try:
-            discovered = _discover_state_file(int(task_id))
+            discovered = _discover_state_file(int(task_id), workflow=state.get("workflow"))
         except (TypeError, ValueError):
             discovered = None
         if discovered:
@@ -1014,16 +1014,23 @@ STATE_FILE_DIRS = (
 )
 
 
-def _discover_state_file(task_id: int, *, strict: bool = False) -> str | None:
+_CLOSED_RECORD_RE = re.compile(r"""^status:[ \t]*["']?(?:done|aborted|complete|complete_pass|closed)["']?[ \t]*(?:#.*)?$""", re.MULTILINE)
+
+
+def _discover_state_file(task_id: int, *, workflow: str | None = None, strict: bool = False) -> str | None:
     """Discover workflow state file for a given task ID.
 
-    Searches all known workflow-state directories (`docs/<workflow>/`) for:
+    With `workflow` (a run binding its record) only `docs/<workflow>/` is
+    searched and a record whose frontmatter says it is closed (`status:`
+    done, aborted, complete, complete_pass or closed) is skipped. Without it (the council-needed guard) all
+    known workflow-state directories (`docs/<workflow>/`) are searched.
+    Either way for:
     1. Files with `task_ref: <task_id>` in YAML frontmatter (canonical key per
        `workflows/workflow-template.md` line 159 + 4 workflow REFERENCE.md).
        Legacy `parent_task: <task_id>` is ALSO accepted as fallback so existing
        state-files written before the convention-fix keep resolving.
     2. Most recent file with literal `task-<N>` or `task_<N>` prefix in the
-       filename (across all workflow dirs).
+       filename (across the searched dirs).
 
     Returns relative path (from project root) or None. With strict=True,
     propagate I/O failures so named guards cannot mistake them for absence.
@@ -1034,7 +1041,8 @@ def _discover_state_file(task_id: int, *, strict: bool = False) -> str | None:
     written before the convention was clarified.
     """
     candidate_files: list[Path] = []
-    for sub in STATE_FILE_DIRS:
+    searched = STATE_FILE_DIRS if workflow is None else (workflow,)
+    for sub in searched:
         wf_dir = PROJECT_ROOT / "docs" / sub
         if strict:
             candidate_files.extend(_glob_paths_strict(f"docs/{sub}/*.md"))
@@ -1048,6 +1056,8 @@ def _discover_state_file(task_id: int, *, strict: bool = False) -> str | None:
 
     # Sort by mtime DESC so most-recent wins on ambiguous filename match.
     md_files = sorted(candidate_files, key=lambda p: p.stat().st_mtime, reverse=True)
+    if workflow is not None:
+        md_files = [p for p in md_files if not _record_is_closed(p)]
 
     # Strategy 1: YAML frontmatter with `task_ref:` (primary) or
     # `parent_task:` (legacy fallback for pre-fix state-files).
@@ -1086,12 +1096,21 @@ def _discover_state_file(task_id: int, *, strict: bool = False) -> str | None:
     print(
         f"WARNING: no state-file found for task {task_id}. "
         f"Strategy 1 (frontmatter task_ref or legacy parent_task across "
-        f"docs/{{{','.join(STATE_FILE_DIRS)}}}/) + Strategy 2 (task-N filename) "
+        f"docs/{{{','.join(searched)}}}/) + Strategy 2 (task-N filename) "
         f"both missed. Completion checks using {{state_file}} remain blocked until resolved.",
         file=sys.stderr,
     )
 
     return None
+
+
+def _record_is_closed(path: Path) -> bool:
+    try:
+        content = path.read_text(errors="replace")
+    except OSError:
+        return False
+    frontmatter = re.match(r"^---\s*\n(.*?)\n---", content, re.DOTALL)
+    return bool(frontmatter and _CLOSED_RECORD_RE.search(frontmatter.group(1)))
 
 
 def _resolve_completion_vars(comp: dict[str, Any], variables: dict[str, Any]) -> dict[str, Any]:
@@ -1928,9 +1947,9 @@ def create_state(
         "artifact_path": None,
     }
 
-    # Auto-discover state_file across all workflow types (solve/build/fix/...)
+    # Auto-discover this workflow's open record (docs/<workflow>/)
     if task_id is not None:
-        discovered = _discover_state_file(task_id)
+        discovered = _discover_state_file(task_id, workflow=workflow_name)
         if discovered:
             variables["state_file"] = discovered
 
@@ -2487,27 +2506,8 @@ def _at_the_cap_record(reason: str) -> tuple[dict[str, str] | None, str]:
     if not target.is_file():
         return None, f"missing file: {written}"
     data = target.read_bytes()
-    lines = data.decode("utf-8", errors="replace").splitlines()
-    blocks: list[str] = []
-    if lines and lines[0].strip() == "---":
-        end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
-        if end is not None:
-            blocks.append("\n".join(lines[1:end]))
-    fence: tuple[str, bool] | None = None  # (opening marker, is yaml) while inside a fence
-    body: list[str] = []
-    for line in lines:
-        match = _FENCE_RE.match(line)
-        if fence is None:
-            if match:
-                info = match.group(2).split()
-                fence, body = (match.group(1), bool(info) and info[0].lower() in {"yaml", "yml"}), []
-        elif (match and match.group(1)[0] == fence[0][0] and len(match.group(1)) >= len(fence[0])
-              and not match.group(2).strip()):
-            if fence[1]:
-                blocks.append("\n".join(body))
-            fence = None
-        else:
-            body.append(line)
+    blocks = yaml_blocks(data.decode("utf-8", errors="replace"))
+
     def filled(value: object) -> bool:
         return isinstance(value, (str, int, float)) and bool(str(value).strip()) and not str(value).strip().startswith("<")
 
@@ -3514,7 +3514,19 @@ def _require_interpretation(state: dict[str, Any], definition: dict[str, Any], *
             "Affected unfinished checks lack matching creation-bound definition interpretation. "
             "Preserve the run and its history; reconcile unfinished obligations explicitly before progress. "
             "The installed definition cannot establish an old run's creation provenance."
+            + (_solve_way_on(state) if state.get("workflow") == "solve" else "")
         )
+
+
+def _solve_way_on(state: dict[str, Any]) -> str:
+    """What the agent does with an open Solve the update left behind; the old run is aborted first, because a
+    second run of the same task is refused while it is open."""
+    wid, task_id = state.get("workflow_id"), state.get("task_id")
+    task = "" if task_id is None else f" --task {task_id}"
+    record = state.get("variables", {}).get("state_file") or "<record>"
+    return (f" Way on, without asking the user: --abort {wid} --reason \"update: continued in a new run\", then "
+            f"--start solve{task} --set state_file {shlex.quote(str(record))}, then complete again the steps "
+            "whose evidence the record holds, each after its --next.")
 
 
 def _preflight_workflow(state: dict[str, Any], definition: dict[str, Any]) -> None:
@@ -4211,7 +4223,7 @@ def main() -> None:
 
     # Shared options
     parser.add_argument("--verdict", help="Project-relative retained Buddy decision path for --review-adopt")
-    parser.add_argument("--review-policy", help="evidence | spec_success | code_success for --review-check")
+    parser.add_argument("--review-policy", help="evidence | spec_success | spec_close | code_success for --review-check")
     parser.add_argument("--task", type=str, default=None, help="Task ID")
     parser.add_argument("--id", type=str, default=None, dest="wf_id", help="Workflow ID")
     parser.add_argument("--parent", type=str, default=None, help="Parent workflow ID")
@@ -4377,6 +4389,11 @@ def cmd_next(args: argparse.Namespace) -> None:
     except SchemaError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(EXIT_SCHEMA_ERROR)
+
+    if state.get("paused"):
+        wid = state["workflow_id"]
+        print(f"Workflow '{wid}' is paused; continue it with --resume --id {wid}")
+        return
 
     next_id = find_next_step(state, workflow_def)
     if not next_id:
@@ -4669,6 +4686,51 @@ def cmd_reap(args: argparse.Namespace) -> None:
         print(f"\nReaped {reaped} stale workflow(s).")
 
 
+def _require_detours_before_abort(state: dict[str, Any], reason: str, record: str | None) -> None:
+    """Exit with nothing changed while a run that built something lacks its detour answers
+    (skills/close_retro/SKILL.md §Abort): the step `detour-check`'s own check. `record` is --set state_file."""
+    workflow = state.get("workflow")
+    if (workflow not in detours.WORKFLOWS or state.get("parent_workflow_id")
+            or state.get("selected_route") in detours.SUB_ROUTES):
+        return
+    built = detours.BUILD_STEPS[workflow]
+    task_id = state.get("task_id")
+    if detours.step_rounds(state, built):
+        why = f"step {built} had begun"
+    else:
+        try:
+            done = task_id is not None and _task_status_done(int(task_id), {})
+        except (CompletionEvaluationError, OSError, ValueError):
+            done = False  # a broken task record must not hold open a run that built nothing
+        if not done:
+            return
+        why = f"task {task_id} is done"
+    if record:
+        state.setdefault("variables", {})["state_file"] = record
+    else:
+        _ensure_state_variables_resolved(state)
+    passed, detail = _detours_answered(state, {}, "detour-check")
+    if passed:
+        return
+    path, label = _detour_record(state)
+    wid = state.get("workflow_id")
+    if path is None:
+        label = (f"none is known ({label}); create docs/{workflow}/<date>-<slug>.md"
+                 f"{' with task_ref in its frontmatter' if task_id is not None else ''}, "
+                 "or name one with --set state_file <path>")
+    gaps = detail.partition(". Record: ")[0]
+    command = f"--abort {wid} --reason {shlex.quote(reason)}"
+    if record or (path is not None and task_id is None):
+        command += f" --set state_file {shlex.quote(str(state['variables']['state_file']))}"
+    answers = "\n".join(f"- {key}: no" for key in detours.KEYS)
+    print(f"ERROR: abort refused, nothing changed: {why}, so the detour questions are answered first "
+          f"(skills/close_retro/SKILL.md §Abort). {gaps}.\nRecord: {label}\nWrite into it:\n\n"
+          f"## Detours {wid}\n\n{answers}\n\nEach answer is `no`, `no: <reason>` or `yes: <place>`; after a yes "
+          f"also `## Proposals {wid}` with one to three numbered entries, each with `Moment:`, or `none: <reason>`.\n"
+          f"Then repeat: {command}", file=sys.stderr)
+    sys.exit(EXIT_VALIDATION_FAIL)
+
+
 def cmd_abort(args: argparse.Namespace) -> None:
     def _abort_closeout_best_effort(state: dict[str, Any], reason: str) -> list[str]:
         """Best-effort closeout before abort archive.
@@ -4723,6 +4785,7 @@ def cmd_abort(args: argparse.Namespace) -> None:
         sys.exit(EXIT_VALIDATION_FAIL)
 
     state = load_state(wf_id)
+    _require_detours_before_abort(state, reason, dict(getattr(args, "set", None) or []).get("state_file"))
     touched_steps = _abort_closeout_best_effort(state, reason)
     state["aborted"] = _utcnow()
     state["abort_reason"] = reason
@@ -4856,12 +4919,13 @@ def _named_guard_applies(guard_name: str, task_id: int) -> bool:
         content = (PROJECT_ROOT / rel).read_text(errors="replace")
         return "council-required: true" in content or "council_required: true" in content
 
-    task_path = PROJECT_ROOT / "docs" / "tasks" / f"{task_id:03d}.yaml"
-    try:
-        task_path.stat()
-    except FileNotFoundError:
-        return False
-    return True
+    for task_path in _task_yaml_candidates(task_id):
+        try:
+            task_path.stat()
+        except FileNotFoundError:
+            continue
+        return True
+    return False
 
 
 def _find_state_for_step(

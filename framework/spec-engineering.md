@@ -73,9 +73,9 @@ fetching extra information.
 Self-contained discipline forces clarity. It exposes hidden assumptions.
 It forces you to state constraints that would otherwise stay implicit.
 
-**Who provides this:** the user. The agent (Buddy) challenges hard — asks
-the difficult questions, stress-tests edge cases, uncovers gaps. But the
-answers come from the user. If user notices they do not yet know enough
+**Who provides this:** the user, for what they want and would notice later.
+The agent (Buddy) challenges hard, uncovers gaps and works out the technical
+answers himself (`skills/spec_authoring/SKILL.md`). If user notices they do not yet know enough
 to delegate, that is a valid outcome.
 
 ### 2. Acceptance criteria

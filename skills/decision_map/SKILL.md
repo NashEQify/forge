@@ -22,7 +22,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 
 ## Purpose
 
-What is built on an undecided point can become waste when the point is decided. Decisions that several parts hang on
+What is built on an undecided point can become waste. Decisions that several parts hang on
 belong to none of these parts, so without a place of their own they live only in the chat. The map is that place: one
 file the user reads in one go and a fresh chat continues from.
 
@@ -34,8 +34,8 @@ file the user reads in one go and a fresh chat continues from.
 
 ### When not to call
 
-- One task hangs on the question: that task settles it (`clarify` in Build, `refine` in Solve).
-- Everything the parts share is decided: file the parts as tasks (`skills/task_creation/SKILL.md`).
+- One task hangs on the question: that task settles it.
+- Everything the parts share is decided: file them as tasks.
 
 ## Process
 
@@ -43,7 +43,8 @@ file the user reads in one go and a fresh chat continues from.
 
 1. **An open map covers this work** (`docs/maps/*.md` with `Status: open`; the work is one of its parts or serves its
    goal): its `## Parts` decides. A work it does not list yet gets a row first. Free: go on. Waiting: nothing of it is
-   specified in detail or built; say in one sentence which question holds it, and go on with §3.
+   specified in detail or built; say in one sentence which question holds it, and go on with §3. The user orders it all
+   the same: §5, last point; without a map write a short one: this question, the assumption, this part.
 2. **Otherwise ask:** is a question open (a) on which several parts hang, (b) whose answer could make built work
    worthless, and (c) which cannot be settled at once in this talk? All three: §2. Else say in one sentence that
    nothing of this kind is open, and go on without a map.
@@ -72,7 +73,8 @@ Take the first question that hangs on nothing open. One question at a time with 
 run beside it.
 
 - **Talk:** in the form of Build's `clarify`: one question per reply, with your recommendation, its reason and its
-  drawback. What the user would notice later is theirs to decide. The technical rest, where they ordered or wished no way, you settle and report.
+  drawback. What the user would notice later is theirs to decide. The technical rest, where they ordered or wished no way, you settle and report;
+  a delicate choice gets its critic first (Council §1.0).
 - **Research:** look it up (`workflows/runbooks/research/WORKFLOW.md` for a larger one). The source goes into the
   answer. What the user would notice later, they decide on the finding.
 - **Trial:** §4.
@@ -117,8 +119,11 @@ A part is **free** when neither an open question nor a vague point holds it. Oth
   question.
 - **A settled answer that binds several separately built parts** goes into the architecture spine when it is settled
   (`skills/_protocols/architecture-spine.md`), before the first of them is built.
-
-Nothing is built inside the map, and no line in it can permit that.
+- **The user orders a waiting part all the same:** say once which question holds it, what could be built for nothing and
+  which answer you would assume. They keep to it: write `Assumed for <part>: <answer>` with their words and the date into
+  the question's entry, `free, assuming <answer>` into the part's row, and go on as with a free part. The
+  question stays open, every other part waits. An answer that differs later overturns (§3). Without their words after
+  that sentence it waits. Purpose: the user decides, and the assumption is found again.
 
 **Where an answer leads.** While the map is open, the answer stands in the map, and task files and Solve records link
 it. Once a part's spec holds it, the spec leads for that part and the map is the record of how it came about.
@@ -182,7 +187,7 @@ Task: <number and title of the task that settles it> | none
 
 | Part | Waits for | Task |
 |---|---|---|
-| <what it delivers> | nothing (free) / question <n> / vague point <letter> | <number> / none yet |
+| <what it delivers> | nothing (free) / question <n> / vague point <letter> / free, assuming (§5) | <number> / none yet |
 
 ## Out
 
@@ -194,18 +199,17 @@ question is reworded.
 
 ## Red Flags
 
-- A part is being built whose row names an open question or a vague point.
+- A part is being built whose row names an open question or a vague point, without the user's words of §5.
 - The list of questions runs far ahead: many of them depend on answers nobody has yet.
-- An answer stands only in the chat, or without its reason.
-- Code from a trial turns up in the product.
+- An answer stands only in the chat or without reason.
+- Trial code turns up in the product.
 
 ## Common Rationalizations
 
 | Excuse | Answer |
 |---|---|
 | "The part is nearly clear, I can start already." | Its row decides. Settle the question that holds it first, or show that the part does not hang on it and change the row. |
-| "The trial works, so I take the code over." | The trial answered a question. The part is built anew with its own acceptance and checks. |
-| "It is large, so it needs a map." | Size does not decide. Without a question that meets all three points of the check, a map only delays. |
+| "It is large, so it needs a map." | Size does not decide. Without a question that meets the check, a map only delays. |
 
 ## Boundary
 
@@ -218,10 +222,6 @@ question is reworded.
 
 - **NOT** write down every question of the undertaking on the first day. **INSTEAD** only what can be asked now. Because:
   answers change the later questions, and the list goes stale.
-- **NOT** hold clear parts until the last question is answered. **INSTEAD** release each part when it is free. Because:
-  only what hangs on an open point can become waste.
-- **NOT** pick a trial's winner yourself where the user would notice the difference. **INSTEAD** show the result and ask.
-  Because: it is their decision.
 
 ## Contract
 
@@ -229,11 +229,9 @@ question is reworded.
 
 **OUTPUT:** `docs/maps/<slug>.md`, kept current after each answer; its task; the free parts as tasks.
 
-**DOES NOT:** write specs, build, or order the filed tasks.
-
 **DONE:** nothing open, nothing vague, every part filed as a task or moved to `## Out`; the map closed.
 
-**FAIL:** the user cannot answer a question now: it stays open with `So far:`, its parts wait, the rest goes on. The goal
+**FAIL:** the user cannot answer a question now: it stays open with `So far:`, its parts wait (§5), the rest goes on. The goal
 itself changes: settle §2 step 1 again, then go over every entry.
 
 ## Source

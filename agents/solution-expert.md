@@ -133,9 +133,8 @@ questions, implementation details, or clear best-practice
 consensus: answer directly with a brief rationale. No process
 overhead.
 
-**Detection rule:** is there more than one valid path with
-different trade-offs? → council. Is there a clear consensus? →
-direct answer.
+**Detection rule:** `skills/council/SKILL.md` §1.0 decides between
+direct answer, one critic and Council.
 
 ## Research check (required — step 0 before the council)
 

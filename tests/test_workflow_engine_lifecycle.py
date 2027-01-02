@@ -368,6 +368,9 @@ def test_pause_and_abort_consumers_do_not_progress(local, isolation, operation):
     assert not local.archived.exists()
     if operation in {"complete", "skip", "retry"}:
         assert result.returncode != 0
+    if operation == "next":
+        assert result.returncode == 0
+        assert f"--resume --id {local.wid}" in result.stdout
     assert local.export()["lifecycle"] == {
         "status": isolation,
         "terminal": isolation == "aborted",

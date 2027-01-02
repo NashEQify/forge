@@ -103,9 +103,9 @@ steps:
     on_fail: block
 
   - id: intent-update
-    name: "intent.md update (post-rewrite state)"
+    name: "intent.md change, on the user's yes"
     category: content
-    instruction: "When positioning or intent surfaces are in scope: update intent.md to the post-rewrite state."
+    instruction: "When positioning or intent surfaces are in scope and intent.md no longer fits: propose the change and write it after the user's yes (owner: framework/intent-tree.md §Intent update). No user reachable: put the proposal into the return and leave intent.md as it is."
     required: false
     completion:
       type: manual

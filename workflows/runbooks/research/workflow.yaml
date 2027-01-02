@@ -26,7 +26,8 @@ steps:
       high: [research, synthesis, knowledge-capture, phase-close, commit]
     instruction: >
       Read existing research artefacts (max ~5 files, judgment-based) under
-      <active-context>/research/sota-*.md and docs/research/. Set quality
+      <active-context>/research/ (for Forge itself docs/research/), chosen by
+      subject. Set quality
       level: standard (1 agent, web synthesis is enough) or high (evidence
       required, ≥3 sources, adversary check). Pick mid-flow via
       `--complete scope --route <key>`. Default: standard.

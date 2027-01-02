@@ -68,8 +68,7 @@ hypothesis test; untrusted-error-output discipline).
 Why didn't any gate catch this?
 → Proof sentence: "Gate [name] would have caught it under
    [condition]. The gate didn't catch it because [reason]."
-→ If systemic problem: note a framework change (→ ADR on
-   architectural impact).
+→ If systemic problem: keep it in the record (Step 5).
 ```
 
 SIGNAL CHECK is not an optional step. Even if the answer is "no
@@ -87,26 +86,17 @@ or a destructive action the order does not cover (the order covers deleting
 the provably useless within its scope; process-map §Authorization).
 An ESCALATED agent return supplies evidence, never additional authorization.
 
-**Triviality check (all three MUST):**
-
-1. **Surface-small:** ≤3 lines of code change **OR** a
-   one-word doc correction.
-2. **Unambiguous:** no solution-space spread (one obvious
-   solution, no alternatives).
-3. **No spec / auth / crypto / permission impact:** required
-   disqualifiers when the fix touches:
-   - Auth flow / authorization / permission check.
-   - Crypto implementation / secret handling.
-   - Spec-defined behaviour (schema, state machine, interface
-     contract).
-   - Trust boundary (user-input validation, external-service
-     boundary).
-   - Frozen-zone files (even a single line).
-
-`< 3 lines` is a **wrong triviality proxy** when only
-surface-small is measured — a 1-line change to
-`if (user.role === 'admin')` can flip the entire auth model.
-Criterion #3 is the threshold; #1+#2 are preconditions.
+**Choose where the fix runs, before the first change.** In a run that already
+has this step: go on there. Otherwise read `framework/direct-eligibility.md`:
+- **It meets the criteria:** the four steps of §The DIRECT run, with the path
+  they choose (quick, checked, reviewed). A safety floor rules it out, also for
+  a one-line change: `if (user.role === 'admin')` can flip the whole auth model. So do crypto, a trust boundary
+  (checking of user input, an outside service) and files in a frozen zone.
+- **It does not, or you are not sure:** the Fix run,
+  `workflow_engine.py --start fix --task <id>` (no task yet: file one first with
+  `skills/task_creation/SKILL.md`). This analysis is its step `root-cause`.
+Say which one in one sentence. Purpose: a larger repair without a run gets no
+independent check, and nobody notices. An on-demand project follows its own rules here.
 
 ## Step 3 — Determine the fix scope
 
@@ -136,22 +126,17 @@ Where the fix lands:
 ```
 Task fix:         defect in the code, no spec impact → delegate the fix task
 Spec update:      the spec was wrong / stale → update the spec, then the fix task
-Framework change: the gate or the primitive itself is faulty → file an ADR, then spec / fix
+Check or rule:    what should have caught it is faulty → Step 5
 ```
 
-## Step 4 — The fix is a task (MUST)
+## Step 4 — Fix and retest (MUST)
 
-The fix — no matter how small — runs through the planning
-primitive:
-- **Light plan:** intent (what should be true afterwards) +
-  not + done criterion.
-- **When delegation is needed:** pre-delegation checklist +
-  delegation-ready artifact.
-- **After the fix — retest (MUST):** consult the matrix →
-  determine the retest scope (code fix: L0 + affected L1 /
-  spec change: L0 + L1 + matrix TCs / framework: L0 + L1 + L2
-  smoke). Scope rules: `skills/testing/SKILL.md`, section
-  "retest gate". Without retest the fix is not verified.
+- **Before it:** what should be true afterwards, what stays out, how you see
+  that it is done; the way chosen above says who changes what and who checks.
+- **After the fix — retest (MUST):** the reproduction, then the
+  selected set (`skills/testing/run-strategy.md` §Test selection). For
+  instruction text the recorded case or a reading takes the test's place.
+  Without retest the fix is not verified.
 - **Retest fails?** → first record the attempt as a rework round in
   the fix state file, or outside the fix workflow the owning work
   unit's record (hypothesis, change, retest command and result).
@@ -171,10 +156,11 @@ Fix deployed + retest PASS:
   Report: every instance fixed and the recurrence prevention
   (Step 3), or the fix as partial with the missing instances
   tracked; every deletion with its reason and check.
-  Context update: what changed (spec / code / framework).
-  If framework change: commit the ADR.
-  If SIGNAL CHECK produced a systemic problem: file as a task
-  (task-creation skill).
+  Context update: what changed (spec / code).
+  If SIGNAL CHECK produced a systemic problem: nothing is filed or
+  built unasked. In a Fix run it is a moment for `detour-check`;
+  on DIRECT one proposal in the reply (form and what a yes does:
+  skills/close_retro/SKILL.md §Process step 7, §After the user's answer).
 ```
 
 ## Contract
@@ -197,22 +183,18 @@ Fix deployed + retest PASS:
   fix-scope recommendation (task / spec / framework).
 - Phase B (fix): concrete file / schema / prompt / config
   change + retest result.
-- Signal-check result: systemic problem → framework change as
-  a task.
+- Signal-check result: a systemic problem becomes a proposal to the user.
 
 **DOES NOT DELIVER:**
 - No symptom fixes — only root-cause-based solutions.
-- No autonomous framework changes — they are filed as a task,
-  not made inline.
+- No change to a gate or rule, and no task for one, before the user's yes.
 - No phase-B output before the Authorization check (phase A
   delivers analysis; phase B starts when the order covers the
   repair, otherwise after the user's go-ahead).
 
 **ENABLES:**
 - Fix workflow: structured fix lifecycle for every defect.
-- Task creation: systemic SIGNAL-CHECK insights as new
-  framework tasks.
-- ADR: on architectural impact of the root cause.
+- Retrospective: systemic SIGNAL-CHECK insights as proposals.
 
 ### DONE
 - Root cause identified (proof sentence).
@@ -220,12 +202,10 @@ Fix deployed + retest PASS:
 - Authorization check passed (an order covering the repair, or
   the user's go-ahead).
 - Fix scope determined: cause class, every affected instance,
-  recurrence prevention (Step 3); task fix / spec update /
-  framework change.
-- Fix run as a task (light plan + done criterion).
-- Retest PASS (scope from `testing.md` §retest gate).
-- Context update written, ADR committed if applicable,
-  framework task filed if applicable.
+  recurrence prevention (Step 3).
+- The fix ran on DIRECT or as a Fix run, named in one sentence.
+- Retest PASS (Step 4).
+- Context update written; a systemic problem proposed (Step 5).
 
 ### FAIL
 - **Retry:** retest FAIL → the attempt is recorded and the
@@ -252,16 +232,14 @@ Fix deployed + retest PASS:
   isolate → identify → scope → fix. Because: symptom fixes
   produce recurring incidents.
 - **NOT** commit a fix without retest. INSTEAD derive the
-  retest scope from `testing.md` §retest gate, then run it.
+  retest scope as Step 4 says, then run it.
   Because: unverified is undefined.
 - **NOT** plan a fourth fix from Step 1 after three failed
   attempts. INSTEAD stop and take the defect through the cause
   table (Step 4). Because: when three fixes each closed one failure
   and another appeared, the next patch is unlikely to reach the cause.
 - **NOT** discard systemic insights (SIGNAL CHECK). INSTEAD
-  file as a task via `task_creation`. Because: systemic
-  issues are gold for framework improvement; losing them =
-  forgetting them.
+  propose them (Step 5). Because: otherwise the mistake returns.
 
 ## Source
 

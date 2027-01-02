@@ -32,15 +32,14 @@ Section numbers are skill-wide: §1 and §6–§10 here (§1.0a in `live-path.md
 ## Same-turn DIRECT check
 
 A check on DIRECT work that closes in its turn runs as `framework/direct-eligibility.md` §The DIRECT run says, and
-nothing else in this skill applies to it: no review brief, package, capture, persisted review or verdict file. Every
+nothing else in this skill applies to it: no review brief, package, capture, persisted review or verdict file. DIRECT
+work that does not close in its turn takes the package, never a capture (same section). Every
 other review follows the sections below.
 
 ## Mandatory capture and current decision
 
 Before initiating a software review intended to satisfy a mandatory result,
-readiness or completion boundary (a workflow step, a task's close, or DIRECT
-work that does not close in its turn, `framework/direct-eligibility.md`
-§The DIRECT run), load `skills/_protocols/evidence-pointer-schema.md`
+readiness or completion boundary of a workflow run, load `skills/_protocols/evidence-pointer-schema.md`
 §9. Resolve one exact owner and capture before dispatch. Declare code subject
 state/output exclusions before enumeration and check that they omit no required
 reviewed inputs. Use persisted-success capture stdout for producer metadata and
@@ -70,7 +69,8 @@ lost, resources spent, actions sent in someone's name, an account at risk);
 a live change a redeploy undoes takes the table like any other. Where it holds:
 check §1.0a; when that holds, `light`; else it is the L2 trigger of §1.1. No
 count cancels a floor; weigh actual impact, not LOC. §1.1 names which floor
-selects L2 (roster §3); other floors run L1 with three seats (§3) and their trigger lens.
+selects L2 (roster §3); other floors run L1 with three seats (§3) and their trigger lens. A contract
+only parts of this project share is no floor: it excludes `light` and takes L1 with one seat and its lens.
 
 Below those floors, ALL DIRECT criteria in `framework/process-map.md` plus
 an executed regression/behavior check allow `light` (single independent

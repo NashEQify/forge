@@ -225,7 +225,7 @@ process:
     title: Convergence Loop
     description: >
       Nur wenn Konvergenz nicht erreicht (Deep-Modus).
-      Fix via synthesize-Modus (7 Agents). Buddy schreibt keinen Spec-Content.
+      Fix durch Buddy (framework/agent-autonomy.md, Zeile Spec). Synthesize-Modus (7 Agents) nur auf Wunsch des Nutzers.
       Neue Sub-Agent-Instanzen mit aktualisierter Spec (KEINE vorherigen Findings — Bias-Praevention).
       SAVE nach jedem review-Run UND nach jedem synthesize-Run.
       Loop-Steuerung: siehe convergence_loop.algorithm.

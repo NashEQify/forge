@@ -70,8 +70,8 @@ superseded facts. A longer closed section leaves the same way, after
 its result went to its owner (a decision's leading text, the history for a course or an obligation).
 That other chats share the handoff is no reason to keep a closed section: its open remainder stays, as a pointer to
 its owner while an open item depends on it.
-Open topics, coordination, the held-back list, standing approvals and watch items
-stay. Keep a one-line pointer only while an open item still depends on it. No nine
+Open topics, coordination, the held-back list, standing approvals, watch items and what the
+user declined (so nobody asks again) stay. Keep a one-line pointer only while an open item still depends on it. No nine
 compulsory headings.
 
 Over 16,000 bytes (`wc -c`), more than a new session reads whole before acting, or when

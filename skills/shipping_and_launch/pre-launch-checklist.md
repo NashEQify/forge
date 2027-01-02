@@ -14,7 +14,8 @@ starts.
   (L0 ruff / mypy + the broad run: a production launch touches live
   infrastructure, a safety floor).
 - [ ] Build successful, no warnings.
-- [ ] Code Review Board PASS (L1 or L2 by stage choice).
+- [ ] Code Review Board PASS at the level its §1 gives (light
+  for a small live fix, `live-path.md` §1.0a).
 - [ ] No TODO comments that should be resolved before
   launch.
 - [ ] No `print()` / `console.log()` debug statements in

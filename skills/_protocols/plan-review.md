@@ -11,8 +11,8 @@ Loaded by: `frame/flow.md` step 3 (primary), `spec_board/SKILL.md`
 **Status:** this protocol is **not loaded explicitly** but applied
 by content in the skills that reference it:
 
-- `frame` step 3 runs the plan block + self-review + (when
-  non-trivial) plan-adversary review inline — without loading the
+- `frame` step 3 runs the plan block + self-review + the
+  plan-adversary's criteria inline — without loading the
   protocol file.
 - `spec_board` §0 does the same inline.
 
@@ -102,7 +102,7 @@ output, OR "skipped — pure wording edit" with rationale>
   solution" / "first-best" excuse did I almost lean on? <name it>
 ```
 
-## Plan-adversary-review block — template (for non-trivial)
+## Plan-adversary-review block — template (for a delicate plan)
 
 ```
 ### Plan-Adversary-Review
@@ -222,9 +222,9 @@ rule). Without the bind = filler → re-dispatch.
 
 - **NOT** plan as post-hoc justification. **INSTEAD** before
   execution.
-- **NOT** skipping self-review / adversary on a non-trivial
-  because "cheaper". **INSTEAD** dispatch is required; when in
-  doubt, run it.
+- **NOT** skipping the self-review on a non-trivial plan, or the
+  adversary on a delicate one (`skills/council/SKILL.md` §1.0),
+  because "cheaper". **INSTEAD** say which of the two it is.
 - **NOT** integrating findings pro forma. **INSTEAD** concrete plan
   change or justified rejection.
 - **NOT** "I already know what I want to build" → skipping the
@@ -236,7 +236,7 @@ rule). Without the bind = filler → re-dispatch.
 ## Gate rule
 
 Hard gate. Consumer skills reject runs without a visible plan
-block + self-review + (non-trivial) adversary review. On a
+block + self-review + (delicate, `skills/council/SKILL.md` §1.0) adversary review. On a
 mechanism change, the existing-primitives survey before the plan
 block is also required — a missing survey = plan-adversary
 BLOCKER per criterion 6.

@@ -41,9 +41,9 @@ Dispatch the `spec_amendment_verification` skill:
 - **Input:** `changed_specs` + `change_summary` from phase 2 +
   2b.
 - **Output:** PASS or ISSUES_FOUND.
-- **On ISSUES:** escalate to the user with the issue list.
-  Buddy does NOT fix autonomously — the user decides whether
-  the fix goes into the updated spec or into a neighbour spec.
+- **On ISSUES:** Buddy mends them, in the updated spec or the
+  neighbour spec, whichever the code and the decisions in force show
+  to be wrong, and verifies again. To the user goes only what they would notice.
 
 ---
 
@@ -132,9 +132,7 @@ encoding.**
 
    Code-evidence as of <commit_hash>
    ```
-4. After all updates: a consolidated change log in
-   `context/history.md`.
-5. The Code Gap Ledger is **NOT** committed (stays gitignored)
+4. The Code Gap Ledger is **NOT** committed (stays gitignored)
    — it is a working doc until user decisions are taken.
 
 ---
@@ -158,4 +156,3 @@ encoding.**
 - [ ] `spec_amendment_verification` ran.
 - [ ] CODE-BUG findings escalated to the user (when found).
 - [ ] git commit(s) with conventional messages.
-- [ ] `context/history.md` entry with change summary.

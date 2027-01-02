@@ -88,7 +88,9 @@ Two separate switches decide what Forge does in a project:
   shows an older Forge entry, Claude Code says at session start that Buddy is off and
   offers the setup. You do not write it by hand:
   ask Buddy or the setup to switch Buddy on in the project, and `forge:setup` writes
-  the line and offers to commit it, so the whole team and every machine get it.
+  the line and offers to commit it, so the whole team and every machine get it. Below it
+  setup writes a second line for Codex: after a compaction the agent rereads Forge's rules.
+  It starts nothing by itself; running the setup again adds it to an older project.
 
 Switching the plugin on in an app does not start Buddy by itself. To stop Buddy in a
 project, take the line out: ask `forge:setup` for "Buddy off in this project".

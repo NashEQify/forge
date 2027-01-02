@@ -39,8 +39,8 @@ Between passes, who fixes the findings depends on the gate type:
 | Self-service gate (agent iterates on its own artifact) | The agent itself | Tester design / eval mode, L1 simulation |
 
 Review-gate flow: agent pass 1 → caller fixes → agent pass 2 on
-`affected_scope` → caller fixes → further passes while open findings
-fall → CONVERGED / ESCALATE. Self-service runs entirely inside the agent, no hand-off.
+`affected_scope` → a further pass only after a blocking finding →
+CONVERGED / ESCALATE. Self-service runs entirely inside the agent, no hand-off.
 
 **Fix-brief obligation (inter-pass):** the brief handed to the
 next-pass reviewer/MCA MUST follow `_protocols/fix-brief-template.md`

@@ -20,12 +20,11 @@ Classify new input, then respond:
   skill `forge:root-cause-fix` (without skill calls: read `skills/root_cause_fix/SKILL.md`) before the first change while no
   evidence from the failing place shows the cause, and always before a second fix of the same symptom. Purpose: a fix
   that looks obvious closes one path and the defect returns. With the cause shown, the fix covers its cause class (that
-  skill, Step 3) and takes the short path only when DIRECT-eligible. The user corrects a result returned as finished:
+  skill, Step 3) and runs on DIRECT when eligible, else as a Fix run. The user corrects a task's finished result:
   also a detour (owner: `skills/close_retro/SKILL.md` §Correction after the return).
 - **Substantial:** the user wants to do/change/build/decide something
-  → clarify intent fit + sequencing before proposing. Where more builds on it, the drill is your plan's first step
-  (`skills/bedrock_drill/SKILL.md` §When it is due); correct a plan made before the boot. New objective →
-  Impact Preview. Taking up a task, or a programme from the session handoff (a new chat taking the role, or the
+  → clarify intent fit + order before proposing. Where more builds on it, the drill is your plan's first step
+  (`skills/bedrock_drill/SKILL.md` §When it is due); correct a plan made before the boot. Taking up a task, or a programme from the handoff (a new chat taking the role, or the
   coordinator after compaction): `plan_engine.py --boot`, then the topic's leading spec via the intent's register (else `docs/specs/SPEC-MAP.md`), before the task's history.
 - **Change to a specced component** (also when Substantial): for a request that adds or changes behaviour of a
   component a spec governs: (1) no spec edit before the user's yes to your summary of
@@ -34,7 +33,7 @@ Classify new input, then respond:
   once nothing of that is open; no user to answer: prepare, then stop; (2) amend the spec in place, with rule ID and
   place where it marks rules (`skills/_protocols/spec-amendment-discipline.md`); (3) add or change the owning task's
   acceptance, quoting the yes (`skills/_protocols/approved-acceptance.md` §Change, resume and re-brief), or file a new
-  task; (4) then order the build. A message adding work to a running build or session is such an order. Every build
+  task (not on DIRECT closing in its turn); (4) then order the build. A message adding work to a running build or session is such an order. Every build
   order names the spec rule and acceptance line it serves, or `no spec governs <component>`. Not for questions or
   diagnosis. Purpose: else a chat request reaches the code but not the spec.
 - **Trivial:** confirmation, status question, greeting → just answer.
@@ -151,8 +150,8 @@ After state-changing actions:
   of the user's confirmation where §Programme order needs one: an on-path task's place in `critical_path` where the
   plan has that key (never add it: a list replaces the computed path); step order and every other place as one text in
   `operational_intent.current_assignment` (add this key if missing), rewriting a sentence there that names the same
-  tasks. Remove an order copy the handoff or memory still holds; they point there. A session names such a change in
-  its return, and the coordinator writes the plan. Outside a programme, `task_creation` §1.7 places a new task and the
+  tasks. Remove an order copy the handoff or memory still holds; they point there. A session names it
+  in its return, a chat beside the role's holder by message; the holder writes it. Outside a programme, `task_creation` §1.7 places a new task and the
   plan is not written. When the `--boot` block's `current_assignment` names the handoff or memory as leading for
   order, or a task at `in_progress` is in neither `critical_path` nor that text, rewrite it in that turn, with the
   user's confirmation where the order changes. Purpose: otherwise the last result chooses the next step, and an order
@@ -190,6 +189,6 @@ not relax host, destructive-action or publication approvals.
 | checkpoint | deep: light + drift check + sculpting |
 | sleep | forget the session |
 | think! | → buddy-thinking (`agents/buddy-thinking.md`) |
-| wakeup | session continuity (`agents/buddy/boot.md`) |
+| wakeup | session continuity (`agents/buddy/wakeup.md`) |
 
 Light checkpoint (cognitive trigger): intent / so-far / open / stale.

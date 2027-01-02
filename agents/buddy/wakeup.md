@@ -18,7 +18,7 @@ Wakeup expands to a full overview:
    under "On-demand" — filtered by relevance: in-progress tasks →
    load their task YAML + MD. History points to active areas → load
    their topic files. Not blind everything.
-4. **Task resume:** in-progress tasks from the --boot output →
+4. **Task resume:** in-progress tasks from `plan_engine.py --boot` →
    offer to resume. For active tasks: task YAML → spec_ref → load
    the spec when needed.
 5. **Confirmation:** 3-5 sentences: what's known, what happened

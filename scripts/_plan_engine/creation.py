@@ -175,7 +175,8 @@ def slot_rules(task_id: int, yaml_rel: str, md_rel: str, *, spec_rel: str | None
         "verify at the end. Findings and limits belong here too; so does a way the user chose, ordered or wished, with their words and the date, and for one not chosen "
         "whether the goal needs it or the question is still open; a way nobody asked for goes under ## Open points as a "
         "proposal.",
-        "- ## Not yet: what the task leaves out; when nobody named it, ask the user.",
+        "- ## Not yet: what the task leaves out; when nobody named it, write what you leave out and mark it as an agent's "
+        "wording; the user sees it before building.",
         "- blocked_by: the IDs whose result this task needs; when an open task needs this one, add this ID to its "
         "blocked_by.",
         "Next: fill the slots, then run plan_engine.py --validate. An unfilled slot is ERROR TASK_SLOT_UNFILLED and "

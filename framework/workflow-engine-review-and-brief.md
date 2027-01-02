@@ -28,7 +28,8 @@ python3 "$FRAMEWORK_DIR/scripts/workflow_engine.py" --review-check STEP --id WOR
 A capture refusal or persistence error emits no success envelope. A repeat capture
 on the same subject keeps owner, iteration and run; a changed request (an added
 slot) moves the current adoption into history. The owner may retain capture when complete in a live workflow; missing
-capture cannot be backfilled. Mutations refuse paused, aborted, completed or
+capture cannot be backfilled; a review that ran without one is confirmed under a new capture
+(`skills/_protocols/evidence-review-capture.md` §9.2). Mutations refuse paused, aborted, completed or
 archived workflows. Explicit read-only checks can inspect retained evidence there,
 without saving, reopening or creating approval. Adoption refuses on contradictions
 and missing content (the full list is §9.4): noncurrent subject, a decision or
@@ -52,7 +53,7 @@ Mandatory pointer completion adds all three fields together:
 ```yaml
 review_owner_workflow: self  # or exact ID / flat variable
 review_owner_step: board-spec
-review_policy: spec_success # evidence | spec_success | code_success
+review_policy: spec_success # evidence | spec_success | spec_close | code_success
 ```
 
 On a review-backed check `min_schema_version` has no effect beyond rejecting values
@@ -64,7 +65,8 @@ unresolved primary, never for a missing resolved file. Mandatory qualification i
 checked even with force and cannot advance through warn/skip/escalate refusal.
 Ordinary pointer force/layout/legacy behavior remains unchanged.
 
-Current negatives permit evidence/repair only. spec_success permits spec PASS
+Current negatives permit evidence/repair only; `spec_close` also closes a Review whose
+open findings are listed. spec_success permits spec PASS
 without an unresolved mediator audit marker in a captured file; code_success
 permits code PASS or PASS_WITH_RISKS under existing risk rules. PARTIAL never
 permits success. Before review-derived task writes use the exact owner checker and

@@ -11,7 +11,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 # Agent: plan-adversary (stub pointer)
 
 **Status:** this persona is inline by default; a selected method that requires
-independent dispatch (including Frame and standard/full Council) takes precedence.
+independent dispatch (standard/full Council) takes precedence.
 The persona definition + mechanics live in
 `skills/_protocols/plan-review.md` as the single source of
 truth — this file is a discoverable pointer for supported agent runtimes.
@@ -51,8 +51,8 @@ turn — no separate sub-agent context.
 
 **Explicit spawn on:**
 - A selected method requiring an independent plan/frame review.
-- Extremely high stakes (foundation spec, schema change,
-  cross-layer impact).
+- A delicate plan (`skills/council/SKILL.md` §1.0) that no
+  critic or Council attacks anyway.
 - Disagreement between Buddy's inline check and the user's
   view.
 - User request ("dispatch plan-adversary explicit").

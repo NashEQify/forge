@@ -96,8 +96,9 @@ steps:
       remains reachable. Apply existing convergence_loop limits/severity rules.
       After relevant fixes explicitly retry board-dispatch, fresh-capture and run
       the applicable verification, adopt the new explicit decision and return
-      through the existing steps. Optional skip cannot satisfy required phase-close
-      spec_success. PASS remains subject to existing 0C+0H policy.
+      through the existing steps. An order to review alone is no order to mend: the
+      user gets the findings and decides; what they leave open closes with
+      NEEDS-WORK (phase-close). PASS remains subject to existing 0C+0H policy.
     skill_ref: skills/convergence_loop/SKILL.md
     required: false
     completion:
@@ -109,10 +110,14 @@ steps:
     category: deterministic
     instruction: >
       Before review-derived task YAML writes, load evidence-review-adoption.md (section 9.4-9.6)
-      and check this workflow's retained board-dispatch owner with spec_success.
+      and check this workflow's retained board-dispatch owner with spec_success
+      (a PASS) or spec_close (a NEEDS-WORK the user leaves open).
       Refusal/error leaves requested board_result/readiness/spec_states unchanged.
       On success use task_status_update with the exact owner and section 9.6 mapping,
-      then workflow_phase=close. Current negative evidence grants no forward readiness.
+      then workflow_phase=close. Current negative evidence grants no forward readiness:
+      a current NEEDS-WORK whose findings the user leaves open closes too, with
+      board_result REJECTED, readiness unchanged, every open finding above low in the
+      verdict's `remaining_findings:` and the user's words beside it.
     completion:
       type: compound
       checks:
@@ -122,7 +127,7 @@ steps:
           min_schema_version: 1
           review_owner_workflow: self
           review_owner_step: board-dispatch
-          review_policy: spec_success
+          review_policy: spec_close
         - type: manual
     on_fail: block
 

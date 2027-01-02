@@ -122,10 +122,10 @@ brief-architect's pre-flight, so each layer carries its own.
 
 A committed work record (return, decision, review, history entry) keeps the
 command, its exit status and the decisive result lines beside the claim:
-counts, failing names, the verdict, the hash that matched. It does not commit
-raw evidence: full command output, junit or other XML, logs, archives,
-patches, before/after images, snapshot JSON or copies of repository trees.
-Raw evidence stays in the staging copy or scratch space while the task runs;
+counts, failing names, verdict, matched hash. It does not commit
+raw evidence: full command output, XML, logs, archives,
+patches, images, snapshots or copies of repository trees.
+It stays in scratch space;
 the commit and Git history are the durable trace. A file that a live consumer
 reads (a development binding's source, a skill-eval fixture) is not raw
 evidence (`docs/STRUCTURE.md`).
@@ -133,8 +133,8 @@ evidence (`docs/STRUCTURE.md`).
 ### 8.5 Completion claims
 
 A completion claim says that work reached a state the rows below name. The claim carries the evidence its row
-requires, beside it in the record that makes it (the return, the final message, the task's records); there is no
-separate list. Without that evidence, write what holds instead of the claim: "not run", "ran before the last edit",
+requires, beside it in the record that makes it (the return, the final message, the task's records); no
+separate list. A final reply gives result and counts, commit or record the command and exit status. Without that evidence, write what holds instead of the claim: "not run", "ran before the last edit",
 "push pending", "unverified: <reason>". A claim no row names carries its command or `file:line` (§8.1).
 
 | Claim | Required evidence | Not sufficient |

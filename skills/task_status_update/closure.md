@@ -53,7 +53,8 @@ re-run`.
 ugrep / GNU / BSD — the project shell's `grep` is a ugrep wrapper).
 Inspect each hit in `operational_intent.goal`, `.done`,
 `.current_assignment` (the agreed order), each milestone's `desc`. Rewrite stale
-descs substantively. No hit → skip.
+descs substantively where this chat owns the plan; a commissioned session names the hits
+in its return instead (`agents/buddy/operational.md` §Post-Action Obligations). No hit → skip.
 
 After the sweep: `plan_engine --validate` (whole tree, no `<id>`
 arg) must PASS — dangling `blocked_by` is a graph error.
@@ -117,6 +118,9 @@ keep writing there per contract (see
 On flip to `done` the agent MUST:
 
 1. Add `context/history/<entry>.md` close-out.
+   A chat that started sessions, once the task is integrated and before it offers the next one: look at its size now
+   (`skills/knowledge_processor/coordinator-handoff.md` §Replacing the coordinating chat). Purpose: nothing else brings
+   it there, and every later task pays for the grown chat.
 2. Replace the task's handoff entries (running, next, held-back) with one line naming
    its closure, where this actor owns the handoff; otherwise name it in the return for
    its owner. A later session's save removes that line (`workflows/runbooks/save/WORKFLOW.md` §2).

@@ -44,22 +44,37 @@ The talk chat does this in order, without asking the user:
    - the files to read, by path, in place of any retelling of the talk;
    - this passage: “Something these files should have told you: ask the chat that started you in one message that names the
      file the answer should have stood in. Write the answer into that file before you go on; a path held by an open review
-     capture gets it after the adoption. List every gap in your return, also one you closed by looking it up
+     capture gets it after the step is completed. List every gap in your return, also one you closed by looking it up
      (owner: `agents/buddy/chat-cuts.md` §The building chat).”
    - this passage: “A question turns up that an open map in `docs/maps/` holds, or that other parts hang on as well: stop
      what hangs on it, go on with the rest, and report the question to the chat that started you. Write nothing into the
      map (owner: `skills/decision_map/SKILL.md` §6).”
+   - the paths the talk chat may still write in this checkout (next list), which the building chat leaves out of every
+     review capture: a write to a captured path makes the engine refuse the review.
 3. **Commit** files and brief where the project's rules allow a commit. Leave the workflow step open; the building chat
    completes it.
 4. **Start one visible building chat** for the task, with a fresh context (no copy of this chat), in this checkout (Claude
-   desktop app: `use_worktree: false`; engine state is not in Git, so another checkout has no run). Its prompt, with any
+   desktop app: `use_worktree: false`; engine state is not in Git, so another checkout has no run; `initiation: user_asked`,
+   since the user ordered the build: as `own_initiative` it is a card that waits for their click). Its prompt, with any
    background text the start call asks for, names the brief and the files and tells nothing of the talk. A chat that is
    itself a session starts it too. Refused: say in one line that the user's next message here starts it, and start it then.
+5. **Record it** in the same turn in the handoff's running sessions: task, chat ID, checkout and branch, run ID, the
+   return's path. Where another chat holds the coordinator role, send that chat the line instead. It leaves with the
+   return. Purpose: another chat, or this one after compaction, sees that somebody writes here.
 
-While the building chat runs, the talk chat writes nothing in that checkout, except plan and handoff where it is the
-coordinator, drafts of an interface with their contracts where the building chat reports them missing, and what an answer on an open map requires (`skills/decision_map/SKILL.md` §3, §5): the map, new tasks, tasks
+While the building chat runs, the talk chat writes nothing in that checkout, except plan and handoff where they are its
+own, drafts of an interface with their contracts where the building chat reports them missing, and what an answer on an open map requires (`skills/decision_map/SKILL.md` §3, §5): the map, new tasks, tasks
 that do not run, and the spine. It commits these by path; where the parts have branches of their own, on the branch they
-are cut from. What concerns the running task goes to the building chat as a message, a correction by the user with their words quoted. The talk chat ends its turn on a named wait (`agents/buddy/background-wait.md`): the
+are cut from. What concerns the running task goes to the building chat as a message, a correction by the user with their words quoted.
+
+**The user adds or changes something in the running task:** the building chat's acceptance block is read-only, so a message
+alone would be left out or built without a spec. The talk chat settles the point with the user, sends the building chat
+their words with the request to stop what hangs on it, and waits for its answer that no review is open. Then it writes the
+spec and the task's acceptance, has the changed rule checked (`skills/spec_board/depth-and-team.md` §2: which check before and
+after building began), reissues the brief (`skills/_protocols/approved-acceptance.md` §Change, resume and
+re-brief), commits them by path and sends the go-ahead with the commit.
+
+The talk chat ends its turn on a named wait (`agents/buddy/background-wait.md`): the
 building chat, its state as the host shows it, the return's path.
 
 ## The building chat
@@ -82,7 +97,8 @@ Where the user chose a draft of an interface, the talk chat shows them the pictu
 and the differences the return names.
 
 The talk chat brings the user the proposals the return carries, by `skills/close_retro/SKILL.md` §Process steps 5 and 7:
-only what it recommends itself, two sentences each, no account of the detour. Those still unanswered go into the line
+only what it recommends itself, two sentences each, no account of the detour. With them come the number of low findings left
+unfixed and at most three of them, which the return carries too (`skills/_protocols/finding-verification.md` §What follows). Those still unanswered go into the line
 `Open proposals:` of its own return, or without a coordinator into the handoff's open topics; it is not archived before
 they stand there. When the user corrects the returned result, it runs `skills/close_retro/SKILL.md` §Correction after
 the return, also when the repair is small.

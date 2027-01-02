@@ -215,8 +215,7 @@ Phase 5 commit; the post-pass checklist, NON-NEGOTIABLE).
   project-specific).
 - DIM map per changed section.
 - `spec_amendment_verification` result.
-- Commits with conventional messages.
-- `context/history.md` entry.
+- Commits with conventional messages; they carry the change summary.
 
 **DOES NOT DELIVER:**
 - No new features, no feature suggestions.
@@ -238,8 +237,8 @@ Phase 5 commit; the post-pass checklist, NON-NEGOTIABLE).
 - The 5 primitives were applied per update.
 - The 5 dimensions were self-checked via the DIM map (no
   `Missing`).
-- `spec_amendment_verification` PASS or escalated issues.
-- `spec_version` bumps, commits, history entry.
+- `spec_amendment_verification` PASS, or its issues mended.
+- `spec_version` bumps, commits.
 
 ### FAIL
 

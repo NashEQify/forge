@@ -51,8 +51,8 @@ Distinct from:
   post-code-review gate.
 - `skills/testing/` — test methodology, not production
   rollout.
-- `workflows/runbooks/save/WORKFLOW.md` step 10 (dashboard
-  deploy in background) — minimal docs deploy.
+- `scripts/deploy-docs.sh` — minimal docs deploy, with its own
+  authorization (`framework/process-map.md` §Authorization).
   shipping-and-launch is a production-service deploy with
   risk management.
 
@@ -83,7 +83,7 @@ What only this skill delivers:
 - A routine deploy that the project's runbook covers and a redeploy
   undoes: follow the runbook.
 - Docs-only deploy via `deploy-docs.sh` — minimal risk; the
-  save workflow step 10 is enough.
+  script with its authorization is enough, the save deploys nothing.
 - Internal-tooling updates without user impact — use
   code_review_board L1.
 - Pure bug fixes with clear reproduction — fix workflow + L1
@@ -209,7 +209,7 @@ post-launch verification).
 
 ### INPUT
 - **Required:** Code Review Board PASS
-  (`code_review_board` L1 or L2 done) — BEFORE the
+  (`code_review_board` done at the level its §1 gives) — BEFORE the
   pre-launch checklist.
 - **Required:** test suite PASS (every level via the
   `testing` skill; the broad run per `skills/testing/run-strategy.md` §Test selection).

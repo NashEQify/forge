@@ -15,7 +15,7 @@ the user's word or at this chat's replacement (§Session end).
 The chat the role entry names is the coordinator, whoever started it.
 The next commissioner may take the free role if the handoff lists no running session or remaining programme item.
 Leave an occupied programme, its entries and sessions to its owner. Do your own request inline, with isolated
-agents or in its building chat; starting that chat takes no role entry. After compaction reread the named units.
+agents or in its building chat; starting that chat takes no role entry, but its line (`chat-cuts.md` §The cut, step 5). After compaction reread the named units.
 
 Run prerequisites in the foreground, including verification and integration of the preceding return and checks
 on the integrated base for sequential work (`agents/buddy/concurrent-writers.md`). Log long checks to a file and
@@ -54,11 +54,11 @@ carriers; to a result that arrives again answer only `<session> — already repo
 Name a stopped writer next and apply `agents/buddy/concurrent-writers.md` §Cancellation and resume.
 Without inter-chat messages, tell the user of a wait you cannot check, read questions from the return and start a session
 for a further brief.
-After integration or discard, with no further brief planned, archive on the user's standing word, else offer it
-and do so on their yes. Without archiving, name the session to close. After integrating a finished task (software mode), when the host
+After integration or discard, with no further brief planned, archive it unasked under the conditions of
+`skills/knowledge_processor/coordinator-handoff.md` §Closing the old chats; cannot: name the session to close. After integrating a finished task (software mode), when the host
 reports this chat above 200,000 tokens, no question to the user is open and none of its sessions runs or owes a result,
 the coordinator starts its successor unasked, so later tasks do not pay for this chat
-(owner: `skills/knowledge_processor/coordinator-handoff.md` §Replacing the coordinating chat).
+(its §Replacing the coordinating chat).
 
 **Programme order.** The programme agreement in `docs/plan.yaml` (task order in `critical_path`, step order in
 `operational_intent.current_assignment`) says which task comes next; the two disagree, stale or empty → ask. While a

@@ -20,8 +20,7 @@ Resolve this reference against the framework root; retain the consumer CWD.
 
 # Skill: return-summary
 
-Format and rules for the return summary. Load it before
-step 8 (return).
+Format and rules for the return summary. Load it before the return.
 
 ---
 
@@ -33,10 +32,9 @@ step 8 (return).
 3. Every deviation is a discovery — even if worked around in the
    code.
 
-Examples: an env var is ignored, an API signature changed.
+Example: an API signature changed.
 
-`Discoveries: none` only after an explicit diff. Not as a
-default.
+`Discoveries: none` only after an explicit diff.
 
 Before returning, apply the agreement comparison in `framework/work-principle.md`
 to the actual commissioned assignment, outputs and evidence. `DONE` means that
@@ -49,7 +47,8 @@ its parent. Completion status does not substitute for tester confirmation.
 
 Each completion claim in a return or final message (tests pass, fixed, complete,
 met, pushed, active) carries the evidence its row in
-`skills/_protocols/evidence-author-claims.md` §8.5 requires, or states what holds instead.
+`skills/_protocols/evidence-author-claims.md` §8.5 requires, or states what holds instead. A final reply
+gives result and counts; commands and exit status stand in the commit, return or record.
 
 ## Original nested tester reports
 
@@ -82,9 +81,8 @@ actors: a brief, a return, and a report that carries a return to the user. A
 summary loses accuracy. What must stay exact travels as a verbatim copy or as a
 pointer to its source (`path:line`, a record, a commit): the user's words, the
 acceptance, identifiers, figures, findings, and decisions with their reasons.
-The summary orients and points there; it does not replace them. Whoever relies
-on such content to decide, integrate or report reads it at the source, not in
-the summary.
+The summary orients and points there. Whoever relies
+on such content to decide, integrate or report reads it at the source.
 
 ## Decisions I took for you
 
@@ -93,9 +91,8 @@ the final message of a turn that changed something or delegated work: a
 sub-agent's return summary, a session's return artifact, and Buddy's final
 message to the user. Within an approved scope the agent settles much without
 asking (the process map, §Authorization); the user reads the final
-message, not the records under it, so this list is where they see those
-choices and correct the wrong ones. It holds the points settled since your
-last final message.
+message, not the records under it, so this list is where they see and correct
+those choices. It holds the points settled since your last final message.
 
 **What goes on it.** A point goes on the list when both hold:
 1. **You settled it.** The request, the brief and the rules you followed left

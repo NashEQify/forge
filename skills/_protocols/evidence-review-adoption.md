@@ -73,6 +73,7 @@ capture or an adoption.
 |---|---|
 | `evidence` | Any recognized decision |
 | `spec_success` | Spec-family `PASS`, and no unresolved mediator audit marker in a captured file |
+| `spec_close` | Closes a Review run, grants no readiness: what `spec_success` permits, or `NEEDS-WORK` whose verdict lists its open findings in `remaining_findings:` |
 | `code_success` | Code-family `PASS` or `PASS_WITH_RISKS` |
 
 Spec decisions are `PASS|NEEDS-WORK`; code decisions `PASS|PASS_WITH_RISKS|FAIL|PARTIAL`. A current negative

@@ -36,7 +36,8 @@ and agents need.
 | Artifact | Canonical location (framework consumer) |
 |----------|---------------------------------------------------|
 | ADR / architecture decision | `docs/decisions/` |
-| Solve / large research | `docs/solve/`, `docs/research/` |
+| Solve record | `docs/solve/` |
+| Research, comparisons | `<active context>/research/` (`skills/knowledge_processor/larger-results.md`) |
 | Architecture notes | `docs/architecture/` |
 
 ### ADR path override (project-local adaptation)

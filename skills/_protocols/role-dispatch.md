@@ -10,7 +10,8 @@ file path that resolves against the project instead of the framework, and a read
 ## The call
 
 1. Look the role up in the host's agent listing at the moment of dispatch (Claude Code: the agent types the Agent tool
-   offers, a plugin role as `forge:<role>`; Codex: the roles `spawn_agent` offers).
+   offers, a plugin role as `forge:<role>`; Codex: the roles `spawn_agent` offers). A role of the same name from
+   another plugin (`<plugin>:<role>`) is not the Forge role: step 3.
 2. **Listed:** call that agent type. The host loads the role file and applies its tool limits.
 3. **Not listed:** call a general agent (Claude Code: `general-purpose`; Codex: `spawn_agent` without a role). Its
    prompt starts with this line, followed by the dispatch text the calling skill prescribes:

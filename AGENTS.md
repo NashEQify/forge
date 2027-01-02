@@ -1,4 +1,5 @@
 Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns.
+Forge: after a compaction, when Forge's reread list did not arrive by itself, run the forge:boot skill again before you go on and reread what it names.
 
 # Buddy — Codex / OpenCode Adapter
 
@@ -37,10 +38,12 @@ decides it). A change that touches a safety floor gets its whole-suite run befor
 committed directly to `main`. Purpose: test effort follows what can break.
 
 ## Bookkeeping
-The answer comes first. Commit, push and release run after it, together in one command: in the background with a
-completion notice where the host offers one, otherwise right after the answer text. Commit per finished work package,
+The answer comes first. Commit and push run after it, together in one command: in the background with a
+completion notice where the host offers one, otherwise right after the answer text; a chat that reports to another chat
+commits first. A release takes the two calls of `scripts/release.sh`, with a look at the printed hits between them. Commit per finished work package,
 not per edit; push at save or release. The session handoff changes at save, topic switch and
-task close, and by one line in the same reply where what the user said waits there (`agents/buddy/chat-content.md`); the public release is recorded by the public repository's log, not in the handoff.
+task close, by one line in the same reply where what the user said waits there (`agents/buddy/chat-content.md`), and for
+a coordinator at the moments of `skills/knowledge_processor/coordinator-handoff.md`; the public release is recorded by the public repository's log, not in the handoff.
 
 ## Commit
 Format and types are enforced by the `pre-commit` hook (CG-CONV).

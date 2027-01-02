@@ -97,11 +97,11 @@ Both are durable spec carriers (`framework/spec-engineering-implementation-specs
    - Handed back ("you pick", "just build it"): take the recommended draft and put it on the decisions list
      (`skills/return_summary/SKILL.md` §Decisions I took for you).
    - No person can answer: prepare the drafts, leave the step open and build nothing that hangs on the choice.
-   - Only a mockup was asked for: the choice ends this skill.
+   - Only a mockup was asked for: the choice ends it.
 5. **Derive the rest from the chosen draft.** Further surfaces, states, journeys and wording follow its look and its way
    of working; ask no question per slot. What the person would notice later and the draft did not show (a further
-   screen, a missing confirmation, something that cannot be undone) is named in one line each with the reply that
-   reports the contracts.
+   screen, a missing confirmation) is named in one line each with the reply that reports the contracts. What
+   cannot be undone or costs them something is asked before it is built.
 6. **Write the contracts.** When opening the two files, filling a slot or writing the closure table: read and follow
    `skills/ux_authoring/contracts.md` (the files, their slots, the source tag, the closure table). Then close the
    surfaces: every stated need has a surface and a journey step that delivers it, and every surface serves a stated
@@ -109,7 +109,8 @@ Both are durable spec carriers (`framework/spec-engineering-implementation-specs
 7. **Hand on.** Link both contracts from the behaviour spec's header; without a spec, name them in the task file. A
    behaviour the experience contract promises (a state transition, a confirmation, an error path) gets its matrix row in
    the behaviour spec (`skills/testing/SKILL.md` §Test design from the change). Then the board reviews the contracts
-   with the behaviour spec (`skills/spec_board/SKILL.md` §Process — mode ux). A brief that builds a covered surface
+   with the behaviour spec (`skills/spec_board/SKILL.md` §Process — mode ux). No board on the route: the code
+   review's brief names both contracts and asks for each empty, loading, error state; DIRECT: its path's. A brief that builds a covered surface
    names both contracts and the chosen draft (`skills/_protocols/mca-brief-template.md` §UX contracts).
 8. **After the build, compare.** Open the built surface in the state the draft shows, at the same width, and put its
    picture beside the draft's. A difference nobody decided is mended before the review; what a contract added (a
