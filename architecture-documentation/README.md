@@ -1,7 +1,7 @@
 # Forge documentation
 
-Forge is a discipline for software development with AI coding agents: skills, roles
-and workflows for the craft and for the workflow control around it. It takes a change
+Forge is an opinionated discipline for software development with AI coding agents, built
+above all for the single developer: skills, roles and workflows for the craft and for the workflow control around it. It takes a change
 along a connected path from intent to an evidenced close, keeps the project's context
 so work resumes across sessions, and offers reasoning methods for the decisions on the
 way. You work through one conversational entry, **Buddy**; single skills and methods
@@ -71,7 +71,7 @@ These pages answer different questions; they are not a mandatory reading sequenc
 These pages explain the reader experience. Exact lifecycle rules live in the
 [capability contract](../framework/capabilities.md), [Knowledge Processor](../skills/knowledge_processor/SKILL.md),
 [process map](../framework/process-map.md) and linked method/runbook sources.
-Installation profiles make capabilities available; project intent selects their use.
+The plugin, or on OpenCode the setup's boot skill, makes all capabilities available; project intent selects their use.
 
 Examples describe intended operation, not proof that a particular host has loaded
 its instructions. Check the actual host, permissions, files and outcome when that

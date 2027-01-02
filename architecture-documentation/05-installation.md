@@ -8,11 +8,11 @@ Install Forge from github.com/NashEQify/forge
 
 Your agent follows [INSTALL.md](../INSTALL.md) in the repository: it checks the prerequisites, adds the plugin on
 each host it finds (Claude Code, Codex; OpenCode needs no plugin step) and runs
-`scripts/forge_setup.py`, which writes the activation line into the project's `AGENTS.md`, Claude Code's `Read`
-rules and OpenCode's boot skill. Then it checks that a fresh session opens with Buddy's orientation line. Nobody
+`scripts/forge_setup.py`, which writes the activation line and a line for after a compaction into the project's
+`AGENTS.md`, Claude Code's settings (`Read` rules and, where it applies, the temp folder) and OpenCode's boot skill. Then it checks that a fresh session opens with Buddy's orientation line. Nobody
 edits a file by hand; the one exception is an older Forge boot entry someone wrote by hand, which the agent edits
-on your yes ([Earlier versions](#earlier-versions)). Once installed, the `forge:setup` skill switches Buddy on or off in a project or removes
-Forge, and most of the plugin's other skills offer it once when they run where Buddy is off.
+on your yes ([Earlier versions](#earlier-versions)). Once installed, on Claude Code and Codex the `forge:setup` skill switches Buddy on or off in a project or removes
+Forge (on OpenCode the agent runs `forge_setup.py` from the Forge folder), and most of the plugin's other skills offer it once when they run where Buddy is off.
 
 The rest of this page is the reference: what the agent runs, and how to do it by hand.
 
@@ -50,8 +50,8 @@ codex plugin add forge@forge
 ```
 
 `<marketplace>` is `NashEQify/forge` for the public repository, or the path of a local
-Forge checkout. A local checkout is read in place by Claude Code: an uncommitted edit
-in the checkout reached the next session without an update. Claude Code fell back to
+Forge checkout. Claude Code reads a local checkout in place: an edit there, also an
+uncommitted one, reaches the next session without an update. It fell back to
 HTTPS for the GitHub shorthand where no SSH key was configured. Codex copies the plugin
 into its cache, so an edit in a checkout does not reach a session until the plugin is
 removed and added again (`codex plugin marketplace upgrade` answered "up to date" and
@@ -65,7 +65,10 @@ The plugin lists twenty-two stand-alone skills (`council`, `frame`, `bedrock-dri
 `security-and-hardening`, `instruction-authoring`, `ux-authoring`, `frontend-ui-engineering`,
 `frontend-design-tty`, `caveman`, `show-open-tasks`, `shipping-and-launch`,
 `api-and-interface-design`, `session-diagnosis`, `improve-codebase-architecture`,
-`workflow-router`, `zoom-out`, `boot`, `setup`) and six read-only roles whose tool limits the host enforces.
+`workflow-router`, `zoom-out`, `boot`, `setup`). On Claude Code it also lists six roles whose tool limits the
+host enforces: five without the
+file-editing tools (the shell stays available, so read-only there is an instruction), and one
+that applies spec text patches and may start no agent.
 Its always-on cost is about 2,300 tokens: Claude Code's own estimate of 1,800 in a clean home for sixteen skills,
 and about 500, reckoned from their length, for the six added since. Estimates for the same package have differed between installs by a few hundred tokens. Every other skill and
 role is reached by path from the framework tree and runs as a general agent reading its
@@ -82,10 +85,11 @@ Two separate switches decide what Forge does in a project:
   trusted project's `.codex/config.toml`. A project where the plugin is switched off
   lists none of Forge's skills.
 - **The activation line** decides whether Buddy, Forge's orchestrator, starts. Buddy
-  starts only in a project whose `AGENTS.md` carries it. On Claude Code the line on any
-  local branch starts him in every checkout of that repository; on Codex and OpenCode the
+  starts only in a project whose `AGENTS.md` carries it. On Claude Code the line on any local branch starts him in every checkout of
+  that repository, and a line newly added on the fetched upstream starts him in the checkouts
+  of the branch that tracks it; on Codex and OpenCode the
   checkout's own `AGENTS.md` must carry it. Where it is missing but the project
-  shows an older Forge entry, Claude Code says at session start that Buddy is off and
+  shows an older Forge entry or a `Forge workflows:` line in `intent.md`, Claude Code says at session start that Buddy is off and
   offers the setup. You do not write it by hand:
   ask Buddy or the setup to switch Buddy on in the project, and `forge:setup` writes
   the line and offers to commit it, so the whole team and every machine get it. Below it
@@ -93,7 +97,9 @@ Two separate switches decide what Forge does in a project:
   It starts nothing by itself; running the setup again adds it to an older project.
 
 Switching the plugin on in an app does not start Buddy by itself. To stop Buddy in a
-project, take the line out: ask `forge:setup` for "Buddy off in this project".
+project, take both lines out: ask `forge:setup` for "Buddy off in this project". Buddy
+keeps starting while the line still stands in a folder above or, on Claude Code, on
+another local branch; setup says so, and it has to come out there too.
 Switching the plugin off for that project removes Forge's skills there, but it is not
 the way to stop Buddy while the line stays: on Codex the line can still lead the
 session to Forge's boot.
@@ -101,29 +107,32 @@ session to Forge's boot.
 ## Switch Buddy on
 
 `python3 <plugin root>/scripts/forge_setup.py` makes each of the writes below and is what the agent runs:
-`status` (what is set), `project --project DIR` (the line, Claude Code's `Read` rules and, where it
+`status` (what is set), `project --project DIR` (the lines, Claude Code's `Read` rules and, where it
 applies, its temp folder),
 `project --project DIR --off`, `every-session --off` (see [Earlier versions](#earlier-versions)) and `remove`.
 Each prints what it wrote; running it again changes nothing, and `--dry-run` writes nothing.
 
-**In one project.** `project --project DIR` adds this line to the project's
-`AGENTS.md`; commit it, so a teammate who clones the project gets Buddy too:
+**In one project.** `project --project DIR` adds these two lines to the project's
+`AGENTS.md`; the first switches Buddy on, the second tells the agent to reread Forge's
+rules after a compaction. Commit them, so a teammate who clones the project gets Buddy too:
 
 ```text
 Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns.
+Forge: after a compaction, when Forge's reread list did not arrive by itself, run the forge:boot skill again before you go on and reread what it names.
 ```
 
 Codex reads `AGENTS.md` itself and runs the skill. Claude Code does not read
 `AGENTS.md`; the plugin's boot hook looks for the same line and injects the boot. Where
-the line is absent, the hook boots nothing (it only clears old skill links,
-[Earlier versions](#earlier-versions)), so the plugin costs a project without it only
-the skill listing. Buddy's first reply opens with a line naming the machine, the time and
+no such line is found, the hook boots nothing: it clears old skill links ([Earlier
+versions](#earlier-versions)) and, where the project shows an older Forge entry or a
+`Forge workflows:` line, says that Buddy is off. The plugin then costs the project only the
+skill listing. Buddy's first reply opens with a line naming the machine, the time and
 the folder; if the assistant answers without it, Forge did not load.
 
 **Reads outside the project.** A plugin user needs an allow rule so the boot's reads do
 not prompt on every start: `Read(//<plugin root>/**)` for the checkout or cache that
-holds the plugin; without it, the boot's reads prompt. The setup also writes two deny
-rules that keep secret files (`.env`, SSH keys) unread. `additionalDirectories` is not a
+holds the plugin; without it, the boot's reads prompt. On Claude Code the setup also
+writes two deny rules that refuse reading `.env` files and SSH keys named `id_*`. `additionalDirectories` is not a
 substitute: it also loads that folder's `.claude/skills` and `.claude/agents`.
 
 **Temp folder on disk.** On Linux, when the system temp folder lies in main memory (tmpfs or
@@ -152,16 +161,16 @@ Earlier versions also started Buddy by path: a block between Forge's markers in 
 project's `AGENTS.md` or `CLAUDE.md`, or a section written by hand that names a Forge
 folder. A session started that way gets none of what the plugin delivers.
 `forge_setup.py status --project DIR` lists such entries (`old_boot`);
-`project --project DIR` takes out a block Forge wrote and puts the activation line in
-its place, and lists a hand-written entry without editing it: the agent shows it to you
-and edits it on your yes.
+`project --project DIR` takes out a block Forge wrote and makes sure the two lines stand in `AGENTS.md`, and lists a hand-written entry without editing it: the agent shows it to you
+and edits it on your yes. Setup also lists skill files an earlier version left in the
+project that would take precedence over the plugin's, and removes them only on your yes.
 
 Earlier versions also installed links to Forge's skills in `~/.agents/skills`, with a list
 of them in `.forge-managed.json`. Beside the plugin, Codex shows such a skill twice. At a
 Claude Code session start the plugin removes a listed link by itself when its file is
 unchanged and either Codex has the Forge plugin enabled and lists that skill from it (needs
 Python 3.11) or its target is gone from a Forge checkout that is still there. Links you changed or added stay, and so do links to skills the
-plugin does not list. `python3 <root>/scripts/clean_installed_wrappers.py --dry-run` prints
+plugin does not list whose target is still there. `python3 <root>/scripts/clean_installed_wrappers.py --dry-run` prints
 what would go.
 
 ## CI in your repository (optional)
@@ -177,19 +186,18 @@ push of a repository, over its whole history):
   `solve`, `build`, `audit`, `research`, the scope optional and an optional
   ` [Task-NNN]` at the end. This is the format Forge's local hooks enforce.
 - **Secret scan:** gitleaks over each commit's changes, with the gitleaks configuration
-  of the range's base commit (or gitleaks' default), not the one a pushed commit brings.
+  from where the branch leaves the default branch (on the default branch, from the
+  range's base commit), or gitleaks' default, never the one a pushed commit brings.
   In CI a finding fails the run; the local hook only warns.
 
 Commits that GitHub makes itself (merge, squash and revert commits made on GitHub, whose
 committer is GitHub) and commits by bot accounts (author name ending in `[bot]`, such as
-Dependabot) never pass through a local hook. By default the commit-message checks (the
-format and, where declared, the route trailer) exempt them and
-names each one in the log; the secret scan still covers them. The exemption trusts the
+Dependabot) never pass through a local hook. By default the commit-format check
+exempts them and names each one in the log; the secret scan still covers them. The exemption trusts the
 commit's committer and author fields, which whoever makes a commit can set, so it keeps
 the format check for cooperating contributors, not against a deliberate one. Set
 `host-commits-format: strict` to check every commit, for example when you squash-merge
-with conforming pull-request titles; under `strict` a bot or GitHub-made commit that
-touches a declared product path is refused, since it carries no route trailer.
+with conforming pull-request titles.
 
 Your own tests, builds and linters stay yours: run them as commands through the
 `commands` input, or as your own or external workflows next to Forge's job in the same
@@ -221,19 +229,21 @@ the ref you use in `uses:`, and the run prints the commit it fetched), `commands
 `NashEQify/forge`) and `runs-on` (default `ubuntu-latest`; the Forge job needs a Linux
 x64 runner). The workflow supports the `push` and `pull_request` events and fails on any
 other. GitHub Actions cannot call a workflow whose name arrives as an input, so your
-other workflows are jobs in your file, as above. A push whose base commit is no longer in
-the repository (a force push) or a shallow clone fails with that reason rather than
-checking fewer commits. The run reports after a push; it blocks a merge only if you make
+other workflows are jobs in your file, as above. A force push to another branch is checked
+from where that branch leaves the default branch. A force push to the default branch whose
+old tip is gone, or a shallow clone, fails with that reason rather than checking fewer
+commits. The run reports after a push; it blocks a merge only if you make
 it a required check in your repository's branch protection.
 
 ## Updating
 
 Claude Code and Codex update the plugin through their own commands (`claude plugin
 marketplace update forge` and `claude plugin update forge@forge`; on Codex `codex plugin
-remove forge@forge` then `codex plugin add forge@forge`, which brought a newer commit into the cache
-where `codex plugin marketplace upgrade forge` had not been shown to). Both answered "already at the latest version" when nothing
-had changed; an update to a newer commit was not shown. A local marketplace on a Forge
-checkout follows the checkout (`git -C ~/forge pull`) on Claude Code, and OpenCode's
+marketplace upgrade forge`, then `codex plugin remove forge@forge` and `codex plugin add
+forge@forge`; the upgrade alone was not shown to bring a new commit). These commands bring
+a newer release into the host's copy. For a local marketplace on a Forge checkout, pull the
+checkout (`git -C ~/forge pull`). On Claude Code that is enough; on Codex then run remove
+and add, without `marketplace upgrade`, which works only for a Git marketplace. OpenCode's
 boot skill reads the Forge folder it names in place. Sessions already running keep what
 they loaded. Changing Forge's own sources on a machine whose sessions read them follows
 [installation activation](../framework/installation-activation.md).

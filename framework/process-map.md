@@ -29,7 +29,7 @@ the Authorization section applies to both modes.
 
 | I want to... | Workflow | Runbook |
 |-------------|---------|---------|
-| “Forge my idea” — work out what would solve an open problem | **Solve** | `workflows/runbooks/solve/WORKFLOW.md` |
+| Work out what would solve a problem whose solution is still open | **Solve** | `workflows/runbooks/solve/WORKFLOW.md` |
 | Clear up a large undertaking whose shared decisions are still open | **Decision map**, then Build per part | `skills/decision_map/SKILL.md` |
 | Implement a feature/task | **Build** | `workflows/runbooks/build/WORKFLOW.md` |
 | Write/design a spec | **Build** (Specify) | `workflows/runbooks/build/WORKFLOW.md` |

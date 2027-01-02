@@ -32,16 +32,17 @@ storage policies, operational approvals or domain meaning.
 ## Buddy as Orchestrator
 
 Buddy is the conversational entry. It reads the active workspace's intent and
-rules before choosing how to work. Every installation takes the minimal on-demand
-start when the project does not select software development.
+rules before choosing how to work. Where Buddy is
+[switched on](05-installation.md#two-switches), a project that does not select
+software development takes the minimal on-demand start.
 
-On-demand work follows local rules and invokes Forge methods when explicitly
-requested. Installing a workflow engine, finding a task file or working in a
+On-demand work follows local rules. Forge methods run when you ask for them, and
+Buddy starts Bedrock or Council himself when their trigger applies. Installing a workflow engine, finding a task file or working in a
 folder containing scripts does not select a software workflow. Selection belongs
 to [workflow selection](../framework/workflow-selection.md).
 
-Every session runs its whole start before the first answer, whatever the size of
-the first request. Every installation runs the
+Every session in which Buddy starts runs its whole start before the first answer, whatever the size of
+the first request. Every such start runs the
 [start sequence](../agents/buddy/boot.md): orientation, a check for remote updates,
 workflow selection, and the [framework invariants](../framework/invariants.md), the
 rules that hold in every project. The selected mode continues in
@@ -72,6 +73,10 @@ Frame clarifies the problem; Bedrock examines its foundations; Council compares
 perspectives. Their contracts accept supplied context without a Git repository,
 software task or stored profile.
 
+Most delicate decisions get one independent critic; a full Council is for a choice
+with several viable ways that is hard to reverse and touches several components, or
+that falls under a fixed floor ([gate](../skills/council/SKILL.md)).
+
 Independent Council modes separate member analysis from consolidation. Complete
 reports reach the Chief before consolidation; Buddy retains decision ownership
 and checks consequential source claims. Agreement does not prove correctness.
@@ -84,7 +89,8 @@ separately; saving a proposal does not turn it into an accepted decision.
 
 Software development adds explicit runbooks and mechanical state. The build
 runbook organizes specification, preparation, execution, verification and closeout;
-other runbooks handle defects, research and review. Their gates apply to selected
+other runbooks handle open solutions, defects, research, review and documentation
+rewrites; save and housekeeping are common to all work. Their gates apply to selected
 work, with proportionality defined by the process map.
 
 The plan engine validates project planning data. The workflow engine interprets
@@ -100,8 +106,9 @@ Local `.workflow-state/` is gitignored; pushing a handoff does not transport it.
 
 | Layer | Responsibility |
 |---|---|
-| Entry instructions | Who the user is, where the framework lives, and what to load at start |
-| Framework invariants | The rules that hold in every project, read before the first answer in every installation |
+| Entry instructions | Who Buddy is, where the framework lives, and what to load at start |
+| Framework invariants | The rules that hold in every project, read before the first answer wherever Buddy starts |
+| [Standing rules](../framework/standing-block.md) | A short set that holds every turn, delivered at session start and again after compaction (on Codex and OpenCode the agent rereads them when the second `AGENTS.md` line asks for it) |
 | Operational instructions | Working and delegation rules for the selected capability |
 | Skills, references and protocols | Detail loaded when the current action needs it |
 
@@ -119,8 +126,8 @@ Generated wrappers forward to canonical files rather than copying policy.
 ## Hooks (Mechanism)
 
 Shared Git hooks provide commit-time checks when installed in the active repository.
-Configured Claude SessionStart scripts support boot; Codex uses managed AGENTS
-instructions and OpenCode uses its launcher. Forge runs one tool-event hook, on Claude Code:
+On Claude Code the plugin's SessionStart hook starts Buddy; on Codex and OpenCode the
+project's `AGENTS.md` line asks for the `forge:boot` skill. Forge runs one tool-event hook, on Claude Code:
 a `PostToolUse` hook on `Bash` that names the file holding a command's output when the host moved it there. It
 has no `PreToolUse` or `UserPromptSubmit` hook; Codex and OpenCode run no Forge tool-event hook.
 

@@ -14,7 +14,7 @@ owner without relying on copied line counts or an old inventory snapshot.
 | Installation availability versus workflow selection | [Workflow selection](../framework/workflow-selection.md) |
 | Authorization survives phase changes without expanding scope | [Process map: authorization](../framework/process-map.md#authorization) |
 | Proportional development process and DIRECT eligibility | [DIRECT eligibility](../framework/direct-eligibility.md) |
-| The coding agent builds at any size except the quick path, where Buddy does; the check follows the path Buddy chose per change, and the reply names it | [Operational rules](../agents/buddy/operational.md#phase-1-receive), [the DIRECT run](../framework/direct-eligibility.md#the-direct-run), [code delegation](../framework/invariants.md#4-code-delegation) |
+| The coding agent builds at any size except the quick path, where Buddy does; the check follows the path Buddy chose per change, and the commit message names it | [Operational rules](../agents/buddy/operational.md#phase-1-receive), [the DIRECT run](../framework/direct-eligibility.md#the-direct-run), [code delegation](../framework/invariants.md#4-code-delegation) |
 | Who writes each development artifact | [Agent autonomy](../framework/agent-autonomy.md) |
 | Duplicate check and one task per deliverable | [Task creation](../skills/task_creation/SKILL.md) |
 
@@ -60,7 +60,7 @@ share a mistaken assumption.
 | Bound export/restore without progression | [Development continuation](../framework/development-continuation.md) |
 | Definition compatibility | [Compatibility contract](../framework/workflow-compatibility.md) and [manifest](../framework/workflow-compatibility.yaml) |
 | Task status reconciliation | [Task-status skill](../skills/task_status_update/SKILL.md) |
-| Local workflow-state exclusion from Git | [Git ignore rules](../.gitignore) |
+| Which workflow-state files Git ignores | [Git ignore rules](../.gitignore) |
 
 A handoff is a continuation route, not a substitute for authoritative engine state.
 A source repository's ignore rules also do not establish how another consumer
@@ -71,10 +71,11 @@ synchronizes its files; inspect that consumer's rules before making a transport 
 | Claim or question | Authority |
 |---|---|
 | The entry units the boot names | [User-scope resolver](../scripts/user_scope.py) (`ENTRY_UNITS`) |
-| The plugin package, its hooks and its release check | [Manifest](../.claude-plugin/plugin.json), [hooks](../orchestrators/claude-code/plugin-hooks.json), [moved-output notice](../orchestrators/claude-code/hooks/moved-output-notice.sh), [release check](../scripts/plugin_release_check.py) |
+| The plugin package and its hooks | [Manifest](../.claude-plugin/plugin.json), [hooks](../orchestrators/claude-code/plugin-hooks.json), [moved-output notice](../orchestrators/claude-code/hooks/moved-output-notice.sh) |
 | The plugin setup's writes, including OpenCode's boot skill | [Setup writer](../scripts/forge_setup.py), its `--help` output |
 | How a source change reaches the hosts | [Installation activation](../framework/installation-activation.md) |
-| Codex roles and boot entries | [Codex generator](../scripts/generate_codex_agents.py) |
+| Codex boot | [Boot skill](../skills/boot/SKILL.md), [resolver](../scripts/user_scope.py) |
+| The Forge repository's own Codex role files | [Codex generator](../scripts/generate_codex_agents.py) |
 | Cursor rules-based support | [Cursor adapter](../orchestrators/cursor/README.md) |
 | Commit-time checks and advisory limits | [Git hook](../orchestrators/claude-code/hooks/pre-commit.sh) |
 | Mechanical versus protocol enforcement | [Enforcement registry](../framework/enforcement-registry.md) |

@@ -22,7 +22,8 @@ flowchart TD
 
 The capabilities compose: a decision can use stored knowledge, and a development
 workflow can invoke a reasoning method. The [capability contract](../framework/capabilities.md)
-owns the boundaries. Profile selection controls availability, not workflow selection.
+owns the boundaries. Installing Forge makes all three available; it does not select a
+software workflow.
 
 ## Knowledge and continuity
 
@@ -72,10 +73,10 @@ contribution stays visible; the diagram's arrows are not success evidence.
 flowchart TD
     A[Problem, constraints and available evidence] --> B{Where is the uncertainty?}
     B -->|Problem shape| F[Frame]
-    B -->|Underlying assumption| D[Bedrock]
+    B -->|Goal or underlying assumption| D[Bedrock]
     B -->|Choice between alternatives| C[Council]
     F --> FO[Reformulated problem and solution space]
-    D --> DO[Assumptions, values and implications]
+    D --> DO[The goal to solve for and what it rests on]
     C --> CO[Positions, trade-offs and recommendation]
     FO --> R[Usable inline report with uncertainty]
     DO --> R
@@ -86,7 +87,9 @@ flowchart TD
 
 Supplied context is sufficient. No repository, software task or engine record is
 required. Independent Council modes collect member investigations before Chief
-consolidation and Buddy's source checks. Interactive Council uses moderated dialogue.
+consolidation and Buddy's source checks. When Buddy calls for a second view on its
+own, most delicate decisions get one critic instead. Interactive Council uses moderated
+dialogue.
 [Frame](../skills/frame/SKILL.md) · [Bedrock](../skills/bedrock_drill/SKILL.md) · [Council](../skills/council/SKILL.md).
 
 ## Software development
@@ -117,17 +120,20 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A[Authorized feature] --> B[Select proportional Build path]
-    B --> C[Establish required contract and preparation]
+    A[Authorized feature] --> B{Eligible for the short path?}
+    B -->|Yes| S[Record, build, check, report]
+    B -->|No| P[Work out the purpose and open decisions]
+    P --> Y[Your yes to what you get]
+    Y --> C[Spec and preparation]
     C --> D[Implement]
     D --> E[Verify behavior and review]
     E --> F[Close selected obligations]
 ```
 
 Eligible DIRECT work uses a short complete lifecycle rather than every preparation
-gate: record, build, check, report, with the check chosen per change (quick: Buddy
-makes and tests it; checked: the coding agent builds, Buddy checks the diff and
-tests; reviewed: the coding agent builds and a separate agent run checks).
+gate, with the check chosen per change (quick: Buddy makes and tests it; checked: the
+coding agent builds, Buddy compares its test evidence with the outcome; reviewed: the
+coding agent builds and a separate agent run checks).
 Larger or consequential changes retain their selected path's safeguards.
 The [Build runbook](../workflows/runbooks/build/WORKFLOW.md) and runtime route definition
 own the detailed sequence.

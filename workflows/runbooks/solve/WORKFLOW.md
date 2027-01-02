@@ -10,7 +10,7 @@ in your return or reply; never into the installed copy.
 
 ## Trigger / NOT for
 
-**Trigger:** “Forge my idea” followed by the idea or problem, "solve: [problem]", unclear problem with no clear
+**Trigger:** "solve: [problem]", a problem whose solution is still open, unclear problem with no clear
 workflow allocation, meta-problems (new processes, structural
 questions, methodology decisions).
 

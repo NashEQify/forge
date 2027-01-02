@@ -16,7 +16,8 @@ knowledge and local rules. They may be separate directories.
 | `skills/_protocols/` | Shared method protocols | [Protocol navigation](../skills/_protocols/navigation.md) |
 | `workflows/runbooks/` | Common save/housekeeping and development runbooks | [Process map](../framework/process-map.md) |
 | `scripts/` | Installers, continuity helpers, engines and generators | [Script reference](../framework/scripts.md) |
-| `orchestrators/` | Host launchers, adapters and integration assets | [Host integrations](07-tool-integrations.md) |
+| `orchestrators/` | Host hooks, adapters and integration assets | [Host integrations](07-tool-integrations.md) |
+| `.claude-plugin/` | Plugin and marketplace manifests for Claude Code and Codex: listed skills, roles and hooks | [Installation](05-installation.md#the-plugin) |
 | `.claude/` | Claude wrappers and integration files | [Claude adapter](07-tool-integrations.md#claude-code) |
 | `.codex/` | Repository Codex configuration and role templates | [Codex adapter](07-tool-integrations.md#codex) |
 | `references/` | Supporting reference material | [Reference navigation](../references/navigation.md) |
@@ -45,7 +46,7 @@ not a requirement to create every file for every conversation:
 ```text
 <workspace>/
   intent.md                    goal and workflow selection
-  AGENTS.md or CLAUDE.md        local working rules
+  AGENTS.md or CLAUDE.md        local working rules; AGENTS.md also holds the line that starts Buddy
   context/
     navigation.md              routes to project knowledge
     session-handoff.md         current continuation, if this is the local name
@@ -59,7 +60,7 @@ navigation and storage instructions before defaults.
 
 ## Local state versus shared content
 
-Installation manifests and journals track managed files and activation. Continuity
+The setup's record and the generators' manifests track what Forge wrote and switched on. Continuity
 locks coordinate local writers. Pending continuity records preserve unfinished
 publication in their responsible scope. These have different owners and must not
 be treated as interchangeable caches.

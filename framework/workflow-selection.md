@@ -36,8 +36,8 @@ Council and other Forge methods remain available on explicit request for
 their scope. Standalone methods keep the project in on-demand mode. Preserve
 existing workflow records and resume only the authorized work.
 
-When the user asks Buddy to **“Forge my idea”**, follow the
-[Solve runbook](../workflows/runbooks/solve/WORKFLOW.md) for that idea.
+When the user asks for Solve by name (“solve: <problem>”), follow the
+[Solve runbook](../workflows/runbooks/solve/WORKFLOW.md) for that problem.
 
 This selection governs Forge process and delegation requirements, including
 triggers in adapters and skill discovery. Authorization, secret handling,

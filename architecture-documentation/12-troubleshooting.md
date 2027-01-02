@@ -24,12 +24,18 @@ again once it is reconciled. `status` lists what the setup finds without writing
 
 Check `claude plugin list` (or `codex plugin list`, with input from `/dev/null`) for
 `forge@forge`. Buddy starts only where the project's `AGENTS.md` carries the activation
-line, in the checkout or, on Claude Code, on another local branch of the repository; without it the plugin
+line, in the checkout or, on Claude Code, on another local branch of the repository or newly added on the
+fetched upstream of the current branch; without it the plugin
 only lists its skills. Where the line is missing but a rules file still boots Forge by path
 or `intent.md` has a `Forge workflows:` line, Claude Code says at session start that Buddy
-is off and offers the setup; `forge_setup.py status --project DIR` lists such older entries
-(`old_boot`). Buddy starting in a branch whose `AGENTS.md` lacks the line means another
-local branch carries it; the start names that branch. A project where the plugin is switched
+is off and offers the setup; `forge_setup.py status --project DIR` lists the older entries in
+`AGENTS.md` and `CLAUDE.md` (`old_boot`). Buddy starting in a branch whose `AGENTS.md` lacks
+the line means another local branch or the fetched upstream
+carries it (in a subfolder, also an `AGENTS.md` above it, up to the Git root); the start names which.
+If `~/.claude/settings.json` or the project's Claude settings still name `buddy-boot-inject.sh`
+from an older installation, the plugin leaves the start to that
+entry, which in its old form starts Buddy only in the desktop app and on the web, not in a
+terminal; remove it. A project where the plugin is switched
 off lists none of the skills ([two switches](05-installation.md#two-switches)). If `env.FRAMEWORK_DIR` is set in
 `~/.claude/settings.json`, the boot's status probe reads that checkout instead of the
 plugin root. A prompt on every boot read means the `Read` allow rule is missing
@@ -38,7 +44,8 @@ plugin root. A prompt on every boot read means the `Read` allow rule is missing
 ### OpenCode did not start Buddy
 
 `opencode debug skill` lists `forge:boot` without starting a model; `forge_setup.py status`
-names the Forge folder the skill points at. A skill that names a versioned Claude Code
+says whether the boot skill is the one a setup run would write now (`skill_present`) and which
+folder that names; the folder the installed skill points at stands in the skill file itself. A skill that names a versioned Claude Code
 plugin folder needs the setup run again after a plugin update
 ([OpenCode](05-installation.md#opencode)).
 
@@ -76,11 +83,18 @@ Git access as a workaround. Fetch/pull authorization does not imply publication.
 See the [Codex execution contract](../agents/buddy/codex-execution.md). A failed boot
 fetch is reported on stderr; cached ahead/behind values do not prove remote freshness.
 
+Outside the Forge checkout, the status check at session start runs no program named in the
+project's own Git config (hooks, filters, ssh command, credential helper) and does not move
+its `origin/*`; run `git fetch` before comparing with them
+([script](../scripts/git-status-check.sh)).
+
 ### A software board starts during ordinary work
 
 Check the workspace's intent and workflow selection. The installation makes tools
 available; it does not select development. On-demand work follows local rules and explicitly
-requested methods. Correct the selection at its source rather than deleting useful
+requested methods, except that a consequential open decision goes through the
+[Council gate](../framework/workflow-selection.md#on-demand), which can start a read-only
+Council unasked. Correct the selection at its source rather than deleting useful
 skills from the installation.
 
 ## Knowledge and save problems
@@ -132,7 +146,9 @@ change pause state. Follow [development continuation](../framework/development-c
 ### A Git hook blocks a commit
 
 Read the named check. Applicable plan errors, commit format and skill frontmatter
-can block. Secret scan and source verification diagnostics are advisory.
+can block, in a Forge checkout an oversized instruction unit too, and so can your own
+`.pre-commit-config.yaml` checks, which Forge's hook runs. Secret scan, source
+verification and spec rule placement are advisory in a local commit.
 Correct the responsible source or investigate a reproducible validator defect.
 Do not remove the hook to turn a failing check into a success claim.
 

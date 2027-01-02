@@ -1,7 +1,7 @@
 # Installing Forge — instructions for the AI agent
 
 You are an AI coding agent (Claude Code, Codex, OpenCode or another) and the user asked you to install Forge from
-this repository. Carry it out yourself: the user answers at most two questions and never writes or edits a file. Every
+this repository. Carry it out yourself: ask only where a step or the setup skill says to, and the user never writes or edits a file. Every
 file the setup touches is written by `scripts/forge_setup.py`, except a hand-written older Forge boot entry in the
 project's rules files, which you edit on the user's yes (the setup skill's §3 Old boot entries); you run commands and
 report.
@@ -9,7 +9,7 @@ report.
 Forge is one plugin for Claude Code and Codex. The plugin, switched on for the user or per project in the host,
 decides whether Forge's skills are available; it does not start Buddy by itself. Buddy, its orchestrator, starts only
 in a project whose `AGENTS.md` carries Forge's activation line (in the checkout or, on Claude Code, on another local
-branch of the repository), which the setup writes
+branch of the repository, or newly added on the fetched upstream of the current branch), which the setup writes, with a second line below it for after a compaction
 ([Two switches](architecture-documentation/05-installation.md#two-switches)). OpenCode has no plugin, but the same
 line works there: the setup gives it a `forge:boot` skill pointing at a Forge folder, and OpenCode reads the
 `AGENTS.md` lines itself.
@@ -58,15 +58,15 @@ use `~/forge` as `<root>`.
 ## 4. Set Buddy up
 
 This session started before the plugin existed, so the plugin's skills are not listed here yet. Read
-`<root>/skills/setup/SKILL.md` and follow it: it writes the activation line into the user's project, Claude Code's `Read` allow rule and the deny rules that refuse reading secrets (`.env` files, SSH keys named `id_*`), on Linux with the temp folder in memory Claude Code's temp folder on disk, and OpenCode's boot skill, and
+`<root>/skills/setup/SKILL.md` and follow it: it writes two lines into the project's `AGENTS.md` (the activation line and, below it, a line for after a compaction), Claude Code's `Read` allow rule and the deny rules that refuse reading secrets (`.env` files, SSH keys named `id_*`), on Linux with the temp folder in memory Claude Code's temp folder on disk, and OpenCode's boot skill, and
 checks that a fresh session opens with Buddy's orientation line.
 
 ## 5. Report
 
 Tell the user what was installed on which host, which project carries the line, what the fresh-session check showed (or that they
-should open a new session and look for the orientation line), and that a project's `AGENTS.md` line takes effect for
-teammates once it is committed. In later sessions the same setup is reachable as the `forge:setup` skill ("switch
-Buddy on in this project", "Buddy off in this project", "remove Forge").
+should open a new session and look for the orientation line), and that the lines in a project's `AGENTS.md` take effect for
+teammates once they are committed. In later sessions the same setup is reachable on Claude Code and Codex as the `forge:setup` skill ("switch
+Buddy on in this project", "Buddy off in this project", "remove Forge"); on OpenCode the agent runs `forge_setup.py` from the Forge folder.
 
 ## Remove
 

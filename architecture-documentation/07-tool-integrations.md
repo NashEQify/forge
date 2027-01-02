@@ -23,12 +23,12 @@ page explains the runtime differences.
 
 ## Claude Code
 
-The plugin lists its skills and the six read-only roles the host can enforce; every
-other role and skill is reached by path from the framework tree and runs as a general
-agent reading its role file. The plugin's SessionStart hook runs on start, resume and
-compaction and boots Buddy only where the project's `AGENTS.md` carries the activation
-line; after a compaction it sends only the list of rule files to reread before the session
-resumes, not the start entry. It yields to a leftover machine or project entry so
+The plugin lists its skills and six roles whose tool limits the host enforces, five of them without the file-editing tools; every other role and skill is reached by path from the framework tree and runs as a general
+agent reading its role file. The plugin's SessionStart hook runs on start, resume, clear
+and compaction and boots Buddy only where the project's `AGENTS.md` carries the activation
+line, in this checkout, on another local branch, or added on the fetched upstream of the
+current branch; after a compaction it sends the list of rule files to reread and the standing
+rules again, not the start entry. It yields to a leftover machine or project entry so
 Buddy boots once. In every project it also clears skill links an earlier version installed
 ([Earlier versions](05-installation.md#earlier-versions)). It is Claude-specific, not a hook for other hosts.
 
@@ -53,7 +53,8 @@ the skill was called; do not infer host parity from shared Markdown.
 The plugin carries the skills, including `forge:boot`, and no roles; roles run as
 general agents reading their role file. The activation line in the project's
 `AGENTS.md` asks Codex to run the boot
-skill. Codex copies a local plugin into its cache, so an edit in a checkout needs a
+skill. Setup writes a second line below it: it asks Codex to reread Forge's rules after a
+compaction; nothing else brings them back there. Codex copies a local plugin into its cache, so an edit in a checkout needs a
 refresh there. The primary session follows the boot entry even without an explicitly
 selected Buddy role. Delegated roles follow their
 own canonical role rather than repeating primary-session bookkeeping.
@@ -66,14 +67,23 @@ queries stay sandboxed where permitted. The [Codex execution contract](../agents
 keeps tool approval distinct from commit/push authority and records denial handling.
 Forge neither removes this host boundary nor installs blanket Git allow rules.
 
-Generated role defaults distinguish report-only reviewers from writers. A report
+In the Forge repository itself, generated role defaults distinguish report-only reviewers
+from writers; with the plugin, a role runs as a general agent and its limits are
+instructions. A report
 role returns its complete artifact inline; the parent persists it verbatim before
 any downstream consolidation that requires it. Runtime overrides may change the
 sandbox. Verify effective permissions before describing read-only enforcement.
 
 A passing managed-file check does not establish live AGENTS loading or role discovery.
-A fresh acceptance session must demonstrate those behaviors for its installed
-profile. Claude SessionStart scripts are not Codex boot hooks.
+A fresh acceptance session must demonstrate those behaviors. Claude SessionStart scripts are not Codex boot hooks.
+
+## T3 Code
+
+[T3 Code](https://github.com/pingdotgg/t3code) is an interface that runs the coding agents
+installed on your machine. Forge needs no setup of its own there: install it for Claude Code
+and Codex as usual, and switch Buddy on in the project. The maintainer has tested it
+this way with both. T3 Code's own instructions open a new top-level thread only when you ask for one, so
+ask for it when a build should run in a chat of its own.
 
 ## Cursor
 
@@ -99,8 +109,9 @@ offers differs; treat unverified rows as unknown, not as parity.
 | OpenCode | General agents reading the role file | Not verified | Not verified |
 | Cursor | Not verified | Not verified | Host worktree feature; not verified here |
 
-Where §Vehicle choice gives work a session, Buddy starts it himself, within the
-host limits and authorization that section names. A chat that commissions a
+In software work, where §Vehicle choice gives work a session, Buddy starts it himself,
+within the host limits and authorization that section names; in on-demand work only when
+you or the project's rules ask for one. A chat that commissions a
 session coordinates that work and is where the user reads
 (`agents/buddy/coordinating-sessions.md` §Coordinator, §One reading place); a
 session's model follows `framework/models.md` §A persistent session's model.
@@ -108,8 +119,7 @@ Host boundaries there: on the Claude desktop app the start call takes a model at
 or below the starting chat's (per its start tool's description; not verified by
 a run); it reports a session's turn end to the starting chat, quoting the start
 of its last message (seen in use), but after a turn the user began in that session it holds the report back until the
-user writes to the starting chat, while a message the session sends itself arrives at once (both seen in use on
-1 January 2027; what a session therefore sends: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy), reports the end of a chat's own background
+user writes to the starting chat, while a message the session sends itself arrives at once (both seen in use; what a session therefore sends: `agents/buddy/coordinating-sessions.md` §Buddy-to-Buddy), reports the end of a chat's own background
 agent or background command to that chat (seen in use), and per its tool
 descriptions, not verified by a run, can archive a session and offers a
 scheduled wake-up or a monitor in some modes. How a wait on such work ends a
@@ -158,7 +168,8 @@ Fallbacks: without a persistent-session vehicle, Buddy does the work himself,
 inline and with isolated agents, and finishes it (`agents/buddy/delegation.md`
 §Vehicle choice); a brief the user opens in a chat of their own is an option
 only when the user asks for it, or when the host refused a start and offers that
-proposal instead. Without turn-end notices, archiving or messages
+proposal instead; and where the host's start call takes no model, Buddy asks the user
+to start the session on the one the brief names. Without turn-end notices, archiving or messages
 between chats, the coordinator reads the return and record locations at its own
 turns, names the session to close, takes a session's questions from its return
 and starts a new session for a further brief
@@ -194,6 +205,9 @@ They do not intercept each agent write.
 | Skill frontmatter | Blocks invalid applicable skill metadata |
 | Secret scan | Advisory; scanner availability affects coverage |
 | Source verification | Advisory evidence-pointer checks |
+| Spec rule placement | Advisory; only with spec or task files staged |
+| Instruction unit size | Blocks an oversized unit, in a Forge checkout only |
+| Repository's own pre-commit checks | Block on failure when Forge is the direct Git hook |
 
 Forge runs one tool-event hook, on Claude Code: a `PostToolUse` hook on `Bash` that names the file holding a
 command's output when the host moved it there; it checks and blocks nothing. There is no `PreToolUse` or
@@ -207,8 +221,8 @@ Keep wrappers thin, preserve consumer scope, and document actual discovery and b
 mechanisms. Exercise the selected capability closure and fresh-session behavior.
 An adapter must state unsupported behavior rather than imply universal parity.
 
-Integration changes participate in coordinated activation when they affect managed
-installation state. Do not introduce an independent background updater or bypass
+Changes to hooks, scripts, manifests or host settings take the full path of
+[installation activation](../framework/installation-activation.md). Do not introduce an independent background updater or bypass
 managed-file ownership checks.
 
 Next: [Maintainer guide](08-development-and-maintenance.md) · [Agent guide](09-agent-guide.md).

@@ -70,8 +70,7 @@ Useful maintained checks include [skill frontmatter validation](../scripts/skill
 [spec-rule placement](../scripts/spec_coverage.py) and
 [structural consistency](../skills/consistency_check/SKILL.md).
 
-For common capabilities, check use without development-only sources where the
-selected profile permits it. For activation, verify actual installed entrypoints
+For common capabilities, check use without development-only sources. For activation, verify actual installed entrypoints
 and acceptance behavior. A fixture or static test does not establish live consumer
 acceptance; report those evidence classes separately.
 
@@ -91,8 +90,9 @@ not part of this distribution.
 ## Hooks
 
 Installed shared Git hooks check plan data, commit format and skill frontmatter,
-with advisory secret, source-evidence and stale-enforcement checks. They run at
-commit time, not on every write. Their actual behavior is in
+and in a Forge checkout the size of instruction units, with advisory secret,
+source-evidence and spec-rule-placement checks. They run at commit time, not on
+every write. Their actual behavior is in
 [pre-commit.sh](../orchestrators/claude-code/hooks/pre-commit.sh).
 
 When Forge is installed as the direct Git hook, it runs the repository's
@@ -104,6 +104,13 @@ with the hook stage and, for `commit-msg`, Git's message-file argument. The
 wrapper owns checks that need the live working tree and runs the consumer
 script once per hook invocation. Forge still checks the commit message when called as
 `commit-msg.legacy` by a separate `pre-commit` installation.
+
+For CI, the same script has a range mode (`--range`) that replays each commit of a
+range; there the secret scan blocks. The [consumer workflow](05-installation.md#ci-in-your-repository-optional)
+runs its portable part, commit format and secret scan. Without `--portable`, on a tree
+that holds the framework, it also checks the whole tree: generated skill wrappers,
+workflow and runbook drift, the enforcement registry, instruction unit sizes and dead
+references.
 
 Resolve a blocking check at its source. If the check is defective, preserve its
 output and investigate it; deleting the hook or suppressing the diagnostic does

@@ -29,6 +29,9 @@ matters and which actions are authorized.
 A clear instruction authorizes work within its scope. Existing authorization should
 survive routine phase changes. Clarification is useful when the outcome, risk or a
 consequential choice is unresolved; it should not be a ritual between every step.
+Where a spec governs the component you want changed, the spec is not edited before your
+yes to a summary of what you get and what is left out; for a small, clear change your
+order is that yes.
 
 ## What to expect from memory
 
@@ -53,6 +56,8 @@ facts about you; the agent does not copy private details into a shared project.
 A direct answer may be enough for a small, reversible question. Use **Frame** when
 the problem needs clarification, **Bedrock** when its assumptions need examination,
 and **Council** when alternatives need distinct perspectives.
+You do not have to ask for Council: for a consequential open decision Buddy may start one,
+or send one critic, on his own.
 
 For example, a Council comparing two approaches should explain what each makes
 easier, what each sacrifices, and which missing evidence could change the choice.
@@ -88,20 +93,20 @@ reconciles it with the session handoff so a later session can continue open topi
 It also requests commit and push to the active project's tracked upstream unless
 that project's rules restrict them. If you want local persistence only, say so.
 
-Separate user-repository changes follow that repository's own rules. A local save,
-a successful push and a fully reconciled save are distinct outcomes; the agent
+A local save, a successful push and a fully reconciled save are distinct outcomes; the agent
 should report which happened. Ordinary maintenance alone does not authorize a push.
 
 ## When the framework gets in your way
 
 State the intended mode and boundary: “Use the project's normal working rules” or
 “Use Council for this decision only.” On-demand work does not automatically require
-software tasks, specification cycles, boards or workflow-engine records. The install
-profile does not change that rule.
+software tasks, specification cycles, boards or workflow-engine records. Installing Forge
+does not change that rule.
 
 For software work, lighter paths remain conditional on the actual risks. Changing
 a security boundary, data schema or live system can justify safeguards even when
-the edit is small. The question is what failure the safeguard prevents for the
+the edit is small. For a small change you can say "quick" or "reviewed" to set how much
+it is checked; neither lifts a safety boundary. The question is what failure the safeguard prevents for the
 consumer, not how many files were touched.
 
 If the agent claims a capability the host cannot supply, ask for the concrete

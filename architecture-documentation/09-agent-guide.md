@@ -12,8 +12,7 @@ authoritative; this page is a reading route, not a replacement protocol.
    [start sequence](../agents/buddy/boot.md) and the
    [framework invariants](../framework/invariants.md), the rules that hold in every
    project, before the first answer and whatever the request's size; a quick
-   question or lookup does not shorten it. Both install profiles name the same
-   start. Delegated roles follow their canonical role instead of repeating Buddy
+   question or lookup does not shorten it. Delegated roles follow their canonical role instead of repeating Buddy
    boot and bookkeeping.
 3. Check for remote updates and settle any pull question before loading context.
    Then read the project's intent and rules and resolve
@@ -42,7 +41,10 @@ instruction file that could not be read opens the first answer with a notice.
 
 Generic reasoning accepts supplied context. Do not create a software task or
 persistent repository merely to run a method. On-demand work follows consumer
-rules; Forge Councils, boards and workflows require explicit selection there.
+rules; Forge boards and workflows require explicit selection there. A consequential
+open decision still goes through the
+[Council gate](../framework/workflow-selection.md#on-demand), which can start a read-only
+Council unasked.
 
 ## Knowledge handling
 
@@ -85,9 +87,9 @@ When software work is selected, follow [agent autonomy](../framework/agent-auton
 and the chosen runbook for who writes which artifacts. Product code goes to the
 implementation role at any size, except on the quick path, where Buddy changes it
 himself; Buddy owns orchestration and decisions. On the reviewed path a change to
-behaviour gets a separate fresh-context check that is never the implementer; on
-checked Buddy checks the diff and tests himself; the final reply names the path and
-what did not run ([the DIRECT run](../framework/direct-eligibility.md#the-direct-run)).
+behaviour gets a separate fresh-context check that is never the implementer; on checked Buddy compares the returned test evidence with the outcome;
+the final reply says what was tried, what did not run and whether someone who did not build
+it checked it, and the path goes into the commit message ([the DIRECT run](../framework/direct-eligibility.md#the-direct-run)).
 A role the host has no agent type for runs as a general agent told to read its
 role file; a missing agent type is no reason to build or check inline.
 
@@ -118,8 +120,11 @@ Preserve other writers' changes. Keep generated
 wrappers and indexes derived from canonical sources, and update live references
 when retiring an artifact.
 
-Framework source updates other than instruction-only Markdown require
-coordinated stopped-session maintenance. Do not
+Framework source updates other than instruction-only Markdown take the full path of
+[installation activation](../framework/installation-activation.md): a branch outside the
+tree sessions read, checks, a merge while no session is in an
+affected operation, for a plugin the release and each host's plugin update, and a fresh
+session to verify. Do not
 pull shared runtime sources during boot, bypass managed ownership conflicts or
 manufacture validation evidence. Record partial persistence and unverified targets
 accurately rather than returning a complete-success claim.

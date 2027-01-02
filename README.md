@@ -2,131 +2,193 @@
 
 <img src="assets/vibeforge-logo.png" align="right" width="220" alt="Forge mascot: a furnace working at an anvil" />
 
-Forge is a discipline for software development with AI coding agents (Claude Code,
-Codex and OpenCode). It helps single developers in particular build complex software
-with an agent: you start from an idea as in vibe coding, and the result gets the
-quality that specs, tests and review give.
+Forge is an opinionated discipline for software development with AI coding agents
+(Claude Code, Codex and OpenCode), built above all for the single developer. You start
+from an idea, as in vibe coding. Forge has the agent work out what the idea is for,
+settle it with you, specify it, test it and review it. The aim is less slop: software
+that does what you meant and that you can still understand and change next year.
 
-It is a set of skills, roles and workflows built around one design, in two areas:
+A coding agent writes code fast. What gets lost on larger work is everything around the
+code: what it was for, what you decided and why, whether the result is what you meant.
+Forge is a set of skills, roles and workflows built around one design that carries
+exactly that:
 
 - **Craft:** the engineering practices themselves: specifications, test design,
-  implementation briefs, code review with verified findings, root-cause fixing,
+  written orders for the coding agent, code review with verified findings, root-cause fixing,
   architecture, security, UX and documentation.
-- **Workflow control:** the steering around the craft: sizing a change, scoping,
-  briefs that carry the approved acceptance criteria word for word, delegation to a
-  coding agent and to separate reviewers, evidence before "done", and continuing a
-  change across sessions.
+- **Workflow control:** the steering around the craft: finding the goal, sizing a change,
+  asking for your decisions, delegating to a coding agent and to separate reviewers,
+  evidence before "done", and continuing a change across sessions.
 
-It is written for developers who use Claude Code, Codex or OpenCode for real software
-work. Forge is plain instruction text that the agent reads, plus small helper scripts
-that check specific things (task and plan files, workflow state). The instructions
-carry the method; the scripts do not enforce it.
+## What makes it Forge
 
-## How you work with it
+Many of the single practices exist elsewhere, and [several came from there](#where-it-comes-from).
+What is Forge's own is that they form one process from the idea to the checked result:
+what one step settles, the next has to work from.
 
-You talk to **Buddy**, the one role Forge puts in front of its skills, roles and
-workflows. Tell Buddy what you want to build or change. It picks up the project's
-context from earlier sessions, works within your project's rules and records what you
-need to continue later. Three things stand behind it:
+- **The goal drives the work.** A project states its goal in `intent.md`; tasks derive
+  from it, and it changes only with your yes. Before something is built, Forge asks what
+  it is really for and questions the request itself: if you name a tool or a way, it asks
+  what you want to achieve with it.
+  [Intent](architecture-documentation/04-core-concepts.md#intent-driven-work)
+- **You decide what you would notice, Forge decides the technique.** What the result can
+  do, what is left out, what it costs, what is hard to undo: these come to you one
+  question at a time, each with a recommendation. New screens come as clickable drafts to
+  choose from. In a large undertaking, a file lists the decisions several parts hang on,
+  and a part is built once its decisions are settled.
+- **Your yes is the yardstick.** The acceptance criteria you approve reach the coding
+  agent word for word. The tests are planned from them before the code: one per promised
+  behaviour, and each has to fail first because the behaviour is missing. A test that
+  guards nothing anyone relies on is not written.
+  [Test-first](architecture-documentation/04-core-concepts.md#test-first)
+- **End to end.** One path leads from the idea through spec, tests, code and review to the
+  result in use. A task is cut so that it delivers something a person can try out as a
+  whole, not a layer that waits for others. After a deployment the agent checks what the
+  user gets, not only that the service answers.
+  [The path](architecture-documentation/01-overview.md#software-development-from-intent-to-verified-result)
+- **Effort in proportion.** How much is specified, tested and reviewed follows what a
+  mistake would cost, how easily it is undone and how sure the agent is. A typo is fixed
+  on the spot. A larger change is checked by agents that did not build it, and each finding
+  is verified at the place it names before anyone acts on it. Changes to authorization,
+  secrets, data migrations, public contracts and live systems that a rollback cannot restore
+  are excluded from the short path.
+  [Proportional effort](architecture-documentation/04-core-concepts.md#proportional-effort)
+- **The specs stay current.** Code you can maintain needs a text that says what it should
+  do and still holds. A change to specified behaviour goes into the spec first and then
+  into the code. What a fix decides that no spec said is added to it, and a build or fix
+  asks before it closes whether the change left a spec behind. Each rule has one place and
+  is rewritten there. Where a spec marks its rules, a check reports the ones that no task
+  builds or no test names.
+  [Specs](architecture-documentation/04-core-concepts.md#spec-driven-design)
+- **The project remembers, not the chat.** Decisions, reasons and rejected ideas from the
+  conversation go into the project's files. A new session starts from them. When work took a detour, an agent that
+  was not involved looks for what let it happen, and you get at most three proposals, such
+  as a check that would catch it next time.
 
-- **Software development** brings the engineering skills, workflows and roles
-  together for specification, implementation, testing and review.
-- **Project continuity** carries goals, decisions and open work across sessions
-  through the project's context files, a session handoff and a `save` command. Your
-  data stays in files you own.
-- **Reasoning methods** such as Council, Bedrock and Frame help with decisions inside
-  the work and can also be called directly for a single question.
+## How it works
 
-## Knowledge and continuity
+**Buddy** is the agent you talk to. He runs the process, writes the specs, and sends
+out separate agents to plan the tests, build and check. This is the path of a feature
+or a change:
 
-When you pick up a project in a fresh session, Buddy reads its goal in `intent.md`,
-retrieves relevant knowledge from `context/` and checks the session handoff.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/build-process-dark.svg">
+  <img src="assets/build-process.svg" width="960" alt="Path of a change in eight stages, with you on the left. Understand: Buddy drills down to what the request is really for, asks back, and sizes it; small reversible changes take a short path. Decide: one question at a time until nothing is open. Agree: a summary and your yes or correction, then drafts of a new screen to choose from. Specify: the spec is written and reviewed. Prepare: test plan and brief. Build: the coding agent sees the test fail and writes code until it passes. Verify: agents that did not build it review; a finding goes back to the code, to the spec or to you. Close: you get the result with its evidence, correct it, decide on proposals and release it.">
+</picture>
 
-Say `save` to checkpoint or finish a session. Buddy updates the **handoff** with open
-work, blockers and next steps. It saves useful facts and decisions, including their
-reasons, in the relevant topic files so you can use them again after the work is
-finished. Local continuity works without Git. In a project with a tracked upstream,
-`save` also requests a commit and push, subject to the project's rules.
-[Daily use and saving](architecture-documentation/13-operational-handbook.md#save-and-finish)
+- **It is a conversation, not fire and forget.** Buddy first drills down: what is this really
+  for, is the request the right way to it, what does it rest on? Then he asks, one question
+  at a time, until nothing is open that you would notice later, and sums up what you get.
+  You correct or agree, and choose a draft where there is a new screen. During the build, a
+  question that only you can answer comes back to you, and what hangs on it waits. You can
+  correct the result at the end. On the short path he asks only what is open, then builds.
+- **Size decides the route.** Before he chooses the route, Buddy writes down three facts: which
+  points are open that you would notice, what cannot be undone, and how far the change
+  reaches. Stages a change does not need are skipped. On the short path Buddy fixes a typo,
+  or a trivial change an existing test covers, himself. Any other change to behaviour goes
+  to the coding agent, and a fresh agent checks it where doubt remains. [Routes](workflows/runbooks/build/WORKFLOW.md#path-determination)
+- **A finding goes back to its cause.** A reviewer's claim is first verified at the line it
+  names. If the spec was wrong, the spec changes before the code; if the goal can be read
+  two ways, the question comes back to you. When the same guarantee breaks again after its
+  repair, the design is reconsidered instead of patched once more.
+- **The chat changes, the files stay.** After your yes, a larger build moves to a fresh chat
+  where the host can open one. It has only the task, the spec and a handover note, and asks the
+  first chat about whatever they leave out; the answer goes into the file. `save` writes open work, blockers and next steps into the
+  handoff that the next session starts from.
 
-### Keep your own data
+Other work has its own route: **Fix** reproduces a defect and proves its cause before it
+changes code, and restores the service first if something is down. **Solve** is for a
+problem whose solution is still open: it compares ways, takes the one you agree to, has the
+result checked and applies it or hands it on, often to Build.
+**Research**, **Review** and **Docs-Rewrite** end in knowledge, a verdict or documentation
+instead of code.
+[All stages in detail](architecture-documentation/01-overview.md#software-development-from-intent-to-verified-result)
 
-The **fact store** is a set of Markdown files in workspaces you control. Buddy can
-update them as you work. Project knowledge lives with the project. You can also point
-Buddy to relevant knowledge in another repository it can access.
+## What is in it
 
-You can read, edit, back up and move these files yourself. You can reuse them in a
-different supported agent host by giving that host access to the files.
-[Where project information lives](architecture-documentation/13-operational-handbook.md#keep-project-information-in-scope)
-
-## Reasoning methods
-
-Ask Buddy for any of these skills directly. Give it the question, goal and constraints.
-Each can return its result in the conversation and can also be used within a larger workflow.
-
-- **Council** compares viable choices from different perspectives and summarizes
-  their trade-offs and points of disagreement.
-- **Bedrock** traces assumptions back to the constraints and values behind them,
-  then works forward from those foundations to see what follows.
-- **Frame** clarifies what problem you're trying to solve and opens up possible
-  approaches.
-
-[When to use each method](architecture-documentation/06-usage-workflows.md#general-reasoning)
-
-## Software development
-
-This is the main part of Forge: the craft and the workflow control from the top of
-this page, run as one process. Describe the change, or start from an idea whose
-solution is still open.
-
-Buddy sizes the change, carries the approved acceptance criteria into the implementation
-brief, delegates coding and review to separate agents, and reports the evidence for the
-result. When the work spans sessions, Buddy checks the recorded workflow state before
-resuming at the relevant step.
-
-- **Workflows:** `build` (intent → spec → plan → implementation → review → fix →
-  close), `fix` (root cause first), `review`, `research`, `solve` (for a problem whose
-  solution is still open) and `docs-rewrite`. [Runbooks](workflows/runbooks/navigation.md)
-- **Skills**, among them spec authoring and the spec board, test design, adversarial
-  test plans, the code review board, root-cause fixing, architecture review, API
-  design, security hardening, UX authoring, frontend engineering, migration,
-  shipping, and documentation with decision records. [Skill map](framework/skill-map.md)
-- **Roles** for the agents a workflow dispatches: the coding agent, the tester, spec
-  and code reviewers (adversary, security, data, API contract, reliability and others),
+- **Workflows:** `build`, `fix`, `solve`, `review`, `research` and `docs-rewrite`, plus
+  `save` and housekeeping for the project's knowledge. [Runbooks](workflows/runbooks/navigation.md)
+- **Skills**, among them spec authoring, test design, review boards for specs and code (several
+  reviewers, each with one focus), root-cause fixing, architecture review, API design, security hardening, UX and
+  frontend engineering, migration, shipping, decision records, and writing instructions
+  for agents. Many can be called on their own. [Skill map](framework/skill-map.md)
+- **Roles** for the agents a workflow sends out: the coding agent, the tester, reviewers
+  with one focus each (adversary, security, data, API contract, reliability and others),
   and a chief that consolidates a board's findings. [Roles](agents/README.md)
+- **Reasoning methods** for decisions: **Bedrock** finds out what a matter is really about
+  and why, **Frame** clarifies the problem and opens up approaches, **Council** compares
+  viable choices from different perspectives. Buddy uses them where the work needs them;
+  you can also call each one directly.
+  [When to use which](architecture-documentation/06-usage-workflows.md#general-reasoning)
+- **Your project's knowledge** as Markdown files you own, read, edit and back up yourself:
+  `intent.md`, `context/` with the handoff, specs, tasks and, once terms are settled, a
+  glossary.
+  [Where project information lives](architecture-documentation/13-operational-handbook.md#keep-project-information-in-scope)
 
-You can also ask for a single step, such as a spec board on your spec or a code review
-of your branch.
+Forge itself is plain instruction text that the agent reads, plus helper scripts that
+check specific things, such as task files, workflow state and spec rules without a task.
 
-**One leading text per decision.** The spec holds the current rules, an ADR the why;
-task files and build notes are evidence, never the source an agent reads first. A
-decision is written into its spec when it is made, in place, and the old statement goes
-in the same change. A structure check keeps it that way: it starts from a baseline of
-the project's existing violations, which may only shrink.
-[How specs and decisions are kept](architecture-documentation/04-core-concepts.md#spec-driven-design)
+## Installation
 
-**Every spec rule has a task.** A spec marks its rules, each task lists the rules it
-builds, and a check reports a rule no task covers or no test names.
-[Spec, task and test](architecture-documentation/04-core-concepts.md#spec-task-and-test)
+Forge is a plugin for Claude Code and Codex; OpenCode is supported through a boot skill. It
+also works in [T3 Code](https://github.com/pingdotgg/t3code), which runs the Claude Code and
+Codex on your machine in one interface.
+Let your agent install it:
 
-**Discipline in proportion.** The full workflow is for complex changes. A small change
-gets a short path: Buddy picks it from what a mistake would cost, how
-easily it is undone and how sure it is, and the reply says who built the change and
-who checked it. Changes that touch authorization, secrets, data migrations, public
-contracts or live systems never take the short path.
-[Choosing the path](framework/direct-eligibility.md#choosing-the-path)
+```text
+Install Forge from github.com/NashEQify/forge
+```
+
+It finds its instructions in [INSTALL.md](INSTALL.md). What you should know yourself:
+
+- **Prerequisites:** Git, Bash (Linux, macOS, or WSL on Windows) and Python 3.10 or newer
+  with PyYAML, installed for the plain `python3` on your path, not only in a virtual
+  environment.
+- **Buddy is switched on per project.** On Claude Code and Codex the plugin offers
+  skills such as `council`, `testing` and `root-cause-fix` in every project. Buddy, and with
+  him the whole process, starts only in projects whose `AGENTS.md` asks for him; the setup
+  writes the two lines for it. Commit them, and they also hold on your other machines where
+  Forge is installed.
+- **It begins with `intent.md`.** In a project without one, Buddy works out its goal with
+  you on the first start: why the project exists, when it is done, what it is not. Take the
+  time for it. Every later decision is measured against this file, and it changes only with
+  your yes.
+- **It changes settings for all your projects.** In Claude Code's user settings, setup allows
+  reading Forge's own files and denies reading `.env` files and SSH keys named `id_*`. On
+  Linux with the temp folder in memory, it moves Claude Code's temp folder to `/var/tmp`.
+  On OpenCode it writes the boot skill.
+- **Open a new session afterwards.** Buddy is running when the first reply opens with
+  machine, time and folder.
+
+Your agent also updates Forge, switches Buddy off in a project and removes Forge when you ask; your project's files
+stay. [Details and manual commands](architecture-documentation/05-installation.md)
+
+## Limits
+
+These follow from how Forge is built:
+
+- **Instructions, not enforcement.** Forge tells a model how to work. Scripts refuse a few
+  specific things, but nothing can make a model follow every rule or judge correctly, and
+  reviewers can share a wrong assumption.
+- **You stay in the loop.** Forge stops for your decisions and for your yes. It is not
+  built to run unattended from idea to release.
+- **It costs time and usage.** Buddy reads the project's goal and rules at the start of
+  every session, so even a quick question takes longer than a bare prompt. Separate
+  reviewers cost more. For a throwaway script it is too much.
+- **Only what is written down survives.** What never reached a file is unknown to the next
+  session, and the exact state of a running workflow does not travel with the handoff to
+  another machine.
+- **Hosts differ** in what they load and allow, for example whether Buddy can open a
+  separate chat. [Host by host](architecture-documentation/07-tool-integrations.md)
+- **One person, one goal at a time.** Forge coordinates agents, not a team. A session works
+  toward one `intent.md`, the nearest one above its folder.
 
 ## Where it comes from
 
-The idea, the concept and how the parts work together are Forge's own: Buddy as the
-one role you talk to, the workflow control around the craft, the project goal every
-step works from, and the hand-over between skills, roles and workflows under one set
-of rules (the approved goal, your go-ahead for consequential steps, evidence before
-"done", effort matched to the stakes).
-
-Where another project had already solved a practice well, Forge adopted it into this
-design instead of reinventing it: adapted to Forge's rules and hand-overs, in places
-word for word, under their licenses and with credit. These projects inspired it:
+The idea, the concept and how the parts work together are Forge's own. Where another
+project had already solved a practice well, Forge adopted it into this design instead of
+reinventing it: adapted to Forge's rules, in places word for word, under their licenses
+and with credit. If you want one of these approaches by itself, go to the source. Mainly:
 
 - [Superpowers](https://github.com/obra/superpowers) (Jesse Vincent): subagent-driven
   development, systematic debugging, verification before completion.
@@ -141,81 +203,13 @@ word for word, under their licenses and with credit. These projects inspired it:
 
 [What came from where](framework/adopted-methods.md) · [NOTICE](NOTICE)
 
-## Install and remove
-
-Ask your agent (Claude Code, Codex or OpenCode):
-
-```text
-Install Forge from github.com/NashEQify/forge
-```
-
-Your agent follows the installation instructions, asks where Buddy should run and
-checks that a fresh session starts him. Claude Code and Codex use the Forge plugin.
-On OpenCode, setup writes a `forge:boot` skill that points to a Forge checkout or
-an existing plugin folder. [Installation instructions](INSTALL.md) ·
-[OpenCode setup and verification](architecture-documentation/05-installation.md#opencode)
-
-You need one of those hosts, Git, Bash (Linux, macOS, or WSL on Windows) and Python
-3.10 or newer with PyYAML (`python3 -m pip install pyyaml`). Forge calls plain
-`python3`, so PyYAML must be available to that interpreter, not only inside a virtual
-environment.
-
-**By hand (reference).** Add the plugin from the Forge repository:
-
-```bash
-claude plugin marketplace add NashEQify/forge
-claude plugin install forge@forge --scope user
-```
-
-On Codex the commands are `codex plugin marketplace add NashEQify/forge` and `codex
-plugin add forge@forge`.
-
-**Buddy in one project.** The plugin makes Forge's skills available; Buddy starts
-only in a project whose `AGENTS.md` carries this activation line:
-
-```text
-Forge: start Buddy. Before the first answer, run the forge:boot skill and follow the boot entry it returns.
-```
-
-You do not write it by hand. Ask your agent to switch Buddy on in the project: the
-`forge:setup` skill writes the line and offers to commit it, so the whole team and
-every machine get it. On Claude Code, a line committed on any local branch switches Buddy
-on in every checkout of that repository; on Codex and OpenCode the checkout's own
-`AGENTS.md` must carry it. [Two switches](architecture-documentation/05-installation.md#two-switches)
-
-Start your assistant in that folder. Look for a line naming the machine, time and
-folder at the start of Buddy's first reply. On the first start, Buddy helps you write
-the project's goal into `intent.md` so later sessions can work from it. A teammate who
-clones the project can use the same activation line once they set up Forge for their host.
-
-**CI (optional).** A reusable GitHub Actions workflow runs Forge's commit-format check
-and a gitleaks scan on every push, next to your own checks.
-[CI in your repository](architecture-documentation/05-installation.md#ci-in-your-repository-optional)
-
-**Switch off or remove.** Ask your agent to switch Buddy off in a project or remove Forge.
-On Claude Code and Codex, the `forge:setup` skill handles this; switching Buddy off takes
-the line out. Switching the plugin off for the project removes Forge's skills there, but
-is not the way to stop Buddy while the line stays. [Removal steps](INSTALL.md#remove)
-
-## Limits
-
-- Forge gives the model methods and checks. It cannot guarantee that a model follows
-  every instruction or judges correctly, and reviewers can share a wrong assumption.
-- It costs time. Buddy reads the project's goal and context at the start of every
-  session, so even a quick question takes longer than a bare prompt. Independent review
-  adds more; it is worth it where a mistake would be hard to catch or undo.
-- Hosts differ in what they load and allow. The setup checks what it can; whether a
-  fresh session actually loaded Forge is something to verify, not to assume.
-- One `intent.md` per repository.
-
 ## Read more
 
 | You want to… | Read |
 |---|---|
 | See how the parts fit | [Overview](architecture-documentation/01-overview.md) |
+| Understand the approaches | [Core concepts](architecture-documentation/04-core-concepts.md) |
 | Build or fix software with Forge | [Software development](architecture-documentation/06-usage-workflows.md#software-development) |
-| Use the reasoning methods | [Reasoning methods](architecture-documentation/06-usage-workflows.md#general-reasoning) |
-| Pick up work in a new session | [Knowledge and continuity](architecture-documentation/06-usage-workflows.md#knowledge-and-continuity) |
 | Work with Forge day to day | [Daily use](architecture-documentation/13-operational-handbook.md) |
 | Check host support | [Host integrations](architecture-documentation/07-tool-integrations.md) |
 | Change Forge itself | [Architecture](architecture-documentation/02-architecture.md) · [Maintainer guide](architecture-documentation/08-development-and-maintenance.md) |
