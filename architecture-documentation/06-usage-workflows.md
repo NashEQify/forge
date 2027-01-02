@@ -127,7 +127,7 @@ interview. Exact route criteria live in
 ### What a build goes through
 
 A build runs the stages in the [overview](01-overview.md#software-development-from-intent-to-verified-result):
-intent and sizing, the spec with its test matrix (a UX design drawn from your answers and
+intent and sizing, the spec with its test matrix (drafts of a new screen you choose from and
 an architecture spine of the decisions separately built parts must share, each on its trigger), a plan whose tasks are checked against each other, dispatches with a fixed
 contract, review, fixes and an evidenced close. What you see along the way:
 

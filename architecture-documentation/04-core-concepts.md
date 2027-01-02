@@ -60,12 +60,14 @@ Forge implements this with:
   new spec, one reads a changed rule in an existing spec and compares it with the other
   specs; security, public contracts and migrations get the large review.
   [Spec authoring](../skills/spec_authoring/SKILL.md) · [Spec board](../skills/spec_board/SKILL.md)
-- **A UX drawn out, not imposed.** When a change adds or changes a screen, page, flow or terminal
-  interaction a person operates, two contracts are written from that person's answers and the
-  existing sources: how it looks (tokens, components) and how it behaves (surfaces, states,
-  journeys of a named person, wording). Every stated need has a screen that delivers it and
-  every screen a journey that reaches it; a gap is asked about, never filled in. The UX board
-  reviews the contracts, and the UI is built from them.
+- **A screen you see before it is built.** When a change adds a screen or page, or clearly
+  changes how one is arranged or used, Forge shows two or three drafts of the main screen with
+  realistic content, different in arrangement and use, one recommended; you pick, mix or change.
+  A settled look stays, and a small change gets no draft. Your choice goes into two contracts: how
+  it looks (tokens, components) and how it behaves (surfaces, states, journeys of a named person,
+  wording), with a check that every stated need has a screen. The UX board reviews them, the UI is
+  built from them, and the result is shown beside the draft. Anthropic's `frontend-design` skill draws
+  the drafts where it is installed; otherwise Forge draws them itself and says so.
   [UX authoring](../skills/ux_authoring/SKILL.md)
 - **An architecture spine for parts built apart.** When a change defines a contract that
   another task or implementer builds against, Forge writes down only the decisions that

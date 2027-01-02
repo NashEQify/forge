@@ -18,6 +18,7 @@
         "./skills/testing",
         "./skills/security_and_hardening",
         "./skills/instruction_authoring",
+        "./skills/ux_authoring",
         "./skills/frontend_ui_engineering",
         "./skills/frontend_design_tty",
         "./skills/caveman",

@@ -87,4 +87,5 @@ stop_limit: {product_paths: [<glob>], product_lines: <N>}
 - Implementer: apply this before a substantive implementation choice. Hold the dependent choice on unresolved intent
   and report it to the commissioner (owner: framework/invariants.md §Intent-driven).
 - Files: <the files and sections to change>
+- Interface: <look contract, experience contract and the chosen draft the spec or task file names: read them, build what the draft shows; where a contract records a requirement or a later decision, the contract holds> | none
 - Not to touch: <adjacent files, fields or symbols where the same pattern would apply>

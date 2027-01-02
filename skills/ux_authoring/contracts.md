@@ -11,19 +11,23 @@ components by the names `look.md` gives them. Both open with:
 
 ```
 sources: <the specs, task, design system, code and sketches the slots cite>
+draft: <per surface with a chosen draft: surface, drafts file, name of the draft, task and date> | none
 peer: <the other file>
 ```
 
 ## Slots and source tags
 
 Each slot below is required. A slot holds one of:
-- a decision followed by its source tag: `(user)`, `(delegated: <the person's words>)`, `(acceptance: <task>/AC-n)`,
+- a decision followed by its source tag: `(draft)`, for what the chosen draft shows; `(derived: <from what>)`, for what
+  you settled from the goal or the draft; `(user)`, `(delegated: <the person's words>)`, `(acceptance: <task>/AC-n)`,
   `(spec: <path> §<section>)`, `(code: <path>)`, `(design system: <name>)`, `(sketch: <path>)`;
 - `n/a: <reason>`, when the surface has no use for it (a CLI has no elevation);
-- `open: <question>`, until the person answers.
+- `open: <question>`, only where you can neither look it up nor derive it and the person would notice it later.
 
-A slot filled from options the person asked for carries `(user)`. When two sources disagree (a label spelled two
-ways, a state handled differently in spec and code), the slot is `open`, citing both.
+The contract leads, and what it says of look and arrangement matches the chosen draft: a difference nobody decided is an
+error in the contract, mended from the draft. What the contract adds to the draft (a confirmation, a state, an
+accessibility requirement, a later decision) stands. When two other sources disagree (a label spelled two ways, a state handled differently in spec and code), settle it from the goal and
+cite both; where the person would notice the choice later, the slot is `open`.
 
 ## Look contract (`look.md`)
 
@@ -94,8 +98,9 @@ language: <…> | terms the protagonist uses: <…>
 
 - **Needs** are the needs for a person that the acceptance, the request and the source spec state, copied verbatim.
 - **Gap** is empty, or one of `no surface`, `no journey`, `deferred: <reason or owner>` with the source tag of the
-  ruling (the person's answer, or a spec or task that recorded the deferral before this run). A `no surface` or
-  `no journey` row is asked about and stays until the person answers.
+  ruling (the person's answer, or a spec or task that recorded the deferral before this run). Close a `no surface` or
+  `no journey` row from the goal and the chosen draft, tagged `(derived: …)`; where that adds a surface the person has
+  not seen, name it to them (SKILL.md step 5). A surface that serves no need falls out.
 - Rows cover the change's scope (`SKILL.md` Process step 1). A surface outside it appears only when a journey of the
   change passes through it. Rows of earlier changes stay; a change adds and updates the rows of its scope.
 

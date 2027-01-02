@@ -204,8 +204,8 @@ test list (stub above).
 
 ## UX contracts (a brief that builds a person-operated surface)
 
-When the spec the brief implements links a look and an experience contract (`skills/ux_authoring/SKILL.md`), the brief
-names both files as required input for the surfaces it builds. An `open` slot the brief needs is answered through
+When the spec or the task file names a look and an experience contract (`skills/ux_authoring/SKILL.md`), the brief
+names both files and the chosen draft they name as required input for the surfaces it builds. An `open` slot the brief needs is answered through
 `ux_authoring` before the dispatch.
 
 ---

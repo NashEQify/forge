@@ -39,3 +39,15 @@ that live work did not follow, real sessions in an isolated copy take the place 
 (`skills/_protocols/instruction-form.md` §Reproduce before rewriting). Steps, order, evidence, checks, gates and variables are
 unchanged; a completed step keeps its evidence. Upgrade-only, also from each earlier generation that reached the previous
 definition directly.
+
+## A design before the build
+
+The definition build (`767f8234…` to `f2e5081e…`) changed only in the `instruction:` text of `clarify`, `phase-prepare` and
+`phase-verify`: after the user's yes `clarify` calls the skill `ux_authoring` for a change to a surface a person operates, and
+where that shows drafts the step closes with the user's choice; `phase-prepare` does it where no draft is chosen yet, as in a
+sub-build; `phase-verify` puts the built surface beside the chosen draft before the review. Steps, order, evidence, checks,
+gates and variables are unchanged.
+
+A completed step keeps its evidence. A run past `clarify` gets its drafts at an open `phase-prepare`; past that it goes on
+without them, and `phase-verify` has nothing to compare. An open step takes the current text. Upgrade-only, also from each
+earlier generation that reached the previous definition directly.

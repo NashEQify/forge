@@ -147,9 +147,15 @@ into a specific layer:
 | External service | Connectivity, API changes, rate limits |
 | The test itself | False negative? Test checks the wrong thing or differently than meant? |
 
-For regression bugs: `git bisect run <test-cmd>` automates the
-layer localization between "known-good" and "bad" SHA — the
-test runs per bisect step automatically.
+For regression bugs: after `git bisect start <bad> <good>`,
+`git bisect run` finds the commit by running a command at each
+step: exit 0 is good, 125 skips a commit that cannot be tested,
+any other code up to 127 is bad. So let a failed build skip:
+`git bisect run sh -c '<build> || exit 125; <test-cmd>'`, then
+`git bisect reset`. Until then keep the reproduction test in an
+untracked file, also when it strengthens an existing test:
+committed, it is missing from the older commits and bisect blames
+a wrong one.
 
 #### Sub-step c — reduce to the minimal repro
 
@@ -253,4 +259,4 @@ Ask the user for unavailable domain facts, not routine permission to perform aut
 
 ## Source
 
-Superpowers (MIT License, © 2025 Jesse Vincent), agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani) and Matt Pocock's skills at `8497ce4` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.
+Superpowers (MIT License, © 2025 Jesse Vincent), agent-skills at `abeb209` (MIT License, © 2025 Addy Osmani) and Matt Pocock's skills at `558baad` (MIT License, © 2026 Matt Pocock); Forge's register of adopted methods.

@@ -113,6 +113,15 @@ const clean = DOMPurify.sanitize(userInput);
 ### 4. Broken access control
 
 ```typescript
+import { z } from 'zod';
+
+// The fields an owner may change. z.object drops every other key (ownerId, id, ...).
+const UpdateTaskSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  description: z.string().trim().max(2000),
+  priority: z.enum(['low', 'medium', 'high']),
+}).partial();
+
 // Authorization check IN ADDITION to authentication.
 // Plus: NULL check + 404-instead-of-403 for anti-enumeration.
 app.patch('/api/tasks/:id', authenticate, async (req, res) => {
@@ -132,7 +141,15 @@ app.patch('/api/tasks/:id', authenticate, async (req, res) => {
     });
   }
 
-  return res.json(await taskService.update(req.params.id, req.body));
+  // Update only the allowed fields: req.body passed through would let the caller
+  // set ownerId and move the task into another user's account.
+  const result = UpdateTaskSchema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(422).json({
+      error: { code: 'VALIDATION_ERROR', message: 'Invalid input' }
+    });
+  }
+  return res.json(await taskService.update(req.params.id, result.data));
 });
 ```
 

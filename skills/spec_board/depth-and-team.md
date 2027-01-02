@@ -148,7 +148,7 @@ places, the author's edit-list where one exists, and these questions, answered i
 3. **Architecture spine,** when the change writes or amends a linked one: the substance check of
    `skills/_protocols/architecture-spine.md` §Checks.
 4. **Look and experience contract,** when the change has one (`skills/ux_authoring/SKILL.md`): the dispatch names both
-   files. Does every surface, state and wording the change touches agree with the spec, and is an empty, loading or
+   files and the draft the user chose. Does every surface, state and wording the change touches agree with the spec, and is an empty, loading or
    error state missing?
 
 No other agent checks the change before the build: no specialist or UX seat, no `plan-adversary` for the dispatch.

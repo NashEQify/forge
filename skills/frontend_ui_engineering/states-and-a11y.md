@@ -162,9 +162,10 @@ function useToggleTask() {
       // 2. Capture previous state for rollback
       const previous = queryClient.getQueryData<Task[]>(['tasks']);
 
-      // 3. Optimistic update
-      queryClient.setQueryData<Task[]>(['tasks'], (old = []) =>
-        old.map(t => t.id === taskId ? { ...t, done: !t.done } : t)
+      // 3. Optimistic update. `old` is undefined until the list has loaded:
+      //    leave it so, a default of [] would show the empty state instead
+      queryClient.setQueryData<Task[]>(['tasks'], (old) =>
+        old?.map(t => t.id === taskId ? { ...t, done: !t.done } : t)
       );
 
       return { previous };

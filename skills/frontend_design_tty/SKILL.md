@@ -3,8 +3,8 @@ name: frontend-design-tty
 description: >
   Design system for dark, terminal-style web UIs: CSS tokens and component
   patterns. Use when the user asks for the TTY/terminal style or the project
-  already uses it; NOT a default look (use
-  frontend-design, if installed).
+  already uses it; NOT a default look, and not the
+  first step for a new screen (use ux-authoring).
 status: active
 invocation:
   primary: user-facing

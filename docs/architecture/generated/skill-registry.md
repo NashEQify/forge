@@ -6,7 +6,7 @@
 |-------|-------------|--------|
 | adversary-test-plan | Adversary extension of a test plan BEFORE implementation — a code-adversary adds the edge-case tests the implementer's bias systematically misses (RED tests as a required pre-fix gate). | active |
 | api-and-interface-design | Design an interface other code relies on: contract first, errors, validation, room to extend. | active |
-| bedrock-drill | Recursive first-principles drill with bottom-up synthesis. | active |
+| bedrock-drill | Finds out what a matter is really about as a whole, and why, before anything builds on it: a recursive first-principles drill down to facts, logic and values, then bottom-up to the goal to solve for. | active |
 | boot | Start Buddy, Forge's orchestrator, in a session that loads Forge as a plugin. | active |
 | caveman | Ultra-compressed replies: ~75% fewer tokens, full technical accuracy. | active |
 | close-retro | After work with a detour, at most three founded proposals for what the project, or Forge, can change so the mistake does not return. | active |
@@ -42,10 +42,10 @@
 | task-creation | Create a new, self-contained task (acceptance criteria + duplicate / dependency check). | active |
 | task-status-update | Closing or completing a task (status→done), or any other task-status change — start (→in_progress), block, supersede, wontfix, absorbed. | active |
 | testing | Methodology and formats for test-case design and execution across the entire SSDLC. | active |
-| ux-authoring | Draw out and write the UX of a change a person operates: a look contract (tokens, components) and an experience contract (surfaces, states, named-protagonist journeys, voice), with a surface-closure check. | active |
+| ux-authoring | Design a surface a person operates before it is built: show clickable drafts of its main screen, one recommended, let the user choose, and write the choice into a look and an experience contract. | active |
 | workflow-router | 'forge workflow router — Use when you need to: implement a feature or task; do periodic context-system maintenance; rewrite reader-facing docs / README / positioning; fix a bug or handle an incident; research, evaluate or spike; review or validate a spec; persist a session; solve a problem whose solution shape is still open; → use the direct common or method entry; start the engine only for selected development.' | active |
 | zoom-out | Map an unfamiliar code area from further away: its modules, callers and terms. | active |
 
 Active: 40 | Other: 1
 
-*Status: 2027-01-01*
+*Status: 2027-01-02*

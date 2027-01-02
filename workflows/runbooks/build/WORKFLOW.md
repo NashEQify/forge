@@ -94,7 +94,7 @@ detail + conditions = the step `instruction:` in `workflow.yaml`.
 | # | Gate | Phase | Skill |
 |---|------|-------|-------|
 | 1 | interview | Specify | goal doubted and found (`bedrock_drill/SKILL.md`), then `frame/SKILL.md` (+ conflicts, interfaces) |
-| 2 | clarify | Specify | — (the drill where no interview ran; the user's decisions, one question per reply, their yes) |
+| 2 | clarify | Specify | `ux_authoring/SKILL.md` for an interface (drill if none ran; the user's decisions, their yes) |
 | 3 | spec-write | Specify | `spec_authoring/SKILL.md` (older specs reduced) |
 | 4 | board | Specify | **classification** → `--route spec` → `board-spec` (`spec_board`) or `--route council` → `board-council` (`council`, the ADR-007 spec-board substitute) |
 | 5 | test-design | Prepare | `testing/SKILL.md` (+ `adversary_test_plan` + `test-skeleton-writer` on a safety floor) |

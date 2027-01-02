@@ -112,7 +112,7 @@ UX review is not a separate skill. For UI-heavy specs `spec_board` runs in
 `board-ux-interaction`) as extended team variant; on a change with one reviewer that one takes the question (`depth-and-team.md` §2d). Functional + UX
 findings in same consolidated. When the change has a look and an
 experience contract (`skills/ux_authoring/SKILL.md`), each UX seat's
-prompt names both files with the behaviour spec as the review subject.
+prompt names both files and the draft the user chose, with the behaviour spec as the review subject.
 
 ## 4.–4b. Buddy checklist, cross-task ACs and mechanism cells
 

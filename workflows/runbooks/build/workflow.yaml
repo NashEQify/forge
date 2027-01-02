@@ -296,6 +296,16 @@ steps:
       confirmed, with the user's words quoted, and note in the task file per
       line whether its words are the user's or an agent's. Spec and brief are
       written from them.
+      (4) Does the change add or change a screen, page, flow or terminal
+      interaction a person operates? Then, after that yes and before this step
+      closes, call the skill forge:ux-authoring (a host without skill calls:
+      read skills/ux_authoring/SKILL.md and follow it). For a new
+      interface, screen or page, or one whose arrangement or steps clearly
+      change, it shows the user drafts of the main screen, one recommended, and they choose; no question about look,
+      arrangement or flow goes to them in place of a draft. A smaller change
+      gets no drafts. What the choice adds or drops goes into the acceptance as
+      in (3). Purpose: the user judges the interface by seeing it before it is
+      built (owner: skills/ux_authoring/SKILL.md §Process).
 
       Where that yes is still missing and no user can answer (headless,
       scheduled, or the user said they are away), prepare only: the reply
@@ -306,8 +316,8 @@ steps:
       For a point of the user's that turns up in a later step, first finish what
       does not depend on it, then ask in the form of (1), at the top of the reply.
 
-      Complete with --evidence quoting the user's yes and its date; where the
-      drill ran here also the sentence that was doubted, the goal that came
+      Complete with --evidence quoting the user's yes and its date; where drafts
+      were shown, also their choice and the drafts file; where the drill ran here also the sentence that was doubted, the goal that came
       out and what it rests on, or the quote that leaves the drill out.
     evidence_required: true
     # New runs always ask (phase-close is pending). A sub-build started before
@@ -494,6 +504,14 @@ steps:
       from the files with this run to the close. Purpose: building does not pay
       for the talk at every step, and nothing stays only in the chat. Read the
       owner before the cut (owner: agents/buddy/chat-cuts.md §The cut).
+
+      Does the change make a new interface, screen or page, or clearly change
+      the arrangement or steps of one, and was no draft of it chosen for this
+      work, nor drafts declined by the user (a sub-build, whose parent had no
+      clarify)? Then call the skill
+      forge:ux-authoring (a host without skill calls: read
+      skills/ux_authoring/SKILL.md) before the cut and before anything is
+      built; a building chat reports it to the chat that started it.
 
       In the chat that builds: task_status_update workflow_phase=prepare; then
       bring the task file's steps and Not yet up to date with what the last
@@ -751,7 +769,20 @@ steps:
   - id: phase-verify
     name: "workflow_phase=verify (engine-internal)"
     category: deterministic
-    instruction: "task_status_update workflow_phase=verify; then bring the task file's steps and Not yet up to date with what the last phase changed (agents/buddy/operational.md §Post-Action Obligations)"
+    instruction: >
+      task_status_update workflow_phase=verify; then bring the task file's steps
+      and Not yet up to date with what the last phase changed
+      (agents/buddy/operational.md §Post-Action Obligations).
+
+      Was a draft chosen for this change (the look contract names it with this
+      task)? Then, before the review, open the built surface in the state the
+      draft shows, at the same width, and put its picture beside the draft's. A
+      difference nobody decided is mended now; what a contract added stays. Show
+      the user the built surface beside the draft, each remaining difference
+      with its reason; a building chat puts pictures and differences into its
+      return, and the chat that started it shows them. Cannot be opened here: say that nobody
+      compared it. Purpose: the user gets what they saw (owner:
+      skills/ux_authoring/SKILL.md §Process).
     completion:
       type: manual
     on_fail: block
@@ -822,7 +853,9 @@ steps:
       decision and verifies pivotal claims after reading the reports or
       Chief consolidation. Fix passes: oracle edits go in a separate hunk
       citing their ruling and are reviewed by a non-implementer
-      (testing/test-design.md §Oracle discipline); the fix brief carries the
+      (testing/test-design.md §Oracle discipline); a fix that changes a surface
+      with a draft chosen for this work names that draft in its brief, and the
+      comparison of phase-verify is made and shown again after it; the fix brief carries the
       §Mechanism-cells block and the matrix is edited in the same change.
       Before every fix pass >= 2 (counted across the task's spec and code
       passes on the mechanism), record the Simplify-before-patch check

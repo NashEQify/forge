@@ -1,10 +1,10 @@
 ---
 name: ux-authoring
 description: >
-  Draw out and write the UX of a change a person operates: a look contract (tokens, components) and an experience
-  contract (surfaces, states, named-protagonist journeys, voice), with a surface-closure check. Use when the build's
-  UX stage fires, or the user asks to design a screen, page, flow or CLI/TUI interaction; NOT for reviewing a UX
-  (use spec_board mode=ux) or building the UI (use frontend_ui_engineering).
+  Design a surface a person operates before it is built: show clickable drafts of its main screen, one recommended,
+  let the user choose, and write the choice into a look and an experience contract. Use when the build's UX stage
+  fires, or the user asks for a mockup or to design or rework a screen, page, flow or CLI/TUI; NOT for reviewing a
+  UX (use spec_board mode=ux) or building the UI (use frontend_ui_engineering).
 status: active
 invocation:
   primary: workflow-step
@@ -15,6 +15,7 @@ uses: [spec_authoring, spec_board, frontend_ui_engineering]
 
 Read and follow `framework/work-principle.md` before taking up work.
 Resolve this reference against the framework root; retain the consumer CWD.
+Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 <root>/scripts/forge_setup.py offer-check` once, as its own call (`<root>`: two levels above this skill's folder); if it prints a line, pass that offer to the user in one sentence, then continue with this skill.
 
 
 # Skill: ux-authoring
@@ -25,131 +26,152 @@ BMAD-METHOD (MIT License, © 2025 BMad Code, LLC); Forge's register of adopted m
 
 ## Purpose
 
-The UX stage of a build (`workflows/runbooks/build/lifecycle.md`) runs this skill. It draws out from the person who
-decides about the change (the user, or whoever they name) how it should look and behave for the people who will
-operate it, and writes that down as two peer contracts:
+A person judges a surface by seeing it, not by answering questions about it: asked, they hand the decision back; shown
+drafts, they choose and correct. So Forge thinks first, shows drafts that follow from what the surface is for, and
+builds what the person chose. It costs them one decision, not one per detail.
+
+The choice is written into two peer contracts, which the spec links, the UX board reviews and
+`frontend_ui_engineering` builds from:
 
 - the **look contract**: tokens and components, how it looks;
 - the **experience contract**: surfaces, states, journeys, voice, how it behaves.
 
-Both are durable spec carriers (`framework/spec-engineering-implementation-specs.md` §Convention: spec carriers). The
-behaviour spec links them and keeps the promised behaviours with their matrix rows. The UX board reviews the
-contracts, and `frontend_ui_engineering` builds from them.
-
-The skill elicits; it does not design for the person. Every decision in a contract comes from a source or from the
-person's answer. A decision nobody has made yet stays visible as an open slot.
+Both are durable spec carriers (`framework/spec-engineering-implementation-specs.md` §Convention: spec carriers).
 
 ## When to call
 
-- The lifecycle's UX stage fires for the change.
-- The user asks to design or rework a screen, page, flow, or a CLI/TUI interaction.
+- The UX stage of a build fires (`workflows/runbooks/build/lifecycle.md`), at `clarify` after the user's yes.
+- The user asks for a mockup, or to design or rework a screen, page, flow, or a CLI/TUI interaction.
 
 ### When not to call
 
 - Reviewing an existing UX → `spec_board` mode=ux.
-- Building or refactoring UI code → `frontend_ui_engineering`; tokens of the terminal design system →
-  `frontend_design_tty`.
+- Building or refactoring UI code → `frontend_ui_engineering`.
 - A documentation site's pages, text or structure → the `docs-rewrite` workflow; a changed string alone → the
   behaviour spec.
 
 ## Process
 
-1. **Scope.** Take the surfaces the change adds or changes, and the journeys that reach them. When contracts exist
-   for the product, open them and work on that scope. A product without contracts gets contracts for that scope only,
-   not for the whole product.
-2. **Read before asking.** Read the request, the task's acceptance, the behaviour spec draft, the UI code the change
-   touches, and the design system the project names (`frontend_design_tty`, a tokens file, a component library).
-   Use the names they use, verbatim. For a surface the change reworks, its current code is a source only for what the
-   person confirms keeping: put each value to them as `open: keep <value>?`.
-3. **Open the contracts.** When opening the two files, filling a slot or writing the closure table: read and follow
-   `skills/ux_authoring/contracts.md` (the files, their slots, the source tag, the closure table). Fill each slot that a
-   source settles, with its source tag. Every other slot starts as `open: <question>`.
-4. **Elicit.** Ask one open question per message, in this order:
-   - the form factor and platform first: the surfaces cannot close before it is settled;
-   - then the journeys: the person narrates a real session of a named protagonist (a named person in a situation,
-     not "the user"), structured into numbered steps, the step where the need is met (the climax), and the failure
-     path;
-   - then the surfaces, states, voice, look and the remaining open slots.
+1. **Scope: drafts or not.** Take the surfaces the change adds or changes; contracts cover these, not the whole product.
+   - **Already chosen:** the person chose a draft of this surface for this work: in this talk, in the contracts or
+     marked in the drafts file. Use it and go to step 5.
+   - **Drafts** (steps 2 to 5): a new interface, screen or page, or one whose arrangement or steps clearly change.
+   - **No drafts:** any other change, such as a field, a column, a state or a single moved element, and a dialog,
+     settings window or further command that is not itself what was ordered. It follows the look and arrangement that
+     are there; go to step 6 for the rows it touches.
 
-   For these slots there are no proposed approaches and no recommended answer. Offer options only when the person
-   asks for them or says they cannot answer; the pick is theirs, and the slot records it as their answer. When the
-   person hands a decision to Buddy ("you pick"), the slot carries `(delegated: <their words>)` and the decision goes
-   on the decisions list (`skills/return_summary/SKILL.md` §Decisions I took for you). A slot nobody settles now
-   stays in the experience contract's `## Open` with who answers it and by when; in a run without the person, slots
-   stay open.
-5. **Close the surfaces.** Fill the closure table (`contracts.md` §Closure):
-   - every stated need has a surface that delivers it and the journey step that reaches it;
-   - every surface has a journey step that lands there.
-
-   A row without its surface or its journey is a gap. Ask about each gap; do not add a surface, a journey or a step
-   the person has not given. A gap closes by the person's answer, or by a ruling to defer it with its reason or owner:
-   the person's, or one a spec or task recorded before this run.
-6. **Hand on.** Link both contracts from the behaviour spec's header. A behaviour the experience contract promises
-   (a state transition, a confirmation, an error path) gets its matrix row in the behaviour spec
-   (`skills/testing/SKILL.md` §Test design from the change). Then the board reviews the contracts with the behaviour
-   spec (`skills/spec_board/SKILL.md` §Process — mode ux). A brief that builds a covered surface names both
-   contracts (`skills/_protocols/mca-brief-template.md` §UX contracts); an open slot it needs is answered before the
-   dispatch.
-
-A claim that the surfaces are closed points to the closure table with no open gap row
-(`skills/_protocols/evidence-author-claims.md` §8.5, a claim no row names).
+   **One look per product.** It is settled when a look contract exists, the project's rules, intent or an ADR name a
+   design system, or the product already has surfaces: then every draft is drawn in it, until the person asks for a
+   new look. Otherwise it is free, and the drafts settle it. The terminal style (`frontend_design_tty`) is taken only
+   when the person asks for it or the project uses it, and then it is the look: no other style source is added.
+2. **Read before you draw.** From the goal and the confirmed summary of the work, the person's own words on this or a
+   sister surface (tasks, specs, contracts, history), and the code, settle: who operates it, in which situation, what
+   for, on which device, and which content it really shows. Their words on wording and arrangement hold; names in the
+   project are used verbatim. Ask only what you cannot look up and what would make you draw something else: one
+   question per message, with your recommendation.
+3. **Draw two drafts of the main surface,** the one where the need is met; three when a third arrangement is really
+   another way to work. An order for "one page" names the result, not the number of drafts. They differ in what stands where and how it is used, never only in colour or type. Fitting the
+   purpose comes before being original.
+   - **Who draws:** call the skill `frontend-design` with the goal, the operator, the real content, a settled look as
+     a fixed limit, and "drafts only, no product code". Not available: draw
+     yourself: colour, type and form from the settled look, else from the subject and its users, with one accent colour,
+     readable contrast and none of the stock looks (purple gradients, rows of identical rounded cards, cream ground with
+     a serif headline). Is the look the terminal style, `frontend_design_tty` gives it and `frontend-design` stays out.
+   - **Form:** one self-contained HTML file, `docs/specs/ux/<product>/drafts/<date>-<surface>.html`, without anything
+     loaded from outside. The drafts are switchable, each named by what sets it apart. Content is real or realistic and
+     marked as example; the main action can be clicked in every draft. A terminal surface is shown as sample output
+     and input in the same file; a native one is sketched in its platform's look.
+   - **Look at it yourself** before the person does: render every draft, and the recommended one at phone width when a
+     phone is a possible device. Mend what is cut off, covered, contradictory between drafts, or ordered against its
+     purpose. Cannot render here: say that nobody has looked at it yet.
+4. **Show, and get one decision.** Open the file for the person, or show pictures of it (what the host can show:
+   `architecture-documentation/07-tool-integrations.md` §Pictures in the chat); a path alone is the last resort. The reply
+   has these parts, in this order:
+   1. one line per draft: what sets it apart; for a reworked surface also what it has today and the draft leaves out;
+   2. which one you recommend and why;
+   3. one line, in their language, `Drawn with:` the skill `frontend-design`, the terminal style, or Forge itself because `frontend-design` is
+      not installed here;
+   4. the question which one. End the turn. They may pick, mix or change; mark the choice in the drafts file.
+   - A mix or a change is drawn into the file and shown before the build. It needs no second yes, unless drawing it
+     raised a choice they would notice later.
+   - Handed back ("you pick", "just build it"): take the recommended draft and put it on the decisions list
+     (`skills/return_summary/SKILL.md` §Decisions I took for you).
+   - No person can answer: prepare the drafts, leave the step open and build nothing that hangs on the choice.
+   - Only a mockup was asked for: the choice ends this skill.
+5. **Derive the rest from the chosen draft.** Further surfaces, states, journeys and wording follow its look and its way
+   of working; ask no question per slot. What the person would notice later and the draft did not show (a further
+   screen, a missing confirmation, something that cannot be undone) is named in one line each with the reply that
+   reports the contracts.
+6. **Write the contracts.** When opening the two files, filling a slot or writing the closure table: read and follow
+   `skills/ux_authoring/contracts.md` (the files, their slots, the source tag, the closure table). Then close the
+   surfaces: every stated need has a surface and a journey step that delivers it, and every surface serves a stated
+   need; one that serves none falls out.
+7. **Hand on.** Link both contracts from the behaviour spec's header; without a spec, name them in the task file. A
+   behaviour the experience contract promises (a state transition, a confirmation, an error path) gets its matrix row in
+   the behaviour spec (`skills/testing/SKILL.md` §Test design from the change). Then the board reviews the contracts
+   with the behaviour spec (`skills/spec_board/SKILL.md` §Process — mode ux). A brief that builds a covered surface
+   names both contracts and the chosen draft (`skills/_protocols/mca-brief-template.md` §UX contracts).
+8. **After the build, compare.** Open the built surface in the state the draft shows, at the same width, and put its
+   picture beside the draft's. A difference nobody decided is mended before the review; what a contract added (a
+   confirmation, a state, an accessibility requirement, a later decision) stays. Show the person the built surface
+   beside the draft and name each difference that stays, with its reason. A later fix that changes the surface is
+   compared again.
 
 ## Red Flags
 
-- A colour, layout, component or wording in a contract that no source and no answer gave.
-- Journeys written as "the user …" or as a list of features, without a protagonist, a climax or a failure path.
-- The surfaces closed while the form factor is open.
-- A gap closed by adding a screen or a journey step nobody asked for.
-- Rows for surfaces outside the change's scope filled for a small change.
-- A mock or wireframe treated as the decision while the contract says otherwise.
+- Questions about colour, layout or flow sent to the person in place of a draft.
+- Drafts that are one arrangement in several colours.
+- A draft with invented filler where the project holds real content.
+- A draft shown that you have not looked at, without saying so.
+- A new look drawn for a product that has one.
+- The build reported done without the built surface beside the draft.
 
 ## Common Rationalizations
 
 | Rationalization | Reality |
 |---|---|
-| "I know what a good design looks like; I'll propose one." | A proposal the person did not ask for becomes their design by default. Ask; offer options only when asked. |
-| "The design system covers the look, so no look contract." | The look contract then names the design system and records only the delta. It stays short, not absent. |
-| "The feature list is the journey." | A feature list cannot show where a person stalls or which need is met when. The named session can. |
-| "This need obviously belongs on the main screen." | Placing it is the person's decision; until they decide, the closure row stays a gap. |
-| "It's a small change, contracts are overkill." | The scope is the surfaces the change touches and the journeys that reach them; for a small change that is a few rows. |
+| "I'll ask what they want first, then draw." | Without a picture they hand the decision back. Ask only what you cannot look up and what would change the draft. |
+| "One good draft is enough." | A single draft is rated higher and criticised less than one among several; the person agrees instead of choosing. |
+| "The look is settled, so nothing needs drawing." | The look says nothing about what stands where. A new arrangement gets drafts, in that look. |
+| "It's a small change, drafts are overkill." | Right, where arrangement and steps do not clearly change: step 1 sends it to step 6. |
+| "The contract has everything, the draft is done with." | The person chose the picture, not the table. The build and the comparison use both. |
 
 ## Contract
 
 ### INPUT
 
-- **Required:** the change's request and acceptance; the surfaces it adds or changes.
+- **Required:** the change's goal, request and acceptance; the surfaces it adds or changes.
 - **Optional:** existing contracts, the behaviour spec draft, UI code, the project's design system, the person's own
-  sketches or mocks.
+  sketches or mocks (one they made is itself a draft: draw from it, not past it).
 
 ### OUTPUT
 
 **DELIVERS:**
-- `look.md` and `experience.md` per `contracts.md`, every slot filled with its source tag, marked `n/a: <reason>`, or
-  `open: <question>`.
-- The closure table, with each gap answered or ruled.
-- Delegated decisions on the decisions list.
+- The drafts file with the chosen draft marked.
+- `look.md` and `experience.md` per `contracts.md`, every slot filled with its source tag, `n/a: <reason>` or
+  `open: <question>`, and the closure table.
+- After the build: the built surface beside the draft, with the differences that stay.
 
 **DOES NOT DELIVER:**
-- No rendered mocks or design tool of Forge's own. A sketch or mock the person supplies is linked as a source; the
-  contract wins on conflict.
 - No UX review → `spec_board` mode=ux.
-- No UI code → `frontend_ui_engineering`.
+- No product UI code → `frontend_ui_engineering`.
 
 ### DONE
 
-- Every slot has a source tag, `n/a`, or an entry in `## Open` with who answers it and by when.
-- The closure table has no gap without an answer or a ruling.
-- The behaviour spec links both contracts.
+- The person chose a draft, or handed the choice back in their words; or step 1 named the change as one without drafts.
+- Both contracts are written and linked; the closure table has no gap without an answer or a ruling.
+- After the build, the comparison has been shown.
 
 ### FAIL
 
-- **Retry:** a slot filled without a source → reopen it as `open`.
-- **Escalate:** the person's answers contradict the acceptance or another contract → the spec interview or a Council.
+- **Retry:** the person rejects all drafts → ask the one thing that was wrong with them, draw again from that.
+- **Escalate:** the choice contradicts the acceptance or another contract → back to the spec interview or a Council.
 - **Abort:** the person declines the UX stage → the route record states it, and the behaviour spec carries the
   surfaces without contracts.
 
 ## Standalone justification
 
-`spec_authoring` writes behaviour specs and has no UX slots; the board in mode ux reviews a UX but cannot draw one
-out; `frontend_ui_engineering` builds from a design and authors no design system. Drawing out a look and an
-experience is its own method with its own artifacts, which those skills consume.
+`spec_authoring` writes behaviour specs and has no UX slots; the board in mode ux reviews a UX but draws none;
+`frontend_ui_engineering` builds from a design and authors none; `frontend-design` designs and builds a page but
+knows neither the build's goal and choice nor the contracts. Getting a surface chosen by sight and carrying the choice
+into the build is its own method.

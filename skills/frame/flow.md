@@ -127,4 +127,4 @@ standalone dependency or a requirement to create engine state.
 
 ## Source
 
-Source of the variation lenses: agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
+Source of the variation lenses: agent-skills at `abeb209` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.

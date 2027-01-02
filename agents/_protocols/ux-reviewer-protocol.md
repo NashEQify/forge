@@ -25,6 +25,10 @@ journeys and states are the views and flows you check. Also a
 finding: a stated need or a surface missing from the closure table;
 a closure row still marked `no surface` or `no journey`; a decision
 without a source tag; a component missing from either contract.
+Where they name a chosen draft, the user decided what it shows: a
+contract that departs from it without a recorded requirement or later
+decision is a finding, and a finding against
+the draft itself is marked `user-choice` and goes to the user.
 
 **Output:** the answers go into the `## Checked scope` section
 (`reviewer-base.md §Checked scope`): step 1 → Purpose, steps 2 and 3 → Paths

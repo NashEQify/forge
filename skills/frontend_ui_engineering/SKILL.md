@@ -3,7 +3,7 @@ name: frontend-ui-engineering
 description: >
   Build UI code: components, state, responsive layout, accessibility (WCAG
   2.1 AA), empty/loading/error states. Use when writing or refactoring UI
-  code; NOT for designing the look (use frontend-design, if installed).
+  code; NOT for designing a new screen or its look (use ux-authoring).
 status: active
 invocation:
   primary: workflow-step
@@ -21,7 +21,7 @@ Without Buddy (plugin): if this session holds no Buddy boot entry, run `python3 
 
 ## Source
 
-agent-skills at `57d90c8` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
+agent-skills at `abeb209` (MIT License, © 2025 Addy Osmani); Forge's register of adopted methods.
 
 ## Purpose
 
@@ -45,7 +45,7 @@ The skill is the running build instruction in between: what must be done **durin
 
 - UX spec review (reader-facing surface) -> `spec_board mode=ux`
 - Code review of a frontend diff -> `code_review_board` (with UX specialist personas)
-- Designing the look when neither a look contract nor the project's design system settles it -> Anthropic's external skill `frontend-design`, if installed; then build here
+- A new interface, screen or page, or one whose arrangement or steps clearly change, and no draft of it chosen for this work -> first the skill `forge:ux-authoring` (a host without skill calls: read `skills/ux_authoring/SKILL.md`): the user sees drafts and chooses; then build here. An implementer reports it instead
 - Tokens and patterns of the TTY style -> `frontend_design_tty`, when the user asks for that style or the project uses it
 - Backend API design -> `api_and_interface_design`
 - One-shot a11y audit -> `references/accessibility-checklist.md` + axe-core / pa11y / Lighthouse directly
@@ -113,7 +113,7 @@ dialogs, empty / loading / error states; responsive design; loading and transiti
 
 ### INPUT
 
-- **Required:** UI component / page / layout spec or an existing UI diff. When the change has a look and an experience contract (`skills/ux_authoring/contracts.md`), they are required input: tokens and component visuals from `look.md`; surfaces, states, component behaviour, wording and the accessibility floor from `experience.md`
+- **Required:** UI component / page / layout spec or an existing UI diff. When the change has a look and an experience contract (`skills/ux_authoring/contracts.md`), they are required input: tokens and component visuals from `look.md`; surfaces, states, component behaviour, wording and the accessibility floor from `experience.md`; the chosen draft they name shows how it fits together: build what it shows; where a contract records a requirement or a later decision, the contract holds; its code is no product code
 - **Optional:** design-system reference (Storybook / Figma / tokens file), brand colours, spacing scale
 - **Context:** repo component conventions (`src/components/` layout), style system (Tailwind / CSS Modules / styled-components), `references/accessibility-checklist.md`, `references/performance-checklist.md`
 
@@ -150,7 +150,7 @@ dialogs, empty / loading / error states; responsive design; loading and transiti
 ### FAIL
 
 - **Retry:** a11y tool warnings -> component edit, re-test
-- **Escalate:** design-system conflict (spec demands off-scale spacing or a new colour) -> spec_board mode=ux or Council. A contract slot the build needs that is `open` or missing (a state, a label) -> back to `ux_authoring`, which asks the person; the build does not fill it
+- **Escalate:** design-system conflict (spec demands off-scale spacing or a new colour) -> spec_board mode=ux or Council. A contract slot the build needs that is `open` or missing (a state, a label) -> back to `ux_authoring`, which settles it; the build does not fill it
 - **Abort:** not provided — UI build continues, findings are surfaced
 
 ## Boundary
