@@ -180,8 +180,13 @@ worktrees, only one writing workstream runs per checkout
 ## Pictures in the chat
 
 Where the user would have to piece an answer together from text, Buddy draws it in the chat
-(`framework/standing-block.md`, "Picture"). Where one picture is not enough, it draws several and offers
-an HTML version from Diagram Design, if that separate plugin is installed; Forge neither contains nor installs it.
+(`framework/standing-block.md`, "Picture"). The answer comes first as text; the picture is to follow within about three
+minutes, drawn by the same chat after a short worksheet (`references/pictures.md`). In the Claude desktop app a plugin hook
+puts these steps beside the app's own drawing guide, which is made for quick sketches. On request the skill
+`deep-picture` makes a more thorough one in the background, in about fifteen minutes and with about a million tokens: an
+agent of its own researches and draws, two readers check whether it is true and whether it is understood. Both ways were
+tried in headless sessions with a stand-in for the drawing tool, not yet in the app itself. For a polished HTML version
+Forge points to Diagram Design, if that separate plugin is installed; Forge neither contains nor installs it.
 What a host draws in the chat:
 
 | Host | Draws with | Evidence |
@@ -209,8 +214,9 @@ They do not intercept each agent write.
 | Instruction unit size | Blocks an oversized unit, in a Forge checkout only |
 | Repository's own pre-commit checks | Block on failure when Forge is the direct Git hook |
 
-Forge runs one tool-event hook, on Claude Code: a `PostToolUse` hook on `Bash` that names the file holding a
-command's output when the host moved it there; it checks and blocks nothing. There is no `PreToolUse` or
+Forge runs two tool-event hooks, both `PostToolUse` and on Claude Code only: one on `Bash` names the file holding a
+command's output when the host moved it there, one on the desktop app's drawing guide adds Forge's steps for a
+picture. They check and block nothing. There is no `PreToolUse` or
 `UserPromptSubmit` hook, and Codex and OpenCode are not covered.
 Write-time behavior relies on instructions, protocols and the host's real permissions.
 See the [enforcement registry](../framework/enforcement-registry.md) for distinctions.

@@ -109,6 +109,7 @@ see "Retired / deprecated skills" at the end of this section.
 | `api_and_interface_design` | API authoring discipline (Hyrum's law + one-version rule + contract-first + validate-at-boundaries + schema and event-stream patterns, e.g. Pydantic/SSE) | build step `interview` when an interface is designed; user-facing |
 | `show_open_tasks` | table of the open tasks in the plan's order, each with a short description | Buddy directly on task-list/overview request |
 | `session_diagnosis` | transcript diagnosis: Forge loaded?, seven dimensions, `path:line` per finding | user asks why a session failed |
+| `deep_picture` | the best picture of one matter: researched deeper, drawn by an agent of its own, checked by two readers | only when the user asks for a thorough or checked picture, or says yes to the offer |
 | `zoom_out` | wider context / higher abstraction level for an unfamiliar code area | user does not know a code area, or says "zoom out" |
 | `caveman` | ultra-compressed communication mode (~75% token reduction, technical accuracy kept) | Buddy directly on "caveman mode" / "be brief" / `/caveman` |
 | `workflow_router` | injected workflow-discovery sign-post — need-phrased catalog of the 8 workflows (generated, points to `process-map.md`) | injected into available-skills reminder; surfaces a workflow on a matching need |

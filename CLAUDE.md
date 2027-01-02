@@ -88,13 +88,16 @@ SessionStart on Claude Code, from the plugin (`orchestrators/claude-code/plugin-
 - The same start hook removes skill links an earlier Forge version installed and nothing needs any more
   (`scripts/clean_installed_wrappers.py`).
 
-PostToolUse on Claude Code, from the plugin (matcher `Bash`):
-- `moved-output-notice` — after a shell command whose output the host saved to a
+PostToolUse on Claude Code, from the plugin:
+- `moved-output-notice` (matcher `Bash`) — after a shell command whose output the host saved to a
   file, it puts one notice naming that file into the context (it reads
   `tool_response.persistedOutputPath`, observed on Claude Code 2.1.282, not
   documented). After any other command it adds nothing; it blocks, refuses and
   rewrites nothing. Codex and OpenCode have no such hook. A failed command is
   not covered: the host cuts its output and saves no file.
+- `picture-steps` (matcher `mcp__visualize__read_me`) — when a chat opens the desktop
+  app's drawing guide, it puts Forge's steps for a picture beside it (`references/pictures.md`).
+  It blocks, refuses and rewrites nothing. Codex and OpenCode have no such hook.
 
 Codex boots through the plugin's `forge:boot` skill, asked for by the same
 activation line in `AGENTS.md`. Additional-directory access or a Buddy role file

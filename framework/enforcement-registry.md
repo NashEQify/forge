@@ -25,7 +25,7 @@ Every enforcement reference carries exactly one:
 - **`[GATE]`** — a mechanical boundary check that runs *independently of
   whether Buddy chooses to run it*. Today this is exactly the git
   pre-commit/pre-merge-commit/commit-msg hook, configured SessionStart hooks and the plugin's
-  PostToolUse notice on Claude Code. They run
+  PostToolUse notices on Claude Code. They run
   only when installed/configured and their invocation conditions match.
   Severity is **BLOCK** (halts the action) or **WARN** (mechanical detection,
   advisory — does not halt); boot injectors supply context on their configured
@@ -67,6 +67,7 @@ Single-path `Artifact` pointers (one backticked path per row, optional
 | SPEC-COVERAGE | `[GATE]` | WARN | `orchestrators/claude-code/hooks/pre-commit.sh` | When a `docs/specs` or `docs/tasks` path is staged, `scripts/spec_coverage.py --staged` checks rule placement (`framework/spec-engineering-rule-placement.md`) on the index, test lines naming a dropped rule included, and prints the findings not already present at HEAD; silent without rule markers, skipped under `--portable`; never blocks |
 | buddy-boot-inject | `[GATE]` | on the plugin's SessionStart | `orchestrators/claude-code/hooks/buddy-boot-inject.sh` | The plugin's SessionStart hook (`orchestrators/claude-code/plugin-hooks.json`, `--plugin` mode) injects boot under a project's activation line (in the working tree or on another local branch, which the start then names), and prints one notice that Buddy is off where the line is missing but the project shows a sign of Forge (an old path boot, a `Forge workflows:` line); a machine mode without argument serves leftover entries of older installs, also only under the activation line; the plugin mode also starts `scripts/clean_installed_wrappers.py`, which removes unneeded skill links an earlier version installed in `~/.agents/skills` |
 | moved-output-notice | `[GATE]` | notice, never blocks | `orchestrators/claude-code/hooks/moved-output-notice.sh` | The plugin's PostToolUse hook (matcher `Bash`, `orchestrators/claude-code/plugin-hooks.json`) names the file when the host saved a shell command's output there (`tool_response.persistedOutputPath`, observed on Claude Code 2.1.282, not documented) and is silent otherwise. Codex and OpenCode are not covered, and neither is a failed command: the host cuts its output and saves no file. |
+| picture-steps | `[GATE]` | notice, never blocks | `orchestrators/claude-code/hooks/picture-steps.sh` | The plugin's PostToolUse hook (matcher `mcp__visualize__read_me`, `orchestrators/claude-code/plugin-hooks.json`) puts the steps of `references/pictures.md` beside the desktop app's drawing guide. Whether the chat follows them is discipline. Codex and OpenCode are not covered, nor a chat that draws without opening the guide |
 | cross-session resume | `[DISCIPLINE]` | — | `agents/buddy/boot-software.md` step 6 (RESUME) | Buddy runs `plan_engine.py --boot` (open tasks) at a task or programme take-up, not at boot, and `workflow_engine.py --boot-context` (active workflows + `current_step`) on demand; the engine state file `.workflow-state/<id>.json` is the process-position SoT. NOT harness-enforced — the ADR-007 amendment keeps resume `[DISCIPLINE]`, not a hook `[GATE]` |
 | brief-architect read-only | `[STRUCTURAL]` | — | `agents/brief-architect.md` | `disallowedTools` removes Edit/Write/NotebookEdit/ExitPlanMode/Agent (no Write-tool target, cannot sub-delegate — structural); `Bash` is granted for read-only commands, so disk writes via Bash redirection are blocked only by the agent's read-only-Bash `[DISCIPLINE]`, not structurally |
 | reviewer context-isolation | `[DISCIPLINE]` | — | `skills/_protocols/context-isolation.md` | fresh dispatch excludes other findings; shared filesystem access is not isolated; targeted fix verification is a separate assignment |
@@ -187,8 +188,7 @@ These names appear in historical records (decision logs, review
 artifacts) but have **no live artifact**. The hook paradigm shift
 removed the tool-event hook layer (`PreToolUse` / `PostToolUse` /
 `UserPromptSubmit`); the observability checks they carried are now
-`[DISCIPLINE]` or were dropped (the observability one-liner and the transparency header were retired); a later change added one `PostToolUse` hook that only names a shell result the host moved to a file
-(row `moved-output-notice`), no write-time check. A doc on the active surface that states present-tense
+`[DISCIPLINE]` or were dropped (the observability one-liner and the transparency header were retired); later changes added two `PostToolUse` hooks that only put a text beside a tool's result (rows `moved-output-notice`, `picture-steps`), no write-time check. A doc on the active surface that states present-tense
 enforcement for any of these is a phantom claim — reframe it to the
 honest class above or mark it historical.
 

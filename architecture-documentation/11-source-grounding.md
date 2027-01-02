@@ -71,7 +71,7 @@ synchronizes its files; inspect that consumer's rules before making a transport 
 | Claim or question | Authority |
 |---|---|
 | The entry units the boot names | [User-scope resolver](../scripts/user_scope.py) (`ENTRY_UNITS`) |
-| The plugin package and its hooks | [Manifest](../.claude-plugin/plugin.json), [hooks](../orchestrators/claude-code/plugin-hooks.json), [moved-output notice](../orchestrators/claude-code/hooks/moved-output-notice.sh) |
+| The plugin package and its hooks | [Manifest](../.claude-plugin/plugin.json), [hooks](../orchestrators/claude-code/plugin-hooks.json), [moved-output notice](../orchestrators/claude-code/hooks/moved-output-notice.sh), [picture steps](../orchestrators/claude-code/hooks/picture-steps.sh) |
 | The plugin setup's writes, including OpenCode's boot skill | [Setup writer](../scripts/forge_setup.py), its `--help` output |
 | How a source change reaches the hosts | [Installation activation](../framework/installation-activation.md) |
 | Codex boot | [Boot skill](../skills/boot/SKILL.md), [resolver](../scripts/user_scope.py) |

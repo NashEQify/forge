@@ -127,8 +127,9 @@ Generated wrappers forward to canonical files rather than copying policy.
 
 Shared Git hooks provide commit-time checks when installed in the active repository.
 On Claude Code the plugin's SessionStart hook starts Buddy; on Codex and OpenCode the
-project's `AGENTS.md` line asks for the `forge:boot` skill. Forge runs one tool-event hook, on Claude Code:
-a `PostToolUse` hook on `Bash` that names the file holding a command's output when the host moved it there. It
+project's `AGENTS.md` line asks for the `forge:boot` skill. Forge runs two tool-event hooks, both
+`PostToolUse` and on Claude Code only: one on `Bash` names the file holding a command's output when the host moved it
+there, one on the desktop app's drawing guide adds Forge's steps for a picture. They check and block nothing. It
 has no `PreToolUse` or `UserPromptSubmit` hook; Codex and OpenCode run no Forge tool-event hook.
 
 Protocol requirements, mechanically validated structure and observed host behavior

@@ -1,5 +1,5 @@
 {
-  "description": "Forge: start Buddy at session start where the project's AGENTS.md carries the activation line on any local branch, else say that Buddy is off where the project shows signs of Forge, and remove unneeded skill links an earlier Forge version installed; after a shell command whose output the host saved to a file, name that file.",
+  "description": "Forge: start Buddy at session start where the project's AGENTS.md carries the activation line on any local branch, else say that Buddy is off where the project shows signs of Forge, and remove unneeded skill links an earlier Forge version installed; after a shell command whose output the host saved to a file, name that file; when a chat opens the drawing tool's guide, put Forge's steps for a picture beside it.",
   "hooks": {
     "SessionStart": [
       {
@@ -30,6 +30,16 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/orchestrators/claude-code/hooks/moved-output-notice.sh\"",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__visualize__read_me",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/orchestrators/claude-code/hooks/picture-steps.sh\"",
             "timeout": 3
           }
         ]
